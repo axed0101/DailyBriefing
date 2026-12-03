@@ -183,7 +183,7 @@ def main():
                     if p:
                         used.append(src)
                         b[key] = p
-                print(f"  {kind}:", b.get(key))
+                    print(f"  {kind}: {b.get(key)}  <- {src}")
 
     with open(path, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=1)
