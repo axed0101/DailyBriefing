@@ -283,6 +283,9 @@ def page_images(page_url):
     ext = og or next((c["img"] for c in uniq if not is_interior(c)), None)
     ints = [c["img"] for c in uniq if is_interior(c) and c["img"] != ext]
     print(f"  pagina del cantiere: {len(uniq)} immagini, {len(ints)} degli interni")
+    if os.environ.get("DEBUG_FOTO"):
+        for c in uniq[:60]:
+            print("     -", c["img"][:150], "|", c["title"][:60])
     return ext, ints
 
 
