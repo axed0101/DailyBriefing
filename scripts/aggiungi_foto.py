@@ -3,8 +3,9 @@
 
 - Per ogni notizia: prende la foto di anteprima (og:image) dell'articolo della
   prima fonte in `link` e la salva nel campo `immagine`.
-- Per ogni barca: cerca una foto dell'esterno (`foto_esterno`) e una degli
-  interni (`foto_interno`) con una ricerca immagini.
+- Per ogni barca: prende una foto dell'esterno (`foto_esterno`) e una degli
+  interni (`foto_interno`) dalla pagina del modello sul sito del cantiere
+  (`foto_pagina`); solo se non bastano, prova una ricerca immagini.
 
 Le immagini vengono scaricate nella cartella del sito (img/), così la pagina
 non dipende dai blocchi anti-hotlink dei siti di origine. I campi già presenti
@@ -231,6 +232,60 @@ def boat_photo(nome, kind, site, avoid=()):
     return None, None
 
 
+def page_images(page_url):
+    """Foto della pagina del modello sul sito del cantiere.
+
+    Restituisce (esterno, [interni...]): l'esterno è l'immagine di anteprima
+    della pagina (og:image) o, se manca, la prima foto grande che non sembra
+    degli interni; gli interni sono le foto con interior/saloon/cabin...
+    nel testo alternativo o nel nome del file."""
+    try:
+        final, _, body = get(page_url)
+    except Exception as e:
+        print(f"  ! pagina del cantiere non raggiungibile: {page_url} ({e})")
+        return None, []
+    text = body[:3_000_000].decode("utf-8", "ignore")
+    cands = []
+    for tag in re.findall(r"<(?:img|source)\b[^>]*>", text, re.I):
+        attrs = dict((k.lower(), html.unescape(v)) for k, _, v in
+                     re.findall(r'([\w:-]+)\s*=\s*(["\'])(.*?)\2', tag, re.S))
+        urls = []
+        for k in ("data-src", "data-lazy-src", "data-original", "src"):
+            if attrs.get(k) and not attrs[k].startswith("data:"):
+                urls.append(attrs[k])
+        for k in ("data-srcset", "srcset"):
+            if attrs.get(k):
+                # la variante più grande dello srcset
+                parts = [p.strip().split(" ") for p in attrs[k].split(",") if p.strip()]
+                def width(p):
+                    try:
+                        return int(re.sub(r"\D", "", p[1])) if len(p) > 1 else 0
+                    except ValueError:
+                        return 0
+                if parts:
+                    urls.insert(0, max(parts, key=width)[0])
+        for u in urls:
+            u = urllib.parse.urljoin(final, u)
+            if not u.startswith("https://") or re.search(r"\.svg|logo|icon|sprite|placeholder|flag", u, re.I):
+                continue
+            cands.append({"img": u, "page": final, "title": attrs.get("alt", "") + " " + attrs.get("title", "")})
+            break
+    for u in re.findall(r'https://[^"\'\s<>()]+?\.(?:jpe?g|webp|png)(?:\?[^"\'\s<>()]*)?', text, re.I):
+        u = html.unescape(u)
+        if not re.search(r"logo|icon|sprite|placeholder|flag", u, re.I):
+            cands.append({"img": u, "page": final, "title": ""})
+    seen, uniq = set(), []
+    for c in cands:
+        if c["img"] not in seen:
+            seen.add(c["img"])
+            uniq.append(c)
+    og = og_image(final)
+    ext = og or next((c["img"] for c in uniq if not is_interior(c)), None)
+    ints = [c["img"] for c in uniq if is_interior(c) and c["img"] != ext]
+    print(f"  pagina del cantiere: {len(uniq)} immagini, {len(ints)} degli interni")
+    return ext, ints
+
+
 def main():
     site = sys.argv[1] if len(sys.argv) > 1 else "."
     path = os.path.join(site, "data", "oggi.json")
@@ -257,6 +312,8 @@ def main():
                 continue
             print("Barca:", nome)
             used = []
+            site_ext, site_int = (page_images(b["foto_pagina"]) if str(b.get("foto_pagina", "")).startswith("https://")
+                                  else (None, []))
             for kind in ("esterno", "interno"):
                 key = "foto_" + kind
                 if b.get(key):
@@ -264,7 +321,14 @@ def main():
                     b[key] = local_or_remote(b[key], site)
                 else:
                     src, p = None, None
-                    if kind == "esterno" and b.get("prezzo_url"):
+                    # 1) la pagina del modello sul sito del cantiere
+                    for u in ([site_ext] if kind == "esterno" else site_int[:5]):
+                        if u and u not in used:
+                            p = download(u, site, referer=b.get("foto_pagina"))
+                            if p:
+                                src = u
+                                break
+                    if not p and kind == "esterno" and b.get("prezzo_url"):
                         # la foto di anteprima della pagina sulla barca (prova, annuncio)
                         src = og_image(b["prezzo_url"])
                         p = download(src, site, referer=b["prezzo_url"]) if src else None

@@ -15,7 +15,7 @@ https://axed0101.github.io/DailyBriefing/
 ## Foto
 Ad ogni pubblicazione GitHub Actions esegue `scripts/aggiungi_foto.py`, che scarica e comprime le foto nel sito (cartella `img/`, non nel repository):
 - **Notizie**: la foto di anteprima (`og:image`) dell'articolo del primo link di ogni notizia, mostrata sopra il titolo. Si può forzare con il campo `immagine`.
-- **Barche**: `foto_esterno` e `foto_interno`, scelte ogni mattina dal briefing sul sito ufficiale del cantiere. Se mancano, lo script prova una ricerca immagini e accetta solo risultati che citano il nome esatto della barca; se non trova nulla, la pagina mostra l'illustrazione.
+- **Barche**: ogni mattina il briefing indica in `foto_pagina` la pagina del modello sul sito ufficiale del cantiere; lo script la apre e ne prende la foto dell'esterno e una degli interni (`foto_esterno` e `foto_interno`, se presenti, hanno la precedenza). Se non bastano, lo script prova una ricerca immagini e accetta solo risultati che citano il nome esatto della barca; se non trova nulla, la pagina mostra l'illustrazione.
 
 La pagina precarica tutte le foto appena si apre, mentre sei sulla copertina e sulle prime tappe.
 
