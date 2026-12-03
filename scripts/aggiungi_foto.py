@@ -214,7 +214,12 @@ def boat_photo(nome, kind, site, avoid=()):
         "interno": [f"{nome} interior", f"{nome} interior saloon cabin", f"{nome} interni"],
     }[kind]
     for q in queries:
-        found = [r for r in search_images(q) if r["img"] not in avoid and matches_boat(r, tokens)]
+        res = search_images(q)
+        found = [r for r in res if r["img"] not in avoid and matches_boat(r, tokens)]
+        print(f"    {len(found)} risultati citano «{nome}»")
+        if not found and os.environ.get("DEBUG_FOTO"):
+            for r in res[:8]:
+                print("     -", r["title"][:80], "|", r["page"][:80], "|", r["img"][:80])
         if kind == "interno":
             found = [r for r in found if is_interior(r)]
         else:
