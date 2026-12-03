@@ -340,7 +340,7 @@ def wikipedia_page_image(page_url):
         return orig["source"]
     if thumb and "/thumb/" in thumb:
         # Wikimedia accetta solo le misure standard delle miniature
-        return re.sub(r"/(\d+)px-", "/1280px-", thumb)
+        return re.sub(r"(?<=[/-])\d+px-", "1280px-", thumb)
     return thumb or orig.get("source")
 
 
