@@ -58,19 +58,28 @@ def og_image(page_url):
     return urllib.parse.urljoin(final, html.unescape(m.group(1))) if m else None
 
 
-def search_images(query, n=8):
-    """Ricerca immagini (Bing, poi DuckDuckGo). Restituisce una lista di URL."""
+def search_images(query, n=30):
+    """Ricerca immagini (Bing, poi DuckDuckGo).
+
+    Restituisce una lista di dict {img, page, title} per poter verificare che
+    ogni risultato parli davvero della barca cercata."""
     out = []
     try:
         url = "https://www.bing.com/images/search?" + urllib.parse.urlencode(
             {"q": query, "form": "HDRSC2", "first": "1", "qft": "+filterui:imagesize-large"})
         _, _, body = get(url)
         t = body.decode("utf-8", "ignore")
-        for m in re.findall(r'murl&quot;:&quot;(.*?)&quot;', t):
-            out.append(html.unescape(m))
+        for raw in re.findall(r'\bm="(\{.*?\})"', t):
+            try:
+                m = json.loads(html.unescape(raw))
+            except ValueError:
+                continue
+            if m.get("murl"):
+                out.append({"img": m["murl"], "page": m.get("purl", ""),
+                            "title": (m.get("t", "") + " " + m.get("desc", "")).strip()})
     except Exception as e:
         print(f"  ! Bing non disponibile ({e})")
-    if len(out) < 3:
+    if len(out) < 5:
         try:
             _, _, body = get("https://duckduckgo.com/?" + urllib.parse.urlencode({"q": query, "iax": "images", "ia": "images"}))
             vqd = re.search(r'vqd=["\']?([\d-]+)', body.decode("utf-8", "ignore"))
@@ -80,15 +89,49 @@ def search_images(query, n=8):
                     referer="https://duckduckgo.com/", accept="application/json")
                 for r in json.loads(body).get("results", []):
                     if r.get("image"):
-                        out.append(r["image"])
+                        out.append({"img": r["image"], "page": r.get("url", ""), "title": r.get("title", "")})
         except Exception as e:
             print(f"  ! DuckDuckGo non disponibile ({e})")
     seen, res = set(), []
-    for u in out:
-        if u.startswith("https://") and u not in seen:
-            seen.add(u)
-            res.append(u)
+    for r in out:
+        if r["img"].startswith("https://") and r["img"] not in seen:
+            seen.add(r["img"])
+            res.append(r)
     return res[:n]
+
+
+def norm(s):
+    s = urllib.parse.unquote(str(s)).lower()
+    return " " + re.sub(r"[^a-z0-9]+", " ", s) + " "
+
+
+def name_tokens(nome):
+    """Parole del nome della barca che devono comparire nel risultato."""
+    return [t for t in norm(nome).split() if len(t) > 1 or t.isdigit()]
+
+
+def matches_boat(r, tokens):
+    """Tutte le parole del nome (es. 'bavaria', 'c42') devono comparire nel
+    titolo, nella pagina o nell'URL dell'immagine. I numeri del modello possono
+    essere attaccati alle lettere (c42 / c 42)."""
+    hay = norm(r["title"] + " " + r["page"] + " " + r["img"])
+    flat = hay.replace(" ", "")
+    for t in tokens:
+        if f" {t} " in hay:
+            continue
+        if any(ch.isdigit() for ch in t) and t in flat:
+            continue
+        return False
+    return True
+
+
+INTERIOR = ("interior", "interieur", "interni", "interno", "saloon", "salon", "dinette", "cabin",
+            "cabina", "galley", "cucina", "inside", "belowdeck", "below deck", "sottocoperta", "innen")
+
+
+def is_interior(r):
+    hay = norm(r["title"] + " " + r["page"] + " " + r["img"])
+    return any(f" {w} " in hay or w.replace(" ", "") in hay.replace(" ", "") for w in INTERIOR)
 
 
 def download(url, site, referer=None):
@@ -130,17 +173,23 @@ def all_news(data):
 
 
 def boat_photo(nome, kind, site, avoid=()):
+    """Foto dell'esterno o degli interni della barca, solo da risultati che
+    citano il nome della barca. Meglio nessuna foto che una sbagliata."""
+    tokens = name_tokens(nome)
     queries = {
-        "esterno": [f"{nome} yacht exterior", f"{nome} boat"],
-        "interno": [f"{nome} interior", f"{nome} interni dinette"],
+        "esterno": [f'"{nome}" yacht', f"{nome} boat exterior"],
+        "interno": [f'"{nome}" interior', f"{nome} interior saloon cabin"],
     }[kind]
     for q in queries:
-        for u in search_images(q):
-            if u in avoid:
-                continue
-            p = download(u, site)
+        found = [r for r in search_images(q) if r["img"] not in avoid and matches_boat(r, tokens)]
+        if kind == "interno":
+            found = [r for r in found if is_interior(r)]
+        else:
+            found.sort(key=is_interior)  # per l'esterno, prima le foto non degli interni
+        for r in found[:6]:
+            p = download(r["img"], site, referer=r["page"] or None)
             if p:
-                return u, p
+                return r["img"], p
     return None, None
 
 
@@ -176,10 +225,13 @@ def main():
                     used.append(b[key])
                     b[key] = local_or_remote(b[key], site)
                 else:
-                    src, p = boat_photo(nome, kind, site, avoid=used)
-                    if not p and kind == "esterno" and b.get("prezzo_url"):
+                    src, p = None, None
+                    if kind == "esterno" and b.get("prezzo_url"):
+                        # la foto di anteprima della pagina sulla barca (prova, annuncio)
                         src = og_image(b["prezzo_url"])
                         p = download(src, site, referer=b["prezzo_url"]) if src else None
+                    if not p:
+                        src, p = boat_photo(nome, kind, site, avoid=used)
                     if p:
                         used.append(src)
                         b[key] = p
