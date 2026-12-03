@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -32,11 +32,22 @@ button{font:inherit;color:inherit}
 a{color:var(--sea)}
 .app{height:100%;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 .top{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line);padding:max(8px,env(safe-area-inset-top)) max(4vw,16px,env(safe-area-inset-right,0px)) 6px max(4vw,16px,env(safe-area-inset-left,0px))}
-.toprow{display:flex;justify-content:space-between;align-items:baseline;gap:12px;max-width:760px;margin:0 auto}
-.toprow b{font:700 17px/1.2 Sora,Inter,sans-serif}
+.toprow{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:760px;margin:0 auto}
+.toprow b{font:700 17px/1.2 Sora,Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toprow .tr2{display:flex;align-items:center;gap:10px}
+.lang{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;padding:2px;background:var(--page);cursor:pointer;font:700 12px Inter,sans-serif}
+.lang span{padding:4px 9px;border-radius:999px;color:var(--muted)}
+.lang span.on{background:var(--sea);color:#06202c}
+.groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:760px;margin:8px auto 0}
+.grp{border:1.5px solid var(--line);background:var(--page);border-radius:12px;padding:6px 8px;cursor:pointer;text-align:left;font:600 13px/1.2 Inter,sans-serif;color:var(--muted)}
+.grp b{display:block;font:700 14px/1.2 Sora,Inter,sans-serif;color:var(--ink)}
+.grp small{font-size:11px}
+.grp.on{border-color:var(--sea);background:var(--sea2)}
+.grp.on b{color:var(--sea)}
+.grp.done small{color:var(--sun)}
 #hdate{cursor:pointer}
 .toprow span{font-size:13px;color:var(--muted);white-space:nowrap}
-.route{position:relative;height:46px;max-width:760px;margin:2px auto 0}
+.route{position:relative;height:42px;max-width:760px;margin:2px auto 0}
 .route svg{position:absolute;inset:0;width:100%;height:100%}
 .route .hit{cursor:pointer}
 .stepname{max-width:760px;margin:0 auto;font-size:13px;color:var(--muted);font-weight:600;display:flex;justify-content:space-between;gap:8px}
@@ -177,6 +188,9 @@ summary{cursor:pointer;font-weight:600;color:var(--sea);min-height:40px;display:
 .cover .list{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:6px 16px;box-shadow:0 6px 18px var(--shadow)}
 .cover .li{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
 .cover .li:first-child{border-top:0}
+.cover .gh{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--sea);padding:12px 0 2px}
+.cover .gh+.li{border-top:0}
+.cover .cvtop{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .cover .li .ic{width:34px;height:34px;flex:none;border-radius:10px;background:var(--sea2);display:flex;align-items:center;justify-content:center;font-size:17px}
 .cover .li b{font-weight:600}
 .cover .li span.m{margin-left:auto;color:var(--muted);font-size:13px;white-space:nowrap}
@@ -188,14 +202,15 @@ summary{cursor:pointer;font-weight:600;color:var(--sea);min-height:40px;display:
 </style>
 </head>
 <body>
-<div class="cover" id="cover" role="dialog" aria-label="Inizio del briefing"><div class="in" style="justify-content:center;align-items:center"><p class="lead">Sto preparando il briefing…</p></div></div>
+<div class="cover" id="cover" role="dialog" aria-label="Inizio del briefing"><div class="in" style="justify-content:center;align-items:center"><p class="lead">Preparing your briefing… / Sto preparando il briefing…</p></div></div>
 <div class="app">
   <header class="top">
-    <div class="toprow"><b>Buongiorno Alessio</b><span id="hdate">…</span></div>
-    <div class="route" id="route" aria-label="Tappe del briefing"></div>
+    <div class="toprow"><b id="hello">Good morning Alessio</b><div class="tr2"><span id="hdate">…</span><button class="lang" id="lang" type="button" aria-label="Language / Lingua"><span data-l="en">EN</span><span data-l="it">IT</span></button></div></div>
+    <div class="groups" id="groups"></div>
+    <div class="route" id="route" aria-label="Steps"></div>
     <div class="stepname"><span id="sname"></span><span id="scount"></span></div>
   </header>
-  <main id="main"><div class="page" id="page"><p class="lead">Sto preparando il briefing…</p></div></main>
+  <main id="main"><div class="page" id="page"></div></main>
   <nav class="nav"><div class="navin"><button class="arrow" id="prev" type="button" aria-label="Indietro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19"/></svg></button><div class="navmid" id="navmid"></div><button class="arrow pri" id="next" type="button" aria-label="Avanti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 L16 12 L9 19"/></svg></button></div></nav>
 </div>
 <script>
@@ -212,6 +227,66 @@ function parseIso(txt){const m=String(txt||'').toLowerCase().match(/(\d{1,2})\s+
 const slug=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,120)||'x';
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 const INT=[0,1,2,4,7,15,30];
+
+/* ---------- lingua: inglese principale, italiano come traduzione ---------- */
+let LANG='en';try{LANG=localStorage.getItem('briefing.lang')||'en';}catch(e){}
+const UI={
+en:{hello:'Good morning Alessio',loading:'Preparing your briefing…',g_goals:'Goals',g_english:'English',g_news:'News',
+ s_intro:'Good morning',s_goals:'Goals',s_words:'English words',s_gram:'Grammar',s_idiom:'Idiom',s_naut:'Nautical terms',s_end:'Finish',
+ next_step:'next step',last_step:'last step',of:'of',go_to:'Go to',back:'Back',next:'Next',finish:'Finish',
+ thought:'Thought of the day',intro_lead:'{n} steps, one at a time. Jump between Goals, English and News at the top.',
+ goals_h:'Your goals',goals_lead:'Tick them off as you go: they stay ticked for today.',
+ gram_lead:'English grammar',idiom_lead:'English idiom',
+ c_thought:'Thought of the day',c_goals:'Goals',c_today:'{n} for today',c_words:'English words',c_words_n:'{n} words',c_gram:'Grammar and idiom',c_naut:'Nautical English',c_naut_n:'{n} terms',c_news:'News',c_news_n:'{n} in {s} sections',c_boats:'Boats of the day',c_boats_n:'{n} boats',
+ c_done:'✓ Today\'s briefing completed',c_start:'Start the briefing ›',c_resume:'Resume from «{s}» ›',c_restart:'Start over',
+ more:'Read more',ai_sum:'AI-generated summary',sources:'sources',source:'Source',photo:'Photo',story:'Story',
+ b_sail:'Sailing boat of the day',b_motor:'Motor boat of the day',b_super:'Superyacht of the day',ext:'Exterior',int:'Interior',price_src:'Price source',more_photos:'More photos on Google',
+ cur:'💡 Did you know?',
+ load_rev:'Loading your review…',phase:'Step {a} of {b}',p_learn:'Learn',p_rec:'Recognise',p_write:'Remember and write',
+ flip:'Flip it',flip_aria:'Flip the card',tap_flip:'Tap to flip',got_it:'Got it, next',right:'Correct!',wrong:'Not quite',expl:'Explanation',cont:'Continue',
+ q_mean:'What does it mean',q_write:'Write it in English',ph_en:'The English word',ans_aria:'Answer in English',check:'Check',hint:'Hint',dunno:'I don\'t know',
+ spell:'Watch the spelling: you wrote «{w}».',rev:'review',rev_old:'from previous days',
+ tomorrow:'tomorrow',in_days:'in {n} days',first_try:'{a} of {b} right first time',extra_note:'Extra review: review dates don\'t change.',err_note:'Mistakes come back tomorrow in your review.',perfect:'Perfect: you\'ll see them again in a few days.',
+ redo_err:'Repeat the mistakes ({n})',redo_all:'Review them all again',when_ready:'Tap the arrow whenever you\'re ready to continue.',
+ end_done:'Briefing completed',end_last:'Last step',done_at:'Done at {t}',streak:'Current streak: {n} {d} in a row',day1:'day',days:'days',
+ end_lead:'Mark the briefing as done: it stays in your log and you can add it to your calendar.',mark:'I\'ve finished the briefing ✓',
+ cal_h:'Save it to your calendar',cal_phone:'Phone calendar',st_words:'English words today',st_naut:'nautical terms today',st_deck:'words in your deck',st_known:'already memorised',st_due:'to review tomorrow',
+ saved_db:'Progress saved to your account: you\'ll find it on every device.',saved_local:'Progress saved in this browser only.',
+ ics_no:'Can\'t download the file here: use the Google Calendar button.',ics_ok:'File ready: open it to add the event to your calendar.',ics_err:'Saving cancelled or not available here.',
+ err_h:'Briefing not available',err_p:'I can\'t read today\'s content. Try again shortly.',
+ dow:['M','T','W','T','F','S','S'],done_cal:' completed'},
+it:{hello:'Buongiorno Alessio',loading:'Sto preparando il briefing…',g_goals:'Obiettivi',g_english:'Inglese',g_news:'Notizie',
+ s_intro:'Buongiorno',s_goals:'Obiettivi',s_words:'Parole inglesi',s_gram:'Grammatica',s_idiom:'Modo di dire',s_naut:'Termini nautici',s_end:'Fine',
+ next_step:'prossima tappa',last_step:'ultima tappa',of:'di',go_to:'Vai a',back:'Indietro',next:'Avanti',finish:'Concludi',
+ thought:'Riflessione del giorno',intro_lead:'{n} tappe, una alla volta. In alto passi tra Obiettivi, Inglese e Notizie.',
+ goals_h:'I tuoi obiettivi',goals_lead:'Spuntali quando li completi: restano segnati per oggi.',
+ gram_lead:'Grammatica inglese',idiom_lead:'Modo di dire inglese',
+ c_thought:'Riflessione del giorno',c_goals:'Obiettivi',c_today:'{n} per oggi',c_words:'Parole inglesi',c_words_n:'{n} parole',c_gram:'Grammatica e modo di dire',c_naut:'Inglese nautico',c_naut_n:'{n} termini',c_news:'Notizie',c_news_n:'{n} in {s} sezioni',c_boats:'Barche del giorno',c_boats_n:'{n} modelli',
+ c_done:'✓ Briefing di oggi completato',c_start:'Inizia il briefing ›',c_resume:'Riprendi da «{s}» ›',c_restart:'Ricomincia dall\'inizio',
+ more:'Approfondisci',ai_sum:'Riassunto generato da AI',sources:'fonti',source:'Fonte',photo:'Foto',story:'Notizia',
+ b_sail:'Barca a vela del giorno',b_motor:'Barca a motore del giorno',b_super:'Superyacht del giorno',ext:'Esterno',int:'Interni',price_src:'Fonte del prezzo',more_photos:'Altre foto su Google',
+ cur:'💡 Curiosità',
+ load_rev:'Carico il tuo ripasso…',phase:'Fase {a} di {b}',p_learn:'Impara',p_rec:'Riconosci',p_write:'Ricorda e scrivi',
+ flip:'Girala',flip_aria:'Gira la carta',tap_flip:'Tocca per girare',got_it:'Ho capito, avanti',right:'Giusto!',wrong:'Non proprio',expl:'Spiegazione',cont:'Continua',
+ q_mean:'Cosa vuol dire',q_write:'Scrivilo in inglese',ph_en:'La parola inglese',ans_aria:'Risposta in inglese',check:'Controlla',hint:'Suggerimento',dunno:'Non lo so',
+ spell:'Attenzione allo spelling: hai scritto «{w}».',rev:'ripasso',rev_old:'dai giorni scorsi',
+ tomorrow:'domani',in_days:'fra {n} giorni',first_try:'{a} su {b} al primo colpo',extra_note:'Ripasso extra: non cambia le date di ripasso.',err_note:'Gli errori tornano domani nel ripasso.',perfect:'Perfetto: le ritroverai fra qualche giorno.',
+ redo_err:'Ripeti gli errori ({n})',redo_all:'Ripassa di nuovo tutte',when_ready:'Quando vuoi, tocca la freccia per continuare.',
+ end_done:'Briefing completato',end_last:'Ultima tappa',done_at:'Fatto alle {t}',streak:'Serie attuale: {n} {d} di fila',day1:'giorno',days:'giorni',
+ end_lead:'Segna il briefing come fatto: resta nel tuo registro e puoi metterlo anche nel calendario.',mark:'Ho finito il briefing ✓',
+ cal_h:'Salvalo nel calendario',cal_phone:'Calendario del telefono',st_words:'parole inglesi oggi',st_naut:'termini nautici oggi',st_deck:'parole nel tuo mazzo',st_known:'ormai memorizzate',st_due:'da ripassare domani',
+ saved_db:'Progressi salvati nel tuo account: li ritrovi su ogni dispositivo.',saved_local:'Progressi salvati solo in questo browser.',
+ ics_no:'Da qui non posso scaricare il file: usa il pulsante Google Calendar.',ics_ok:'File pronto: aprilo per aggiungere l\'evento al calendario.',ics_err:'Salvataggio annullato o non disponibile qui.',
+ err_h:'Briefing non disponibile',err_p:'Non riesco a leggere i contenuti di oggi. Riprova fra poco.',
+ dow:['L','M','M','G','V','S','D'],done_cal:' completato'}};
+const t=(k,v)=>{let x=(UI[LANG]&&UI[LANG][k]!=null)?UI[LANG][k]:(UI.it[k]!=null?UI.it[k]:k);if(v&&typeof x==='string')x=x.replace(/\{(\w+)\}/g,(_,n)=>v[n]!=null?v[n]:'');return x;};
+/* testo di un campo: in italiano usa <campo>_it se c'è */
+const L=(o,k)=>{if(!o)return '';if(LANG==='it'&&o[k+'_it'])return o[k+'_it'];if(LANG==='en'&&o[k+'_en'])return o[k+'_en'];return o[k]||'';};
+const SECN={mondo:['🌍 World','🌍 Mondo'],italia:['🇮🇹 Italy','🇮🇹 Italia'],sardegna:['🏝️ Sardinia & Olbia','🏝️ Sardegna e Olbia'],tech:['💻 Tech','💻 Tech'],ai:['🤖 AI','🤖 AI'],finanza:['📈 Finance','📈 Finanza'],fisco:['🧾 Tax & self-employment','🧾 Fisco e P.IVA'],nautica:['⛵ Yachting','⛵ Nautica'],scienza:['🔬 Science','🔬 Scienza'],spazio:['🔭 Space','🔭 Spazio'],juve:['⚪⚫ Juventus','⚪⚫ Juventus']};
+const secTitle=s=>SECN[s.id]?SECN[s.id][LANG==='it'?1:0]:L(s,'titolo');
+const plain=x=>String(x||'').replace(/^[^\p{L}\p{N}]+/u,'');
+function fmtShort(iso){const [y,m,d]=iso.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString(LANG==='it'?'it-IT':'en-GB',{weekday:'short',day:'numeric',month:'short'});}
+function fmtDate(iso){const [y,m,d]=iso.split('-').map(Number);const s=new Date(y,m-1,d).toLocaleDateString(LANG==='it'?'it-IT':'en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});return s.charAt(0).toUpperCase()+s.slice(1);}
 
 /* ---------- archivio: db privato per persona, altrimenti questo browser ---------- */
 const Store={mode:'local',words:{},days:{},base:null,
@@ -246,21 +321,30 @@ function saveDay(){clearTimeout(saveT);saveT=setTimeout(()=>dayReady.then(()=>St
 /* ---------- percorso in alto ---------- */
 const route=$('#route');
 function drawRoute(){
-  const W=route.clientWidth,H=route.clientHeight,n=steps.length;if(!n||!W)return;
-  const m=14,gap=(W-2*m)/Math.max(1,n-1),y=34;
+  const W=route.clientWidth,H=route.clientHeight;if(!steps.length||!W)return;
+  const grp=steps[cur].group,idx=steps.map((st,i)=>i).filter(i=>steps[i].group===grp),n=idx.length,lc=idx.indexOf(cur);
+  const m=14,gap=(W-2*m)/Math.max(1,n-1),y=31;
   let s='<svg viewBox="0 0 '+W+' '+H+'" aria-hidden="false"><path d="M0 '+(y+11)+' Q '+W/4+' '+(y+5)+' '+W/2+' '+(y+11)+' T '+W+' '+(y+11)+' V '+H+' H 0Z" fill="#123247" opacity=".9"/>';
   s+='<line x1="'+m+'" y1="'+y+'" x2="'+(W-m)+'" y2="'+y+'" stroke="#4a6273" stroke-width="2" stroke-dasharray="4 5"/>';
-  if(cur>0)s+='<line x1="'+m+'" y1="'+y+'" x2="'+(m+gap*cur)+'" y2="'+y+'" stroke="#f3b52f" stroke-width="3"/>';
-  steps.forEach((st,i)=>{const x=m+gap*i,seen=day&&day.visti&&day.visti.includes(st.key);
+  if(lc>0)s+='<line x1="'+m+'" y1="'+y+'" x2="'+(m+gap*lc)+'" y2="'+y+'" stroke="#f3b52f" stroke-width="3"/>';
+  idx.forEach((i,j)=>{const st=steps[i],x=m+gap*j,seen=day&&day.visti&&day.visti.includes(st.key);
     const r=i===cur?7:5;
-    s+='<g class="hit" data-i="'+i+'" role="button" tabindex="0" aria-label="Vai a '+esc(st.title)+'"><rect x="'+(x-Math.max(gap/2,10))+'" y="10" width="'+Math.max(gap,20)+'" height="'+(H-10)+'" fill="transparent"/>'+
+    s+='<g class="hit" data-i="'+i+'" role="button" tabindex="0" aria-label="'+t('go_to')+' '+esc(st.title)+'"><rect x="'+(x-Math.max(gap/2,10))+'" y="10" width="'+Math.max(gap,20)+'" height="'+(H-10)+'" fill="transparent"/>'+
       '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+(i===cur?'#16212c':seen?'#f3b52f':'#16212c')+'" stroke="'+(i===cur?'#4fb3d9':seen?'#d99b17':'#4a6273')+'" stroke-width="'+(i===cur?3:1.5)+'"/></g>';});
-  const bx=m+gap*cur;
-  s+='<g transform="translate('+bx+',0)" pointer-events="none"><path d="M-12 22 L12 22 L9 26 L-9 26Z" fill="#e8eef3"/><line x1="0" y1="3" x2="0" y2="22" stroke="#e8eef3" stroke-width="2"/><path d="M1 4 L1 20 L11 20Z" fill="#e8eef3"/><path d="M-1 6 L-1 20 L-9 20Z" fill="#9fc6d8"/></g></svg>';
-  route.innerHTML=s;
+  const bx=m+gap*lc;
+  s+='<g transform="translate('+bx+',1)" pointer-events="none"><path d="M-12 22 L12 22 L9 26 L-9 26Z" fill="#e8eef3"/><line x1="0" y1="3" x2="0" y2="22" stroke="#e8eef3" stroke-width="2"/><path d="M1 4 L1 20 L11 20Z" fill="#e8eef3"/><path d="M-1 6 L-1 20 L-9 20Z" fill="#9fc6d8"/></g></svg>';
+  route.innerHTML=s;drawGroups();
   route.querySelectorAll('.hit').forEach(g=>{const go_=()=>go(+g.dataset.i);g.addEventListener('click',go_);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go_();}});});
 }
 const ro=new ResizeObserver(drawRoute);ro.observe(route);
+const GROUPS=[['goals','g_goals'],['english','g_english'],['news','g_news']];
+function drawGroups(){
+  const el=$('#groups');if(!el||!steps.length)return;const gc=steps[cur].group;
+  el.innerHTML=GROUPS.filter(([g])=>steps.some(st=>st.group===g)).map(([g,k])=>{
+    const ss=steps.filter(st=>st.group===g),seen=ss.filter(st=>day&&day.visti&&day.visti.includes(st.key)).length;
+    return '<button type="button" class="grp'+(g===gc?' on':'')+(seen===ss.length?' done':'')+'" data-g="'+g+'"><b>'+t(k)+'</b><small>'+seen+'/'+ss.length+'</small></button>';}).join('');
+  el.querySelectorAll('.grp').forEach(b=>b.onclick=()=>{const i=steps.findIndex(st=>st.group===b.dataset.g);if(i>=0)go(i);});
+}
 
 /* ---------- navigazione ---------- */
 function go(i){
@@ -268,10 +352,11 @@ function go(i){
   const st=steps[cur];
   if(day&&!day.visti.includes(st.key)){day.visti.push(st.key);saveDay();}
   try{localStorage.setItem('briefing.pos.'+ISO,String(cur));}catch(e){}
-  $('#sname').textContent=st.title;$('#scount').textContent=(cur+1)+' di '+steps.length;
+  const gi=steps.filter(x=>x.group===st.group);
+  $('#sname').textContent=st.title;$('#scount').textContent=(gi.indexOf(st)+1)+' '+t('of')+' '+gi.length;
   $('#prev').disabled=cur===0;
-  const nx=$('#next');nx.hidden=cur===steps.length-1;nx.setAttribute('aria-label',cur===steps.length-2?'Concludi':'Avanti');
-  const nm=$('#navmid');if(nm)nm.innerHTML=cur<steps.length-1?'<b>'+esc(steps[cur+1].title)+'</b>prossima tappa':'<b>Fine</b>ultima tappa';
+  const nx=$('#next');nx.hidden=cur===steps.length-1;nx.setAttribute('aria-label',cur===steps.length-2?t('finish'):t('next'));$('#prev').setAttribute('aria-label',t('back'));
+  const nm=$('#navmid');if(nm)nm.innerHTML=cur<steps.length-1?'<b>'+esc(steps[cur+1].title)+'</b>'+t('next_step'):'<b>'+t('s_end')+'</b>'+t('last_step');
   const page=$('#page');page.innerHTML='';st.render(page);$('#main').scrollTop=0;
   drawRoute();
 }
@@ -283,7 +368,7 @@ document.addEventListener('keydown',e=>{if(/input|textarea/i.test(e.target.tagNa
 const norm=s=>String(s||'').toLowerCase().replace(/[’‘`]/g,"'").replace(/^to\s+/,'').replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim();
 function lev(a,b){const m=[];for(let i=0;i<=a.length;i++){m[i]=[i];for(let j=1;j<=b.length;j++)m[i][j]=i?Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]===b[j-1]?0:1)):j;}return m[a.length][b.length];}
 async function trainer(el,list,tipo,label,dayKey){
-  el.innerHTML='<p class="lead">Carico il tuo ripasso…</p>';
+  el.innerHTML='<p class="lead">'+t('load_rev')+'</p>';
   await ready;
   const key=w=>tipo+'-'+slug(w.en);
   const today=list.map(w=>({en:w.en,it:w.it,sp:w.spiegazione||'',rip:!!w.ripasso,k:key(w)}));
@@ -294,28 +379,28 @@ async function trainer(el,list,tipo,label,dayKey){
   const learn=today.filter(w=>!w.rip&&!(Store.words[w.k]&&Store.words[w.k].box>0));
   const miss={};
   let phases=[];
-  if(learn.length)phases.push({id:'learn',name:'Impara',q:learn.slice()});
-  phases.push({id:'q1',name:'Riconosci',q:shuffle(all)});
-  phases.push({id:'q2',name:'Ricorda e scrivi',q:shuffle(all)});
+  if(learn.length)phases.push({id:'learn',name:'p_learn',q:learn.slice()});
+  phases.push({id:'q1',name:'p_rec',q:shuffle(all)});
+  phases.push({id:'q2',name:'p_write',q:shuffle(all)});
   let pi=0,done=0,total=phases.reduce((a,p)=>a+p.q.length,0);
   const pool=all.length>=4?all:all.concat(Object.values(Store.words).filter(w=>w.tipo===tipo).map(w=>({en:w.en,it:w.it})));
-  function head(p){return '<div class="phase"><span>Fase '+(pi+1)+' di '+phases.length+' · <b>'+p.name+'</b></span><span>'+done+'/'+total+'</span></div><div class="bar"><i style="width:'+Math.round(100*done/total)+'%"></i></div>';}
+  function head(p){return '<div class="phase"><span>'+t('phase',{a:pi+1,b:phases.length})+' · <b>'+t(p.name)+'</b></span><span>'+done+'/'+total+'</span></div><div class="bar"><i style="width:'+Math.round(100*done/total)+'%"></i></div>';}
   function next(){const p=phases[pi];if(!p){return finish();}if(!p.q.length){pi++;return next();}show(p,p.q[0]);}
   function advance(p,ok,w){p.q.shift();done++;if(!ok&&p.id!=='learn'){miss[w.k]=(miss[w.k]||0)+1;p.q.splice(Math.min(3,p.q.length),0,w);total++;}next();}
-  function fb(ok,w,extra){return '<div class="fb '+(ok?'ok':'bad')+'"><b class="t">'+(ok?'Giusto!':'Non proprio')+'</b><b>'+esc(w.en)+'</b> = '+esc(w.it)+(extra?'<div class="small">'+extra+'</div>':'')+(w.sp?'<details><summary>Spiegazione</summary><div class="deep">'+esc(w.sp)+'</div></details>':'')+'<button class="btn pri" type="button" id="cont">Continua</button></div>';}
+  function fb(ok,w,extra){return '<div class="fb '+(ok?'ok':'bad')+'"><b class="t">'+(ok?t('right'):t('wrong'))+'</b><b>'+esc(w.en)+'</b> = '+esc(w.it)+(extra?'<div class="small">'+extra+'</div>':'')+(w.sp?'<details><summary>'+t('expl')+'</summary><div class="deep">'+esc(w.sp)+'</div></details>':'')+'<button class="btn pri" type="button" id="cont">'+t('cont')+'</button></div>';}
   function show(p,w){
-    const tagR=w.rip?'<span class="rip">ripasso</span>':w.old?'<span class="rip">dai giorni scorsi</span>':'';
+    const tagR=w.rip?'<span class="rip">'+t('rev')+'</span>':w.old?'<span class="rip">'+t('rev_old')+'</span>':'';
     if(p.id==='learn'){
-      el.innerHTML=head(p)+'<div class="flash" id="fl" role="button" tabindex="0" aria-label="Gira la carta"><div class="in"><div class="face front"><div class="big">'+esc(w.en)+'</div><div class="small">Tocca per girare</div></div><div class="face back"><div class="small" style="color:var(--muted)">'+esc(w.en)+'</div><div class="tr">'+esc(w.it)+'</div><div class="small">'+esc(w.sp)+'</div></div></div></div><button class="btn pri" style="width:100%" type="button" id="cont">Girala</button>';
+      el.innerHTML=head(p)+'<div class="flash" id="fl" role="button" tabindex="0" aria-label="'+t('flip_aria')+'"><div class="in"><div class="face front"><div class="big">'+esc(w.en)+'</div><div class="small">'+t('tap_flip')+'</div></div><div class="face back"><div class="small" style="color:var(--muted)">'+esc(w.en)+'</div><div class="tr">'+esc(w.it)+'</div><div class="small">'+esc(w.sp)+'</div></div></div></div><button class="btn pri" style="width:100%" type="button" id="cont">'+t('flip')+'</button>';
       const fl=el.querySelector('#fl'),b=el.querySelector('#cont');
-      const flip=()=>{fl.classList.add('on');b.textContent='Ho capito, avanti';b.onclick=()=>advance(p,true,w);};
+      const flip=()=>{fl.classList.add('on');b.textContent=t('got_it');b.onclick=()=>advance(p,true,w);};
       fl.onclick=()=>{if(fl.classList.contains('on'))fl.classList.remove('on');else flip();};
       fl.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fl.click();}};
       b.onclick=flip;return;
     }
     if(p.id==='q1'){
       const opts=shuffle([w].concat(shuffle(pool.filter(x=>x.it!==w.it)).slice(0,3)));
-      el.innerHTML=head(p)+'<div class="prompt"><div class="small">Cosa vuol dire'+tagR+'</div><div class="big">'+esc(w.en)+'</div></div><div class="opts">'+opts.map((o,i)=>'<button class="opt" type="button" data-i="'+i+'">'+esc(o.it)+'</button>').join('')+'</div><div id="fb"></div>';
+      el.innerHTML=head(p)+'<div class="prompt"><div class="small">'+t('q_mean')+tagR+'</div><div class="big">'+esc(w.en)+'</div></div><div class="opts">'+opts.map((o,i)=>'<button class="opt" type="button" data-i="'+i+'">'+esc(o.it)+'</button>').join('')+'</div><div id="fb"></div>';
       el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
         const o=opts[+b.dataset.i],ok=o.it===w.it;
         el.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(opts[+x.dataset.i].it===w.it)x.classList.add('ok');});
@@ -323,13 +408,13 @@ async function trainer(el,list,tipo,label,dayKey){
         el.querySelector('#fb').innerHTML=fb(ok,w);el.querySelector('#cont').onclick=()=>advance(p,ok,w);el.querySelector('#cont').focus();
       });return;
     }
-    el.innerHTML=head(p)+'<div class="prompt"><div class="small">Scrivilo in inglese'+tagR+'</div><div class="big">'+esc(w.it)+'</div></div><form class="type" id="tf" autocomplete="off"><input id="ans" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="La parola inglese" aria-label="Risposta in inglese"><button class="btn pri" type="submit">Controlla</button></form><div class="row"><button class="btn sm" type="button" id="hint">Suggerimento</button><button class="btn sm" type="button" id="dunno">Non lo so</button></div><div id="fb"></div>';
+    el.innerHTML=head(p)+'<div class="prompt"><div class="small">'+t('q_write')+tagR+'</div><div class="big">'+esc(w.it)+'</div></div><form class="type" id="tf" autocomplete="off"><input id="ans" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="'+t('ph_en')+'" aria-label="'+t('ans_aria')+'"><button class="btn pri" type="submit">'+t('check')+'</button></form><div class="row"><button class="btn sm" type="button" id="hint">'+t('hint')+'</button><button class="btn sm" type="button" id="dunno">'+t('dunno')+'</button></div><div id="fb"></div>';
     const inp=el.querySelector('#ans');let hints=0;setTimeout(()=>inp.focus(),50);
     const target=norm(w.en);
     el.querySelector('#hint').onclick=()=>{hints++;const t=w.en.replace(/^to\s+/i,'');inp.placeholder=t.slice(0,Math.min(t.length-1,hints*2))+'…';inp.focus();};
     const check=give=>{
       const a=norm(inp.value);let ok=!give&&a===target,extra='';
-      if(!give&&!ok&&target.length>5&&lev(a,target)===1){ok=true;extra='Attenzione allo spelling: hai scritto «'+esc(inp.value)+'».';}
+      if(!give&&!ok&&target.length>5&&lev(a,target)===1){ok=true;extra=t('spell',{w:esc(inp.value)});}
       inp.disabled=true;el.querySelectorAll('.type button,.row button').forEach(x=>x.disabled=true);
       el.querySelector('#fb').innerHTML=fb(ok,w,extra);el.querySelector('#cont').onclick=()=>advance(p,ok,w);el.querySelector('#cont').focus();
     };
@@ -348,15 +433,15 @@ async function trainer(el,list,tipo,label,dayKey){
       day[dayKey]={ok,tot:words.length};saveDay();
     } else words.forEach(w=>{if(!miss[w.k])ok++;});
     const wrong=words.filter(w=>miss[w.k]);
-    const when=w=>{const b=(Store.words[w.k]||{}).box||1;return b<=1?'domani':'fra '+INT[b]+' giorni';};
-    el.innerHTML='<div class="hero">'+tick(44)+'<div><b style="font:700 20px Sora,Inter,sans-serif">'+ok+' su '+words.length+' al primo colpo</b><div class="small">'+(retry?'Ripasso extra: non cambia le date di ripasso.':wrong.length?'Gli errori tornano domani nel ripasso.':'Perfetto: le ritroverai fra qualche giorno.')+'</div></div></div>'+
+    const when=w=>{const b=(Store.words[w.k]||{}).box||1;return b<=1?t('tomorrow'):t('in_days',{n:INT[b]});};
+    el.innerHTML='<div class="hero">'+tick(44)+'<div><b style="font:700 20px Sora,Inter,sans-serif">'+t('first_try',{a:ok,b:words.length})+'</b><div class="small">'+(retry?t('extra_note'):wrong.length?t('err_note'):t('perfect'))+'</div></div></div>'+
       '<div class="panel"><div class="res">'+words.map(w=>'<span class="m '+(miss[w.k]?'bad':'ok')+'">'+(miss[w.k]?'✗':'✓')+'</span><span><b>'+esc(w.en)+'</b> · '+esc(w.it)+'</span><span class="s">'+when(w)+'</span>').join('')+'</div></div>'+
-      '<div class="row">'+(wrong.length?'<button class="btn" type="button" id="again">Ripeti gli errori ('+wrong.length+')</button>':'')+'<button class="btn" type="button" id="redo">Ripassa di nuovo tutte</button></div><p class="msg">Quando vuoi, tocca Avanti per continuare.</p>';
+      '<div class="row">'+(wrong.length?'<button class="btn" type="button" id="again">'+t('redo_err',{n:wrong.length})+'</button>':'')+'<button class="btn" type="button" id="redo">'+t('redo_all')+'</button></div><p class="msg">'+t('when_ready')+'</p>';
     const ag=el.querySelector('#again');if(ag)ag.onclick=()=>extra(wrong);
     el.querySelector('#redo').onclick=()=>extra(all);
   }
   let retry=null;
-  function extra(ws){retry=ws.slice();phases=[{id:'q1',name:'Riconosci',q:shuffle(ws)},{id:'q2',name:'Ricorda e scrivi',q:shuffle(ws)}];pi=0;done=0;total=ws.length*2;Object.keys(miss).forEach(k=>delete miss[k]);next();}
+  function extra(ws){retry=ws.slice();phases=[{id:'q1',name:'p_rec',q:shuffle(ws)},{id:'q2',name:'p_write',q:shuffle(ws)}];pi=0;done=0;total=ws.length*2;Object.keys(miss).forEach(k=>delete miss[k]);next();}
   next();
 }
 const tick=s=>'<svg width="'+s+'" height="'+s+'" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="var(--ok)"/><path d="M12 23 L19 30 L32 15" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -463,18 +548,18 @@ function boatArt(kind,u){
 const imgOk=u=>/^(https:\/\/|img\/)/.test(String(u||''));
 const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'');}catch(e){return '';}};
 function newsHtml(n,i){
-  const L=Array.isArray(n.link)?n.link.filter(l=>l&&l.url):[];
-  const fonti=L.length?L.map(l=>link(l.url,l.nome||'fonte')).join(', '):esc(n.fonti||'');
-  const src=n.fonti||(L[0]&&L[0].nome)||host(L[0]&&L[0].url)||'';
+  const LK=Array.isArray(n.link)?n.link.filter(l=>l&&l.url):[];
+  const fonti=LK.length?LK.map(l=>link(l.url,l.nome||t('source'))).join(', '):esc(n.fonti||'');
+  const src=n.fonti||(LK[0]&&LK[0].nome)||host(LK[0]&&LK[0].url)||'';
   const ph=imgOk(n.immagine)
-    ?'<div class="ph"><img src="'+esc(n.immagine)+'" alt="" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.className=\'ph none\';this.parentNode.textContent='+esc(JSON.stringify(src||'Notizia'))+'">'+(src?'<span class="cr">Foto: '+esc(src)+'</span>':'')+'</div>'
-    :'<div class="ph none">'+esc(src||'Notizia')+'</div>';
-  return '<article class="news'+(i===0?' main1':' side')+'">'+ph+'<div class="bd"><div class="kick"><span class="n">'+(i+1)+'</span>'+esc(src)+'</div><h3>'+esc(n.titolo)+'</h3><p>'+esc(n.testo)+'</p>'+
-    (n.approfondimento?'<details><summary>Approfondisci</summary><div class="deep">'+esc(n.approfondimento)+'<div class="src">Riassunto generato da AI'+(fonti?' · fonti: '+fonti:'')+'</div></div></details>':(fonti?'<div class="src">Fonte: '+fonti+'</div>':''))+'</div></article>';
+    ?'<div class="ph"><img src="'+esc(n.immagine)+'" alt="" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.className=\'ph none\';this.parentNode.textContent='+esc(JSON.stringify(src||t('story')))+'">'+(src?'<span class="cr">'+t('photo')+': '+esc(src)+'</span>':'')+'</div>'
+    :'<div class="ph none">'+esc(src||t('story'))+'</div>';
+  return '<article class="news'+(i===0?' main1':' side')+'">'+ph+'<div class="bd"><div class="kick"><span class="n">'+(i+1)+'</span>'+esc(src)+'</div><h3>'+esc(L(n,'titolo'))+'</h3><p>'+esc(L(n,'testo'))+'</p>'+
+    (n.approfondimento?'<details><summary>'+t('more')+'</summary><div class="deep">'+esc(L(n,'approfondimento'))+'<div class="src">'+t('ai_sum')+(fonti?' · '+t('sources')+': '+fonti:'')+'</div></div></details>':(fonti?'<div class="src">'+t('source')+': '+fonti+'</div>':''))+'</div></article>';
 }
 function boatPhotos(b,mot){
   const kind=['monoscafo','catamarano','motoscafo','yacht'].includes(b.sagoma)?b.sagoma:(mot?'motoscafo':'monoscafo');
-  const f=[['foto_esterno','Esterno'],['foto_interno','Interni']].filter(([k])=>imgOk(b[k]));
+  const f=[['foto_esterno',t('ext')],['foto_interno',t('int')]].filter(([k])=>imgOk(b[k]));
   if(!f.length)return boatArt(kind,'bt'+(boatN++)+'-');
   const fig=([k,t])=>'<figure><img src="'+esc(b[k])+'" alt="'+esc(b.nome+' – '+t.toLowerCase())+'" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><figcaption>'+t+'</figcaption></figure>';
   return '<div class="photos'+(f.length===1?' one':'')+'">'+f.map(fig).join('')+'</div>';
@@ -482,21 +567,22 @@ function boatPhotos(b,mot){
 function boatHtml(b){
   const sy=/super/i.test(b.tipo||''),mot=sy||/motore/i.test(b.tipo||'');
   if(sy&&!b.sagoma)b=Object.assign({},b,{sagoma:'yacht'});
-  return '<div class="boat'+(sy?' sy':'')+'"><div class="tag">'+(sy?'Superyacht del giorno':mot?'Barca a motore del giorno':'Barca a vela del giorno')+'</div><h3>'+esc(b.nome)+'</h3>'+boatPhotos(b,mot)+'<div>'+esc(b.testo)+'</div>'+
-    (b.prezzo?'<div class="price">'+esc(b.prezzo)+'<small>'+esc(b.prezzo_nota||'')+(okUrl(b.prezzo_url)?' '+link(b.prezzo_url,'Fonte del prezzo'):'')+'</small></div>':'')+
-    (b.nome?'<a class="chip" target="_blank" rel="noopener" href="https://www.google.com/search?tbm=isch&q='+encodeURIComponent(b.nome)+'">Altre foto su Google</a>':'')+'</div>';
+  return '<div class="boat'+(sy?' sy':'')+'"><div class="tag">'+(sy?t('b_super'):mot?t('b_motor'):t('b_sail'))+'</div><h3>'+esc(b.nome)+'</h3>'+boatPhotos(b,mot)+'<div>'+esc(L(b,'testo'))+'</div>'+
+    (b.prezzo?'<div class="price">'+esc(L(b,'prezzo'))+'<small>'+esc(L(b,'prezzo_nota'))+(okUrl(b.prezzo_url)?' '+link(b.prezzo_url,t('price_src')):'')+'</small></div>':'')+
+    (b.nome?'<a class="chip" target="_blank" rel="noopener" href="https://www.google.com/search?tbm=isch&q='+encodeURIComponent(b.nome)+'">'+t('more_photos')+'</a>':'')+'</div>';
 }
 function curHtml(c){if(!c)return '';const o=typeof c==='string'?{testo:c}:c;
-  const img=imgOk(o.immagine)?'<figure class="cimg"><img src="'+esc(o.immagine)+'" alt="" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()">'+(o.immagine_fonte?'<span class="cr">Foto: '+esc(o.immagine_fonte)+'</span>':'')+'</figure>':'';
-  return '<div class="cur"><span class="ck">💡 Curiosità</span>'+(o.titolo?'<b>'+esc(o.titolo)+'</b>':'')+img+'<div>'+esc(o.testo)+'</div></div>';}
+  const img=imgOk(o.immagine)?'<figure class="cimg"><img src="'+esc(o.immagine)+'" alt="" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()">'+(o.immagine_fonte?'<span class="cr">'+t('photo')+': '+esc(o.immagine_fonte)+'</span>':'')+'</figure>':'';
+  return '<div class="cur"><span class="ck">'+t('cur')+'</span>'+(o.titolo?'<b>'+esc(L(o,'titolo'))+'</b>':'')+img+'<div>'+esc(L(o,'testo'))+'</div></div>';}
 
 /* ---------- fine: traccia e calendario ---------- */
 function streak(){let n=0,d=ISO;if(!(Store.days[d]&&Store.days[d].completato))d=addDays(d,-1);while(Store.days[d]&&Store.days[d].completato){n++;d=addDays(d,-1);}return n;}
 function calHtml(){
   const [y,m]=ISO.split('-').map(Number);const first=new Date(y,m-1,1),days=new Date(y,m,0).getDate(),off=(first.getDay()+6)%7;
-  let h=['L','M','M','G','V','S','D'].map(x=>'<div class="h">'+x+'</div>').join('');for(let i=0;i<off;i++)h+='<div style="background:none"></div>';
-  for(let d=1;d<=days;d++){const k=y+'-'+pad(m)+'-'+pad(d),ok=Store.days[k]&&Store.days[k].completato;h+='<div class="'+(ok?'d':'')+(k===ISO?' t':'')+'" aria-label="'+d+(ok?' completato':'')+'">'+d+'</div>';}
-  return '<h2>'+MESI[m-1][0].toUpperCase()+MESI[m-1].slice(1)+' '+y+'</h2><div class="cal">'+h+'</div>';
+  let h=t('dow').map(x=>'<div class="h">'+x+'</div>').join('');for(let i=0;i<off;i++)h+='<div style="background:none"></div>';
+  for(let d=1;d<=days;d++){const k=y+'-'+pad(m)+'-'+pad(d),ok=Store.days[k]&&Store.days[k].completato;h+='<div class="'+(ok?'d':'')+(k===ISO?' t':'')+'" aria-label="'+d+(ok?t('done_cal'):'')+'">'+d+'</div>';}
+  const mn=new Date(y,m-1,1).toLocaleDateString(LANG==='it'?'it-IT':'en-GB',{month:'long',year:'numeric'});
+  return '<h2>'+mn.charAt(0).toUpperCase()+mn.slice(1)+'</h2><div class="cal">'+h+'</div>';
 }
 function gcalUrl(){
   const t=day.ora?new Date(day.ora):new Date(),e=new Date(t.getTime()+15*60000);
@@ -512,41 +598,59 @@ function renderEnd(page){
   const ws=Object.values(Store.words),tom=addDays(ISO,1);
   const stat=(n,l)=>'<div class="stat"><b>'+n+'</b><span>'+l+'</span></div>';
   const done=!!day.completato;
-  page.innerHTML='<h1>'+(done?'Briefing completato':'Ultima tappa')+'</h1>'+
-    (done?'<div class="hero">'+tick(48)+'<div><b style="font:700 20px Sora,Inter,sans-serif">Fatto alle '+new Date(day.ora).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})+'</b><div class="small">Serie attuale: '+streak()+' '+(streak()===1?'giorno':'giorni')+' di fila</div></div></div>'
-      :'<p class="lead">Segna il briefing come fatto: resta nel tuo registro e puoi metterlo anche nel calendario.</p><button class="btn pri" style="width:100%" type="button" id="markdone">Ho finito il briefing ✓</button>')+
-    (done?'<h2>Salvalo nel calendario</h2><div class="row"><a class="btn" style="text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center" href="'+esc(gcalUrl())+'" target="_blank" rel="noopener">Google Calendar</a><button class="btn" type="button" id="ics">Calendario del telefono</button></div><p class="msg" id="icsmsg"></p>':'')+
-    '<div class="stats">'+stat((day.parole?day.parole.ok+'/'+day.parole.tot:'–'),'parole inglesi oggi')+stat((day.nautici?day.nautici.ok+'/'+day.nautici.tot:'–'),'termini nautici oggi')+stat(ws.length,'parole nel tuo mazzo')+stat(ws.filter(w=>w.box>=4).length,'ormai memorizzate')+stat(ws.filter(w=>w.due<=tom).length,'da ripassare domani')+'</div>'+
-    calHtml()+(D.incoraggiamento?'<div class="note quote" style="font-size:20px">'+esc(D.incoraggiamento)+'</div>':'')+
-    '<p class="msg">'+(Store.mode==='db'?'Progressi salvati nel tuo account: li ritrovi su ogni dispositivo.':'Progressi salvati solo in questo browser.')+'</p>';
+  page.innerHTML='<h1>'+(done?t('end_done'):t('end_last'))+'</h1>'+
+    (done?'<div class="hero">'+tick(48)+'<div><b style="font:700 20px Sora,Inter,sans-serif">'+t('done_at',{t:new Date(day.ora).toLocaleTimeString(LANG==='it'?'it-IT':'en-GB',{hour:'2-digit',minute:'2-digit'})})+'</b><div class="small">'+t('streak',{n:streak(),d:streak()===1?t('day1'):t('days')})+'</div></div></div>'
+      :'<p class="lead">'+t('end_lead')+'</p><button class="btn pri" style="width:100%" type="button" id="markdone">'+t('mark')+'</button>')+
+    (done?'<h2>'+t('cal_h')+'</h2><div class="row"><a class="btn" style="text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center" href="'+esc(gcalUrl())+'" target="_blank" rel="noopener">Google Calendar</a><button class="btn" type="button" id="ics">'+t('cal_phone')+'</button></div><p class="msg" id="icsmsg"></p>':'')+
+    '<div class="stats">'+stat((day.parole?day.parole.ok+'/'+day.parole.tot:'–'),t('st_words'))+stat((day.nautici?day.nautici.ok+'/'+day.nautici.tot:'–'),t('st_naut'))+stat(ws.length,t('st_deck'))+stat(ws.filter(w=>w.box>=4).length,t('st_known'))+stat(ws.filter(w=>w.due<=tom).length,t('st_due'))+'</div>'+
+    calHtml()+(D.incoraggiamento?'<div class="note quote" style="font-size:20px">'+esc(L(D,'incoraggiamento'))+'</div>':'')+
+    '<p class="msg">'+(Store.mode==='db'?t('saved_db'):t('saved_local'))+'</p>';
   const mk=page.querySelector('#markdone');if(mk)mk.onclick=async()=>{await dayReady;day.completato=true;day.ora=new Date().toISOString();Store.putDay(ISO,day);renderEnd(page);drawRoute();};
   const ib=page.querySelector('#ics');
   if(ib){ib.onclick=async()=>{const msg=page.querySelector('#icsmsg');
     try{const dl=window.claude&&claude.use?await claude.use('downloads'):null;
-      if(!dl){msg.textContent='Da qui non posso scaricare il file: usa il pulsante Google Calendar.';return;}
-      await dl.save({filename:'briefing-'+ISO+'.ics',data:icsText()});msg.textContent='File pronto: aprilo per aggiungere l\'evento al calendario.';
-    }catch(e){msg.textContent='Salvataggio annullato o non disponibile qui.';}};}
+      if(!dl){msg.textContent=t('ics_no');return;}
+      await dl.save({filename:'briefing-'+ISO+'.ics',data:icsText()});msg.textContent=t('ics_ok');
+    }catch(e){msg.textContent=t('ics_err');}};}
 }
 
 /* ---------- costruzione delle tappe ---------- */
 function build(){
   const ing=D.inglese||{},parole=ing.parole||D.vocab_generale||[];
-  steps=[{key:'intro',title:'Buongiorno',render:p=>{const r=D.riflessione||{};
-    p.innerHTML='<h1>'+esc(D.data)+'</h1><p class="lead">'+steps.length+' tappe, una alla volta. Puoi tornare indietro quando vuoi dalla rotta in alto.</p><div class="panel"><div class="small" style="color:var(--muted)">Riflessione del giorno</div><div class="quote">«'+esc(r.testo)+'»</div>'+(r.autore?'<div class="who">'+esc(r.autore)+'</div>':'')+'</div>'+(r.commento?'<div class="note">'+esc(r.commento)+'</div>':'');}},
-   {key:'obiettivi',title:'Obiettivi',render:p=>{
-    p.innerHTML='<h1>I tuoi obiettivi</h1><p class="lead">Spuntali quando li completi: restano segnati per oggi.</p><div class="panel">'+(D.obiettivi||[]).map((o,i)=>'<label class="goal'+(day.obiettivi[i]?' done':'')+'"><input type="checkbox" data-i="'+i+'"'+(day.obiettivi[i]?' checked':'')+'><span><b>'+esc(o.nome)+'</b>'+esc(o.testo)+'</span></label>').join('')+'</div>';
+  steps=[{key:'intro',group:'goals',title:t('s_intro'),render:p=>{const r=D.riflessione||{};
+    p.innerHTML='<h1>'+esc(fmtDate(ISO))+'</h1><p class="lead">'+t('intro_lead',{n:steps.length})+'</p><div class="panel"><div class="small" style="color:var(--muted)">'+t('thought')+'</div><div class="quote">«'+esc(L(r,'testo'))+'»</div>'+(r.autore?'<div class="who">'+esc(r.autore)+'</div>':'')+'</div>'+(r.commento?'<div class="note">'+esc(L(r,'commento'))+'</div>':'');}},
+   {key:'obiettivi',group:'goals',title:t('s_goals'),render:p=>{
+    p.innerHTML='<h1>'+t('goals_h')+'</h1><p class="lead">'+t('goals_lead')+'</p><div class="panel">'+(D.obiettivi||[]).map((o,i)=>'<label class="goal'+(day.obiettivi[i]?' done':'')+'"><input type="checkbox" data-i="'+i+'"'+(day.obiettivi[i]?' checked':'')+'><span><b>'+esc(L(o,'nome'))+'</b>'+esc(L(o,'testo'))+'</span></label>').join('')+'</div>';
     p.querySelectorAll('input').forEach(c=>c.onchange=()=>{day.obiettivi[c.dataset.i]=c.checked;c.closest('.goal').classList.toggle('done',c.checked);saveDay();});}}];
-  if(parole.length)steps.push({key:'parole',title:'Parole inglesi',render:p=>{p.innerHTML='';const b=document.createElement('div');p.appendChild(b);trainer(b,parole,'en','Parole inglesi','parole');}});
-  if(ing.grammatica)steps.push({key:'grammatica',title:'Grammatica',render:p=>{p.innerHTML='<h1>'+esc(ing.grammatica.titolo)+'</h1><p class="lead">Grammatica inglese</p><div class="gram">'+cleanHtml(ing.grammatica.testo)+'</div>';}});
-  if(ing.modo_di_dire)steps.push({key:'idiom',title:'Modo di dire',render:p=>{const m=ing.modo_di_dire;
-    p.innerHTML='<p class="lead" style="margin:0 0 6px">Modo di dire inglese</p><h1>'+esc(m.espressione)+'</h1><div class="panel"><b>'+esc(m.significato)+'</b>'+(m.esempio?'<p style="font-style:italic;margin:10px 0 0">'+esc(m.esempio)+'</p>':'')+'</div>'+(m.nota?'<div class="note">'+esc(m.nota)+'</div>':'');}});
-  if((D.vocab_nautico||[]).length)steps.push({key:'nautici',title:'Termini nautici',render:p=>{p.innerHTML='';const b=document.createElement('div');p.appendChild(b);trainer(b,D.vocab_nautico,'naut','Inglese nautico','nautici');}});
-  (D.sezioni||[]).forEach(s=>steps.push({key:'s-'+s.id,title:String(s.titolo||'').replace(/^[^\p{L}\p{N}]+/u,''),render:p=>{
-    let h=(SEC[s.id]||'')+'<h1>'+esc(s.titolo)+'</h1>'+(s.vuota?'<p class="lead">'+esc(s.vuota)+'</p>':'')+(s.notizie||[]).map((n,i)=>newsHtml(n,i)).join('');
-    (s.gruppi||[]).forEach(g=>{h+='<h2>'+esc(g.campo)+'</h2>'+(g.notizie||[]).map((n,i)=>newsHtml(n,i)).join('');});
+  if(parole.length)steps.push({key:'parole',group:'english',title:t('s_words'),render:p=>{p.innerHTML='';const b=document.createElement('div');p.appendChild(b);trainer(b,parole,'en','','parole');}});
+  if(ing.grammatica)steps.push({key:'grammatica',group:'english',title:t('s_gram'),render:p=>{p.innerHTML='<h1>'+esc(ing.grammatica.titolo)+'</h1><p class="lead">'+t('gram_lead')+'</p><div class="gram">'+cleanHtml(ing.grammatica.testo)+'</div>';}});
+  if(ing.modo_di_dire)steps.push({key:'idiom',group:'english',title:t('s_idiom'),render:p=>{const m=ing.modo_di_dire;
+    p.innerHTML='<p class="lead" style="margin:0 0 6px">'+t('idiom_lead')+'</p><h1>'+esc(m.espressione)+'</h1><div class="panel"><b>'+esc(m.significato)+'</b>'+(m.esempio?'<p style="font-style:italic;margin:10px 0 0">'+esc(m.esempio)+'</p>':'')+'</div>'+(m.nota?'<div class="note">'+esc(m.nota)+'</div>':'');}});
+  if((D.vocab_nautico||[]).length)steps.push({key:'nautici',group:'english',title:t('s_naut'),render:p=>{p.innerHTML='';const b=document.createElement('div');p.appendChild(b);trainer(b,D.vocab_nautico,'naut','','nautici');}});
+  (D.sezioni||[]).forEach(s=>steps.push({key:'s-'+s.id,group:'news',title:plain(secTitle(s)),render:p=>{
+    let h=(SEC[s.id]||'')+'<h1>'+esc(secTitle(s))+'</h1>'+(s.vuota?'<p class="lead">'+esc(L(s,'vuota'))+'</p>':'')+(s.notizie||[]).map((n,i)=>newsHtml(n,i)).join('');
+    (s.gruppi||[]).forEach(g=>{h+='<h2>'+esc(L(g,'campo'))+'</h2>'+(g.notizie||[]).map((n,i)=>newsHtml(n,i)).join('');});
     (s.barche||[]).forEach(b=>{h+=boatHtml(b);});h+=curHtml(s.curiosita);p.innerHTML=h;}}));
-  steps.push({key:'fine',title:'Fine',render:renderEnd});
+  steps.push({key:'fine',group:'news',title:t('s_end'),render:renderEnd});
 }
+
+/* ---------- cambio lingua ---------- */
+function applyLang(){
+  document.documentElement.lang=LANG;
+  $('#hello').textContent=t('hello');if(ISO)$('#hdate').textContent=fmtShort(ISO);
+  $('#lang').querySelectorAll('span').forEach(x=>x.classList.toggle('on',x.dataset.l===LANG));
+}
+function setLang(l){
+  LANG=l;try{localStorage.setItem('briefing.lang',l);}catch(e){}
+  applyLang();if(!D)return;
+  const k=steps[cur]&&steps[cur].key;build();
+  const c=$('#cover');if(!c.hidden&&!c.classList.contains('off')){const st=+(c.dataset.start||0);c.innerHTML=coverHtml(st);bindCover(c);}
+  if(k==='parole'||k==='nautici'){/* non ricominciare l'allenamento a metà */const st=steps[cur];$('#sname').textContent=st.title;go_chrome();}
+  else go(cur);
+}
+function go_chrome(){const st=steps[cur],gi=steps.filter(x=>x.group===st.group);$('#scount').textContent=(gi.indexOf(st)+1)+' '+t('of')+' '+gi.length;
+  const nm=$('#navmid');if(nm)nm.innerHTML=cur<steps.length-1?'<b>'+esc(steps[cur+1].title)+'</b>'+t('next_step'):'<b>'+t('s_end')+'</b>'+t('last_step');drawRoute();}
+$('#lang').onclick=()=>setLang(LANG==='en'?'it':'en');
 
 /* ---------- foto: precaricate subito, in ordine di lettura ---------- */
 const PRE=[];
@@ -573,28 +677,32 @@ function coverHtml(start){
   const li=(ic,t,m)=>'<div class="li"><span class="ic">'+ic+'</span><b>'+t+'</b>'+(m?'<span class="m">'+m+'</span>':'')+'</div>';
   const r=D.riflessione||{};
   const done=Store.days[ISO]&&Store.days[ISO].completato;
-  const rows=li('☀️','Riflessione del giorno','')+
-    li('🎯','Obiettivi',(D.obiettivi||[]).length+' per oggi')+
-    ((ing.parole||[]).length?li('🇬🇧','Parole inglesi',(ing.parole||[]).length+' parole'):'')+
-    (ing.grammatica||ing.modo_di_dire?li('📘','Grammatica e modo di dire',''):'')+
-    ((D.vocab_nautico||[]).length?li('⚓','Inglese nautico',D.vocab_nautico.length+' termini'):'')+
-    li('📰','Notizie',nn+' in '+secs.length+' sezioni')+
-    (nb?li('⛵','Barche del giorno',nb+' modelli'):'');
+  const gh=k=>'<div class="gh">'+t(k)+'</div>';
+  const rows=gh('g_goals')+li('☀️',t('c_thought'),'')+
+    li('🎯',t('c_goals'),t('c_today',{n:(D.obiettivi||[]).length}))+
+    gh('g_english')+((ing.parole||[]).length?li('🇬🇧',t('c_words'),t('c_words_n',{n:(ing.parole||[]).length})):'')+
+    (ing.grammatica||ing.modo_di_dire?li('📘',t('c_gram'),''):'')+
+    ((D.vocab_nautico||[]).length?li('⚓',t('c_naut'),t('c_naut_n',{n:D.vocab_nautico.length})):'')+
+    gh('g_news')+li('📰',t('c_news'),t('c_news_n',{n:nn,s:secs.length}))+
+    (nb?li('⛵',t('c_boats'),t('c_boats_n',{n:nb})):'');
   const resume=start>0&&start<steps.length-1;
-  return COVER_ART+'<div class="in">'+(done?'<span class="badge">✓ Briefing di oggi completato</span>':'')+'<h1 class="hi">Buongiorno Alessio</h1><div class="dt">'+esc(D.data)+'</div><div class="list">'+rows+'</div><div class="go">'+
-    (resume?'<button class="btn pri" type="button" data-go="'+start+'">Riprendi da «'+esc(steps[start].title)+'» ›</button><button class="btn" type="button" data-go="0">Ricomincia dall\'inizio</button>'
-      :'<button class="btn pri" type="button" data-go="0">Inizia il briefing ›</button>')+'</div></div>';
+  return COVER_ART+'<div class="in">'+(done?'<span class="badge">'+t('c_done')+'</span>':'')+'<div class="cvtop"><h1 class="hi">'+t('hello')+'</h1><button class="lang" type="button" id="lang2"><span data-l="en"'+(LANG==='en'?' class="on"':'')+'>EN</span><span data-l="it"'+(LANG==='it'?' class="on"':'')+'>IT</span></button></div><div class="dt">'+esc(fmtDate(ISO))+'</div><div class="list">'+rows+'</div><div class="go">'+
+    (resume?'<button class="btn pri" type="button" data-go="'+start+'">'+t('c_resume',{s:esc(steps[start].title)})+'</button><button class="btn" type="button" data-go="0">'+t('c_restart')+'</button>'
+      :'<button class="btn pri" type="button" data-go="0">'+t('c_start')+'</button>')+'</div></div>';
 }
 function showCover(start){
-  const c=$('#cover');c.innerHTML=coverHtml(start);c.classList.remove('off');c.hidden=false;
+  const c=$('#cover');c.dataset.start=start;c.innerHTML=coverHtml(start);c.classList.remove('off');c.hidden=false;bindCover(c);
+}
+function bindCover(c){
   c.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{go(+b.dataset.go);c.classList.add('off');setTimeout(()=>{c.hidden=true;},400);});
+  const l2=c.querySelector('#lang2');if(l2)l2.onclick=()=>setLang(LANG==='en'?'it':'en');
 }
 $('#hdate').addEventListener('click',()=>showCover(cur));
 
 async function main(){
   try{const r=await fetch('data/oggi.json',{cache:'no-store'});D=await r.json();}
-  catch(e){$('#cover').hidden=true;$('#page').innerHTML='<h1>Briefing non disponibile</h1><p class="lead">Non riesco a leggere i contenuti di oggi. Riprova fra poco.</p>';$('.nav').hidden=true;return;}
-  ISO=parseIso(D.data);$('#hdate').textContent=D.data;
+  catch(e){$('#cover').hidden=true;$('#page').innerHTML='<h1>'+t('err_h')+'</h1><p class="lead">'+t('err_p')+'</p>';$('.nav').hidden=true;return;}
+  ISO=parseIso(D.data);applyLang();
   day={data:D.data,visti:[],obiettivi:{}};
   build();
   let start=0;try{start=+(localStorage.getItem('briefing.pos.'+ISO)||0);}catch(e){}
