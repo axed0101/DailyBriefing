@@ -26,7 +26,8 @@ jobs:
       - name: Prepara il sito
         run: |
           mkdir -p _site/data
-          cp index.html _site/
+          cp index.html manifest.webmanifest _site/
+          cp -r icons _site/
           cp data/oggi.json data/parole-usate.json data/vocabolario-nautico.txt _site/data/
           touch _site/.nojekyll
       - name: Aggiungi le foto (notizie e barche)
