@@ -116,12 +116,14 @@ summary{cursor:pointer;font-weight:600;color:var(--sea);min-height:40px;display:
 .photos figcaption{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;font-weight:600;border-radius:7px;padding:2px 8px}
 .photos.one{grid-template-columns:1fr}
 .photos.one figure{aspect-ratio:16/9}
-@media (max-width:420px){.photos{grid-template-columns:1fr}}
+@media (max-width:340px){.photos{grid-template-columns:1fr}.photos figure{aspect-ratio:16/9}}
 .src{font-size:13px;color:var(--muted);margin-top:8px}
 .cur{background:#fff7e0;border-radius:16px;padding:16px 18px;margin-top:18px}
 .cur b{display:block;font:700 16px/1.3 Sora,Inter,sans-serif;margin-bottom:4px}
 .boat{background:var(--bg);box-shadow:0 1px 2px rgba(20,33,46,.05),0 6px 18px rgba(20,33,46,.05);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:14px}
 .boat .tag{font-size:13px;font-weight:700;color:var(--sea)}
+.boat.sy .tag{color:#a5770c}
+.boat.sy{border-color:#ecd9a8}
 .boat h3{font:700 18px/1.25 Sora,Inter,sans-serif;margin:2px 0 6px}
 .sil{display:block;width:100%;height:auto;aspect-ratio:2/1;max-height:240px;border-radius:12px;margin:6px 0 10px}
 .ban{display:block;width:100%;height:110px;border-radius:16px;margin:0 0 14px}
@@ -453,8 +455,9 @@ function boatPhotos(b,mot){
   return '<div class="photos'+(f.length===1?' one':'')+'">'+f.map(fig).join('')+'</div>';
 }
 function boatHtml(b){
-  const mot=/motore/i.test(b.tipo||'');
-  return '<div class="boat"><div class="tag">'+(mot?'Barca a motore del giorno':'Barca a vela del giorno')+'</div><h3>'+esc(b.nome)+'</h3>'+boatPhotos(b,mot)+'<div>'+esc(b.testo)+'</div>'+
+  const sy=/super/i.test(b.tipo||''),mot=sy||/motore/i.test(b.tipo||'');
+  if(sy&&!b.sagoma)b=Object.assign({},b,{sagoma:'yacht'});
+  return '<div class="boat'+(sy?' sy':'')+'"><div class="tag">'+(sy?'Superyacht del giorno':mot?'Barca a motore del giorno':'Barca a vela del giorno')+'</div><h3>'+esc(b.nome)+'</h3>'+boatPhotos(b,mot)+'<div>'+esc(b.testo)+'</div>'+
     (b.prezzo?'<div class="price">'+esc(b.prezzo)+'<small>'+esc(b.prezzo_nota||'')+(okUrl(b.prezzo_url)?' '+link(b.prezzo_url,'Fonte del prezzo'):'')+'</small></div>':'')+
     (b.nome?'<a class="chip" target="_blank" rel="noopener" href="https://www.google.com/search?tbm=isch&q='+encodeURIComponent(b.nome)+'">Altre foto su Google</a>':'')+'</div>';
 }
