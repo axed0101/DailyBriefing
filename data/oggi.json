@@ -1,0 +1,625 @@
+{
+ "data": "Giovedì 3 dicembre 2026",
+ "riflessione": {
+  "testo": "Amare non è guardarsi l'un l'altro, ma guardare insieme nella stessa direzione.",
+  "autore": "Antoine de Saint-Exupéry, Terra degli uomini (1939)",
+  "commento": "Lo scriveva un aviatore che sapeva cosa vuol dire tenere la rotta in due. Oggi a Miami arriva chi condivide la tua: più che parlare di voi, potrebbe valere la pena guardare insieme verso il prossimo orizzonte e chiedervi dove volete andare."
+ },
+ "obiettivi": [
+  {
+   "nome": "Allenamento",
+   "testo": "Allenamento giornaliero: petto e spalle."
+  },
+  {
+   "nome": "Yachtmaster",
+   "testo": "Almeno 20 pagine del manuale."
+  },
+  {
+   "nome": "Lettura",
+   "testo": "Leggi il capitolo «Gli elementi» di Terra degli uomini di Saint-Exupéry: il racconto di un ciclone in Patagonia visto dalla cabina di un aereo postale, perfetto per chi conosce il vento."
+  }
+ ],
+ "inglese": {
+  "parole": [
+   {
+    "en": "To show off",
+    "it": "Mettersi in mostra",
+    "spiegazione": "Vantarsi, esibire qualcosa (una capacità, un oggetto, i muscoli) per farsi ammirare. Informale e quotidianissimo, spesso con una sfumatura negativa. «He keeps showing off his new drone to the guests.» Usato con un oggetto può essere neutro: «to show off the boat» = farla vedere con orgoglio. Il sostantivo è «a show-off», uno sbruffone.",
+    "ripasso": true
+   },
+   {
+    "en": "To work out",
+    "it": "Risolversi",
+    "spiegazione": "Ha due usi frequentissimi: «andare a finire bene, funzionare» e «allenarsi». «Don't worry, it'll all work out in the end.» / «I work out every morning before breakfast.» Con un oggetto significa anche capire o calcolare: «Can you work out our ETA?». Il sostantivo «a workout» è l'allenamento.",
+    "ripasso": true
+   },
+   {
+    "en": "To deal with",
+    "it": "Occuparsi di",
+    "spiegazione": "Gestire un problema, una persona o una situazione e prendersene carico. Neutro, va bene al lavoro e tra amici. «I'll deal with the guests, you deal with the anchor.» Spesso con sfumatura di fatica: «I can't deal with this right now» (non ce la faccio adesso). Non confonderlo con «a deal», che è un accordo o un affare.",
+    "ripasso": true
+   },
+   {
+    "en": "Annoying",
+    "it": "Fastidioso",
+    "spiegazione": "Che dà fastidio o irrita: un rumore, una persona, un'abitudine. Comunissimo nel parlato. «That rattling halyard is so annoying at night.» Attenzione al falso amico: non vuol dire «noioso» (che è «boring»). Chi è infastidito è «annoyed»: «I'm annoyed», non «I'm annoying»!",
+    "ripasso": true
+   },
+   {
+    "en": "Spot on",
+    "it": "Azzeccato",
+    "spiegazione": "Esatto, perfetto, centrato in pieno. Tipico dell'inglese britannico, informale ma usato anche al lavoro. «Your weather forecast was spot on: the wind dropped at six.» Si usa anche da solo come risposta: «Spot on!» (Esatto!). Un americano direbbe più spesso «right on» o «exactly».",
+    "ripasso": true
+   },
+   {
+    "en": "To get rid of",
+    "it": "Sbarazzarsi di",
+    "spiegazione": "Liberarsi di qualcosa o di qualcuno che non si vuole più: un oggetto, un'abitudine, un odore, perfino un raffreddore. Quotidianissimo e neutro, va bene ovunque. «We need to get rid of all this old rope before the new season.» Si dice anche «I can't get rid of this cold» (non riesco a liberarmi di questo raffreddore). Attenzione: «rid» non cambia al passato, «I got rid of it»."
+   },
+   {
+    "en": "To look after",
+    "it": "Badare a",
+    "spiegazione": "Prendersi cura di qualcuno o di qualcosa: bambini, animali, una casa, una barca. Molto comune, soprattutto in inglese britannico; in americano si sente spesso anche «to take care of». «Can you look after the boat while I'm away?» Non confonderlo con «to look for» (cercare) né con «to look at» (guardare)."
+   },
+   {
+    "en": "To make it",
+    "it": "Farcela",
+    "spiegazione": "Ha due usi frequentissimi: arrivare in tempo o riuscire a esserci («I'm sorry, I can't make it tonight»), e riuscire in qualcosa, anche nella vita («She finally made it as a skipper»). Informale ma usato da tutti. «We made it to the airport with ten minutes to spare.» Attenzione: non c'entra con «fare» qualcosa di concreto."
+   },
+   {
+    "en": "Grumpy",
+    "it": "Scontroso",
+    "spiegazione": "Di cattivo umore, brontolone, irritabile, spesso per stanchezza, fame o poco sonno. Informale e affettuoso più che offensivo: si dice anche di sé stessi. «Sorry if I'm a bit grumpy, I've only slept four hours.» Diverso da «angry» (arrabbiato): «grumpy» è un malumore leggero e passeggero. Un brontolone abituale è «a grump»."
+   },
+   {
+    "en": "Jet lag",
+    "it": "Stanchezza da fuso",
+    "spiegazione": "Il malessere e la stanchezza che si provano dopo un volo che attraversa più fusi orari: sonno a orari strani, poca concentrazione. Si usa anche come aggettivo: «I'm still a bit jet-lagged». «The jet lag is killing me, I woke up at 4 a.m.» In italiano spesso si dice proprio «jet lag»: qui la traduzione è descrittiva."
+   }
+  ],
+  "grammatica": {
+   "titolo": "L'articolo zero: quando in inglese «the» sparisce",
+   "testo": "<p><b>📌 A cosa serve</b><br>In italiano diciamo «il mare è bellissimo» o «la libertà è importante». In inglese, quando parli <b>in generale</b> di cose plurali o non numerabili, <b>non metti l'articolo</b>: è il cosiddetto articolo zero.</p><p><b>🧩 Struttura</b></p><ul><li><b>Nessun articolo</b> + plurale o non numerabile = in generale (<i>Dogs are loyal</i> = i cani sono fedeli)</li><li><b>The</b> + nome = cose precise, già note o specificate (<i>The dogs on that boat are loud</i> = quei cani lì)</li><li><b>Nessun articolo</b> con pasti, molte destinazioni e mezzi: <i>at sea, at home, by boat, have breakfast</i></li><li><b>The</b> con mari, oceani, fiumi, arcipelaghi: <i>the Mediterranean, the Atlantic, the Caribbean</i></li></ul><p><b>💬 Esempi</b></p><ul><li><i><b>Sailors</b> are usually superstitious.</i><br>I marinai di solito sono superstiziosi. (in generale)</li><li><i><b>The sailors</b> on the next boat left at dawn.</i><br>I marinai della barca accanto sono partiti all'alba. (quelli precisi)</li><li><i>I love <b>freedom</b>, but I also love <b>the freedom</b> I feel in winter.</i><br>Amo la libertà, ma amo anche la libertà che provo d'inverno.</li></ul><p><b>⚠️ Errore tipico</b><br>Tradurre l'articolo italiano: «<i>The life is beautiful</i>» è sbagliato, si dice «<i>Life is beautiful</i>». Trucco: se puoi aggiungere «in generale» alla frase italiana, in inglese l'articolo sparisce.</p><p><b>✏️ Esercizio</b> · Metti <i>the</i> oppure niente (—).</p><ol><li>___ coffee on this boat is terrible, but I love ___ coffee.</li><li>We spent three weeks at ___ sea before reaching ___ Caribbean.</li><li>___ people who live on boats often say ___ happiness is simple.</li></ol><details><summary>Soluzioni</summary><div class=\"deep\">1. <b>The</b> coffee (quello di questa barca) · <b>—</b> coffee (in generale)<br>2. at <b>—</b> sea (espressione fissa) · <b>the</b> Caribbean (mare)<br>3. <b>The</b> people (quelle che vivono in barca, specificate) · <b>—</b> happiness (concetto generale)</div></details>"
+  },
+  "modo_di_dire": {
+   "espressione": "To hit the road",
+   "significato": "Mettersi in viaggio, partire, andarsene: letteralmente «colpire la strada».",
+   "esempio": "«We'd better hit the road, the flight to Miami leaves at noon.»",
+   "nota": "Informale, nato negli Stati Uniti ma ormai usato ovunque. Si usa anche per congedarsi: «Time to hit the road!» (è ora di andare). Simili: «to head off», «to set off»; per i viaggi in mare si dice «to set sail»."
+  }
+ },
+ "vocab_nautico": [
+  {
+   "en": "Figurehead",
+   "it": "Polena",
+   "spiegazione": "La scultura, spesso una figura umana o un animale, montata sotto il bompresso delle antiche navi a vela. Nel PDF è scritto staccato («Figure Head»): la forma corretta è una parola sola, «figurehead». In senso figurato indica anche un capo solo di facciata. «The old schooner still has her original carved figurehead.»"
+  },
+  {
+   "en": "Seasickness",
+   "it": "Mal di mare",
+   "spiegazione": "Il malessere causato dal moto della barca: nausea, vertigini, sonnolenza. Nel PDF è scritto «Sea-Sickness»: oggi si scrive di solito unito, «seasickness», e l'aggettivo è «seasick». Utilissimo con gli ospiti: «If you feel seasick, stay on deck and look at the horizon.»"
+  },
+  {
+   "en": "Fire extinguisher",
+   "it": "Estintore",
+   "spiegazione": "Dotazione di sicurezza obbligatoria: va indicata agli ospiti nel briefing iniziale e controllata alle scadenze. Si specifica spesso il tipo: «powder» (a polvere) o «CO2». «The fire extinguishers are in the saloon and next to the engine room hatch.»"
+  },
+  {
+   "en": "Rhumb line",
+   "it": "Lossodromia",
+   "spiegazione": "La rotta che taglia tutti i meridiani con lo stesso angolo: sulla carta di Mercatore è una linea retta, ma non è il percorso più breve (che è l'ortodromia, «great circle»). Argomento classico da Yachtmaster. «For a short passage like this, just follow the rhumb line.»"
+  },
+  {
+   "en": "Head to wind",
+   "it": "Prua al vento",
+   "spiegazione": "La posizione con la prua rivolta esattamente nella direzione da cui arriva il vento, in cui le vele sventano. È la posizione per issare o ammainare la randa. «Bring her head to wind, I'm going to hoist the main.»"
+  },
+  {
+   "en": "Rowlock",
+   "it": "Scalmiera",
+   "spiegazione": "Il supporto a forcella sul bordo del tender in cui si appoggia il remo. «Rowlock» è britannico (si pronuncia circa «ròlok»); in americano si dice «oarlock», che compare anche nel PDF. «The dinghy's outboard died, so we put the oars in the rowlocks and rowed back.»"
+  },
+  {
+   "en": "Snap shackle",
+   "it": "Moschettone",
+   "spiegazione": "Il grillo a sgancio rapido, che si apre tirando un perno a molla anche sotto carico: si usa per drizze, scotte dello spi e cinture di sicurezza. Nel PDF compare anche «Spring Hook» per moschettone, ma a bordo il termine comune è «snap shackle». «Clip the halyard to the head of the sail with the snap shackle.»"
+  },
+  {
+   "en": "Topsides",
+   "it": "Fiancate",
+   "spiegazione": "Le murate esterne dello scafo tra la linea di galleggiamento e la coperta, cioè la parte visibile dell'opera morta. Nel PDF compare al singolare («Topside»), ma nell'uso nautico si dice quasi sempre al plurale, «topsides». «Put out more fenders, I don't want to scratch the topsides.»"
+  },
+  {
+   "en": "To round",
+   "it": "Doppiare",
+   "spiegazione": "Girare attorno a un capo, a una boa o a un'isola, passandogli oltre. Nel PDF la riga è invertita («Doppiare = To Round»). Si usa sia in crociera sia in regata («to round the mark»). «Once we round the headland, the sea will be much calmer.»"
+  },
+  {
+   "en": "Overhand knot",
+   "it": "Nodo semplice",
+   "spiegazione": "Il nodo più elementare, quello che si fa anche senza pensarci, usato per esempio come nodo d'arresto provvisorio. Il PDF scrive «Thumb Knot = Gassa d'Amante»: è sbagliato. «Thumb knot» è un altro nome del nodo semplice, mentre la gassa d'amante è il «bowline». «Tie an overhand knot at the end so the line can't slip through.»"
+  }
+ ],
+ "sezioni": [
+  {
+   "id": "mondo",
+   "titolo": "🌍 Mondo",
+   "notizie": [
+    {
+     "titolo": "NATO divisa sui missili russi sopra l'Ucraina.",
+     "testo": "A Bruxelles la Polonia propone di abbattere missili e droni russi già sopra il territorio ucraino, ma tra gli alleati non c'è consenso.",
+     "approfondimento": "Il 2 dicembre i ministri degli Esteri della NATO si sono riuniti con il segretario di Stato USA Marco Rubio, che chiede ad alleati europei e Canada di spendere di più per la difesa. La proposta polacca è stata frenata dallo stesso segretario generale Mark Rutte, che ha ammesso che «non c'è consenso». Il giorno prima due caccia polacchi avevano intercettato un velivolo russo sul Baltico, dopo che settimane fa tre missili da crociera russi erano entrati nello spazio aereo polacco. Pesa anche il dubbio sull'impegno americano verso Kiev, dopo che Trump ha modificato una dichiarazione congiunta estendendo all'Ucraina l'invito a non allargare la guerra.",
+     "fonti": "Euronews",
+     "link": [
+      {
+       "nome": "Euronews",
+       "url": "https://it.euronews.com/2026/12/02/rubio-a-bruxelles-la-nato-si-divide-sui-missili-russi-la-polonia-vuole-abbatterli-sopra-lu"
+      }
+     ]
+    },
+    {
+     "titolo": "Drone russo davanti all'ambasciata tedesca a Kiev.",
+     "testo": "Nel pomeriggio del 2 dicembre un drone è precipitato vicino alla sede diplomatica: almeno 8 morti e 27 feriti in strada.",
+     "approfondimento": "Secondo l'agenzia Dpa il drone è caduto intorno alle 16 ora locale; il sindaco Klitschko ha parlato di frammenti in strada e di auto in fiamme. L'ambasciata ha avuto solo finestre in frantumi e nessun ferito tra il personale, mentre secondo lo Spiegel è stato danneggiato il vicino Teatro dell'Opera. La Germania aveva ribadito a ottobre di voler tenere aperta la sede a Kiev. Lo stesso giorno un attacco russo ha colpito il terminal degli autobus di Kharkiv, con sei morti: Zelensky denuncia un'intensificazione dei bombardamenti.",
+     "fonti": "Euronews",
+     "link": [
+      {
+       "nome": "Euronews",
+       "url": "https://it.euronews.com/2026/12/02/drone-russo-si-schianta-davanti-allambasciata-tedesca-a-kiev-vetri-in-frantumi-personale-i"
+      }
+     ]
+    },
+    {
+     "titolo": "Trump e Aliyev firmano un partenariato strategico.",
+     "testo": "Alla Casa Bianca gli Stati Uniti hanno revocato in modo permanente i vincoli del 1992 sugli aiuti all'Azerbaigian.",
+     "approfondimento": "La Sezione 907, introdotta per il conflitto con l'Armenia, veniva sospesa ogni anno con una deroga presidenziale dal 2002: ora è cancellata. Trump l'ha definita una «fase uno» verso accordi più ampi, e Aliyev ha detto che Baku potrà comprare armamenti americani. Firmato anche un memorandum per un polo di materiali strategici e catene di fornitura ad Alat, vicino a Baku. Sul corridoio di transito TRIPP, nato dagli accordi dell'agosto 2025 con l'Armenia, Aliyev dice che l'80% dei lavori preparatori sul lato azero è completato.",
+     "fonti": "Euronews",
+     "link": [
+      {
+       "nome": "Euronews",
+       "url": "https://it.euronews.com/2026/12/02/caucaso-trump-e-aliyev-firmano-carta-strategica-gli-usa-revocano-dopo-34-anni-i-vincoli-su"
+      }
+     ]
+    },
+    {
+     "titolo": "Kim Jong-un in visita di Stato a Pechino.",
+     "testo": "È la prima visita di Stato di un leader nordcoreano in Cina dal 1982: Xi promette un sostegno «invariato».",
+     "approfondimento": "Kim è arrivato il 1° dicembre con il suo treno privato; l'ultima visita di Stato risaliva al nonno Kim Il-sung. Secondo l'agenzia KCNA, Kim ha definito i legami con Pechino la priorità della sua politica estera. I due leader hanno parlato di commercio, turismo e infrastrutture, come il nuovo ponte sul fiume Yalu. Nei resoconti non c'è alcun riferimento alla denuclearizzazione, mentre Pyongyang continua a fornire armi e truppe alla Russia per la guerra in Ucraina.",
+     "fonti": "Euronews",
+     "link": [
+      {
+       "nome": "Euronews",
+       "url": "https://it.euronews.com/2026/12/02/cina-e-corea-del-nord-rafforzano-i-legami-nella-prima-visita-di-stato-di-kim"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "italia",
+   "titolo": "🇮🇹 Italia",
+   "notizie": [
+    {
+     "titolo": "Manovra, da oggi si vota in commissione.",
+     "testo": "Alla Camera partono i voti sugli emendamenti; la maggioranza è vicina all'intesa su una norma per chiudere i vecchi condoni edilizi.",
+     "approfondimento": "Il calendario prevede l'esame in commissione Bilancio dal 3 dicembre, una pausa per il ponte dell'Immacolata, gli emendamenti di governo e relatori entro il 10 e la conclusione entro il 16 dicembre. Il testo arriverà in Aula il 18, con il via libera della Camera entro Natale e del Senato entro il 31 dicembre. Tra le modifiche in arrivo c'è un emendamento preparato dal ministero delle Infrastrutture: le pratiche dei condoni del 1985, 1994 e 2003 dovranno chiudersi entro il 31 dicembre 2028, altrimenti scatterà il silenzio-assenso, salvo vincoli di inedificabilità assoluta. L'accordo, secondo l'ANSA, non è ancora definitivo.",
+     "fonti": "ANSA",
+     "link": [
+      {
+       "nome": "ANSA (calendario)",
+       "url": "https://www.ansa.it/sito/notizie/politica/2026/11/28/manovra-al-voto-dal-3-dicembre-i-prossimi-appuntamenti_b666279c-ec11-4b67-a690-245ca6891401.html"
+      },
+      {
+       "nome": "ANSA (condono)",
+       "url": "https://www.ansa.it/sito/notizie/politica/2026/12/02/manovra-verso-lintesa-in-maggioranza-sul-condono_b87587e7-c57b-4fb2-bb83-a61dee427ef9.html"
+      }
+     ]
+    },
+    {
+     "titolo": "Ex Ilva, sì della Camera al decreto per i lavoratori.",
+     "testo": "Approvato il sostegno al reddito per chi lavora negli impianti in amministrazione straordinaria e nell'indotto: ora il testo torna al Senato.",
+     "approfondimento": "Il voto è stato di 129 sì, 39 no e 44 astenuti. Il decreto prevede un'integrazione al reddito dal 1° ottobre 2026 al 30 giugno 2027 per i lavoratori delle aziende in amministrazione straordinaria che gestiscono impianti di interesse strategico nazionale, pagata dall'INPS entro 27,3 milioni per il 2026 e 56,1 milioni per il 2027. Acciaierie d'Italia potrà ricevere fino a 15 milioni nel 2026 e 30 nel 2027 per integrare la retribuzione dei dipendenti in cassa integrazione straordinaria. È uno dei tasselli della lunga crisi della siderurgia di Taranto.",
+     "fonti": "ANSA",
+     "link": [
+      {
+       "nome": "ANSA",
+       "url": "https://www.ansa.it/sito/notizie/politica/2026/12/02/via-libera-della-camera-al-decreto-per-i-lavoratori-ex-ilva_5f4dd68e-8591-4c62-984e-a8193fabe16a.html"
+      }
+     ]
+    },
+    {
+     "titolo": "Mattarella: «La pena di morte non è giustizia».",
+     "testo": "Al Quirinale il presidente ha chiesto all'Italia di continuare a sostenere all'ONU la moratoria sulle esecuzioni.",
+     "approfondimento": "Mattarella ha parlato ai partecipanti del 16° Congresso internazionale dei ministri della Giustizia, organizzato dalla Comunità di Sant'Egidio con il titolo «Non c'è giustizia senza vita». Ha ricordato che non ci sono prove che la pena capitale scoraggi i reati più di altre sanzioni: a dissuadere è la certezza della pena. Ha aggiunto che la pena di morte impedisce alla giustizia di correggere i propri errori e che a pagarne il prezzo sono spesso i più poveri. Per il presidente la moratoria è il primo passo verso l'abolizione universale.",
+     "fonti": "ANSA",
+     "link": [
+      {
+       "nome": "ANSA",
+       "url": "https://www.ansa.it/sito/notizie/politica/2026/12/02/mattarella-la-pena-di-morte-non-e-giustizia-avanti-con-la-battaglia-per-la-moratoria_33659199-83ca-4d90-82bb-0850c600fbd9.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sardegna",
+   "titolo": "🏝️ Sardegna e Olbia",
+   "notizie": [
+    {
+     "titolo": "Yuri Donno nuovo direttore del Parco di La Maddalena.",
+     "testo": "Il ministro dell'Ambiente lo ha nominato direttore titolare: guidava già il Parco ad interim da maggio.",
+     "approfondimento": "Il decreto è stato firmato il 1° dicembre dal ministro Gilberto Pichetto Fratin. Donno dirige anche l'Area marina protetta di Capo Testa-Punta Falcone e aveva preso la guida del Parco dopo il trasferimento di Giulio Plastina a Porto Conte. Il Consiglio direttivo aveva proposto una terna con Fabio Scionti e Giuseppe Puddu, ma il ministro ha confermato il direttore uscente. Ora la presidente Rosanna Giudice dovrà firmare un contratto fino a cinque anni: per chi lavora con il charter in Arcipelago conta, perché è il Parco a programmare regole e controlli per l'estate 2027.",
+     "fonti": "Olbia.it",
+     "link": [
+      {
+       "nome": "Olbia.it",
+       "url": "https://www.olbia.it/la-maddalena-yuri-donno-nominato-direttore-del-parco-nazionale"
+      }
+     ]
+    },
+    {
+     "titolo": "Le cime nautiche di Emanuela Giacco premiate.",
+     "testo": "L'artista di Golfo Aranci ha vinto il Premio ITWIIN 2026 per il miglior progetto per l'ambiente.",
+     "approfondimento": "Giacco realizza sculture recuperando cime nautiche dismesse, per sensibilizzare sulla tutela del mare. Il premio, alla diciottesima edizione, è dell'Associazione Italiana Donne Inventrici e Innovatrici ed è stato consegnato il 27 novembre a Sorrento. Sue installazioni permanenti si trovano a Olbia, Porto Rotondo e Golfo Aranci, ma anche a Venezia, L'Aquila e Vasto. Un'idea che parla a chiunque, a fine stagione, si chieda dove finiscano le cime sostituite sulle barche.",
+     "fonti": "Olbia.it",
+     "link": [
+      {
+       "nome": "Olbia.it",
+       "url": "https://www.olbia.it/bozza-golfo-aranci-emanuela-giacco-vince-il-premio-itwiin-2026-per-lambiente"
+      }
+     ]
+    },
+    {
+     "titolo": "Olbia riscopre la cisterna romana di Sa Rughittula.",
+     "testo": "Visita guidata con oltre 45 persone all'acquedotto romano e alla cisterna, di solito chiusa al pubblico.",
+     "approfondimento": "L'iniziativa della Pro Loco, guidata dall'archeologa Letizia Fraschini, è stata una lezione all'aperto sull'ingegneria idraulica romana. L'apertura è stata possibile grazie all'autorizzazione della Soprintendenza. Nella stessa mattinata è stato annunciato il via libera al restauro del retablo ligneo di Cabu Abbas, con lavori previsti dopo le feste.",
+     "fonti": "Olbia.it",
+     "link": [
+      {
+       "nome": "Olbia.it",
+       "url": "https://www.olbia.it/olbia-alla-scoperta-della-cisterna-romana-un-patrimonio-nascosto-che-continua-a-stupire"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tech",
+   "titolo": "💻 Tech",
+   "notizie": [
+    {
+     "titolo": "In Europa le auto elettriche superano le benzina.",
+     "testo": "Per la prima volta, nei 12 mesi fino a ottobre, nell'UE si sono immatricolate più auto 100% elettriche che a benzina.",
+     "approfondimento": "Secondo il think tank Ember sono circa 2,63 milioni di elettriche contro 2,51 milioni a benzina (23% contro 22% del mercato); un anno prima la benzina era avanti di oltre 1,3 milioni. La Danimarca è all'81% di elettriche, la Germania ha il numero più alto in assoluto, circa 809.000. L'Italia resta molto indietro, all'8%, e la Spagna all'11%. Ember attribuisce la svolta agli standard UE sulle emissioni e ai prezzi alti dei carburanti nel 2026; solo a ottobre le elettriche hanno sfiorato il 30% delle nuove auto.",
+     "fonti": "Euronews",
+     "link": [
+      {
+       "nome": "Euronews",
+       "url": "https://it.euronews.com/2026/12/02/auto-elettriche-battono-quelle-a-benzina-nelle-nuove-immatricolazioni-ue-per-la-prima-volt"
+      }
+     ]
+    },
+    {
+     "titolo": "Nvidia, Jensen Huang sotto torchio al Congresso.",
+     "testo": "Dodici ore di audizione a porte chiuse sui rapporti con la Cina e sull'export dei chip.",
+     "approfondimento": "Huang ha sostenuto che Nvidia ha rispettato le regole sull'export e non ha mai deviato consapevolmente i suoi chip verso la Cina. Il presidente della commissione Esteri della Camera, Brian Mast, lo ha accusato di «cecità volontaria» sulla sicurezza nazionale. Il democratico Gregory Meeks ha riferito che l'amministrazione Trump aveva chiesto a Nvidia una donazione da 25 milioni di dollari per la nuova sala da ballo della Casa Bianca, pochi mesi prima del via libera alla vendita dei chip H200 alla Cina. Trump ha difeso Huang; altre indagini sono attese da gennaio, quando i democratici controlleranno entrambe le Camere.",
+     "fonti": "Euronews",
+     "link": [
+      {
+       "nome": "Euronews",
+       "url": "https://it.euronews.com/2026/12/02/nvidia-jensen-huang-accusato-di-cecita-volontaria-dopo-12-ore-al-congresso-usa"
+      }
+     ]
+    },
+    {
+     "titolo": "Data center: in Europa potrebbero consumare quanto la Spagna.",
+     "testo": "Un rapporto stima 73 miliardi di euro di costi energetici in più se l'UE triplicherà la capacità per l'AI.",
+     "approfondimento": "Lo studio «Big Tech/Big Threat» dell'ong Beyond Fossil Fuels parte dall'obiettivo della Commissione di triplicare in sette anni i data center per l'intelligenza artificiale. Servirebbero circa 29 miliardi di potenziamenti alle reti tra il 2027 e il 2032, costi che potrebbero finire in bolletta. Se metà della nuova domanda fosse coperta dal gas, le emissioni salirebbero di circa 205 milioni di tonnellate. Anche con sole rinnovabili, i data center assorbirebbero circa il 44% del nuovo eolico e solare previsto al 2032.",
+     "fonti": "Euronews",
+     "link": [
+      {
+       "nome": "Euronews",
+       "url": "https://it.euronews.com/2026/12/02/espansione-dei-data-center-in-europa-potrebbe-richiedere-energia-elettrica-quanto-lintera"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ai",
+   "titolo": "🤖 AI",
+   "notizie": [
+    {
+     "titolo": "Due modelli OpenAI superano il test di hacking più difficile del Regno Unito.",
+     "testo": "L'AI Security Institute britannico pensava che nessun modello ci sarebbe riuscito prima del 2027.",
+     "approfondimento": "Il test «Zero Energy» simula l'intrusione in una rete aziendale e aveva richiesto cinque mesi di progettazione. GPT-6.2 Astra lo ha completato in poco più di cinque ore senza aiuto umano, e anche la versione precedente ci era riuscita. L'istituto ha notato che i modelli hanno svolto ricerca di sicurezza originale in autonomia e ha definito i risultati «una base, non un tetto». Il governo britannico vuole portare il tema in cima all'agenda del G20, che presiederà l'anno prossimo.",
+     "fonti": "Euronews",
+     "link": [
+      {
+       "nome": "Euronews",
+       "url": "https://it.euronews.com/2026/12/02/modelli-openai-superano-in-5-ore-il-test-di-hacking-piu-difficile-del-regno-unito"
+      }
+     ]
+    },
+    {
+     "titolo": "Amazon lancia Ergo, modello aperto per le aziende.",
+     "testo": "Un modello a pesi aperti da 1.100 miliardi di parametri, scaricabile da Hugging Face con licenza commerciale.",
+     "approfondimento": "Amazon lo presenta come il miglior modello statunitense di questo tipo, in concorrenza con i cinesi DeepSeek, Alibaba e Moonshot AI. Gira su Amazon Bedrock e, con il chip Trainium 3, supera i 400 token al secondo secondo l'azienda. Costa 1 dollaro per milione di token in ingresso e 3 in uscita, ma secondo Artificial Analysis è caro rispetto ad altri modelli aperti di taglia simile. Per i consumatori sarà disponibile solo tramite servizi di terzi: una svolta dopo che la famiglia Nova non era riuscita a competere con OpenAI e Anthropic.",
+     "fonti": "Euronews",
+     "link": [
+      {
+       "nome": "Euronews",
+       "url": "https://it.euronews.com/2026/12/02/amazon-lancia-il-modello-ai-ergo-e-si-concentra-sulle-soluzioni-per-le-aziende"
+      }
+     ]
+    },
+    {
+     "titolo": "UE, in vigore il bando delle app «nudifier».",
+     "testo": "Da ieri sono vietati i sistemi di AI che creano immagini sessuali di persone reali senza consenso.",
+     "approfondimento": "Il divieto arriva dopo lo scandalo di inizio 2026 sui nudi non consensuali generati dal chatbot Grok. La Commissione, in base al Digital Services Act, ha chiesto a Google Play, App Store di Apple, Google Search e Meta come impediscano la diffusione di queste app. La vicepresidente Henna Virkkunen ha avvertito che Bruxelles non esiterà a chiamare a rispondere chi non fa abbastanza.",
+     "fonti": "Euronews",
+     "link": [
+      {
+       "nome": "Euronews",
+       "url": "https://it.euronews.com/2026/12/02/ue-entra-in-vigore-il-divieto-di-app-che-generano-deepfake-a-sfondo-sessuale"
+      }
+     ]
+    },
+    {
+     "titolo": "WEF: l'AI creerà quasi quanti posti ne toglierà.",
+     "testo": "Entro il 2032 l'AI dovrebbe creare circa 19 milioni di posti ed eliminarne circa 18 milioni.",
+     "approfondimento": "Il rapporto del World Economic Forum, basato su oltre 1.500 aziende in 55 economie, prevede nel complesso +89 milioni di posti netti entro il 2032. Il 60% dei datori di lavoro indica l'AI come il fattore più influente. Crescono soprattutto lavoratori agricoli, edili e infermieri; calano cassieri e sviluppatori web (-22%). Il 14% dei lavoratori nel mondo rischia di non ricevere la formazione necessaria.",
+     "fonti": "Euronews",
+     "link": [
+      {
+       "nome": "Euronews",
+       "url": "https://it.euronews.com/2026/12/03/wef-entro-il-2032-previsti-89-milioni-di-posti-di-lavoro-in-piu-nonostante-lia"
+      }
+     ]
+    }
+   ],
+   "curiosita": {
+    "titolo": "Il programma che insegnò il backgammon ai campioni",
+    "testo": "All'inizio degli anni Novanta Gerald Tesauro, ricercatore IBM, creò TD-Gammon: una rete neurale che imparava il backgammon giocando milioni di partite contro sé stessa, senza strategie scritte da esseri umani, grazie all'apprendimento per rinforzo a «differenze temporali». Arrivò a un livello vicino ai migliori giocatori del mondo e, cosa più sorprendente, alcune sue scelte nelle mosse d'apertura, che sembravano errori, convinsero gli esperti a cambiare il loro modo di giocare. È un antenato diretto dell'idea usata vent'anni dopo da AlphaGo."
+   }
+  },
+  {
+   "id": "finanza",
+   "titolo": "📈 Finanza",
+   "notizie": [
+    {
+     "titolo": "Morto Warren Buffett, l'oracolo di Omaha.",
+     "testo": "Il più celebre investitore del mondo è scomparso a 96 anni, ha annunciato Berkshire Hathaway.",
+     "approfondimento": "In sei decenni Buffett ha trasformato Berkshire Hathaway in un conglomerato da circa mille miliardi di dollari. Forbes stimava il suo patrimonio in 157,5 miliardi; ne aveva donati almeno 66 in azioni e ha disposto che i figli diano in beneficenza tutte le quote restanti. Aveva lasciato la guida operativa a Greg Abel all'inizio del 2026 e a settembre la presidenza, diventando presidente emerito; ora il consiglio è presieduto dal figlio Howard. Il suo stile, comprare buone aziende e tenerle a lungo, resta il riferimento del «value investing».",
+     "fonti": "Euronews",
+     "link": [
+      {
+       "nome": "Euronews",
+       "url": "https://it.euronews.com/2026/12/02/warren-buffett-re-delle-finanza-e-filantropo-muore-a-96-anni"
+      }
+     ]
+    },
+    {
+     "titolo": "Intesa-MPS, l'Antitrust dice sì con condizioni.",
+     "testo": "Via libera all'offerta di Intesa Sanpaolo su Monte dei Paschi, ma con la cessione di 635 filiali a Unipol.",
+     "approfondimento": "L'Autorità ritiene che senza correttivi l'operazione ridurrebbe la concorrenza in molti mercati locali: depositi, prestiti a famiglie e piccole imprese, risparmio gestito. Intesa dovrà cedere 635 filiali MPS a Unipol (fino a 10 a terzi). Per tutelare l'autonomia di Generali, di cui Intesa avrebbe una quota di minoranza, potrà indicare al massimo tre consiglieri. Un garante indipendente vigilerà per cinque anni. In caso di successo nascerebbe uno dei maggiori gruppi bancari europei.",
+     "fonti": "Euronews",
+     "link": [
+      {
+       "nome": "Euronews",
+       "url": "https://it.euronews.com/2026/12/02/opas-intesa-sanpaolo-su-monte-paschi-via-libera-con-alcune-condizioni-dal-garante-italiano"
+      }
+     ]
+    },
+    {
+     "titolo": "Brasile, il PIL torna a scendere.",
+     "testo": "Nel terzo trimestre l'economia brasiliana è calata dello 0,4%, prima contrazione dal 2021.",
+     "approfondimento": "Pesano i servizi, in particolare il commercio (-1,3%), mentre industria e agricoltura crescono. Consumi e investimenti frenano per il costo del credito: la banca centrale tiene il tasso al 13,75%, con un'inflazione al 4,6% contro un obiettivo del 3%. Su base annua il PIL resta comunque in crescita dell'1,1%.",
+     "fonti": "Euronews",
+     "link": [
+      {
+       "nome": "Euronews",
+       "url": "https://it.euronews.com/2026/12/02/brasile-economia-giu-dello-04-prima-contrazione-trimestrale-dal-2021"
+      }
+     ]
+    },
+    {
+     "titolo": "Il Kenya entra tra i Paesi produttori di petrolio.",
+     "testo": "Partiti da Turkana i primi camion di greggio verso il porto di Mombasa per l'export.",
+     "approfondimento": "Il presidente William Ruto prevede 14 miliardi di dollari di investimenti nella vita del progetto. I giacimenti di South Lokichar erano stati scoperti nel 2012 dalla britannica Tullow Oil, ma lo sviluppo era rimasto fermo; ora lo guida Gulf Energy. La prima fase punta a 20.000 barili al giorno, con un obiettivo di 50.000 non prima del 2032. Il trasporto su strada per oltre mille chilometri fa però dubitare della redditività.",
+     "fonti": "Euronews",
+     "link": [
+      {
+       "nome": "Euronews",
+       "url": "https://it.euronews.com/2026/12/02/kenya-avvia-la-produzione-petrolifera-commerciale-ed-entra-tra-i-paesi-produttori"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fisco",
+   "titolo": "🧾 Fisco e P.IVA",
+   "notizie": [
+    {
+     "titolo": "Forfettario a 100.000 euro: oggi partono i voti sulla manovra.",
+     "testo": "Il disegno di legge alza il tetto del forfettario da 85.000 a 100.000 euro, ma gli emendamenti potrebbero cambiarlo.",
+     "approfondimento": "Il testo della manovra 2027 porta la soglia del regime forfettario a 100.000 euro, con uscita immediata in corso d'anno oltre 115.000; la franchigia IVA resterebbe però a 85.000, con un doppio binario tra imposta sostitutiva e IVA. Le opposizioni chiedono di scendere a 65.000 euro, Forza Italia vuole alzare il limite per chi ha anche un lavoro dipendente o una pensione, Futuro Nazionale propone un'IVA forfettaria al 5% sulla parte oltre 85.000. Il voto sugli emendamenti in commissione Bilancio inizia oggi: le regole definitive si sapranno solo con l'approvazione entro fine anno. Per un forfettario che lavora d'estate con incassi concentrati, vale la pena seguire come verrà gestita l'IVA sopra gli 85.000.",
+     "fonti": "ANSA, Informazione Fiscale",
+     "link": [
+      {
+       "nome": "Informazione Fiscale",
+       "url": "https://www.informazionefiscale.it/flat-tax-forfettario-100000-euro-emendamenti-manovra-2027"
+      },
+      {
+       "nome": "ANSA",
+       "url": "https://www.ansa.it/sito/notizie/politica/2026/11/28/manovra-al-voto-dal-3-dicembre-i-prossimi-appuntamenti_b666279c-ec11-4b67-a690-245ca6891401.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nautica",
+   "titolo": "⛵ Nautica",
+   "notizie": [
+    {
+     "titolo": "Benetti vende un custom di 80 metri allo stesso armatore per la terza volta.",
+     "testo": "Annunciato il 1° dicembre FB297, yacht in acciaio con propulsione diesel-elettrica e consegna nel 2031.",
+     "approfondimento": "Il CEO Massimiliano Casoni legge la scelta dell'armatore, al terzo Benetti, come segno della fiducia costruita nel tempo. Linee esterne di Cassetta Yacht Designers, interni di Valentina Zannier, progetto navale interno. Circa 2.150 GT di stazza, pod drive e un beach club con murate abbattibili. Il portafoglio ordini del cantiere conta 12 yacht custom tra 57 e 80 metri: segnale che il segmento dei grandi yacht resta solido.",
+     "fonti": "Nautica.it",
+     "link": [
+      {
+       "nome": "Nautica.it",
+       "url": "https://nautica.it/barche/novita-dai-cantieri/benetti-annuncia-la-vendita-di-fb297-nuovo-custom-yacht-di-80-metri/"
+      }
+     ]
+    },
+    {
+     "titolo": "Campania, le associazioni del diporto fanno fronte comune.",
+     "testo": "Assomarinas, AFINA, Assormeggi e Assodiporto firmano un protocollo per parlare con una sola voce alle istituzioni (notizia del 1° dicembre).",
+     "approfondimento": "Il patto, nato a una tavola rotonda del Propeller Club alla Lega Navale di Napoli, rappresenta oltre 400 aziende. L'obiettivo è usare il DPR 509/97 sulle concessioni dei porti turistici per attrarre investimenti privati e ridurre i ricorsi che nell'ultimo anno hanno bloccato gare di Comuni ed enti portuali. L'Autorità di sistema portuale del Tirreno centrale si è detta disponibile al confronto. Il tema concessioni e posti barca riguarda da vicino anche la Sardegna.",
+     "fonti": "Nautica.it",
+     "link": [
+      {
+       "nome": "Nautica.it",
+       "url": "https://nautica.it/norme-nautica-diporto/nautica-in-campania-protocollo-intesa-associazioni/"
+      }
+     ]
+    }
+   ],
+   "barche": [
+    {
+     "tipo": "Vela",
+     "nome": "Bavaria C42",
+     "sagoma": "monoscafo",
+     "testo": "Crociera del cantiere tedesco Bavaria, disegnato dallo studio italiano Cossutti Yacht Design e provato dalla rivista YACHT nel 2020. Lo scafo è lungo 11,98 m (12,90 m con il bompresso) e largo 4,29 m, con prua a V e spigoli che danno un volume interno notevole per la taglia. Ha una sola pala del timone profonda nonostante la poppa larga e un bompresso opzionale che porta l'ancora e fa da punto di mura per il gennaker. È una barca pensata per famiglie e charter: tanto spazio, piattaforma bagno ribaltabile larga 2,20 m e versione a tre cabine.",
+     "prezzo": "Circa 260.000 € IVA inclusa (prezzo base 2023)",
+     "prezzo_nota": "Prezzo base lordo con IVA tedesca al 19%, aggiornato a luglio 2023, indicato nella prova della rivista YACHT; molte dotazioni sono optional e il listino attuale può essere diverso.",
+     "prezzo_url": "https://www.yacht.de/it/yacht-da-crociera/bavaria-c42-in-prova-uno-yacht-da-crociera-dinamico-e-spazioso/"
+    },
+    {
+     "tipo": "Motore",
+     "nome": "Sessa Key Largo 34",
+     "sagoma": "motoscafo",
+     "testo": "Open sportivo con cabina del cantiere lombardo Sessa Marine, della linea Key Largo pensata per uscite in giornata e brevi crociere. Misura circa 9,90 m per 3,30 m di larghezza ed esiste sia con motori entrobordo sia con due fuoribordo. Il pozzetto ampio con prendisole e la cabina sottocoperta lo rendono tipico del diporto mediterraneo: veloce, facile da ormeggiare e adatto a chi vuole raggiungere le cale senza la gestione di uno yacht.",
+     "prezzo": "Nuovo: listino non disponibile · Usato: circa 150.000 € (esemplare 2013)",
+     "prezzo_nota": "Annuncio di un esemplare usato del 2013 con due fuoribordo Yamaha da 300 cv a Maiorca, a 149.950 € IVA inclusa (boat24, dicembre 2026); il prezzo varia molto con anno, motori e ore.",
+     "prezzo_url": "https://www.boat24.com/it/barcheamotore/sessa/sessa-key-largo-34/detail/712931/"
+    }
+   ],
+   "curiosita": {
+    "titolo": "Le carte nautiche fatte di bastoncini delle Isole Marshall",
+    "testo": "I navigatori delle Isole Marshall, nel Pacifico, costruivano «carte» con le nervature delle foglie di palma da cocco legate tra loro e piccole conchiglie. Le conchiglie indicavano le isole, mentre i bastoncini curvi rappresentavano il modo in cui le onde lunghe dell'oceano vengono deviate e si incrociano attorno agli atolli. Non si portavano a bordo: servivano per studiare e insegnare a terra, e in mare il navigatore leggeva quelle onde con il corpo, sentendo il movimento della canoa."
+   }
+  },
+  {
+   "id": "scienza",
+   "titolo": "🔬 Scienza",
+   "gruppi": [
+    {
+     "campo": "🩺 Medicina",
+     "notizie": [
+      {
+       "titolo": "La pressione alta in gravidanza raddoppia il rischio cardiaco futuro.",
+       "testo": "Uno studio su quasi 3,7 milioni di donne in Inghilterra collega l'ipertensione in gravidanza a infarti e ictus negli anni successivi.",
+       "approfondimento": "La ricerca dell'Università di Cambridge, pubblicata su PLOS Medicine, ha seguito le donne che hanno partorito tra il 2000 e il 2021: il 7,8% aveva avuto disturbi ipertensivi in gravidanza. Tra loro il 9,8% ha poi sviluppato pressione alta, contro il 3,4% delle altre, e il rischio di gravi eventi cardiaci è risultato circa doppio. Il rischio più alto riguarda le donne dell'Asia meridionale e le donne nere. Gli autori chiedono un controllo cardiovascolare dopo il parto per tutte.",
+       "fonti": "Euronews",
+       "link": [
+        {
+         "nome": "Euronews",
+         "url": "https://it.euronews.com/2026/12/02/pressione-alta-in-gravidanza-piu-rischi-di-infarto-e-ictus"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "campo": "🧠 Psicologia",
+     "notizie": [
+      {
+       "titolo": "La velocità con cui i bambini capiscono le parole anticipa il loro sviluppo.",
+       "testo": "Con l'eye-tracking, uno studio su 166 bambini tra 15 e 27 mesi ha misurato quanto in fretta riconoscono e imparano parole nuove.",
+       "approfondimento": "Lo studio, pubblicato su Cognitive Development da Larissa Samuelson e John Spencer dell'Università dell'East Anglia, mostra che chi elabora il linguaggio più velocemente ha una comprensione più solida e, secondo i genitori, un vocabolario più ampio. I nomi di oggetti, come «palla» o «cane», vengono riconosciuti più facilmente di verbi e aggettivi. Individuare presto queste differenze potrebbe aiutare a sostenere i bambini che rischiano di restare indietro.",
+       "fonti": "Euronews",
+       "link": [
+        {
+         "nome": "Euronews",
+         "url": "https://it.euronews.com/2026/12/03/bambini-la-velocita-con-cui-imparano-le-parole-indica-il-loro-sviluppo-futuro"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "campo": "🌋 Geologia",
+     "notizie": [
+      {
+       "titolo": "A Hormuz la pioggia tinge il mare di rosso.",
+       "testo": "Le piogge hanno portato in mare il suolo ricco di ferro dell'isola iraniana, colorando l'acqua di rosso intenso.",
+       "approfondimento": "L'isola di Hormuz è un «duomo salino»: strati di sale, argille e rocce vulcaniche spinti verso l'alto, che creano colori rossi, gialli e bianchi. Il rosso è l'ocra, dovuta a minerali ricchi di ferro come l'ematite, che l'acqua erode e trasporta fino alla riva. Questa terra viene usata per pigmenti, cosmetici e ceramiche.",
+       "fonti": "Euronews",
+       "link": [
+        {
+         "nome": "Euronews",
+         "url": "https://it.euronews.com/video/2026/12/02/isola-di-hormuz-iran-le-forti-piogge-tingono-di-rosso-il-mare"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "curiosita": {
+    "titolo": "Il blu egiziano brilla nell'infrarosso",
+    "testo": "Il blu egiziano, un silicato di calcio e rame, è considerato il primo pigmento sintetico della storia, prodotto in Egitto già nel III millennio a.C. Ha una proprietà sorprendente: illuminato con luce visibile emette una forte luminescenza nell'infrarosso vicino, invisibile a occhio nudo. Gli archeologi la sfruttano con fotocamere sensibili all'infrarosso per scovare tracce minuscole di colore su statue e affreschi che sembrano del tutto spogli, come nel caso di alcune sculture greche e romane."
+   }
+  },
+  {
+   "id": "spazio",
+   "titolo": "🔭 Spazio",
+   "notizie": [
+    {
+     "titolo": "Gaia pubblica la mappa più grande della Via Lattea.",
+     "testo": "Circa due miliardi di stelle e 26 buchi neri dormienti nel nuovo catalogo del satellite europeo.",
+     "approfondimento": "Gaia, lanciato dall'ESA nel 2013 e concluso nel 2025, ha raccolto i dati di questo catalogo in 66 mesi di osservazioni, circa metà del totale. Oltre 400 milioni di stelle sono variabili, preziose per misurare le distanze cosmiche. Tra i buchi neri dormienti c'è il più massiccio finora noto, 37 volte il Sole, e il più vicino alla Terra, a circa 650 anni luce. Ci sono anche migliaia di nuovi possibili esopianeti.",
+     "fonti": "ANSA",
+     "link": [
+      {
+       "nome": "ANSA",
+       "url": "https://www.ansa.it/canale_scienza/notizie/spazio_astronomia/2026/12/02/nella-piu-vasta-mappa-della-via-lattea-2-miliardi-di-stelle_bc568861-4815-4a97-9d2d-3f9b64fe3ba1.html"
+      }
+     ]
+    },
+    {
+     "titolo": "Satelliti di legno: campioni svizzeri sulla ISS.",
+     "testo": "Quattro campioni di legno trattato resteranno sei mesi all'esterno della Stazione spaziale per testarne la resistenza.",
+     "approfondimento": "Il progetto, guidato da Deborah Müller con l'ETH di Zurigo, vuole sostituire l'alluminio nei satelliti: al rientro l'alluminio brucia e libera ossidi che potrebbero alterare il clima (circa 5.480 tonnellate nel 2025). Il legno densificato della Swiss Wood Solutions sarebbe robusto come una lega di alluminio pur pesando il 30-40% in meno. Con 17.000 satelliti attivi, che potrebbero diventare 100.000, il problema crescerà. I campioni torneranno a Terra la prossima estate.",
+     "fonti": "Euronews",
+     "link": [
+      {
+       "nome": "Euronews",
+       "url": "https://it.euronews.com/2026/12/02/scienziati-svizzeri-testano-satelliti-di-legno-per-ridurre-gli-effetti-sul-clima-nello-spa"
+      }
+     ]
+    },
+    {
+     "titolo": "Dicembre: Geminidi, solstizio e Superluna di Natale.",
+     "testo": "Il cielo del mese offre lo sciame di meteore più ricco dell'anno nella notte tra il 13 e il 14.",
+     "approfondimento": "Le Geminidi possono arrivare in teoria a circa 150 meteore l'ora in condizioni ideali. Il solstizio d'inverno è il 21 dicembre alle 21:50 ora italiana, e la Luna piena del 24 dicembre, vicina al perigeo, sarà una «Superluna di Natale». Il 5 dicembre la Luna passa vicino a Venere e Spica. Per chi è ai Caraibi o in mare aperto, lontano dalle luci, sono le notti migliori per guardare.",
+     "fonti": "Euronews",
+     "link": [
+      {
+       "nome": "Euronews",
+       "url": "https://it.euronews.com/2026/12/02/dalle-geminidi-alla-superluna-di-natale-tutte-le-date-per-non-perdersi-lo-spettacolo"
+      }
+     ]
+    }
+   ],
+   "curiosita": {
+    "titolo": "Le stelle lanciate fuori dalla galassia",
+    "testo": "Nel 1988 l'astronomo Jack Hills ipotizzò che, se una coppia di stelle passa troppo vicina al buco nero al centro della Via Lattea, una venga catturata e l'altra scagliata via a velocità enorme. Oggi conosciamo diverse di queste «stelle di ipervelocità»: una delle più rapide, S5-HVS1, scoperta nel 2019, corre a circa 1.700 km/s, abbastanza per uscire per sempre dalla galassia. Ricostruendo la sua traiettoria all'indietro, gli astronomi l'hanno fatta risalire proprio al centro galattico."
+   }
+  }
+ ],
+ "incoraggiamento": "Giovedì: petto, spalle, venti pagine e un capitolo sul vento. Oggi cambi isola e ritrovi chi ti è cara: lascia che il viaggio ti rallenti invece di riempirti l'agenda. Buon vento, comandante."
+}
