@@ -438,28 +438,6 @@
    ]
   },
   {
-   "id": "fisco",
-   "titolo": "🧾 Fisco e P.IVA",
-   "notizie": [
-    {
-     "titolo": "Forfettario a 100.000 euro: oggi partono i voti sulla manovra.",
-     "testo": "Il disegno di legge alza il tetto del forfettario da 85.000 a 100.000 euro, ma gli emendamenti potrebbero cambiarlo.",
-     "approfondimento": "Il testo della manovra 2027 porta la soglia del regime forfettario a 100.000 euro, con uscita immediata in corso d'anno oltre 115.000; la franchigia IVA resterebbe però a 85.000, con un doppio binario tra imposta sostitutiva e IVA. Le opposizioni chiedono di scendere a 65.000 euro, Forza Italia vuole alzare il limite per chi ha anche un lavoro dipendente o una pensione, Futuro Nazionale propone un'IVA forfettaria al 5% sulla parte oltre 85.000. Il voto sugli emendamenti in commissione Bilancio inizia oggi: le regole definitive si sapranno solo con l'approvazione entro fine anno. Per un forfettario che lavora d'estate con incassi concentrati, vale la pena seguire come verrà gestita l'IVA sopra gli 85.000.",
-     "fonti": "ANSA, Informazione Fiscale",
-     "link": [
-      {
-       "nome": "Informazione Fiscale",
-       "url": "https://www.informazionefiscale.it/flat-tax-forfettario-100000-euro-emendamenti-manovra-2027"
-      },
-      {
-       "nome": "ANSA",
-       "url": "https://www.ansa.it/sito/notizie/politica/2026/11/28/manovra-al-voto-dal-3-dicembre-i-prossimi-appuntamenti_b666279c-ec11-4b67-a690-245ca6891401.html"
-      }
-     ]
-    }
-   ]
-  },
-  {
    "id": "nautica",
    "titolo": "⛵ Nautica",
    "notizie": [
