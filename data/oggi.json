@@ -380,7 +380,8 @@
    ],
    "curiosita": {
     "titolo": "Il programma che insegnò il backgammon ai campioni",
-    "testo": "All'inizio degli anni Novanta Gerald Tesauro, ricercatore IBM, creò TD-Gammon: una rete neurale che imparava il backgammon giocando milioni di partite contro sé stessa, senza strategie scritte da esseri umani, grazie all'apprendimento per rinforzo a «differenze temporali». Arrivò a un livello vicino ai migliori giocatori del mondo e, cosa più sorprendente, alcune sue scelte nelle mosse d'apertura, che sembravano errori, convinsero gli esperti a cambiare il loro modo di giocare. È un antenato diretto dell'idea usata vent'anni dopo da AlphaGo."
+    "testo": "All'inizio degli anni Novanta Gerald Tesauro, ricercatore IBM, creò TD-Gammon: una rete neurale che imparava il backgammon giocando milioni di partite contro sé stessa, senza strategie scritte da esseri umani, grazie all'apprendimento per rinforzo a «differenze temporali». Arrivò a un livello vicino ai migliori giocatori del mondo e, cosa più sorprendente, alcune sue scelte nelle mosse d'apertura, che sembravano errori, convinsero gli esperti a cambiare il loro modo di giocare. È un antenato diretto dell'idea usata vent'anni dopo da AlphaGo.",
+    "immagine_pagina": "https://en.wikipedia.org/wiki/Backgammon"
    }
   },
   {
@@ -500,7 +501,8 @@
    ],
    "curiosita": {
     "titolo": "Le carte nautiche fatte di bastoncini delle Isole Marshall",
-    "testo": "I navigatori delle Isole Marshall, nel Pacifico, costruivano «carte» con le nervature delle foglie di palma da cocco legate tra loro e piccole conchiglie. Le conchiglie indicavano le isole, mentre i bastoncini curvi rappresentavano il modo in cui le onde lunghe dell'oceano vengono deviate e si incrociano attorno agli atolli. Non si portavano a bordo: servivano per studiare e insegnare a terra, e in mare il navigatore leggeva quelle onde con il corpo, sentendo il movimento della canoa."
+    "testo": "I navigatori delle Isole Marshall, nel Pacifico, costruivano «carte» con le nervature delle foglie di palma da cocco legate tra loro e piccole conchiglie. Le conchiglie indicavano le isole, mentre i bastoncini curvi rappresentavano il modo in cui le onde lunghe dell'oceano vengono deviate e si incrociano attorno agli atolli. Non si portavano a bordo: servivano per studiare e insegnare a terra, e in mare il navigatore leggeva quelle onde con il corpo, sentendo il movimento della canoa.",
+    "immagine_pagina": "https://en.wikipedia.org/wiki/Marshall_Islands_stick_chart"
    }
   },
   {
@@ -561,7 +563,8 @@
    ],
    "curiosita": {
     "titolo": "Il blu egiziano brilla nell'infrarosso",
-    "testo": "Il blu egiziano, un silicato di calcio e rame, è considerato il primo pigmento sintetico della storia, prodotto in Egitto già nel III millennio a.C. Ha una proprietà sorprendente: illuminato con luce visibile emette una forte luminescenza nell'infrarosso vicino, invisibile a occhio nudo. Gli archeologi la sfruttano con fotocamere sensibili all'infrarosso per scovare tracce minuscole di colore su statue e affreschi che sembrano del tutto spogli, come nel caso di alcune sculture greche e romane."
+    "testo": "Il blu egiziano, un silicato di calcio e rame, è considerato il primo pigmento sintetico della storia, prodotto in Egitto già nel III millennio a.C. Ha una proprietà sorprendente: illuminato con luce visibile emette una forte luminescenza nell'infrarosso vicino, invisibile a occhio nudo. Gli archeologi la sfruttano con fotocamere sensibili all'infrarosso per scovare tracce minuscole di colore su statue e affreschi che sembrano del tutto spogli, come nel caso di alcune sculture greche e romane.",
+    "immagine_pagina": "https://en.wikipedia.org/wiki/Egyptian_blue"
    }
   },
   {
@@ -607,7 +610,8 @@
    ],
    "curiosita": {
     "titolo": "Le stelle lanciate fuori dalla galassia",
-    "testo": "Nel 1988 l'astronomo Jack Hills ipotizzò che, se una coppia di stelle passa troppo vicina al buco nero al centro della Via Lattea, una venga catturata e l'altra scagliata via a velocità enorme. Oggi conosciamo diverse di queste «stelle di ipervelocità»: una delle più rapide, S5-HVS1, scoperta nel 2019, corre a circa 1.700 km/s, abbastanza per uscire per sempre dalla galassia. Ricostruendo la sua traiettoria all'indietro, gli astronomi l'hanno fatta risalire proprio al centro galattico."
+    "testo": "Nel 1988 l'astronomo Jack Hills ipotizzò che, se una coppia di stelle passa troppo vicina al buco nero al centro della Via Lattea, una venga catturata e l'altra scagliata via a velocità enorme. Oggi conosciamo diverse di queste «stelle di ipervelocità»: una delle più rapide, S5-HVS1, scoperta nel 2019, corre a circa 1.700 km/s, abbastanza per uscire per sempre dalla galassia. Ricostruendo la sua traiettoria all'indietro, gli astronomi l'hanno fatta risalire proprio al centro galattico.",
+    "immagine_pagina": "https://en.wikipedia.org/wiki/Hypervelocity_star"
    }
   }
  ],

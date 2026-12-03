@@ -3,6 +3,9 @@
 
 - Per ogni notizia: prende la foto di anteprima (og:image) dell'articolo della
   prima fonte in `link` e la salva nel campo `immagine`.
+- Per ogni curiosità: l'immagine principale della pagina indicata in
+  `immagine_pagina` (di solito la voce di Wikipedia sull'argomento) o, se manca,
+  quella della voce di Wikipedia più pertinente.
 - Per ogni barca: prende una foto dell'esterno (`foto_esterno`) e una degli
   interni (`foto_interno`) dalla pagina del modello sul sito del cantiere
   (`foto_pagina`); solo se non bastano, prova una ricerca immagini.
@@ -307,6 +310,26 @@ def page_images(page_url, nome=""):
     return ext, ints
 
 
+def wikipedia_image(query):
+    """Immagine principale della voce di Wikipedia più pertinente (prima in
+    italiano, poi in inglese). Restituisce (url, voce) oppure (None, None)."""
+    for lang in ("it", "en"):
+        url = f"https://{lang}.wikipedia.org/w/api.php?" + urllib.parse.urlencode({
+            "action": "query", "format": "json", "generator": "search", "gsrsearch": query,
+            "gsrlimit": "4", "prop": "pageimages", "piprop": "thumbnail", "pithumbsize": "1100"})
+        try:
+            _, _, body = get(url, accept="application/json")
+            pages = sorted(json.loads(body).get("query", {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
+        except Exception as e:
+            print(f"  ! Wikipedia non disponibile ({e})")
+            continue
+        for pg in pages:
+            src = pg.get("thumbnail", {}).get("source", "")
+            if src.startswith("https://") and not re.search(r"\.svg|logo|flag|map", src, re.I):
+                return src, pg.get("title")
+    return None, None
+
+
 def main():
     site = sys.argv[1] if len(sys.argv) > 1 else "."
     path = os.path.join(site, "data", "oggi.json")
@@ -359,6 +382,34 @@ def main():
                         used.append(src)
                         b[key] = p
                     print(f"  {kind}: {b.get(key)}  <- {src}")
+
+    for s in data.get("sezioni", []):
+        c = s.get("curiosita")
+        if not isinstance(c, dict):
+            continue
+        print("Curiosità:", c.get("titolo"))
+        src, p = c.get("immagine"), None
+        if src:
+            p = download(src, site)
+        if not p and str(c.get("immagine_pagina", "")).startswith("https://"):
+            src = og_image(c["immagine_pagina"])
+            p = download(src, site, referer=c["immagine_pagina"]) if src else None
+            if p and "wikipedia.org" in c["immagine_pagina"]:
+                c.setdefault("immagine_fonte", "Wikipedia")
+        if not p:
+            for q in (c.get("immagine_ricerca"), c.get("titolo")):
+                if not q:
+                    continue
+                src, voce = wikipedia_image(q)
+                p = download(src, site) if src else None
+                if p:
+                    c.setdefault("immagine_fonte", "Wikipedia")
+                    break
+        if p:
+            c["immagine"] = p
+        else:
+            c.pop("immagine", None)
+        print(f"  -> {c.get('immagine')}  <- {src}")
 
     with open(path, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=1)
