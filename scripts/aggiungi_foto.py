@@ -135,7 +135,9 @@ def matches_boat(r, tokens):
 
 
 INTERIOR = ("interior", "interieur", "interni", "interno", "saloon", "salon", "dinette", "cabin",
-            "cabina", "galley", "cucina", "inside", "belowdeck", "below deck", "sottocoperta", "innen")
+            "cabina", "galley", "cucina", "inside", "belowdeck", "below deck", "sottocoperta", "innen",
+            "stairs", "staircase", "lounge", "dining", "stateroom", "bedroom", "master suite", "owner suite",
+            "spa", "gym", "cinema", "library", "bathroom", "suite")
 
 
 def is_interior(r):
@@ -232,7 +234,7 @@ def boat_photo(nome, kind, site, avoid=()):
     return None, None
 
 
-def page_images(page_url):
+def page_images(page_url, nome=""):
     """Foto della pagina del modello sul sito del cantiere.
 
     Restituisce (esterno, [interni...]): l'esterno è l'immagine di anteprima
@@ -281,7 +283,20 @@ def page_images(page_url):
             uniq.append(c)
     og = og_image(final)
     ext = og or next((c["img"] for c in uniq if not is_interior(c)), None)
-    ints = [c["img"] for c in uniq if is_interior(c) and c["img"] != ext]
+    # la pagina può mostrare anche altri modelli del cantiere: per gli interni
+    # serve anche il nome del modello (senza il cantiere) nel file o nella descrizione
+    model = name_tokens(nome)[1:] or name_tokens(nome)
+    ints = [c["img"] for c in uniq if is_interior(c) and c["img"] != ext and (not model or matches_boat(dict(c, page=""), model))]
+    # della stessa foto si tiene la versione più grande (…-3840x2560.webp)
+    def size(u):
+        m = re.search(r"-(\d{3,5})x(\d{3,5})\.\w+$", u)
+        return int(m.group(1)) if m else 0
+    best = {}
+    for u in ints:
+        k = re.sub(r"-\d{3,5}x\d{3,5}(\.\w+)$", r"\1", u)
+        if k not in best or size(u) > size(best[k]):
+            best[k] = u
+    ints = list(best.values())
     print(f"  pagina del cantiere: {len(uniq)} immagini, {len(ints)} degli interni")
     if os.environ.get("DEBUG_FOTO"):
         for c in uniq[:60]:
@@ -315,7 +330,7 @@ def main():
                 continue
             print("Barca:", nome)
             used = []
-            site_ext, site_int = (page_images(b["foto_pagina"]) if str(b.get("foto_pagina", "")).startswith("https://")
+            site_ext, site_int = (page_images(b["foto_pagina"], nome) if str(b.get("foto_pagina", "")).startswith("https://")
                                   else (None, []))
             for kind in ("esterno", "interno"):
                 key = "foto_" + kind
