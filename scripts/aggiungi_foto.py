@@ -141,8 +141,11 @@ INTERIOR = ("interior", "interieur", "interni", "interno", "saloon", "salon", "d
 
 
 def is_interior(r):
-    hay = norm(r["title"] + " " + r["page"] + " " + r["img"])
-    return any(f" {w} " in hay or w.replace(" ", "") in hay.replace(" ", "") for w in INTERIOR)
+    """Parole intere nel titolo, nella pagina o nel nome del file (non nel
+    nome del server, dove 'spa' di 'digitaloceanspaces' darebbe falsi positivi)."""
+    hay = norm(r["title"] + " " + urllib.parse.urlparse(r["page"]).path + " " + urllib.parse.urlparse(r["img"]).path)
+    hay = re.sub(r"(?<=[a-z])(?=\d)|(?<=\d)(?=[a-z])", " ", hay)
+    return any(f" {w} " in hay for w in INTERIOR)
 
 
 def download(url, site, referer=None):

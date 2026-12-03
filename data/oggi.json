@@ -474,7 +474,8 @@
      "testo": "Crociera del cantiere tedesco Bavaria, disegnato dallo studio italiano Cossutti Yacht Design e provato dalla rivista YACHT nel 2020. Lo scafo è lungo 11,98 m (12,90 m con il bompresso) e largo 4,29 m, con prua a V e spigoli che danno un volume interno notevole per la taglia. Ha una sola pala del timone profonda nonostante la poppa larga e un bompresso opzionale che porta l'ancora e fa da punto di mura per il gennaker. È una barca pensata per famiglie e charter: tanto spazio, piattaforma bagno ribaltabile larga 2,20 m e versione a tre cabine.",
      "prezzo": "Circa 260.000 € IVA inclusa (prezzo base 2023)",
      "prezzo_nota": "Prezzo base lordo con IVA tedesca al 19%, aggiornato a luglio 2023, indicato nella prova della rivista YACHT; molte dotazioni sono optional e il listino attuale può essere diverso.",
-     "prezzo_url": "https://www.yacht.de/it/yacht-da-crociera/bavaria-c42-in-prova-uno-yacht-da-crociera-dinamico-e-spazioso/"
+     "prezzo_url": "https://www.yacht.de/it/yacht-da-crociera/bavaria-c42-in-prova-uno-yacht-da-crociera-dinamico-e-spazioso/",
+     "foto_interno": "https://www.bavariayachts.com/fileadmin/_processed_/f/8/csm_bavaria-sy-cline-c42-interior-02_4bd184b4bf.jpg"
     },
     {
      "tipo": "Motore",
@@ -483,7 +484,8 @@
      "testo": "Open sportivo con cabina del cantiere lombardo Sessa Marine, della linea Key Largo pensata per uscite in giornata e brevi crociere. Misura circa 9,90 m per 3,30 m di larghezza ed esiste sia con motori entrobordo sia con due fuoribordo. Il pozzetto ampio con prendisole e la cabina sottocoperta lo rendono tipico del diporto mediterraneo: veloce, facile da ormeggiare e adatto a chi vuole raggiungere le cale senza la gestione di uno yacht.",
      "prezzo": "Nuovo: listino non disponibile · Usato: circa 150.000 € (esemplare 2013)",
      "prezzo_nota": "Annuncio di un esemplare usato del 2013 con due fuoribordo Yamaha da 300 cv a Maiorca, a 149.950 € IVA inclusa (boat24, dicembre 2026); il prezzo varia molto con anno, motori e ore.",
-     "prezzo_url": "https://www.boat24.com/it/barcheamotore/sessa/sessa-key-largo-34/detail/712931/"
+     "prezzo_url": "https://www.boat24.com/it/barcheamotore/sessa/sessa-key-largo-34/detail/712931/",
+     "foto_interno": "https://keylargo.sessamarine.com/wp-content/uploads/2017/11/KL34OB-interno2.jpg"
     },
     {
      "tipo": "Superyacht",
