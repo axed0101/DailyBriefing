@@ -34,8 +34,19 @@ MAX_IMG = 8 * 1024 * 1024
 TIMEOUT = 20
 
 
+# Wikimedia chiede ai programmi automatici di presentarsi come tali
+WIKI_UA = "BriefingFotoBot/1.0 (personal non-commercial use; Python urllib)"
+
+
+def is_wiki(url):
+    host = urllib.parse.urlparse(url).hostname or ""
+    return host.endswith("wikipedia.org") or host.endswith("wikimedia.org")
+
+
 def get(url, referer=None, accept="text/html,application/xhtml+xml,*/*;q=0.8"):
-    h = {"User-Agent": UA, "Accept": accept, "Accept-Language": "it-IT,it;q=0.9,en;q=0.8"}
+    if is_wiki(url):
+        time.sleep(1)  # niente raffiche di richieste a Wikipedia
+    h = {"User-Agent": WIKI_UA if is_wiki(url) else UA, "Accept": accept, "Accept-Language": "it-IT,it;q=0.9,en;q=0.8"}
     if referer:
         h["Referer"] = referer
     req = urllib.request.Request(url, headers=h)
@@ -310,6 +321,25 @@ def page_images(page_url, nome=""):
     return ext, ints
 
 
+def wikipedia_page_image(page_url):
+    """Immagine principale di una voce di Wikipedia tramite l'API ufficiale."""
+    u = urllib.parse.urlparse(page_url)
+    m = re.match(r"/wiki/(.+)$", u.path)
+    if not m:
+        return None
+    api = f"https://{u.hostname}/api/rest_v1/page/summary/{m.group(1)}"
+    try:
+        _, _, body = get(api, accept="application/json")
+        j = json.loads(body)
+    except Exception as e:
+        print(f"  ! Wikipedia non disponibile ({e})")
+        return None
+    src = (j.get("thumbnail") or {}).get("source") or (j.get("originalimage") or {}).get("source")
+    if src and "/thumb/" in src:
+        src = re.sub(r"/(\d+)px-", "/1100px-", src)
+    return src
+
+
 def wikipedia_image(query):
     """Immagine principale della voce di Wikipedia più pertinente (prima in
     italiano, poi in inglese). Restituisce (url, voce) oppure (None, None)."""
@@ -392,7 +422,8 @@ def main():
         if src:
             p = download(src, site)
         if not p and str(c.get("immagine_pagina", "")).startswith("https://"):
-            src = og_image(c["immagine_pagina"])
+            src = (wikipedia_page_image(c["immagine_pagina"]) if is_wiki(c["immagine_pagina"])
+                   else og_image(c["immagine_pagina"]))
             p = download(src, site, referer=c["immagine_pagina"]) if src else None
             if p and "wikipedia.org" in c["immagine_pagina"]:
                 c.setdefault("immagine_fonte", "Wikipedia")
