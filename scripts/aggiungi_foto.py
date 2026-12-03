@@ -20,6 +20,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.parse
 import urllib.request
 
@@ -64,22 +65,29 @@ def search_images(query, n=30):
     Restituisce una lista di dict {img, page, title} per poter verificare che
     ogni risultato parli davvero della barca cercata."""
     out = []
-    try:
-        url = "https://www.bing.com/images/search?" + urllib.parse.urlencode(
-            {"q": query, "form": "HDRSC2", "first": "1", "qft": "+filterui:imagesize-large"})
-        _, _, body = get(url)
-        t = body.decode("utf-8", "ignore")
-        for raw in re.findall(r'\bm="(\{.*?\})"', t):
-            try:
-                m = json.loads(html.unescape(raw))
-            except ValueError:
-                continue
-            if m.get("murl"):
-                out.append({"img": m["murl"], "page": m.get("purl", ""),
-                            "title": (m.get("t", "") + " " + m.get("desc", "")).strip()})
-    except Exception as e:
-        print(f"  ! Bing non disponibile ({e})")
-    if len(out) < 5:
+    for attempt in range(3):
+        try:
+            url = "https://www.bing.com/images/search?" + urllib.parse.urlencode(
+                {"q": query, "form": "HDRSC2", "first": "1", "cc": "us", "setlang": "en"})
+            _, _, body = get(url)
+            t = body.decode("utf-8", "ignore")
+            n0 = len(out)
+            for raw in re.findall(r'\bm="(\{.*?\})"', t):
+                try:
+                    m = json.loads(html.unescape(raw))
+                except ValueError:
+                    continue
+                if m.get("murl"):
+                    out.append({"img": m["murl"], "page": m.get("purl", ""),
+                                "title": (m.get("t", "") + " " + m.get("desc", "")).strip()})
+            if len(out) > n0:
+                break
+            time.sleep(3 + 4 * attempt)
+        except Exception as e:
+            print(f"  ! Bing non disponibile ({e})")
+            time.sleep(3)
+    print(f"  ricerca «{query}»: {len(out)} risultati da Bing")
+    if True:
         try:
             _, _, body = get("https://duckduckgo.com/?" + urllib.parse.urlencode({"q": query, "iax": "images", "ia": "images"}))
             vqd = re.search(r'vqd=["\']?([\d-]+)', body.decode("utf-8", "ignore"))
@@ -152,11 +160,36 @@ def download(url, site, referer=None):
                 "image/webp" if sig[8:12] == b"WEBP" else "")
         if not kind:
             return None
-    name = hashlib.sha1(url.encode()).hexdigest()[:16] + ext[kind]
     os.makedirs(os.path.join(site, "img"), exist_ok=True)
-    with open(os.path.join(site, "img", name), "wb") as f:
+    base = hashlib.sha1(url.encode()).hexdigest()[:16]
+    small = shrink(body)
+    if small:
+        body, suffix = small, ".jpg"
+    else:
+        suffix = ext[kind]
+    with open(os.path.join(site, "img", base + suffix), "wb") as f:
         f.write(body)
-    return "img/" + name
+    return "img/" + base + suffix
+
+
+def shrink(body, max_w=1100):
+    """Riduce la foto (larghezza massima 1100 px, JPEG di qualità 80) così si
+    carica in fretta. Senza Pillow, o se il formato non è leggibile, la lascia com'è."""
+    try:
+        from PIL import Image
+        import io
+        im = Image.open(io.BytesIO(body))
+        im.load()
+        if im.width < 300:
+            return None
+        im = im.convert("RGB")
+        if im.width > max_w:
+            im = im.resize((max_w, round(im.height * max_w / im.width)), Image.LANCZOS)
+        buf = io.BytesIO()
+        im.save(buf, "JPEG", quality=80, optimize=True, progressive=True)
+        return buf.getvalue() if buf.tell() < len(body) or not body[:3] == b"\xff\xd8\xff" else None
+    except Exception:
+        return None
 
 
 def local_or_remote(url, site, referer=None):
@@ -177,8 +210,8 @@ def boat_photo(nome, kind, site, avoid=()):
     citano il nome della barca. Meglio nessuna foto che una sbagliata."""
     tokens = name_tokens(nome)
     queries = {
-        "esterno": [f'"{nome}" yacht', f"{nome} boat exterior"],
-        "interno": [f'"{nome}" interior', f"{nome} interior saloon cabin"],
+        "esterno": [f"{nome}", f"{nome} boat exterior", f"{nome} yacht for sale"],
+        "interno": [f"{nome} interior", f"{nome} interior saloon cabin", f"{nome} interni"],
     }[kind]
     for q in queries:
         found = [r for r in search_images(q) if r["img"] not in avoid and matches_boat(r, tokens)]
