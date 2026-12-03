@@ -334,10 +334,14 @@ def wikipedia_page_image(page_url):
     except Exception as e:
         print(f"  ! Wikipedia non disponibile ({e})")
         return None
-    src = (j.get("thumbnail") or {}).get("source") or (j.get("originalimage") or {}).get("source")
-    if src and "/thumb/" in src:
-        src = re.sub(r"/(\d+)px-", "/1100px-", src)
-    return src
+    orig = j.get("originalimage") or {}
+    thumb = (j.get("thumbnail") or {}).get("source")
+    if orig.get("source") and orig.get("width", 99999) <= 2560 and not orig["source"].lower().endswith(".gif"):
+        return orig["source"]
+    if thumb and "/thumb/" in thumb:
+        # Wikimedia accetta solo le misure standard delle miniature
+        return re.sub(r"/(\d+)px-", "/1280px-", thumb)
+    return thumb or orig.get("source")
 
 
 def wikipedia_image(query):
@@ -346,7 +350,7 @@ def wikipedia_image(query):
     for lang in ("it", "en"):
         url = f"https://{lang}.wikipedia.org/w/api.php?" + urllib.parse.urlencode({
             "action": "query", "format": "json", "generator": "search", "gsrsearch": query,
-            "gsrlimit": "4", "prop": "pageimages", "piprop": "thumbnail", "pithumbsize": "1100"})
+            "gsrlimit": "4", "prop": "pageimages", "piprop": "thumbnail", "pithumbsize": "1280"})
         try:
             _, _, body = get(url, accept="application/json")
             pages = sorted(json.loads(body).get("query", {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
@@ -428,7 +432,7 @@ def main():
             if p and "wikipedia.org" in c["immagine_pagina"]:
                 c.setdefault("immagine_fonte", "Wikipedia")
         if not p:
-            for q in (c.get("immagine_ricerca"), c.get("titolo")):
+            for q in (c.get("immagine_ricerca"),):  # solo se indicata: meglio nessuna immagine che una sbagliata
                 if not q:
                     continue
                 src, voce = wikipedia_image(q)
