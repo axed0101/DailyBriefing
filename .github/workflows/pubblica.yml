@@ -31,6 +31,8 @@ jobs:
           touch _site/.nojekyll
       - name: Aggiungi le foto (notizie e barche)
         run: python3 scripts/aggiungi_foto.py _site
+        env:
+          DEBUG_FOTO: "1"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
