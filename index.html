@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Briefing">
+<meta name="theme-color" content="#ffffff">
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>Briefing mattutino</title>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -15,12 +20,13 @@
    LAYOUT one-screen app: route band on top, one step in the middle, Indietro/Avanti bar at the bottom */
 :root{color-scheme:light;--bg:#ffffff;--page:#f4f7fa;--ink:#14212e;--muted:#5d6d7c;--line:#e2e9ef;--card:#f6f9fb;--sea:#0b6b8c;--sea2:#e6f3f8;--deep:#073b52;--sun:#f3b52f;--red:#d2463a;--ok:#1d8656;--okbg:#e6f5ec;--badbg:#fdece9}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}
+html,body{height:100%;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+*{touch-action:manipulation}
 body{margin:0;background:var(--page);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow:hidden}
 button{font:inherit;color:inherit}
 a{color:var(--sea)}
-.app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
-.top{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line);padding:8px max(4vw,16px,env(safe-area-inset-right,0px)) 6px max(4vw,16px,env(safe-area-inset-left,0px))}
+.app{height:100%;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.top{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line);padding:max(8px,env(safe-area-inset-top)) max(4vw,16px,env(safe-area-inset-right,0px)) 6px max(4vw,16px,env(safe-area-inset-left,0px))}
 .toprow{display:flex;justify-content:space-between;align-items:baseline;gap:12px;max-width:760px;margin:0 auto}
 .toprow b{font:700 17px/1.2 Sora,Inter,sans-serif}
 #hdate{cursor:pointer}
@@ -38,8 +44,17 @@ h2{font:700 18px/1.25 Sora,Inter,sans-serif;margin:24px 0 10px}
 .who{color:var(--muted)}
 .panel{background:var(--bg);box-shadow:0 1px 3px rgba(20,33,46,.05);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-top:14px}
 .note{border-left:4px solid var(--sun);padding:4px 0 4px 14px;margin-top:18px}
-.nav{border-top:1px solid var(--line);background:rgba(255,255,255,.96);padding:10px max(4vw,16px,env(safe-area-inset-right,0px)) 10px max(4vw,16px,env(safe-area-inset-left,0px))}
-.navin{max-width:760px;margin:0 auto;display:flex;gap:10px}
+.nav{border-top:1px solid var(--line);background:rgba(255,255,255,.96);padding:10px max(4vw,16px,env(safe-area-inset-right,0px)) max(12px,calc(env(safe-area-inset-bottom) + 6px)) max(4vw,16px,env(safe-area-inset-left,0px))}
+.navin{max-width:760px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.arrow{width:56px;height:56px;flex:none;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:0 2px 6px rgba(20,33,46,.08);user-select:none;-webkit-user-select:none}
+.arrow svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.arrow.pri{background:var(--sea);border-color:var(--sea);color:#fff;box-shadow:0 4px 12px rgba(11,107,140,.3)}
+.arrow:active{transform:scale(.94)}
+.arrow[disabled]{opacity:.35;cursor:default;box-shadow:none}
+.arrow[hidden]{display:flex;visibility:hidden}
+.arrow:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.navmid{flex:1;text-align:center;font-size:13px;color:var(--muted);font-weight:600;line-height:1.3;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.navmid b{display:block;color:var(--ink);font-size:14px;overflow:hidden;text-overflow:ellipsis}
 .btn{min-height:48px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);padding:10px 16px;font-weight:600;cursor:pointer}
 .btn:hover{border-color:var(--sea)}
 .btn:focus-visible,.opt:focus-visible,.buoy:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
@@ -172,7 +187,7 @@ summary{cursor:pointer;font-weight:600;color:var(--sea);min-height:40px;display:
     <div class="stepname"><span id="sname"></span><span id="scount"></span></div>
   </header>
   <main id="main"><div class="page" id="page"><p class="lead">Sto preparando il briefing…</p></div></main>
-  <nav class="nav"><div class="navin"><button class="btn" id="prev" type="button">‹ Indietro</button><button class="btn pri" id="next" type="button">Avanti ›</button></div></nav>
+  <nav class="nav"><div class="navin"><button class="arrow" id="prev" type="button" aria-label="Indietro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19"/></svg></button><div class="navmid" id="navmid"></div><button class="arrow pri" id="next" type="button" aria-label="Avanti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 L16 12 L9 19"/></svg></button></div></nav>
 </div>
 <script>
 {
@@ -246,7 +261,8 @@ function go(i){
   try{localStorage.setItem('briefing.pos.'+ISO,String(cur));}catch(e){}
   $('#sname').textContent=st.title;$('#scount').textContent=(cur+1)+' di '+steps.length;
   $('#prev').disabled=cur===0;
-  const nx=$('#next');nx.hidden=cur===steps.length-1;nx.textContent=cur===steps.length-2?'Concludi ›':'Avanti ›';
+  const nx=$('#next');nx.hidden=cur===steps.length-1;nx.setAttribute('aria-label',cur===steps.length-2?'Concludi':'Avanti');
+  const nm=$('#navmid');if(nm)nm.innerHTML=cur<steps.length-1?'<b>'+esc(steps[cur+1].title)+'</b>prossima tappa':'<b>Fine</b>ultima tappa';
   const page=$('#page');page.innerHTML='';st.render(page);$('#main').scrollTop=0;
   drawRoute();
 }
