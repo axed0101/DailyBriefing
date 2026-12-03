@@ -9,18 +9,18 @@ https://axed0101.github.io/DailyBriefing/
 - `data/parole-usate.json` — storico di parole, termini, grammatica, modi di dire, barche, riflessioni e curiosità già usati.
 - `data/vocabolario-nautico.txt` — vocabolario nautico estratto dal PDF.
 - `scripts/aggiungi_foto.py` — aggiunge le foto prima della pubblicazione.
+- `ISTRUZIONI-BRIEFING.md` — le istruzioni complete del briefing quotidiano.
 - `.github/workflows/pubblica.yml` — a ogni push su `main` aggiunge le foto e pubblica il sito.
 
 ## Foto
-Ad ogni pubblicazione GitHub Actions esegue `scripts/aggiungi_foto.py`:
-- **Notizie**: per ogni notizia scarica la foto di anteprima (`og:image`) dell'articolo del primo link in `link` e la mostra in cima alla notizia, prima del titolo e del riassunto.
-- **Barche**: cerca e scarica una foto dell'**esterno** e una degli **interni** con una ricerca immagini (nome della barca + "exterior"/"interior"). Se non trova nulla, la pagina mostra l'illustrazione di prima.
+Ad ogni pubblicazione GitHub Actions esegue `scripts/aggiungi_foto.py`, che scarica e comprime le foto nel sito (cartella `img/`, non nel repository):
+- **Notizie**: la foto di anteprima (`og:image`) dell'articolo del primo link di ogni notizia, mostrata sopra il titolo. Si può forzare con il campo `immagine`.
+- **Barche**: `foto_esterno` e `foto_interno`, scelte ogni mattina dal briefing sul sito ufficiale del cantiere. Se mancano, lo script prova una ricerca immagini e accetta solo risultati che citano il nome esatto della barca; se non trova nulla, la pagina mostra l'illustrazione.
 
-Le foto vengono salvate in `img/` dentro il sito pubblicato (non nel repository).
-Se vuoi scegliere tu una foto, scrivi l'URL direttamente in `oggi.json`: il campo `immagine` nella notizia, `foto_esterno` / `foto_interno` nella barca. I campi già compilati non vengono sostituiti.
+La pagina precarica tutte le foto appena si apre, mentre sei sulla copertina e sulle prime tappe.
 
 ## Aggiornamento quotidiano
-L'attività pianificata che scrive il briefing deve ora fare commit su questo repository (branch `main`) di `data/oggi.json` e `data/parole-usate.json`. Il push avvia da solo la pubblicazione con le foto. La struttura di `oggi.json` va mantenuta, perché `index.html` la legge così com'è; i campi `immagine`, `foto_esterno` e `foto_interno` sono facoltativi.
+Un'attività pianificata di Claude parte ogni mattina prima delle 7:00 (ora di Miami), segue `ISTRUZIONI-BRIEFING.md`, scrive `data/oggi.json` e `data/parole-usate.json` e fa push su `main`. Il push avvia da solo la pubblicazione con le foto. La struttura di `oggi.json` va mantenuta, perché `index.html` la legge così com'è.
 
 ## Dati salvati dalla pagina
 Fuori da Claude i progressi (parole del mazzo e giorni completati) stanno nel `localStorage` del browser, quindi sono legati al dispositivo e al browser con cui apri il sito.
