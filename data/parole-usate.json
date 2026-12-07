@@ -210,7 +210,12 @@
   "To calm down",
   "Tricky",
   "Laid-back",
-  "Bummer"
+  "Bummer",
+  "To hang up",
+  "Stuck",
+  "Cozy",
+  "To pass out",
+  "Broke"
  ],
  "nautici": [
   "Leech",
@@ -457,7 +462,17 @@
   "Figure-eight knot",
   "Cross sea",
   "Downpour",
-  "Chronometer"
+  "Chronometer",
+  "Fair wind",
+  "Foul wind",
+  "Dressed overall",
+  "Lateen sail",
+  "Length overall",
+  "Gregale",
+  "Sirocco",
+  "Hawser",
+  "Shallow water",
+  "Underwater body"
  ],
  "grammatica": [
   "Mixed conditionals",
@@ -484,7 +499,8 @@
   "Phrasal verbs separabili e inseparabili",
   "Unless, as long as, provided that: le alternative a if",
   "Articolo zero e the nelle generalizzazioni",
-  "Pronomi riflessivi ed each other"
+  "Pronomi riflessivi ed each other",
+  "Few / a few, little / a little"
  ],
  "modi_di_dire": [
   "To cut corners",
@@ -511,7 +527,8 @@
   "To rock the boat",
   "To break the ice",
   "To hit the road",
-  "To be over the moon"
+  "To be over the moon",
+  "To get cold feet"
  ],
  "barche_vela": [
   "Outremer 51",
@@ -538,7 +555,8 @@
   "X-Yachts X4.3",
   "Excess 11",
   "Bavaria C42",
-  "Fountaine Pajot Aura 51"
+  "Fountaine Pajot Aura 51",
+  "Beneteau Oceanis 46.1"
  ],
  "barche_motore": [
   "Riva Aquarama",
@@ -565,7 +583,8 @@
   "Windy 31 Zonda",
   "Sea Ray Sundancer 320",
   "Sessa Key Largo 34",
-  "Beneteau Gran Turismo 41"
+  "Beneteau Gran Turismo 41",
+  "Azimut Fly 53"
  ],
  "riflessioni": [
   "Montaigne – Il nostro grande e glorioso capolavoro è vivere a proposito (vita)",
@@ -578,32 +597,37 @@
   "Eraclito – Non si può discendere due volte nello stesso fiume (cambiamento)",
   "Henry David Thoreau – La nostra vita è sprecata nei dettagli (semplicità)",
   "Antoine de Saint-Exupéry – Amare non è guardarsi l'un l'altro (amore e relazioni)",
-  "Kahlil Gibran – Il lavoro è amore reso visibile (lavoro e vocazione)"
+  "Kahlil Gibran – Il lavoro è amore reso visibile (lavoro e vocazione)",
+  "Lao Tzu – Un viaggio di mille miglia comincia con un solo passo (coraggio e inizio)"
  ],
  "curiosita": {
   "ai": [
    "Test di Turing / imitation game (Turing 1950)",
    "Origine del nome «intelligenza artificiale» (Dartmouth, McCarthy)",
    "TD-Gammon: backgammon con apprendimento per rinforzo (Tesauro, IBM, 1992)",
-   "Shakey the robot (SRI, 1966-72) e algoritmo A* (1968)"
+   "Shakey the robot (SRI, 1966-72) e algoritmo A* (1968)",
+   "Mark I Perceptron (Rosenblatt 1958, fotocellule e potenziometri)"
   ],
   "nautica": [
    "Port e starboard: origine dei nomi (steerboard, larboard)",
    "Mayday: origine del segnale di soccorso",
    "Carte a bastoncini delle Isole Marshall (onde lunghe e atolli)",
-   "Bulbo di prua (David W. Taylor, USS Delaware 1909)"
+   "Bulbo di prua (David W. Taylor, USS Delaware 1909)",
+   "Linea di Plimsoll e «coffin ships» (Merchant Shipping Act 1876)"
   ],
   "scienza": [
    "DNA: circa due metri in ogni cellula",
    "Il vetro delle vetrate medievali non cola",
    "Blu egiziano: luminescenza nell'infrarosso usata in archeologia",
-   "Lacrime del principe Rupert (vetro temprato, Royal Society 1661)"
+   "Lacrime del principe Rupert (vetro temprato, Royal Society 1661)",
+   "Figure di Lichtenberg (1777, scariche elettriche ramificate)"
   ],
   "spazio": [
    "Su Venere il giorno dura più dell'anno",
    "Il Sole perde circa 4 milioni di tonnellate di massa al secondo",
    "Stelle di ipervelocità e meccanismo di Hills (S5-HVS1)",
-   "Lacune di Kirkwood nella fascia degli asteroidi (risonanze con Giove, 1866)"
+   "Lacune di Kirkwood nella fascia degli asteroidi (risonanze con Giove, 1866)",
+   "Lunar Laser Ranging: la Luna si allontana di 3,8 cm l'anno"
   ]
  },
  "fisco": [
@@ -611,6 +635,7 @@
  ],
  "superyacht": [
   "Feadship Savannah (83,5 m, 2015, ibrido)",
-  "Perini Navi Maltese Falcon (88 m, 2006, DynaRig)"
+  "Perini Navi Maltese Falcon (88 m, 2006, DynaRig)",
+  "Benetti Lana / Mar (107 m, 2020)"
  ]
 }

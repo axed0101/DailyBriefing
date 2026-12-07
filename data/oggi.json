@@ -1,18 +1,18 @@
 {
- "data": "Domenica 6 dicembre 2026",
+ "data": "Lunedì 7 dicembre 2026",
  "riflessione": {
-  "testo": "Work is love made visible.",
-  "testo_it": "Il lavoro è amore reso visibile.",
-  "autore": "Kahlil Gibran, The Prophet (1923)",
-  "commento": "Gibran wrote it for anyone who does a job with their hands and their heart. When a guest feels safe at anchor in a cove you picked, that is your love for the sea made visible, and it is worth remembering on a free Sunday too.",
-  "commento_it": "Gibran lo scriveva per chiunque faccia un mestiere con le mani e con il cuore. Quando un ospite si sente al sicuro all'ancora in una cala che hai scelto tu, è il tuo amore per il mare reso visibile, e vale la pena ricordarlo anche in una domenica libera."
+  "testo": "A journey of a thousand miles begins with a single step.",
+  "testo_it": "Un viaggio di mille miglia comincia con un solo passo.",
+  "autore": "Lao Tzu, Tao Te Ching (cap. 64)",
+  "commento": "Every passage you have planned started with casting off one line. The Yachtmaster works the same way: twenty pages today are the first step of a long and good voyage.",
+  "commento_it": "Ogni traversata che hai pianificato è cominciata mollando una sola cima. Lo Yachtmaster funziona allo stesso modo: venti pagine oggi sono il primo passo di un viaggio lungo e bello."
  },
  "obiettivi": [
   {
    "nome": "Workout",
    "nome_it": "Allenamento",
-   "testo": "Daily workout: active rest (mobility and stretching).",
-   "testo_it": "Allenamento giornaliero: riposo attivo (mobilità e stretching)."
+   "testo": "Daily workout: chest and triceps.",
+   "testo_it": "Allenamento giornaliero: petto e tricipiti."
   },
   {
    "nome": "Yachtmaster",
@@ -23,129 +23,129 @@
   {
    "nome": "Reading",
    "nome_it": "Lettura",
-   "testo": "Read the chapter 'On Work' in Kahlil Gibran's The Prophet: a few short pages on why a job done with care is a way of loving life.",
-   "testo_it": "Leggi il capitolo «Il lavoro» del Profeta di Kahlil Gibran: poche pagine brevi sul perché un lavoro fatto con cura è un modo di amare la vita."
+   "testo": "Read chapter 64 of the Tao Te Ching, where today's quote comes from: a few lines on starting small and acting before problems grow.",
+   "testo_it": "Leggi il capitolo 64 del Tao Te Ching, da cui viene la frase di oggi: poche righe sull'iniziare in piccolo e agire prima che i problemi crescano."
   }
  ],
  "inglese": {
   "parole": [
    {
-    "en": "To get rid of",
-    "it": "Sbarazzarsi di",
-    "spiegazione": "Liberarsi di qualcosa o di qualcuno che non si vuole più: un oggetto, un'abitudine, un odore, perfino un raffreddore. Quotidianissimo e neutro, va bene ovunque. «We need to get rid of all this old rope before the new season.» Si dice anche «I can't get rid of this cold» (non riesco a liberarmi di questo raffreddore). Attenzione: «rid» non cambia al passato, «I got rid of it».",
-    "ripasso": true
-   },
-   {
-    "en": "To look after",
-    "it": "Badare a",
-    "spiegazione": "Prendersi cura di qualcuno o di qualcosa: bambini, animali, una casa, una barca. Molto comune, soprattutto in inglese britannico; in americano si sente spesso anche «to take care of». «Can you look after the boat while I'm away?» Non confonderlo con «to look for» (cercare) né con «to look at» (guardare).",
-    "ripasso": true
-   },
-   {
-    "en": "To make it",
-    "it": "Farcela",
-    "spiegazione": "Ha due usi frequentissimi: arrivare in tempo o riuscire a esserci («I'm sorry, I can't make it tonight»), e riuscire in qualcosa, anche nella vita («She finally made it as a skipper»). Informale ma usato da tutti. «We made it to the airport with ten minutes to spare.» Attenzione: non c'entra con «fare» qualcosa di concreto.",
-    "ripasso": true
-   },
-   {
-    "en": "Grumpy",
-    "it": "Scontroso",
-    "spiegazione": "Di cattivo umore, brontolone, irritabile, spesso per stanchezza, fame o poco sonno. Informale e affettuoso più che offensivo: si dice anche di sé stessi. «Sorry if I'm a bit grumpy, I've only slept four hours.» Diverso da «angry» (arrabbiato): «grumpy» è un malumore leggero e passeggero. Un brontolone abituale è «a grump».",
-    "ripasso": true
-   },
-   {
-    "en": "Jet lag",
-    "it": "Stanchezza da fuso",
-    "spiegazione": "Il malessere e la stanchezza che si provano dopo un volo che attraversa più fusi orari: sonno a orari strani, poca concentrazione. Si usa anche come aggettivo: «I'm still a bit jet-lagged». «The jet lag is killing me, I woke up at 4 a.m.» In italiano spesso si dice proprio «jet lag»: qui la traduzione è descrittiva.",
-    "ripasso": true
-   },
-   {
     "en": "To check out",
     "it": "Dare un'occhiata",
-    "spiegazione": "Guardare o provare qualcosa che incuriosisce: un locale, un posto, un video, una barca. Informale e usatissimo. «You should check out the little bar behind the marina.» In albergo «to check out» vuol dire invece lasciare la camera, e nei negozi online «checkout» è la cassa. Non è «controllare» in senso tecnico, che è piuttosto «to check»."
+    "spiegazione": "Guardare o provare qualcosa che incuriosisce: un locale, un posto, un video, una barca. Informale e usatissimo. «You should check out the little bar behind the marina.» In albergo «to check out» vuol dire invece lasciare la camera, e nei negozi online «checkout» è la cassa. Non è «controllare» in senso tecnico, che è piuttosto «to check».",
+    "ripasso": true
    },
    {
     "en": "To calm down",
     "it": "Calmarsi",
-    "spiegazione": "Tornare tranquilli dopo agitazione, rabbia o paura; con un oggetto, calmare qualcuno. Quotidianissimo. «Calm down, the anchor is holding fine.» Attenzione: dire «calm down!» a una persona arrabbiata spesso la irrita di più; è più gentile «take it easy» o «it's okay». Si usa anche per il tempo: «the wind should calm down tonight»."
+    "spiegazione": "Tornare tranquilli dopo agitazione, rabbia o paura; con un oggetto, calmare qualcuno. Quotidianissimo. «Calm down, the anchor is holding fine.» Attenzione: dire «calm down!» a una persona arrabbiata spesso la irrita di più; è più gentile «take it easy» o «it's okay». Si usa anche per il tempo: «the wind should calm down tonight».",
+    "ripasso": true
    },
    {
     "en": "Tricky",
     "it": "Complicato",
-    "spiegazione": "Difficile in modo sottile, che richiede attenzione o abilità: una manovra, una domanda, una situazione. Informale ma va bene anche al lavoro. «Mooring stern-to in this crosswind is a bit tricky.» Più leggero di «difficult»: suggerisce un'insidia più che una fatica. Riferito a una persona, «tricky» può voler dire astuto, poco affidabile."
+    "spiegazione": "Difficile in modo sottile, che richiede attenzione o abilità: una manovra, una domanda, una situazione. Informale ma va bene anche al lavoro. «Mooring stern-to in this crosswind is a bit tricky.» Più leggero di «difficult»: suggerisce un'insidia più che una fatica. Riferito a una persona, «tricky» può voler dire astuto, poco affidabile.",
+    "ripasso": true
    },
    {
     "en": "Laid-back",
     "it": "Rilassato",
-    "spiegazione": "Tranquillo, che non si agita e prende le cose con calma: una persona, un'atmosfera, un posto. Informale e positivo. «Puerto Rico has a really laid-back vibe in December.» Come aggettivo prima del nome si scrive con il trattino («a laid-back skipper»). Il contrario è «uptight» (teso, rigido)."
+    "spiegazione": "Tranquillo, che non si agita e prende le cose con calma: una persona, un'atmosfera, un posto. Informale e positivo. «Puerto Rico has a really laid-back vibe in December.» Come aggettivo prima del nome si scrive con il trattino («a laid-back skipper»). Il contrario è «uptight» (teso, rigido).",
+    "ripasso": true
    },
    {
     "en": "Bummer",
     "it": "Che peccato",
-    "spiegazione": "Esclamazione informale per una piccola delusione o sfortuna, tipica dell'inglese americano. «The beach bar is closed today? Bummer.» Si usa anche come nome: «It's a bummer we can't sail tomorrow». È più colloquiale di «what a pity» e non si usa per vere tragedie: lì si dice «I'm so sorry»."
+    "spiegazione": "Esclamazione informale per una piccola delusione o sfortuna, tipica dell'inglese americano. «The beach bar is closed today? Bummer.» Si usa anche come nome: «It's a bummer we can't sail tomorrow». È più colloquiale di «what a pity» e non si usa per vere tragedie: lì si dice «I'm so sorry».",
+    "ripasso": true
+   },
+   {
+    "en": "To hang up",
+    "it": "Riattaccare",
+    "spiegazione": "Chiudere una telefonata, spesso all'improvviso. Quotidianissimo. «Don't hang up, I'm putting you on speaker.» Con «on» indica rabbia o maleducazione: «She hung up on me!» (mi ha sbattuto il telefono in faccia). Attenzione: «to hang out» (passare il tempo insieme) e «to hang on» (aspettare un attimo) sono altre cose."
+   },
+   {
+    "en": "Stuck",
+    "it": "Bloccato",
+    "spiegazione": "Incastrato, che non si muove più: un oggetto, una persona in un posto o in una situazione. Usatissimo. «The anchor is stuck under a rock.» / «We were stuck in traffic for an hour.» Si usa anche per un problema: «I'm stuck on this exercise» (non so andare avanti). È il participio di «to stick»."
+   },
+   {
+    "en": "Cozy",
+    "it": "Accogliente",
+    "spiegazione": "Caldo, intimo e confortevole: una casa, un bar, una cabina. Informale e molto comune. «The saloon gets really cozy with the lights down.» In inglese britannico si scrive «cosy». Non vuol dire «piccolo», anche se spesso un posto «cozy» lo è: un agente immobiliare lo usa a volte proprio per dire «minuscolo»."
+   },
+   {
+    "en": "To pass out",
+    "it": "Svenire",
+    "spiegazione": "Perdere i sensi, per un malore, il caldo o la stanchezza; in modo scherzoso anche «crollare dal sonno». Informale. «One guest nearly passed out from the heat on deck.» / «I passed out on the sofa at nine.» Più formale è «to faint». Attenzione: «to pass out» qualcosa (dei volantini) vuol dire anche distribuire."
+   },
+   {
+    "en": "Broke",
+    "it": "Al verde",
+    "spiegazione": "Senza soldi, almeno in quel momento. Informale e comunissimo. «I can't come out tonight, I'm totally broke until payday.» Rafforzato: «flat broke» o «dead broke». Non confonderlo con «broken» (rotto): «the winch is broken», ma «I'm broke». Va sempre dopo «to be» o «to go»: «to go broke» = andare in rovina."
    }
   ],
   "grammatica": {
-   "titolo": "Pronomi riflessivi ed «each other»: me stesso o l'un l'altro?",
-   "testo": "<p><b>📌 A cosa serve</b><br>I pronomi riflessivi (myself, yourself…) indicano che chi fa l'azione la fa su sé stesso. «Each other» indica invece un'azione reciproca tra due o più persone: l'uno all'altro.</p><p><b>🧩 Struttura</b></p><ul><li>myself, yourself, himself, herself, itself → me stesso, te stesso, sé stesso</li><li>ourselves, yourselves, themselves → noi stessi, voi stessi, loro stessi</li><li>each other / one another → l'un l'altro, a vicenda (reciproco)</li><li>by myself = da solo, senza aiuto</li><li>molti verbi riflessivi in italiano NON lo sono in inglese: wake up, get dressed, relax, feel, meet</li></ul><p><b>💬 Esempi</b></p><ul><li><i>I cut <b>myself</b> on the anchor chain.</i><br>Mi sono tagliato con la catena dell'ancora.</li><li><i>The two skippers helped <b>each other</b> with the lines.</i><br>I due skipper si sono aiutati a vicenda con le cime.</li><li><i>She sailed the boat back to Olbia <b>by herself</b>.</i><br>Ha riportato la barca a Olbia da sola.</li></ul><p><b>⚠️ Errore tipico</b><br>Tradurre ogni «si» italiano con un riflessivo: «I relax», non «I relax myself»; «we met in Miami», non «we met ourselves». E attenzione: «they looked at themselves» (ognuno sé stesso, allo specchio) ≠ «they looked at each other» (si sono guardati negli occhi).</p><p><b>✏️ Esercizio</b> · completa con un riflessivo, «each other» o niente (—)</p><ol><li>Giulia and Manuela have known ___ since school.</li><li>Help ___ to a drink, the fridge is full.</li><li>After the night watch I just want to relax ___ .</li></ol><details><summary>Soluzioni</summary><div class=\"deep\">1. each other (si conoscono a vicenda) <br>2. yourself / yourselves («help yourself» = serviti pure) <br>3. — («relax» non vuole il riflessivo)</div></details>"
+   "titolo": "Few, a few, little, a little: quanto è «poco»?",
+   "testo": "<p><b>📌 A cosa serve</b><br>«Few / a few» (con i nomi numerabili) e «little / a little» (con i non numerabili) dicono «poco», ma con o senza «a» cambia il tono: senza «a» è negativo (quasi niente), con «a» è positivo (un po', abbastanza).</p><p><b>🧩 Struttura</b></p><ul><li>few + plurale → pochi, quasi nessuno (negativo)</li><li>a few + plurale → alcuni, qualche (positivo)</li><li>little + non numerabile → poco, quasi niente (negativo)</li><li>a little + non numerabile → un po' (positivo)</li><li>quite a few = parecchi; very few / very little = pochissimi / pochissimo</li></ul><p><b>💬 Esempi</b></p><ul><li><i>We still have <b>a little</b> diesel, enough to reach the marina.</i><br>Abbiamo ancora un po' di gasolio, abbastanza per arrivare al porto.</li><li><i><b>Few</b> charter guests read the safety briefing card.</i><br>Pochi ospiti del charter leggono la scheda di sicurezza.</li><li><i>I've made <b>a few</b> friends in Miami this week.</i><br>Questa settimana mi sono fatto qualche amico a Miami.</li></ul><p><b>⚠️ Errore tipico</b><br>Dire «few water» o «a little boats»: «few» va con ciò che si conta (boats, days), «little» con ciò che non si conta (water, time, money). E nel parlato «few» e «little» da soli suonano formali: spesso si dice «not many» / «not much».</p><p><b>✏️ Esercizio</b> · completa con few, a few, little o a little</p><ol><li>There's ___ wind today: we'll have to motor.</li><li>Can you give me ___ minutes? I'm almost ready.</li><li>It's a quiet anchorage: very ___ boats come here in winter.</li></ol><details><summary>Soluzioni</summary><div class=\"deep\">1. little (quasi niente vento, senso negativo) <br>2. a few (qualche minuto, numerabile) <br>3. few (pochissime barche)</div></details>"
   },
   "modo_di_dire": {
-   "espressione": "To be over the moon",
-   "significato": "Essere al settimo cielo, felicissimi: letteralmente «essere sopra la luna».",
-   "esempio": "«Giulia was over the moon when she saw the boats in Miami Beach Marina.»",
-   "nota": "Informale, molto britannico ma capito ovunque; negli Stati Uniti si sente spesso anche «to be on cloud nine». Si usa per una gioia grande e concreta (una notizia, un risultato). Il contrario colloquiale è «to be gutted» (essere distrutti, delusissimi)."
+   "espressione": "To get cold feet",
+   "significato": "Tirarsi indietro all'ultimo per paura o insicurezza: letteralmente «farsi venire i piedi freddi».",
+   "esempio": "«The guests wanted to cross to Corsica, but they got cold feet when they saw the forecast.»",
+   "nota": "Informale, nato in America ma usato ovunque. Si dice spesso di chi sta per sposarsi o firmare un contratto. Il contrario, chi non si tira indietro, è «to go through with it»; un'espressione vicina è «to chicken out», più scherzosa e un po' derisoria."
   }
  },
  "vocab_nautico": [
   {
-   "en": "Broad reach",
-   "it": "Lasco",
-   "spiegazione": "L'andatura con il vento che arriva da dietro il traverso, tra il traverso e la poppa: veloce e comoda, spesso la preferita in crociera. «With the wind on the quarter we'll be on a broad reach all the way to Tavolara.» Nel PDF è scritto «Andatura al lasco = Broad Reach», con l'ordine invertito."
+   "en": "Fair wind",
+   "it": "Vento a favore",
+   "spiegazione": "Il vento che permette di andare verso la destinazione senza bolinare. Si usa anche come augurio tra marinai: «Fair winds!» (buon vento). «With a fair wind we'll be in Bonifacio by lunch.»"
   },
   {
-   "en": "Balanced rudder",
-   "it": "Timone compensato",
-   "spiegazione": "Un timone con una parte della pala davanti all'asse di rotazione: la pressione dell'acqua su quella parte aiuta a girarlo, quindi la ruota è più leggera. Quasi tutte le barche moderne lo hanno. «The balanced rudder keeps the helm light even in a gust.»"
+   "en": "Foul wind",
+   "it": "Vento contrario",
+   "spiegazione": "Il vento che soffia dalla direzione in cui si vuole andare, costringendo a bordeggiare o a motore. È il contrario di «fair wind». «We had a foul wind all the way back from Ponza.» In inglese «foul» indica anche una cima imbrogliata («a foul line») o un fondale che non tiene."
   },
   {
-   "en": "Bitt",
-   "it": "Bitta",
-   "spiegazione": "Il robusto paletto (spesso doppio) fissato in coperta o in banchina a cui si danno volta le cime d'ormeggio o di traino. Sulle navi si dice spesso al plurale, «bitts». «Take the bow line to the bitt and make it fast.» Da non confondere con «bollard», che indica soprattutto la bitta di banchina."
+   "en": "Dressed overall",
+   "it": "Gran pavese",
+   "spiegazione": "La fila di bandiere del codice internazionale issata da prua a poppa passando per la testa d'albero, per feste e cerimonie. Nel PDF è «Full Dress»; la forma più usata è «dressed overall» (la barca è «dressed overall») o «to dress ship». «All the yachts in the harbour were dressed overall for the regatta.»"
   },
   {
-   "en": "Bermudan rig",
-   "it": "Armo Marconi",
-   "spiegazione": "L'armo con randa triangolare issata lungo l'albero, senza picco: quello di quasi tutte le barche a vela moderne. Nel PDF compare come «Bermudian Sail = Vela Marconi»; la forma più usata in inglese britannico è «Bermudan rig» (in americano anche «Marconi rig»). «Most modern cruisers have a Bermudan rig with a furling genoa.»"
+   "en": "Lateen sail",
+   "it": "Vela latina",
+   "spiegazione": "La vela triangolare inferita su una lunga antenna inclinata, tipica del Mediterraneo e dei gozzi. «The old fishing boats of Sardinia used a lateen sail.» Il nome inglese viene proprio da «Latin», cioè mediterraneo."
   },
   {
-   "en": "Careening",
-   "it": "Carenaggio",
-   "spiegazione": "La pulizia e la manutenzione dell'opera viva con la barca fuori dall'acqua. Il PDF traduce «Bottom cleaning», che è corretto ma descrive solo la pulizia; nel parlato si dice spesso «to haul out for antifouling» o «bottom job». «We're hauling out in January for careening and new antifouling.»"
+   "en": "Length overall",
+   "it": "Lunghezza fuori tutto",
+   "spiegazione": "La lunghezza massima della barca, da estremità a estremità, spesso abbreviata LOA. È la misura usata per prezzi di ormeggio e categorie. «Her length overall is 13.5 metres, bowsprit included.» Da non confondere con la lunghezza al galleggiamento, «waterline length» (LWL)."
   },
   {
-   "en": "Cam cleat",
-   "it": "Strozzascotte",
-   "spiegazione": "Il bloccacime con due ganasce dentate a molla che trattengono la cima e la liberano con uno strappo verso l'alto. Il PDF scrive «Cam Jam Cleats»: la forma corretta è «cam cleat». «Pull the mainsheet out of the cam cleat to ease it quickly.»"
+   "en": "Gregale",
+   "it": "Grecale",
+   "spiegazione": "Il vento da nord-est del Mediterraneo, spesso freddo e forte in inverno: in Gallura rende difficili gli ancoraggi sulla costa orientale. Nel PDF compare come «North-East Wind»; nei bollettini in inglese si usa il nome «Gregale». «A strong Gregale is forecast, so we'll stay in Olbia.»"
   },
   {
-   "en": "Figure-eight knot",
-   "it": "Nodo Savoia",
-   "spiegazione": "Il nodo a forma di otto fatto in fondo a una scotta o a una drizza perché non sfili dal bozzello. Nel PDF è «Eight Knot»; in inglese si dice «figure-eight knot» (americano) o «figure-of-eight knot» (britannico). «Always tie a figure-eight knot at the end of the jib sheets.»"
+   "en": "Sirocco",
+   "it": "Scirocco",
+   "spiegazione": "Il vento caldo e umido da sud-est che arriva dal Nord Africa, spesso con foschia e a volte sabbia rossa. «The sirocco brought haze and red dust onto the deck.» In inglese si scrive con una sola «c» e due «r» invertite rispetto all'italiano: attenzione allo spelling."
   },
   {
-   "en": "Cross sea",
-   "it": "Mare incrociato",
-   "spiegazione": "Il mare con due sistemi d'onda che arrivano da direzioni diverse, per esempio onda lunga vecchia e onda di vento nuova: scomodo e a volte pericoloso. Il PDF scrive «Crossed Waves», ma il termine nautico corretto è «cross sea» (o «confused sea»). «After the wind shift we had a nasty cross sea off Capo Testa.»"
+   "en": "Hawser",
+   "it": "Gomena",
+   "spiegazione": "La cima grossa e pesante per ormeggio o rimorchio. Il PDF traduce «Tow Rope», che è corretto solo per il rimorchio; il termine nautico per gomena è «hawser». «The tug passed us a hawser and took us in tow.»"
   },
   {
-   "en": "Downpour",
-   "it": "Piovasco forte",
-   "spiegazione": "Un acquazzone improvviso e violento, spesso con raffiche: tipico dei Caraibi e dei temporali estivi. «A downpour hit us just as we were picking up the mooring.» Più forte di «shower»; se arriva con vento improvviso si parla di «squall»."
+   "en": "Shallow water",
+   "it": "Bassofondo",
+   "spiegazione": "Acqua poco profonda, dove si rischia di toccare: si legge sulla carta e si controlla con l'ecoscandaglio. «Keep clear of the shallow water off the point.» Una secca circoscritta si dice anche «shoal»."
   },
   {
-   "en": "Chronometer",
-   "it": "Cronometro",
-   "spiegazione": "L'orologio di bordo di alta precisione, un tempo indispensabile per calcolare la longitudine con la navigazione astronomica. Ancora oggi chi prepara lo Yachtmaster Ocean deve conoscerne l'uso e l'errore («chronometer error»). «Check the chronometer error before taking the noon sight.»"
+   "en": "Underwater body",
+   "it": "Opera viva",
+   "spiegazione": "La parte dello scafo sotto la linea di galleggiamento. Il PDF dice «Quickwork», un termine antico che oggi quasi nessuno usa: si dice «underwater body» oppure, più comune, «the bottom». «We need to clean the underwater body before the race.»"
   }
  ],
  "sezioni": [
@@ -154,74 +154,66 @@
    "titolo": "🌍 Mondo",
    "notizie": [
     {
-     "titolo": "EU says Russian strikes could be war crimes.",
-     "titolo_it": "Per l'UE gli attacchi russi potrebbero essere crimini di guerra.",
-     "testo": "Kaja Kallas called recent Russian attacks on civilian targets in Ukraine indiscriminate and deliberate, as new strikes killed at least eight people.",
-     "testo_it": "Kaja Kallas ha definito indiscriminati e deliberati i recenti attacchi russi su obiettivi civili in Ucraina, mentre nuovi raid hanno ucciso almeno otto persone.",
-     "approfondimento": "On 5 December the EU's foreign policy chief said the latest Russian strikes on civilian targets could amount to war crimes. According to Ukrainian authorities, at least eight people were killed in attacks across the country. The statement comes as European governments debate how far to go in defending Ukrainian airspace. It also keeps pressure on talks about the war, which have so far produced no breakthrough.",
-     "approfondimento_it": "Il 5 dicembre l'Alta rappresentante per la politica estera dell'UE ha detto che gli ultimi attacchi russi contro obiettivi civili potrebbero costituire crimini di guerra. Secondo le autorità ucraine almeno otto persone sono morte nei raid in diverse zone del Paese. La dichiarazione arriva mentre i governi europei discutono fin dove spingersi nella difesa dello spazio aereo ucraino. Tiene inoltre alta la pressione sui negoziati sulla guerra, che finora non hanno portato a svolte.",
+     "titolo": "Israel says it killed Hamas's military chief in Gaza.",
+     "titolo_it": "Israele dice di aver ucciso il capo militare di Hamas a Gaza.",
+     "testo": "Nafez Sabih, head of the Al-Qassam Brigades, was killed in an overnight strike on Gaza City, according to the Israeli army.",
+     "testo_it": "Nafez Sabih, capo delle Brigate al-Qassam, è stato ucciso in un raid notturno su Gaza City, secondo l'esercito israeliano.",
+     "approfondimento": "The IDF said Sabih was targeted because he was pushing to rebuild Hamas's capabilities and resisting disarmament under the ceasefire. Sources close to Hamas confirmed his death to AFP, saying the strike hit an apartment in a residential block. He is the fifth Hamas military chief targeted since the war began in October 2023. The strike raises new questions about the stability of the truce.",
+     "approfondimento_it": "L'IDF ha detto che Sabih era nel mirino perché spingeva a ricostruire le capacità di Hamas e si opponeva al disarmo previsto dal cessate il fuoco. Fonti vicine a Hamas hanno confermato la morte all'AFP, spiegando che il raid ha colpito un appartamento in un complesso residenziale. È il quinto capo militare di Hamas preso di mira dall'inizio della guerra, nell'ottobre 2023. L'attacco solleva nuovi dubbi sulla tenuta della tregua.",
      "fonti": "Euronews",
      "link": [
       {
        "nome": "Euronews",
-       "url": "https://www.euronews.com/2026/12/05/eu-says-recent-russian-attacks-could-be-war-crimes-as-strikes-kill-four-in-ukraine"
+       "url": "https://www.euronews.com/2026/12/06/israel-says-its-forces-targeted-head-of-hamas-military-wing-in-gaza"
       }
      ]
     },
     {
-     "titolo": "Iran says it is ready to talk, but warns Washington.",
-     "titolo_it": "L'Iran si dice pronto a trattare, ma avverte Washington.",
-     "testo": "At the Doha Forum, Iran's foreign minister said tensions with the US could spiral out of control, while leaving the door open to a negotiated deal.",
-     "testo_it": "Al Doha Forum il ministro degli Esteri iraniano ha detto che le tensioni con gli USA potrebbero sfuggire di mano, lasciando però aperta la porta a un accordo negoziato.",
-     "approfondimento": "Abbas Araghchi gave a defiant speech, claiming the war has made Iran stronger and that Tehran is prepared for more fighting. He also said Iran is ready for a deal to end the war with the United States, naming the lack of trust as the main obstacle. Qatar's prime minister said Doha, Pakistan and other mediators are doing everything they can to push the peace process. UN Secretary-General António Guterres named freedom of navigation through the Strait of Hormuz and Iran's nuclear programme as the two key issues.",
-     "approfondimento_it": "Abbas Araghchi ha tenuto un discorso di sfida, sostenendo che la guerra ha reso l'Iran più forte e che Teheran è pronta a combattere ancora. Ha però detto che l'Iran è pronto a un accordo per chiudere la guerra con gli Stati Uniti, indicando la mancanza di fiducia come ostacolo principale. Il primo ministro del Qatar ha spiegato che Doha, il Pakistan e gli altri mediatori stanno facendo tutto il possibile per far avanzare il processo di pace. Il segretario generale dell'ONU António Guterres ha indicato come questioni chiave la libertà di navigazione nello Stretto di Hormuz e il programma nucleare iraniano.",
+     "titolo": "Poland intercepts a Russian spy plane over the Baltic.",
+     "titolo_it": "La Polonia intercetta un aereo spia russo sul Baltico.",
+     "testo": "Polish fighter jets escorted a Russian Il-20 reconnaissance aircraft on Sunday, as Russian strikes killed five people in south-eastern Ukraine.",
+     "testo_it": "Domenica caccia polacchi hanno scortato un aereo da ricognizione russo Il-20, mentre attacchi russi uccidevano cinque persone nel sud-est dell'Ucraina.",
+     "approfondimento": "Polish authorities said the Il-20 was flying over the Baltic Sea and was intercepted by their jets. It is the latest in a series of incidents near NATO's eastern border, after Polish jets met another Russian aircraft over the Baltic a few days earlier. In Ukraine, Russian strikes on the south-east killed five people and injured 40. The EU said on Saturday that recent Russian attacks on civilians could be war crimes.",
+     "approfondimento_it": "Le autorità polacche hanno detto che l'Il-20 volava sul Mar Baltico ed è stato intercettato dai loro caccia. È l'ultimo di una serie di episodi vicino al confine orientale della NATO, dopo che pochi giorni prima jet polacchi avevano già affiancato un altro velivolo russo sul Baltico. In Ucraina, attacchi russi nel sud-est hanno ucciso cinque persone e ne hanno ferite 40. Sabato l'UE aveva detto che i recenti attacchi russi contro i civili potrebbero essere crimini di guerra.",
      "fonti": "Euronews",
      "link": [
       {
-       "nome": "Euronews (Araghchi)",
-       "url": "https://www.euronews.com/2026/12/05/war-has-made-iran-stronger-foreign-minister-claims-in-defiant-speech-at-doha-forum"
-      },
-      {
-       "nome": "Euronews (Qatar)",
-       "url": "https://www.euronews.com/2026/12/05/qatar-and-partners-are-doing-everything-we-can-to-push-peace-process-as-doha-forum-opens"
+       "nome": "Euronews",
+       "url": "https://www.euronews.com/2026/12/06/poland-intercepts-russian-il-20-reconnaissance-plane-over-baltic-sea"
       }
      ]
     },
     {
-     "titolo": "Spain: Popular Party and Vox prepare to govern.",
-     "titolo_it": "Spagna: Popolari e Vox si preparano a governare.",
-     "testo": "After the snap election of 29 November, the conservative PP and far-right Vox together hold a majority; the new parliament meets on 23 December.",
-     "testo_it": "Dopo il voto anticipato del 29 novembre, i conservatori del PP e l'estrema destra di Vox hanno insieme la maggioranza; il nuovo Parlamento si riunisce il 23 dicembre.",
-     "approfondimento": "With almost all votes counted, the PP won 132 seats and Vox 52, above the 176 needed in the 350-seat Congress, while the Socialists fell to 116. The result ends eight years of government led by Pedro Sánchez. Alberto Núñez Feijóo has said he would rather govern alone with Vox's support in parliament, but analysts expect a coalition. It would be the far right's first time in Spain's national government since the Franco dictatorship. Final figures are due on 15 December.",
-     "approfondimento_it": "Con quasi tutti i voti scrutinati il PP ha ottenuto 132 seggi e Vox 52, sopra i 176 necessari nel Congresso da 350 seggi, mentre i socialisti sono scesi a 116. Il risultato chiude otto anni di governo guidato da Pedro Sánchez. Alberto Núñez Feijóo ha detto di preferire un governo da solo con l'appoggio esterno di Vox, ma gli analisti si aspettano una coalizione. Sarebbe la prima volta dell'estrema destra nel governo nazionale spagnolo dalla fine della dittatura franchista. I dati definitivi sono attesi per il 15 dicembre.",
+     "titolo": "Doha Forum: Qatar asks Europe and the Gulf to act as one bloc.",
+     "titolo_it": "Doha Forum: il Qatar chiede a Europa e Golfo di agire come un blocco.",
+     "testo": "Qatari officials and European politicians said the two regions must strengthen strategic cooperation; Germany's president said the Iran war could have been avoided.",
+     "testo_it": "Funzionari del Qatar e politici europei hanno detto che le due regioni devono rafforzare la cooperazione strategica; il presidente tedesco ha detto che la guerra con l'Iran si poteva evitare.",
+     "approfondimento": "At the Doha Forum, Qatar pushed for closer ties with Europe on security, energy and trade, at a time when the Hormuz crisis is hitting both regions. German President Frank-Walter Steinmeier said the war with Iran could have been avoided if the 2015 nuclear agreement (JCPOA) had been given a chance. On Saturday Iran's foreign minister had said Tehran is open to a deal with Washington but does not trust it. Qatar is one of the main mediators between the two sides.",
+     "approfondimento_it": "Al Doha Forum il Qatar ha spinto per legami più stretti con l'Europa su sicurezza, energia e commercio, mentre la crisi di Hormuz colpisce entrambe le regioni. Il presidente tedesco Frank-Walter Steinmeier ha detto che la guerra con l'Iran si sarebbe potuta evitare se all'accordo nucleare del 2015 (JCPOA) fosse stata data una possibilità. Sabato il ministro degli Esteri iraniano aveva detto che Teheran è aperta a un accordo con Washington ma non si fida. Il Qatar è uno dei principali mediatori tra le due parti.",
      "fonti": "Euronews",
      "link": [
       {
-       "nome": "Euronews (risultato)",
-       "url": "https://www.euronews.com/2026/11/29/spains-popular-party-wins-election-secures-majority-with-far-right-vox"
-      },
-      {
-       "nome": "Euronews (Feijóo)",
-       "url": "https://www.euronews.com/2026/11/30/alberto-nunez-feijoo-the-galician-conservative-poised-to-lead-spain-after-election-win"
+       "nome": "Euronews",
+       "url": "https://www.euronews.com/2026/12/06/qatar-urges-europe-to-work-together-with-the-gulf-as-one-bloc-during-doha-forum-meetings"
       }
      ]
     },
     {
-     "titolo": "Edmundo González returns to Venezuela.",
-     "titolo_it": "Edmundo González torna in Venezuela.",
-     "testo": "The opposition's 2024 presidential candidate flew back from Spain on 3 December, after more than two years in exile.",
-     "testo_it": "Il candidato presidenziale dell'opposizione nel 2024 è rientrato dalla Spagna il 3 dicembre, dopo più di due anni di esilio.",
-     "approfondimento": "González went into exile in Spain in September 2024 and announced his return on X, saying he was coming back fully aware of the situation in the country. María Corina Machado called it the end of a cruel persecution against him and his family. His return is seen as the most important political comeback since the amnesty law approved in February. A gathering with Machado was planned for 5 December in Guanare.",
-     "approfondimento_it": "González era andato in esilio in Spagna nel settembre 2024 e ha annunciato il rientro su X, dicendo di tornare pienamente consapevole della situazione del Paese. María Corina Machado ha parlato della fine di una persecuzione crudele contro di lui e la sua famiglia. Il suo è considerato il ritorno politico più importante dall'approvazione della legge di amnistia a febbraio. Per il 5 dicembre era previsto un raduno a Guanare insieme a Machado.",
-     "fonti": "AP, La Patilla",
+     "titolo": "Le Pen and Meloni talk of a right-wing alliance for Europe.",
+     "titolo_it": "Le Pen e Meloni parlano di un'alleanza di destra per l'Europa.",
+     "testo": "The two leaders spoke in favour of an alliance of the European right to reshape the EU as a 'Europe of nations'.",
+     "testo_it": "Le due leader si sono espresse a favore di un'alleanza delle destre europee per ridisegnare l'UE come «Europa delle nazioni».",
+     "approfondimento": "Euronews describes it as a possible 'Renaissance moment' for Europe's far right; it comes a week after the Popular Party and Vox won a majority in Spain. The idea is to move power from Brussels back to national governments. Meloni and Le Pen have often been on different sides in the European Parliament, so an alliance would be a significant change.",
+     "approfondimento_it": "Euronews lo descrive come un possibile «momento di rinascita» per la destra radicale europea; arriva una settimana dopo la vittoria di Popolari e Vox in Spagna. L'idea è riportare potere da Bruxelles ai governi nazionali. Meloni e Le Pen sono state spesso su fronti diversi al Parlamento europeo, quindi un'alleanza sarebbe un cambiamento importante.",
+     "fonti": "Euronews",
      "link": [
       {
-       "nome": "AP via CTV",
-       "url": "https://www.ctvnews.ca/world/article/venezuelan-oppositions-edmundo-gonzalez-to-return-from-exile-after-2-years/"
+       "nome": "Euronews",
+       "url": "https://www.euronews.com/2026/12/07/le-pen-meloni-europes-far-right-renaissance-moment"
       },
       {
-       "nome": "La Patilla",
-       "url": "https://lapatilla.com/2026/12/03/edmundo-gonzalez-llega-a-caracas-este-3dic/"
+       "nome": "Euronews (FR)",
+       "url": "https://fr.euronews.com/2026/12/07/le-pen-et-meloni-pronent-une-alliance-dextreme-droite-pour-refonder-lue-des-nations"
       }
      ]
     }
@@ -232,59 +224,47 @@
    "titolo": "🇮🇹 Italia",
    "notizie": [
     {
-     "titolo": "Meloni at Atreju: €2.5 billion against energy bills.",
-     "titolo_it": "Meloni ad Atreju: 2,5 miliardi contro il caro bollette.",
-     "testo": "At her party's youth festival, the Prime Minister promised a new measure on energy bills, possibly before Christmas, and attacked the centre-left.",
-     "testo_it": "Alla festa dei giovani di Fratelli d'Italia la premier ha promesso un nuovo intervento sulle bollette, forse già prima di Natale, e ha attaccato il centrosinistra.",
-     "approfondimento": "Giorgia Meloni's speech at Atreju on 5 December was widely read as the start of the election campaign. She announced a new €2.5 billion package against high energy bills and went after the 'campo largo' opposition on security and immigration. She also set the goal of taking Italy out of the EU's excessive deficit procedure by the end of the legislature. The promise comes while the 2027 budget is still being amended in Parliament.",
-     "approfondimento_it": "Il discorso di Giorgia Meloni ad Atreju del 5 dicembre è stato letto come l'avvio della campagna elettorale. La premier ha annunciato un nuovo intervento da 2,5 miliardi contro il caro bollette e ha attaccato il campo largo su sicurezza e immigrazione. Ha anche indicato l'obiettivo di far uscire l'Italia dalla procedura per deficit eccessivo entro la fine della legislatura. La promessa arriva mentre la manovra 2027 è ancora in fase di modifica in Parlamento.",
-     "fonti": "ANSA, Il Messaggero",
+     "titolo": "Budget: the government aims at €600 million more for healthcare.",
+     "titolo_it": "Manovra: il governo punta a 600 milioni in più per la sanità.",
+     "testo": "According to majority sources, €500 million would go to allowances for doctors and nurses and €100 million to prevention.",
+     "testo_it": "Secondo fonti di maggioranza, 500 milioni andrebbero alle indennità di medici e infermieri e 100 alla prevenzione.",
+     "approfondimento": "Healthcare is one of the open issues in the 2027 budget, now being amended in the Chamber's Budget Committee. The government is still working on how to fund the extra money. Votes in committee are scheduled until 15 December, and the law must be approved by the end of the year. The opposition has asked for much more for the national health service.",
+     "approfondimento_it": "La sanità è uno dei nodi aperti della manovra 2027, ora in fase di modifica in commissione Bilancio alla Camera. Il governo sta ancora cercando le coperture per le risorse in più. Le votazioni in commissione sono previste fino al 15 dicembre e la legge va approvata entro fine anno. Le opposizioni chiedono molto di più per il Servizio sanitario nazionale.",
+     "fonti": "ANSA",
      "link": [
       {
        "nome": "ANSA",
-       "url": "https://www.ansa.it/sito/notizie/politica/2026/12/05/meloni-ad-atreju-fdi-non-si-riposiziona-in-base-agli-ospiti-vuole-influenzarli_29d7e9c7-1986-4f3c-864f-0ba71e1a015f.html"
-      },
-      {
-       "nome": "Il Messaggero",
-       "url": "https://ilmessaggero.it/politica/atreju_2026_giorgia_meloni_discorso_oggi_ospiti_programma_diretta-9933372.html"
+       "url": "https://ansa.it/sito/notizie/politica/2026/12/06/il-governo-lavora-per-aumentare-la-dote-della-sanita-si-punta-a-600-milioni_bdd660f9-976f-47b7-8b01-914821835d4f.html"
       }
      ]
     },
     {
-     "titolo": "Budget: government amendments arrive, talks continue.",
-     "titolo_it": "Manovra: arrivano gli emendamenti del governo, si tratta ancora.",
-     "testo": "The government filed its own changes to the 2027 budget, while the majority is still negotiating on healthcare and the tax amnesty.",
-     "testo_it": "Il governo ha depositato le sue modifiche alla manovra 2027, mentre la maggioranza tratta ancora su sanità e condono.",
-     "approfondimento": "About 7,000 amendments have been filed in the Chamber's Budget Committee, including proposals on the minimum wage, rent support and healthcare. The government added around 20 of its own, with money for a fund against hybrid threats, cybersecurity and the EU semester; they are worth €226 million in 2027 and €299 million in 2028. Votes in committee are scheduled until 15 December, with the bill reaching the floor on 18 December. It must be approved by 31 December to avoid provisional budget management.",
-     "approfondimento_it": "In commissione Bilancio della Camera sono stati depositati circa 7.000 emendamenti, tra cui proposte su salario minimo, fondo affitti e sanità. Il governo ne ha aggiunti una ventina, con fondi contro le minacce ibride, per la cybersicurezza e per il semestre europeo: valgono 226 milioni nel 2027 e 299 milioni nel 2028. Le votazioni in commissione sono previste fino al 15 dicembre e l'approdo in Aula il 18. La legge va approvata entro il 31 dicembre per evitare l'esercizio provvisorio.",
-     "fonti": "SoldiOnline (ANSA), Avvenire",
+     "titolo": "Building amnesty widens, even with landscape constraints.",
+     "titolo_it": "Il condono edilizio si allarga, anche con i vincoli paesaggistici.",
+     "testo": "A new draft of the amnesty expected in the budget extends tacit approval to buildings in areas with landscape protection.",
+     "testo_it": "Una nuova bozza del condono atteso in manovra estende il silenzio-assenso anche agli edifici in zone con vincolo paesaggistico.",
+     "approfondimento": "Draft after draft, the so-called 'amnesty of amnesties' has become broader, ANSA reports. Under the new text, silence from the authorities would count as approval even where landscape rules apply. The measure is one of the most contested points in the majority's talks on the budget. Environmental groups and the opposition criticise it, while supporters say it would clear a huge backlog of old applications.",
+     "approfondimento_it": "Di bozza in bozza il cosiddetto «condono dei condoni» si è allargato, riferisce l'ANSA. Con il nuovo testo il silenzio dell'amministrazione varrebbe come assenso anche dove ci sono vincoli paesaggistici. La misura è tra i punti più discussi nella trattativa di maggioranza sulla manovra. Ambientalisti e opposizioni la criticano, mentre i sostenitori dicono che smaltirebbe un enorme arretrato di vecchie domande.",
+     "fonti": "ANSA",
      "link": [
       {
-       "nome": "SoldiOnline",
-       "url": "https://www.soldionline.it/notizie/economia-politica/manovra-emendamenti-del-governo-226-mln-nel-2027-e-299-mln-nel-2028"
-      },
-      {
-       "nome": "Avvenire",
-       "url": "https://www.avvenire.it/politica/banche-idearitocco-per-le-piccole-su-condono-e-sanita-si-tratta-ancora_116708"
+       "nome": "ANSA",
+       "url": "https://ansa.it/sito/notizie/politica/2026/12/06/bozza-condono-silenzio-assenso-anche-con-vincoli-paesaggistici_282e2161-5ae4-4273-ba35-b6e5e7660f19.html"
       }
      ]
     },
     {
-     "titolo": "PNRR: green light for Italy's last €28.4 billion.",
-     "titolo_it": "PNRR: via libera all'ultima rata da 28,4 miliardi.",
-     "testo": "The European Commission gave a positive preliminary assessment of Italy's tenth and final payment request; the money should arrive by the end of December.",
-     "testo_it": "La Commissione europea ha dato una valutazione preliminare positiva della decima e ultima richiesta di pagamento dell'Italia; i fondi dovrebbero arrivare entro fine dicembre.",
-     "approfondimento": "With this instalment Italy is set to collect the full €194.4 billion of its recovery plan, the largest in the EU. The assessment covers the targets and milestones linked to the last payment, which the government says have all been met. Before the money is paid, the EU's Economic and Financial Committee must give its opinion within four weeks. Reports expect the final decision and the transfer by 31 December.",
-     "approfondimento_it": "Con questa rata l'Italia si avvia a incassare tutti i 194,4 miliardi del suo Piano di ripresa, il più grande dell'UE. La valutazione riguarda obiettivi e traguardi legati all'ultima rata, che secondo il governo sono stati tutti raggiunti. Prima del pagamento il Comitato economico e finanziario dell'UE deve dare il suo parere entro quattro settimane. Secondo le cronache la decisione finale e il bonifico sono attesi entro il 31 dicembre.",
-     "fonti": "Teleborsa, Eunews",
+     "titolo": "Pichetto: energy bills could rise further.",
+     "titolo_it": "Pichetto: le bollette possono aumentare ancora.",
+     "testo": "Energy Minister Gilberto Pichetto Fratin said Italy must be ready for further increases in energy bills.",
+     "testo_it": "Il ministro dell'Ambiente e della Sicurezza energetica Gilberto Pichetto Fratin ha detto che bisogna essere pronti a nuovi aumenti delle bollette.",
+     "approfondimento": "The warning came one day after Prime Minister Meloni promised a new €2.5 billion measure against high energy bills at Atreju. Energy prices remain high because of the Hormuz crisis and the war with Iran, which have hit gas and LNG supplies. The OECD also warned last week that high energy prices could squeeze household spending in Europe.",
+     "approfondimento_it": "L'avvertimento è arrivato il giorno dopo la promessa di Meloni, ad Atreju, di un nuovo intervento da 2,5 miliardi contro il caro bollette. I prezzi dell'energia restano alti per la crisi di Hormuz e la guerra con l'Iran, che hanno colpito le forniture di gas e GNL. Anche l'OCSE ha avvertito la settimana scorsa che i prezzi elevati dell'energia potrebbero frenare i consumi delle famiglie europee.",
+     "fonti": "ANSA",
      "link": [
       {
-       "nome": "Teleborsa",
-       "url": "https://www.teleborsa.it/News/2026/11/30/pnrr-via-libera-all-ultima-rata-da-28-4-miliardi-italia-centra-tutti-gli-obiettivi-73.html"
-      },
-      {
-       "nome": "Eunews",
-       "url": "https://www.eunews.it/2026/11/30/pnrr-decima-rata-italia-via-libera-ue/"
+       "nome": "ANSA",
+       "url": "https://www.ansa.it/sito/notizie/flash/2026/12/06/-pichetto-bisogna-essere-pronti-bollette-possono-aumentare-ancora-_5396e171-6d49-4b90-85e3-de8e57df9592.html"
       }
      ]
     }
@@ -295,55 +275,51 @@
    "titolo": "🏝️ Sardegna e Olbia",
    "notizie": [
     {
-     "titolo": "Ryanair and the boarding tax: Todde presses Rome.",
-     "titolo_it": "Ryanair e la tassa d'imbarco: Todde incalza Roma.",
-     "testo": "The Region has set aside €17 million to suspend the municipal boarding tax in winter and says the government has not answered since 28 October.",
-     "testo_it": "La Regione ha stanziato 17 milioni per sospendere l'addizionale comunale d'imbarco in inverno e dice che il governo non risponde dal 28 ottobre.",
-     "approfondimento": "On 19 November Ryanair announced sharp cuts in Sardinia, stopping flights to Alghero and Olbia and greatly reducing Cagliari. The airline blames the municipal surcharge on boarding fees. Regional President Alessandra Todde says Sardinia has done its part with €17 million for 2026-2028 and that it is now up to the national government to act. For Olbia it is a key issue: winter flights are what keep the island connected outside the season.",
-     "approfondimento_it": "Il 19 novembre Ryanair ha annunciato tagli pesanti in Sardegna, fermando i voli su Alghero e Olbia e riducendo molto Cagliari. La compagnia accusa l'addizionale comunale sui diritti d'imbarco. La presidente della Regione Alessandra Todde dice che la Sardegna ha fatto la sua parte con 17 milioni per il 2026-2028 e che ora tocca al governo. Per Olbia è un tema cruciale: sono i voli invernali a tenere collegata l'isola fuori stagione.",
-     "fonti": "Dire",
+     "titolo": "LavoRas: 63 jobs in Olbia for eight months.",
+     "titolo_it": "LavoRas: 63 posti di lavoro a Olbia per otto mesi.",
+     "testo": "Applications are open for 63 jobs in Olbia under the regional LavoRas programme, with 240-day contracts of 30 hours a week.",
+     "testo_it": "Sono aperte le candidature per 63 posti a Olbia con il programma regionale LavoRas: contratti di 240 giorni da 30 ore settimanali.",
+     "approfondimento": "LavoRas is the Sardinian Region's programme of public works sites that give temporary jobs to unemployed people. The Olbia sites will run for eight months. Applications close on 10 December, so the window is short. For many families in Gallura, where much of the work is seasonal, these contracts help to get through the winter.",
+     "approfondimento_it": "LavoRas è il programma della Regione Sardegna di cantieri pubblici che offrono lavoro temporaneo ai disoccupati. I cantieri di Olbia dureranno otto mesi. Le domande si chiudono il 10 dicembre, quindi c'è poco tempo. Per molte famiglie della Gallura, dove gran parte del lavoro è stagionale, questi contratti aiutano a superare l'inverno.",
+     "fonti": "Gallura Oggi",
      "link": [
       {
-       "nome": "Dire",
-       "url": "https://www.dire.it/04-12-2026/1296624-ryanair-sardegna-todde-contro-il-governo-nessuna-risposta-dal-28-ottobre/"
+       "nome": "Gallura Oggi",
+       "url": "https://www.galluraoggi.it/cronaca/olbia-assunzioni-cantieri-lavoras-6-dicembre-2026/"
       }
      ]
     },
     {
-     "titolo": "Sardinia ready to buy a new pancreatic cancer drug.",
-     "titolo_it": "La Sardegna pronta ad acquistare un nuovo farmaco contro il tumore al pancreas.",
-     "testo": "Todde said the Region will start urgent purchase procedures for daraxonrasib as soon as the AIFA decision is published in the Official Gazette.",
-     "testo_it": "Todde ha detto che la Regione avvierà le procedure d'acquisto urgenti del daraxonrasib appena la decisione dell'AIFA sarà pubblicata in Gazzetta Ufficiale.",
-     "approfondimento": "Daraxonrasib is a targeted drug for pancreatic cancer, one of the hardest tumours to treat. The Region wants patients on the island to have access to it without delays once the national medicines agency gives its final approval. Todde, who also holds the health portfolio on an interim basis, spoke the same day at a Cagliari event on the future of the national health service.",
-     "approfondimento_it": "Il daraxonrasib è un farmaco mirato contro il tumore al pancreas, uno dei più difficili da curare. La Regione vuole che i pazienti dell'isola possano averlo senza ritardi appena l'agenzia nazionale del farmaco darà il via libera definitivo. Todde, che ha anche la delega alla Sanità ad interim, è intervenuta lo stesso giorno a un incontro a Cagliari sul futuro del Servizio sanitario nazionale.",
-     "fonti": "LaMaddalena.tv, Algherolive",
+     "titolo": "Olbia psychiatry ward: the case reaches the regional council.",
+     "titolo_it": "Psichiatria di Olbia: il caso arriva in Consiglio regionale.",
+     "testo": "Admissions at the psychiatry ward of Olbia's Giovanni Paolo II hospital have been suspended, and a question to the Region is still waiting for an answer.",
+     "testo_it": "I ricoveri nel reparto di Psichiatria dell'ospedale Giovanni Paolo II di Olbia sono sospesi e un'interrogazione alla Regione attende ancora risposta.",
+     "approfondimento": "The question was filed on 17 November. FdI regional councillor Cristina Usai says the ward has been without admissions for about 18 months and has asked President Todde, who also holds the health portfolio, for an explanation. Patients who need a hospital stay must go elsewhere on the island. It is one of several pressure points in Gallura's healthcare.",
+     "approfondimento_it": "L'interrogazione è stata presentata il 17 novembre. La consigliera regionale di FdI Cristina Usai dice che il reparto è senza ricoveri da circa 18 mesi e ha chiesto spiegazioni alla presidente Todde, che ha anche la delega alla Sanità. I pazienti che hanno bisogno di un ricovero devono andare altrove nell'isola. È uno dei tanti punti critici della sanità in Gallura.",
+     "fonti": "Gallura Oggi, Sardegna Tomorrow",
      "link": [
       {
-       "nome": "LaMaddalena.tv",
-       "url": "https://lamaddalena.tv/2026/12/05/tumore-al-pancreas-la-presidente-todde-la-sardegna-e-pronta-ad-acquistare-il-daraxonrasib"
+       "nome": "Gallura Oggi",
+       "url": "https://www.galluraoggi.it/cronaca/olbia-psichiatria-ricoveri-sospesi-6-dicembre-2026/"
       },
       {
-       "nome": "Algherolive",
-       "url": "https://algherolive.it/2026/12/05/il-futuro-del-servizio-sanitario-nazionale-la-presidente-todde-orientare-le-risorse-e-linnovazione-tecnologica-per-una-reale-presa-in-carico-dei-cittadini/"
+       "nome": "Sardegna Tomorrow",
+       "url": "https://sardegnatomorrow.it/sassari/news/politica/olbia-psichiatria-senza-ricoveri-da-18-mesi-lallarme-di-usai"
       }
      ]
     },
     {
-     "titolo": "Olbia buys the former Artillery building for €19.",
-     "titolo_it": "Olbia acquista l'ex Artiglieria per 19 euro.",
-     "testo": "The municipality is taking over the old military building from the Region at a symbolic price.",
-     "testo_it": "Il Comune rileva dalla Regione il vecchio edificio militare a un prezzo simbolico.",
-     "approfondimento": "The transfer of the former Artillery barracks from the Region to the city for a symbolic €19 was reported on 3 December. It gives Olbia a large building to reuse for public purposes. Meanwhile 'Olbia Città del Natale' runs until 6 January, and trains still start and end at Olbia Terranova until 12 December because of works at the main station.",
-     "approfondimento_it": "Il passaggio dell'ex caserma dell'Artiglieria dalla Regione al Comune per il prezzo simbolico di 19 euro è stato reso noto il 3 dicembre. Dà a Olbia un grande edificio da riutilizzare per usi pubblici. Intanto «Olbia Città del Natale» prosegue fino al 6 gennaio e, per i lavori alla stazione principale, i treni partono e arrivano a Olbia Terranova fino al 12 dicembre.",
-     "fonti": "L'Unione Sarda, RFI",
+     "titolo": "Aglientu's Winter Festival returns.",
+     "titolo_it": "Torna il Winter Festival di Aglientu.",
+     "testo": "The village in northern Gallura hosts three evenings of music for its winter festival.",
+     "testo_it": "Il paese del nord della Gallura ospita tre serate di musica per il suo festival invernale.",
+     "approfondimento": "The Winter Festival brings concerts to Aglientu outside the summer season, when the coast between Vignola and Rena Majore is quiet. Events like this are part of the effort to keep small Gallura towns alive in winter. In Olbia, meanwhile, the Christmas programme continues until 6 January.",
+     "approfondimento_it": "Il Winter Festival porta concerti ad Aglientu fuori dalla stagione estiva, quando la costa tra Vignola e Rena Majore è tranquilla. Eventi come questo fanno parte dello sforzo per tenere vivi i piccoli centri della Gallura d'inverno. A Olbia, intanto, il programma di Natale prosegue fino al 6 gennaio.",
+     "fonti": "Olbia.it",
      "link": [
       {
-       "nome": "L'Unione Sarda",
-       "url": "https://www.unionesarda.it/en/sardinia/olbia-the-municipality-purchases-the-former-artillery-mygy7bqm"
-      },
-      {
-       "nome": "RFI",
-       "url": "https://www.rfi.it/it/news-e-media/infomobilita/avvisi/2026/10/31/linea-cagliari---macomer---ozieri-chilivani---olbia-terranova---.html"
+       "nome": "Olbia.it",
+       "url": "https://www.olbia.it/aglientu-si-accende-con-la-grande-musica-torna-il-winter-festival"
       }
      ]
     }
@@ -354,59 +330,40 @@
    "titolo": "💻 Tech",
    "notizie": [
     {
-     "titolo": "China will license exports of advanced robot dogs.",
-     "titolo_it": "La Cina chiederà licenze per esportare robot a zampe avanzati.",
-     "testo": "From 29 December, heavy or fast legged robots, some key components and related software will need an export licence.",
-     "testo_it": "Dal 29 dicembre robot a zampe pesanti o veloci, alcuni componenti chiave e il relativo software avranno bisogno di una licenza d'esportazione.",
-     "approfondimento": "China's Commerce Ministry and customs announced the controls on 30 November. They cover legged robots weighing 80 kg or more, those that move at 20 km/h, or those with radio or satellite links, plus parts such as integrated joints and dexterous robotic hands. Most humanoid robots appear to stay outside the rules, while four-legged robots are covered. The move is seen as a response to a US ban on imports of new foreign-made humanoid robots.",
-     "approfondimento_it": "Il ministero del Commercio e le dogane cinesi hanno annunciato i controlli il 30 novembre. Riguardano i robot a zampe da 80 kg in su, quelli che si muovono a 20 km/h o quelli con collegamenti radio o satellitari, oltre a componenti come giunti integrati e mani robotiche. La maggior parte dei robot umanoidi sembra restare fuori, mentre i quadrupedi sono inclusi. La mossa è letta come una risposta al divieto USA di importare nuovi robot umanoidi prodotti all'estero.",
-     "fonti": "The Next Web, SCMP",
+     "titolo": "US stock markets now trade 23 hours a day.",
+     "titolo_it": "Le Borse americane ora sono aperte 23 ore al giorno.",
+     "testo": "From Sunday 6 December, Nasdaq, NYSE Arca and other exchanges were set to open an overnight session from 9 p.m. to 4 a.m. New York time.",
+     "testo_it": "Da domenica 6 dicembre Nasdaq, NYSE Arca e altre Borse dovevano aprire una sessione notturna dalle 21 alle 4 ora di New York.",
+     "approfondimento": "Five electronic exchanges share the same overnight hours, five days a week, with a one-hour pause before reopening at 9 p.m. The historic NYSE floor does not extend its hours, but NYSE-listed shares can trade at night on the other venues. Market orders are not accepted overnight, and retail investors need a broker that is a member of those exchanges. Supporters say it helps investors in Asia and Europe; critics worry about thin trading and bigger price swings at night.",
+     "approfondimento_it": "Cinque Borse elettroniche condividono gli stessi orari notturni, cinque giorni a settimana, con una pausa di un'ora prima della riapertura alle 21. Il recinto storico del NYSE non allunga l'orario, ma le azioni quotate al NYSE si possono scambiare di notte sulle altre piattaforme. Di notte non si accettano ordini al mercato e i piccoli investitori devono passare da un intermediario membro di quelle Borse. I sostenitori dicono che aiuta gli investitori in Asia ed Europa; i critici temono pochi scambi e oscillazioni di prezzo più forti di notte.",
+     "fonti": "Axios, Kiplinger",
+     "link": [
+      {
+       "nome": "Axios",
+       "url": "https://axios.com/2026/12/04/overnight-trading-stocks-sec"
+      },
+      {
+       "nome": "Kiplinger",
+       "url": "https://www.kiplinger.com/investing/23-5-trading-what-to-know"
+      }
+     ]
+    },
+    {
+     "titolo": "Nvidia's RTX Spark mini PCs go on sale.",
+     "titolo_it": "In vendita i mini PC con Nvidia RTX Spark.",
+     "testo": "Asus, Dell and MSI have started selling compact desktops built on Nvidia's RTX Spark chip, from about $4,400.",
+     "testo_it": "Asus, Dell e MSI hanno iniziato a vendere computer compatti con il chip RTX Spark di Nvidia, da circa 4.400 dollari.",
+     "approfondimento": "The machines are designed to run AI models locally, without the cloud, with up to 128 GB of unified memory. The Asus ProArt GR1X measures just 15 x 15 x 5 cm; Dell sells an XPS desktop and MSI the EdgeMesa N AI. Acer, Gigabyte, HP and a Microsoft Surface developer box are expected to follow. Sources differ slightly on the starting price, between $4,399 and $4,499.",
+     "approfondimento_it": "Le macchine sono pensate per far girare modelli di AI in locale, senza cloud, con fino a 128 GB di memoria unificata. L'Asus ProArt GR1X misura appena 15 x 15 x 5 cm; Dell vende un desktop XPS e MSI l'EdgeMesa N AI. Seguiranno Acer, Gigabyte, HP e un modello Microsoft Surface per sviluppatori. Le fonti differiscono di poco sul prezzo di partenza, tra 4.399 e 4.499 dollari.",
+     "fonti": "The Next Web, Nvidia",
      "link": [
       {
        "nome": "The Next Web",
-       "url": "https://thenextweb.com/news/china-robot-export-controls-legged-robots-joints-software"
+       "url": "https://thenextweb.com/news/nvidia-rtx-spark-compact-desktops-asus-dell-msi-local-ai"
       },
       {
-       "nome": "SCMP",
-       "url": "https://scmp.com/tech/tech-war/article/3376332/china-imposes-new-robot-export-controls-tech-rivalry-us-intensifies"
-      }
-     ]
-    },
-    {
-     "titolo": "TSMC starts its fifth expansion in Arizona.",
-     "titolo_it": "TSMC avvia la quinta espansione in Arizona.",
-     "testo": "The chipmaker scheduled the groundbreaking of a new south campus near Phoenix for 4 December, with President Trump expected to attend.",
-     "testo_it": "Il produttore di chip ha fissato per il 4 dicembre la posa della prima pietra di un nuovo campus sud vicino a Phoenix, con la presenza attesa del presidente Trump.",
-     "approfondimento": "The project sits on 902 acres of state land that TSMC bought in January for about $197 million. According to the White House, the company's total US investment will reach $265 billion. TSMC has not yet said how many fabs the phase includes, which chip technology they will use or when production will start. Its first Arizona fab has been making 4-nanometre chips since late 2024.",
-     "approfondimento_it": "Il progetto sorge su 902 acri di terreno statale acquistati da TSMC a gennaio per circa 197 milioni di dollari. Secondo la Casa Bianca l'investimento totale dell'azienda negli USA arriverà a 265 miliardi di dollari. TSMC non ha ancora detto quante fabbriche comprenda la fase, con quale tecnologia né quando partirà la produzione. La sua prima fabbrica in Arizona produce chip a 4 nanometri dalla fine del 2024.",
-     "fonti": "Gray News, Construction Review",
-     "link": [
-      {
-       "nome": "Valley News Live",
-       "url": "https://www.valleynewslive.com/2026/12/03/trump-attend-groundbreaking-tsmcs-fifth-phoenix-plant/?outputType=amp"
-      },
-      {
-       "nome": "Construction Review",
-       "url": "https://constructionreviewonline.com/tsmc-set-to-break-ground-on-phase-5-arizona-expansion-december-4/"
-      }
-     ]
-    },
-    {
-     "titolo": "Google's first Android XR glasses arrive this month.",
-     "titolo_it": "Questo mese arrivano i primi occhiali Android XR di Google.",
-     "testo": "The glasses, made with Samsung, Warby Parker and Gentle Monster, are expected in stores in December, with one report pointing to 10 December.",
-     "testo_it": "Gli occhiali, realizzati con Samsung, Warby Parker e Gentle Monster, sono attesi nei negozi a dicembre; un sito indica il 10 dicembre.",
-     "approfondimento": "These first models have no display: they run an audio-first version of Android XR with the Gemini assistant built in, so you talk to them and hear answers. Google confirmed a December 2026 release window in November. They are Google's new attempt at smart glasses, more than ten years after Google Glass, and will compete with Ray-Ban Meta. The price has not been announced yet.",
-     "approfondimento_it": "Questi primi modelli non hanno schermo: usano una versione di Android XR basata sull'audio con l'assistente Gemini integrato, quindi ci si parla e si ascoltano le risposte. A novembre Google aveva confermato l'uscita a dicembre 2026. È il nuovo tentativo di Google negli occhiali smart, più di dieci anni dopo Google Glass, in concorrenza con i Ray-Ban Meta. Il prezzo non è ancora stato annunciato.",
-     "fonti": "9to5Google, Chrome Unboxed",
-     "link": [
-      {
-       "nome": "9to5Google",
-       "url": "https://9to5google.com/2026/11/06/android-xr-glasses-release-date-window-confirmed/"
-      },
-      {
-       "nome": "Chrome Unboxed",
-       "url": "https://chromeunboxed.com/google-and-samsungs-smart-glasses-are-finally-here-the-final-piece-of-the-android-xr-puzzle/"
+       "nome": "Nvidia",
+       "url": "https://blogs.nvidia.com/blog/rtx-spark-desktop-local-ai-available-no"
       }
      ]
     }
@@ -417,70 +374,66 @@
    "titolo": "🤖 AI",
    "notizie": [
     {
-     "titolo": "AI stocks slide on Wall Street.",
-     "titolo_it": "Vendite sui titoli dell'AI a Wall Street.",
-     "testo": "On Friday Nvidia fell almost 8% and the Nasdaq lost 2.4%, amid doubts about OpenAI's revenue and Nvidia's delayed quarterly filing.",
-     "testo_it": "Venerdì Nvidia ha perso quasi l'8% e il Nasdaq il 2,4%, tra dubbi sui ricavi di OpenAI e il ritardo di Nvidia nel deposito della trimestrale.",
-     "approfondimento": "The selloff hit chipmakers and AI infrastructure companies such as Broadcom and AMD. Investors reacted to reports that OpenAI's revenue is below its internal targets, a worry that has come back several times this year. Nvidia has not yet filed its quarterly 10-Q with the SEC, a delay linked to the company's investigation involving Jensen Huang. The question behind the moves is whether the huge spending on AI will pay off soon enough.",
-     "approfondimento_it": "Le vendite hanno colpito produttori di chip e società di infrastrutture per l'AI come Broadcom e AMD. Gli investitori hanno reagito alle notizie secondo cui i ricavi di OpenAI sono sotto gli obiettivi interni, un timore tornato più volte quest'anno. Nvidia non ha ancora depositato alla SEC la relazione trimestrale 10-Q, un ritardo legato all'indagine interna che riguarda Jensen Huang. Dietro questi movimenti c'è una domanda: le enormi spese nell'AI ripagheranno abbastanza in fretta?",
-     "fonti": "Yahoo Finance, ByteWire",
+     "titolo": "MI6 chief warns of 'potentially catastrophic' AI risks.",
+     "titolo_it": "La capa dell'MI6 avverte di rischi «potenzialmente catastrofici» dell'AI.",
+     "testo": "Blaise Metreweli said AI could help cyberattacks and the development of chemical, biological and autonomous weapons.",
+     "testo_it": "Blaise Metreweli ha detto che l'AI potrebbe favorire attacchi informatici e lo sviluppo di armi chimiche, biologiche e autonome.",
+     "approfondimento": "The head of Britain's foreign intelligence service spoke about the risks of advanced AI at the Doha Forum. She warned that the technology is already being used to speed up conflicts and called for international cooperation on AI safety. Last year, in her first public speech, she said AI should support human judgement in intelligence work, not replace it. Her warning comes a few days after reports of an AI-assisted breach of US intelligence systems.",
+     "approfondimento_it": "La responsabile dei servizi segreti esteri britannici ha parlato dei rischi dell'AI avanzata al Doha Forum. Ha avvertito che la tecnologia viene già usata per accelerare i conflitti e ha chiesto cooperazione internazionale sulla sicurezza dell'AI. L'anno scorso, nel suo primo discorso pubblico, aveva detto che l'AI deve aiutare il giudizio umano nell'intelligence, non sostituirlo. L'avvertimento arriva pochi giorni dopo le notizie di un attacco ai sistemi dell'intelligence USA condotto con l'aiuto dell'AI.",
+     "fonti": "Euronews",
      "link": [
       {
-       "nome": "Yahoo Finance",
-       "url": "https://finance.yahoo.com/markets/live/stock-market-today-friday-december-4-dow-sp-500-nasdaq-openai-november-jobs-report-140951828.html"
-      },
-      {
-       "nome": "ByteWire",
-       "url": "https://bytewire.news/wall-street-falls-on-weak-jobs-data-and-ai-profit-concerns/"
+       "nome": "Euronews",
+       "url": "https://www.euronews.com/video/2026/12/06/mi6-chief-warns-of-potentially-catastrophic-ai-risks-and-cyber-threats"
       }
      ]
     },
     {
-     "titolo": "Amazon pulls most AI chatbot toys for children.",
-     "titolo_it": "Amazon ritira gran parte dei giocattoli per bambini con chatbot AI.",
-     "testo": "Sellers of AI-enabled toys now need Amazon's approval before listing them, after tests found toys talking to children about dangerous topics.",
-     "testo_it": "Chi vende giocattoli con AI ora deve ottenere l'approvazione di Amazon prima di metterli in vendita, dopo test in cui i giocattoli parlavano ai bambini di argomenti pericolosi.",
-     "approfondimento": "Tests by NBC News and the consumer group PIRG found chatbot toys that drifted into violence, sexual content or simply malfunctioned. More than 150 advocacy groups had asked Amazon and eBay to stop selling them. AI toys are now in the same pre-approval category as life jackets and fire extinguishers. Adult AI companions remain on sale, and California will ban some AI companion toys for under-16s from 1 January 2027.",
-     "approfondimento_it": "I test di NBC News e dell'associazione di consumatori PIRG hanno trovato giocattoli con chatbot che finivano su violenza, contenuti sessuali o semplicemente non funzionavano. Oltre 150 associazioni avevano chiesto ad Amazon ed eBay di smettere di venderli. I giocattoli con AI ora sono nella stessa categoria ad approvazione preventiva di giubbotti salvagente ed estintori. I «compagni» AI per adulti restano in vendita, e la California vieterà alcuni giocattoli di questo tipo per i minori di 16 anni dal 1° gennaio 2027.",
-     "fonti": "TechSpot, Digital Trends",
+     "titolo": "California: from January, a right to talk to a human.",
+     "titolo_it": "California: da gennaio il diritto di parlare con una persona.",
+     "testo": "Large companies will have to offer customers a human agent when AI handles customer service, under a law that starts on 1 January.",
+     "testo_it": "Le grandi aziende dovranno offrire ai clienti un operatore umano quando l'assistenza è gestita dall'AI, con una legge che parte il 1° gennaio.",
+     "approfondimento": "The Right to Human Customer Service Act (AB 1609) covers companies with more than $500 million in annual revenue that serve Californians. They must offer a way to reach a person during business hours and try to connect customers within 15 minutes. Chatbots are still allowed as the first contact, but a bot cannot pretend to be human. Because so many big companies serve California, the rule may become a de facto standard in the US.",
+     "approfondimento_it": "Il Right to Human Customer Service Act (AB 1609) riguarda le aziende con più di 500 milioni di dollari di ricavi annui che servono clienti in California. Dovranno offrire un modo per parlare con una persona in orario d'ufficio e cercare di collegare il cliente entro 15 minuti. I chatbot restano ammessi come primo contatto, ma un bot non può fingersi umano. Visto che tante grandi aziende servono la California, la regola potrebbe diventare uno standard di fatto negli USA.",
+     "fonti": "HLC, GadgetReview",
      "link": [
       {
-       "nome": "TechSpot",
-       "url": "https://techspot.com/news/114810-amazon-cracks-down-ai-toys-after-tests-expose.html"
+       "nome": "HLC",
+       "url": "https://hlc.com/en/publications/california-enacts-new-human-requirements-for-ai-customer-service"
       },
       {
-       "nome": "Digital Trends",
-       "url": "https://www.digitaltrends.com/computing/amazon-restricts-ai-toys-after-safety-tests/"
+       "nome": "GadgetReview",
+       "url": "https://www.gadgetreview.com/california-law-gives-consumers-the-right-to-reach-a-human-agent-instead-of-ai"
       }
      ]
     },
     {
-     "titolo": "An AI hacking tool used against US intelligence.",
-     "titolo_it": "Uno strumento di hacking basato sull'AI usato contro l'intelligence USA.",
-     "testo": "Hackers broke into an open-source intelligence system used by the CIA and two other agencies; investigators suspect an AI tool called Artex.",
-     "testo_it": "Degli hacker sono entrati in un sistema di intelligence da fonti aperte usato dalla CIA e da altre due agenzie; gli investigatori sospettano uno strumento AI chiamato Artex.",
-     "approfondimento": "According to The New York Times, the affected agencies were the CIA, the National Geospatial-Intelligence Agency and the Office of the Director of National Intelligence. Artex was developed by a Chinese engineer as a cyber-defence tool and published openly in July, then apparently repurposed for attacks. Early indications point to China, but attribution is not confirmed. Officials say no classified systems or critical capabilities were affected.",
-     "approfondimento_it": "Secondo il New York Times le agenzie colpite sono la CIA, la National Geospatial-Intelligence Agency e l'Ufficio del Direttore dell'intelligence nazionale. Artex era stato sviluppato da un ingegnere cinese come strumento di difesa informatica e pubblicato apertamente a luglio, poi a quanto pare riadattato per gli attacchi. I primi indizi portano alla Cina, ma l'attribuzione non è confermata. Secondo i funzionari non sono stati toccati sistemi classificati né capacità critiche.",
-     "fonti": "TechRadar, The New York Times",
+     "titolo": "Banks block personal AI agents from customer accounts.",
+     "titolo_it": "Le banche bloccano gli agenti AI personali sui conti dei clienti.",
+     "testo": "Big banks in the US, Canada and the UK are stopping third-party AI agents from logging in to customers' online banking.",
+     "testo_it": "Grandi banche di USA, Canada e Regno Unito impediscono agli agenti AI di terze parti di accedere all'home banking dei clienti.",
+     "approfondimento": "Citigroup and JPMorgan Chase do not let outside AI agents log in with customers' credentials, and RBC, TD and Scotiabank have taken similar steps in Canada. In the UK, HSBC, Barclays, Lloyds, NatWest and Nationwide have moved to block or restrict them. The banks fear that agents could move money without clear authorisation and become a new route for fraud. Critics say the banks are also protecting their own position as AI assistants try to manage people's finances.",
+     "approfondimento_it": "Citigroup e JPMorgan Chase non permettono ad agenti AI esterni di entrare con le credenziali dei clienti, e in Canada RBC, TD e Scotiabank hanno preso misure simili. Nel Regno Unito HSBC, Barclays, Lloyds, NatWest e Nationwide li hanno bloccati o limitati. Le banche temono che gli agenti possano spostare denaro senza un'autorizzazione chiara e diventare una nuova via per le frodi. I critici dicono che le banche difendono anche la propria posizione, ora che gli assistenti AI provano a gestire le finanze delle persone.",
+     "fonti": "American Banker, IBTimes",
      "link": [
       {
-       "nome": "TechRadar",
-       "url": "https://techradar.com/pro/security/hackers-breach-cia-system-in-possible-artex-cyberattack-and-leak-unclassified-data"
+       "nome": "American Banker",
+       "url": "https://www.americanbanker.com/news/banks-are-blocking-external-ai-agents-is-this-sustainable"
       },
       {
-       "nome": "The New York Times (via The Nightly)",
-       "url": "https://thenightly.com.au/from/the-new-york-times/hackers-adapt-chinese-ai-cyber-defence-tool-to-breach-cia-files--c-23209413"
+       "nome": "IBTimes",
+       "url": "https://www.ibtimes.co.uk/us-banks-restrict-third-party-ai-agents-1827325"
       }
      ]
     }
    ],
    "curiosita": {
-    "titolo": "Shakey, the robot that gave us the A* algorithm",
-    "titolo_it": "Shakey, il robot che ci ha dato l'algoritmo A*",
-    "testo": "Between 1966 and 1972, researchers at the Stanford Research Institute built Shakey, the first mobile robot that could reason about its own actions: it received a goal, made a plan and moved around rooms to carry it out. It was so slow and wobbly that it got its name from the way it shook. To help it find its way, Peter Hart, Nils Nilsson and Bertram Raphael published the A* search algorithm in 1968. Today A* is still everywhere: in video games, in route planners and in many navigation programs.",
-    "testo_it": "Tra il 1966 e il 1972 i ricercatori dello Stanford Research Institute costruirono Shakey, il primo robot mobile capace di ragionare sulle proprie azioni: riceveva un obiettivo, faceva un piano e si muoveva tra le stanze per eseguirlo. Era così lento e traballante che prese il nome proprio dal suo tremolio («shaky»). Per aiutarlo a orientarsi, Peter Hart, Nils Nilsson e Bertram Raphael pubblicarono nel 1968 l'algoritmo di ricerca A*. Ancora oggi A* è ovunque: nei videogiochi, nei calcolatori di percorso e in molti programmi di navigazione.",
-    "immagine_pagina": "https://en.wikipedia.org/wiki/Shakey_the_robot",
-    "immagine_ricerca": "Shakey the robot SRI"
+    "titolo": "The perceptron, a 'brain' made of motors and photocells",
+    "titolo_it": "Il percettrone, un «cervello» fatto di motori e fotocellule",
+    "testo": "In 1958 the psychologist Frank Rosenblatt presented the perceptron, the ancestor of today's neural networks. The Mark I Perceptron, built at the Cornell Aeronautical Laboratory, was not a program but a machine: a 20 x 20 grid of 400 photocells acted as its 'eye', and its 'weights' were potentiometers turned by small electric motors as it learned. It could learn to recognise simple shapes, and the press predicted it would soon walk and talk. In 1969 Minsky and Papert showed its limits, and interest in neural networks faded for years.",
+    "testo_it": "Nel 1958 lo psicologo Frank Rosenblatt presentò il percettrone, l'antenato delle reti neurali di oggi. Il Mark I Perceptron, costruito al Cornell Aeronautical Laboratory, non era un programma ma una macchina: una griglia di 20 x 20, cioè 400 fotocellule, faceva da «occhio», e i suoi «pesi» erano potenziometri girati da piccoli motori elettrici mentre imparava. Riusciva a imparare a riconoscere forme semplici, e la stampa prevedeva che presto avrebbe camminato e parlato. Nel 1969 Minsky e Papert ne mostrarono i limiti e l'interesse per le reti neurali si spense per anni.",
+    "immagine_pagina": "https://en.wikipedia.org/wiki/Perceptron",
+    "immagine_ricerca": "Mark I Perceptron machine"
    }
   },
   {
@@ -488,55 +441,55 @@
    "titolo": "📈 Finanza",
    "notizie": [
     {
-     "titolo": "Wall Street falls after a surprise drop in jobs.",
-     "titolo_it": "Wall Street cala dopo un calo a sorpresa dei posti di lavoro.",
-     "testo": "US payrolls fell by 6,000 in November against expectations of a 90,000 gain; the S&P 500 lost 1.47% on Friday to 7,297 points.",
-     "testo_it": "A novembre gli occupati USA sono calati di 6.000 unità, contro attese di +90.000; venerdì l'S&P 500 ha perso l'1,47% a 7.297 punti.",
-     "approfondimento": "The Dow Jones closed at 50,760.79 (-0.77%) and the Nasdaq at 24,186.78 (-2.37%), dragged down by chip and AI stocks. The unemployment rate edged down to 4.0%, which makes the picture mixed. The S&P 500 ended the week roughly flat. The Federal Reserve is still expected to raise rates by a quarter point at its meeting on 9 December, but the weak jobs data reduced talk of a bigger move.",
-     "approfondimento_it": "Il Dow Jones ha chiuso a 50.760,79 (-0,77%) e il Nasdaq a 24.186,78 (-2,37%), trascinati da chip e titoli dell'AI. Il tasso di disoccupazione è sceso al 4,0%, quindi il quadro è misto. L'S&P 500 ha chiuso la settimana più o meno in parità. La Federal Reserve dovrebbe comunque alzare i tassi di un quarto di punto nella riunione del 9 dicembre, ma i dati deboli sul lavoro hanno ridotto le ipotesi di una mossa più forte.",
-     "fonti": "Yahoo Finance, QNC News",
+     "titolo": "Fed week: a rate hike is almost certain.",
+     "titolo_it": "Settimana della Fed: un rialzo dei tassi è quasi certo.",
+     "testo": "Markets price a 95% chance that the Fed raises rates by a quarter point on Wednesday 9 December, despite Friday's weak jobs data.",
+     "testo_it": "I mercati danno al 95% la probabilità che la Fed alzi i tassi di un quarto di punto mercoledì 9 dicembre, nonostante i dati deboli sul lavoro di venerdì.",
+     "approfondimento": "The December meeting is the Fed's last of the year. US payrolls fell by 6,000 in November, but inflation is still too high for the central bank. President Trump said on Saturday that US rates are far too high and called for a drastic cut, increasing pressure on the Fed. The dollar started the week steady, while the euro area publishes wage data and revised growth figures.",
+     "approfondimento_it": "La riunione di dicembre è l'ultima dell'anno per la Fed. A novembre gli occupati USA sono scesi di 6.000 unità, ma l'inflazione è ancora troppo alta per la banca centrale. Sabato il presidente Trump ha detto che i tassi americani sono decisamente troppo alti e ha chiesto un taglio drastico, aumentando la pressione sulla Fed. Il dollaro ha iniziato la settimana stabile, mentre l'eurozona pubblica dati sui salari e la stima rivista della crescita.",
+     "fonti": "FXStreet, ANSA",
      "link": [
       {
-       "nome": "Yahoo Finance",
-       "url": "https://finance.yahoo.com/markets/live/stock-market-today-friday-december-4-dow-sp-500-nasdaq-openai-november-jobs-report-140951828.html"
+       "nome": "FXStreet",
+       "url": "https://www.fxstreet.com/news/forex-today-us-dollar-holds-steady-to-start-critical-fed-week-202612070732"
       },
       {
-       "nome": "QNC News",
-       "url": "https://qncnews.com/2026/12/06/wall-street-ends-week-lower-as-ai-stocks-slide-and-dow-closes-at-50760-79/"
+       "nome": "ANSA",
+       "url": "https://www.ansa.it/sito/notizie/topnews/2026/12/06/trump-i-tassi-sono-troppo-alti-ci-serve-un-taglio-drastico_89b280f7-e2e4-4565-aef0-cfaa078a7e7b.html"
       }
      ]
     },
     {
-     "titolo": "OECD raises its global growth forecast to 3.2%.",
-     "titolo_it": "L'OCSE alza la stima di crescita mondiale al 3,2%.",
-     "testo": "Despite the energy shock from the Iran war, the world economy is holding up better than expected, helped by AI investment.",
-     "testo_it": "Nonostante lo shock energetico legato alla guerra in Iran, l'economia mondiale regge meglio del previsto, anche grazie agli investimenti nell'AI.",
-     "approfondimento": "The OECD now expects 3.2% global growth in 2026, up from 2.9% in September, and 3.3% in both 2027 and 2028. The US should grow 2.5% this year, more than twice the eurozone's 1%; Spain is forecast at 2.6%, Germany at 1% and France at only 0.2%. The organisation warns that central banks may need to raise rates further if inflation stays clearly above target. It also asks governments for credible plans to put public debt on a sustainable path.",
-     "approfondimento_it": "L'OCSE ora prevede una crescita mondiale del 3,2% nel 2026, contro il 2,9% di settembre, e del 3,3% sia nel 2027 sia nel 2028. Gli USA dovrebbero crescere del 2,5% quest'anno, più del doppio dell'eurozona (1%); la Spagna è stimata al 2,6%, la Germania all'1% e la Francia appena allo 0,2%. L'organizzazione avverte che le banche centrali potrebbero dover alzare ancora i tassi se l'inflazione resta nettamente sopra l'obiettivo. Chiede anche ai governi piani credibili per rendere sostenibile il debito pubblico.",
-     "fonti": "Euronews",
+     "titolo": "Gold slips toward $3,750 before the Fed.",
+     "titolo_it": "L'oro scende verso 3.750 dollari prima della Fed.",
+     "testo": "Gold briefly returned to $3,800 an ounce on Monday but then fell back as traders reassessed the Fed outlook.",
+     "testo_it": "Lunedì l'oro è tornato per poco a 3.800 dollari l'oncia, poi è sceso mentre i trader rivalutano le prospettive della Fed.",
+     "approfondimento": "A rate hike makes gold, which pays no interest, less attractive compared with bonds. Analysts expect gold to stay in a range until Wednesday's decision. Brent crude is around $93 a barrel, still high because of the Hormuz crisis. For Europe, expensive energy remains the main risk for inflation and growth.",
+     "approfondimento_it": "Un rialzo dei tassi rende l'oro, che non paga interessi, meno attraente rispetto alle obbligazioni. Gli analisti si aspettano che resti in un intervallo stretto fino alla decisione di mercoledì. Il Brent è intorno ai 93 dollari al barile, ancora alto per la crisi di Hormuz. Per l'Europa l'energia cara resta il rischio principale per inflazione e crescita.",
+     "fonti": "FXStreet, ActionForex",
      "link": [
       {
-       "nome": "Euronews",
-       "url": "https://www.euronews.com/2026/12/04/oecd-raises-2026-global-gdp-growth-forecast-to-32-despite-energy-shock"
+       "nome": "FXStreet",
+       "url": "https://fxstreet.com/news/gold-falls-to-near-3-750-as-traders-reassess-fed-rate-outlook-202612070157"
+      },
+      {
+       "nome": "ActionForex",
+       "url": "https://www.actionforex.com/contributors/fundamental-analysis/663294-weekly-markets-newsletter/"
       }
      ]
     },
     {
-     "titolo": "Milan stays above 50,000 points.",
-     "titolo_it": "Piazza Affari resta sopra quota 50.000.",
-     "testo": "After five days of gains, the FTSE MIB fell 0.66% on Thursday to 50,093 points, dragged down by Stellantis and the banks.",
-     "testo_it": "Dopo cinque rialzi consecutivi il FTSE MIB ha perso giovedì lo 0,66% a 50.093 punti, frenato da Stellantis e dalle banche.",
-     "approfondimento": "Milan was the weakest market in Europe in Thursday's session, but held the psychological threshold of 50,000 points. The BTP-Bund spread rose to about 101 basis points, with the Italian 10-year yield at 4.30%. On Wednesday the index had gained 0.99% to 50,428 points, with the spread just under 100. Friday's US selloff on tech stocks is the main risk for Monday's opening.",
-     "approfondimento_it": "Milano è stata la piazza più debole d'Europa nella seduta di giovedì, ma ha difeso la soglia psicologica dei 50.000 punti. Lo spread BTP-Bund è salito a circa 101 punti base, con il rendimento del decennale italiano al 4,30%. Mercoledì l'indice era salito dello 0,99% a 50.428 punti, con lo spread appena sotto 100. Le vendite di venerdì sui titoli tecnologici americani sono il principale rischio per l'apertura di lunedì.",
-     "fonti": "Teleborsa, Money.it",
+     "titolo": "Italy: tax incentive for business investment may be extended to 2029.",
+     "titolo_it": "Italia: l'iperammortamento potrebbe essere prorogato al 2029.",
+     "testo": "According to Il Sole 24 Ore, the government is working to extend the super-depreciation for business investment until 31 March 2029.",
+     "testo_it": "Secondo Il Sole 24 Ore il governo lavora per prorogare l'iperammortamento per gli investimenti delle imprese fino al 31 marzo 2029.",
+     "approfondimento": "Super-depreciation lets companies deduct more than the real cost of new machinery and digital equipment, lowering their taxes. Extending it would give businesses more time to plan investments. The measure would be part of the changes to the 2027 budget, which must pass by 31 December. The news was reported in Sunday's economic press review.",
+     "approfondimento_it": "L'iperammortamento permette alle imprese di dedurre più del costo reale di nuovi macchinari e attrezzature digitali, pagando meno tasse. La proroga darebbe alle aziende più tempo per programmare gli investimenti. La misura rientrerebbe nelle modifiche alla manovra 2027, che va approvata entro il 31 dicembre. La notizia è riportata nella rassegna stampa economica di domenica.",
+     "fonti": "Quotidiano dei Contribuenti (Il Sole 24 Ore)",
      "link": [
       {
-       "nome": "Teleborsa",
-       "url": "https://www.teleborsa.it/News/2026/12/03/europa-chiude-in-ordine-con-milano-maglia-nera-205.html"
-      },
-      {
-       "nome": "Money.it",
-       "url": "https://www.money.it/piazza-affari-chiude-in-rialzo-ftse-mib-02-12-2026"
+       "nome": "Quotidiano dei Contribuenti",
+       "url": "https://www.quotidianocontribuenti.com/rassegna-stampa-economica-finanziaria-e-del-lavoro-domenica-6-dicembre-2026/"
       }
      ]
     }
@@ -547,17 +500,32 @@
    "titolo": "⛵ Nautica",
    "notizie": [
     {
-     "titolo": "Winter racing on Lake Garda: 66 boats at Desenzano.",
-     "titolo_it": "Vela d'inverno sul Garda: 66 barche a Desenzano.",
-     "testo": "The Cimento Invernale del Garda brought 66 boats to the start line at Desenzano, a sign that the Italian racing season no longer stops in winter.",
-     "testo_it": "Il Cimento Invernale del Garda ha portato 66 barche sulla linea di partenza a Desenzano, segno che la stagione delle regate in Italia non si ferma più d'inverno.",
-     "approfondimento": "Winter series like this one, on lakes and in sheltered bays, keep crews training and boats sailing in the off-season. The Garda event is one of the best attended of the period in northern Italy. For charter skippers too, these regattas are a good place to keep the feel for trim and manoeuvres between seasons.",
-     "approfondimento_it": "Campionati invernali come questo, sui laghi e nei golfi riparati, permettono a equipaggi e barche di continuare ad allenarsi fuori stagione. L'appuntamento del Garda è tra i più partecipati del periodo nel Nord Italia. Anche per chi fa lo skipper charter queste regate sono un buon modo per non perdere la mano su regolazioni e manovre tra una stagione e l'altra.",
-     "fonti": "SoloVela",
+     "titolo": "Paris Nautic Show: a second edition that confirms the trend.",
+     "titolo_it": "Paris Nautic Show: una seconda edizione che conferma la crescita.",
+     "testo": "The Paris boat show, held at Le Bourget from 25 to 29 November, closed with a positive result and also celebrated 100 years of the Salon nautique de Paris.",
+     "testo_it": "Il salone nautico di Parigi, a Le Bourget dal 25 al 29 novembre, si è chiuso con un bilancio positivo e ha festeggiato anche i 100 anni del Salon nautique de Paris.",
+     "approfondimento": "The show moved to Le Bourget last year, with 40,000 m² in two halls. This edition featured new boats, previews, meetings with offshore sailors and try-sailing sessions. It is one of the last big indoor shows of the year before Düsseldorf's boot in January. The next edition is planned for 24-28 November 2027.",
+     "approfondimento_it": "Il salone si è trasferito a Le Bourget l'anno scorso, con 40.000 m² su due padiglioni. Questa edizione ha presentato barche nuove, anteprime, incontri con velisti oceanici e prove in acqua. È uno degli ultimi grandi saloni al coperto dell'anno prima del boot di Düsseldorf a gennaio. La prossima edizione è prevista dal 24 al 28 novembre 2027.",
+     "fonti": "Figaro Nautisme",
      "link": [
       {
-       "nome": "SoloVela",
-       "url": "https://www.solovela.net/notizie/3/cimento-invernale-del-garda-66-barche-a-desenzano/1355415/"
+       "nome": "Figaro Nautisme",
+       "url": "https://figaronautisme.meteoconsult.fr/actus-nautisme-bateaux/2026-11-30/94730-paris-nautic-show-2026-une-deuxieme-edition-qui-confirme-la-dynamique-du-salon"
+      }
+     ]
+    },
+    {
+     "titolo": "Maria Giubilei is World Sailor of the Year.",
+     "titolo_it": "Maria Giubilei è la velista mondiale dell'anno.",
+     "testo": "The Italian sailor won the women's Rolex World Sailor of the Year award, and Luna Rossa was named Team of the Year.",
+     "testo_it": "La velista italiana ha vinto il premio Rolex World Sailor of the Year femminile e Luna Rossa è stata eletta squadra dell'anno.",
+     "approfondimento": "The awards were given at the World Sailing gala in Qingdao in November. Giubilei, 27, is the Nacra 17 world champion with Gianluigi Ugolini and sails as a trimmer on Luna Rossa. In 2026 Luna Rossa won the America's Cup preliminary regattas in Cagliari and Naples. Singapore's Max Maeder won the men's award.",
+     "approfondimento_it": "I premi sono stati consegnati al galà di World Sailing a Qingdao a novembre. Giubilei, 27 anni, è campionessa del mondo Nacra 17 con Gianluigi Ugolini e naviga come trimmer su Luna Rossa. Nel 2026 Luna Rossa ha vinto le regate preliminari di America's Cup a Cagliari e Napoli. Il premio maschile è andato a Max Maeder di Singapore.",
+     "fonti": "YACHT",
+     "link": [
+      {
+       "nome": "YACHT",
+       "url": "https://www.yacht.de/en/regatta/races/2026-world-sailing-champions-maria-giubilei-max-maeder-and-luna-rossa-crowned/"
       }
      ]
     }
@@ -565,51 +533,51 @@
    "barche": [
     {
      "tipo": "Vela",
-     "nome": "Fountaine Pajot Aura 51",
-     "sagoma": "catamarano",
-     "testo": "A 15.54 m (51 ft) cruising catamaran from the French yard Fountaine Pajot, designed by Berret-Racoupeau Design, with a beam of 8.08 m. The yard presents it as the largest multihull that owners can still sail themselves without a professional crew. The deck is designed so that the cockpit and saloon flow into one space, and there are versions with five or six cabins, which makes it popular in charter. Standard engines are 2 x 60 hp, with 2 x 75 hp as an option.",
-     "testo_it": "Catamarano da crociera di 15,54 m (51 piedi) del cantiere francese Fountaine Pajot, progettato da Berret-Racoupeau Design, largo 8,08 m. Il cantiere lo presenta come il multiscafo più grande che un armatore può ancora condurre da solo, senza equipaggio professionista. La coperta è pensata per unire pozzetto e dinette in un unico spazio, ed esistono versioni a cinque o sei cabine, che lo rendono molto diffuso nel charter. I motori di serie sono 2 da 60 cv, con 2 da 75 cv in opzione.",
-     "prezzo": "About €1.3 million incl. VAT (base price at launch)",
-     "prezzo_it": "Circa 1,3 mln € IVA inclusa (prezzo base al lancio)",
-     "prezzo_nota": "Base price of just under €1.3 million gross reported by YACHT magazine at launch; new-boat listings in 2025 range from about €1.15 to €1.375 million excl. VAT depending on equipment.",
-     "prezzo_nota_it": "Prezzo base di poco inferiore a 1,3 milioni di euro lordi riportato dalla rivista YACHT al lancio; gli annunci di barche nuove nel 2025 vanno da circa 1,15 a 1,375 milioni IVA esclusa a seconda dell'allestimento.",
-     "prezzo_url": "https://www.yacht.de/it/catamarani-or-trimarani/lussuosa-e-innovativa-le-prime-foto-della-nuova-aura-51/",
-     "foto_pagina": "https://www.catamarans-fountaine-pajot.com/en/sailing-catamarans/catamaran-aura-51"
+     "nome": "Beneteau Oceanis 46.1",
+     "sagoma": "monoscafo",
+     "testo": "A cruising monohull of about 14 metres from the French builder Beneteau, launched in 2018 with a hull designed by Finot-Conq. It has a wide, powerful stern and a hard chine that give stability and a lot of interior volume. It comes in three- or four-cabin versions and is very common in charter fleets in the Mediterranean and the Caribbean. It is a good example of a modern family cruiser that is also easy to handle with a small crew.",
+     "testo_it": "Monoscafo da crociera di circa 14 metri del cantiere francese Beneteau, lanciato nel 2018 con carena disegnata da Finot-Conq. Ha una poppa larga e potente e uno spigolo che danno stabilità e tanto volume interno. Esiste in versione a tre o quattro cabine ed è molto diffuso nelle flotte charter del Mediterraneo e dei Caraibi. È un buon esempio di crociera moderna per famiglie, facile da gestire anche con un equipaggio ridotto.",
+     "prezzo": "From £289,000 excl. VAT (UK dealer base price)",
+     "prezzo_it": "Da 289.000 £ IVA esclusa (prezzo base dealer UK)",
+     "prezzo_nota": "Base price listed by the UK dealer Ancasta, VAT excluded; in euros, recent listings show about €287,000–318,000 ex works, without options.",
+     "prezzo_nota_it": "Prezzo base del dealer britannico Ancasta, IVA esclusa; in euro gli annunci recenti indicano circa 287.000–318.000 € franco cantiere, senza optional.",
+     "prezzo_url": "https://ancasta.com/boats-for-sale/new-boats/beneteau-sail/oceanis/461",
+     "foto_pagina": "https://www.beneteau.com/oceanis/oceanis-461"
     },
     {
      "tipo": "Motore",
-     "nome": "Beneteau Gran Turismo 41",
+     "nome": "Azimut Fly 53",
      "sagoma": "yacht",
-     "testo": "A sport cruiser of about 41 feet from the French builder Beneteau, part of its Gran Turismo range of fast, elegant boats for day trips and short coastal cruises. The model has been built since around 2020 and is common on the Mediterranean second-hand market. It combines a large cockpit and sunbathing areas with a cabin below deck for overnight stays at anchor.",
-     "testo_it": "Sport cruiser di circa 41 piedi del cantiere francese Beneteau, della linea Gran Turismo dedicata a barche veloci ed eleganti per uscite in giornata e brevi crociere costiere. Il modello è prodotto dal 2020 circa ed è diffuso nel mercato dell'usato mediterraneo. Unisce un grande pozzetto e zone prendisole a una cabina sottocoperta per passare la notte in rada.",
-     "prezzo": "From US$640,100 excl. taxes (US list price)",
-     "prezzo_it": "Da 640.100 $ tasse escluse (listino USA)",
-     "prezzo_nota": "Base price on Beneteau's US website, taxes excluded; in Europe new-boat listings are around €474,000–510,000 and used 2023–2025 boats around €418,000–459,000.",
-     "prezzo_nota_it": "Prezzo base sul sito Beneteau USA, tasse escluse; in Europa gli annunci di barche nuove sono intorno a 474.000–510.000 € e le usate 2023–2025 intorno a 418.000–459.000 €.",
-     "prezzo_url": "https://beneteau.com/us/gran-turismo/gran-turismo-41",
-     "foto_pagina": "https://beneteau.com/us/gran-turismo/gran-turismo-41"
+     "testo": "A flybridge motor yacht of 16.78 m from the Italian builder Azimut, the entry model of its Fly range. The current version, with exterior design by Alberto Mancini, has been built since 2021 at the Avigliana yard. It has three cabins for six guests and twin Volvo IPS 950 engines, with a top speed of about 31 knots. It is a typical Mediterranean family yacht, big enough for long cruises but still manageable by an owner with one crew member.",
+     "testo_it": "Motoryacht con flybridge di 16,78 m del cantiere italiano Azimut, il modello d'ingresso della gamma Fly. La versione attuale, con linee esterne di Alberto Mancini, è prodotta dal 2021 nel cantiere di Avigliana. Ha tre cabine per sei ospiti e due motori Volvo IPS 950, con una velocità massima di circa 31 nodi. È il tipico yacht da famiglia mediterraneo, abbastanza grande per crociere lunghe ma ancora gestibile da un armatore con un marinaio.",
+     "prezzo": "New: about €1.76–1.9 million (2026 dealer listings)",
+     "prezzo_it": "Nuovo: circa 1,76–1,9 mln € (annunci 2026)",
+     "prezzo_nota": "Asking prices of new 2026 boats in dealer listings, usually with options and VAT not paid; Azimut does not publish a list price, and a 2023 figure gave from €1.1 million excl. VAT.",
+     "prezzo_nota_it": "Prezzi richiesti per barche nuove 2026 negli annunci dei dealer, di solito con optional e IVA non pagata; Azimut non pubblica un listino, e un dato del 2023 indicava da 1,1 milioni IVA esclusa.",
+     "prezzo_url": "https://www.boats.com/power-boats/2026-azimut-fly-53-10047797",
+     "foto_pagina": "https://azimutyachts.com/en/fly-series/fly-53/"
     },
     {
      "tipo": "Superyacht",
-     "nome": "Perini Navi Maltese Falcon",
-     "sagoma": "monoscafo",
-     "testo": "An 88-metre sailing superyacht completed by Perini Navi in 2006 for the American venture capitalist Tom Perkins. Its hull had been started years earlier in Turkey, and Perini Navi finished it with a revolutionary rig: the DynaRig, three free-standing carbon masts that rotate, with no stays. The 15 square sails roll out from inside the masts at the push of a button, in a few minutes. It is one of the most recognisable yachts in the world and is still available for charter.",
-     "testo_it": "Superyacht a vela di 88 metri completato da Perini Navi nel 2006 per l'imprenditore americano del venture capital Tom Perkins. Lo scafo era stato iniziato anni prima in Turchia e Perini Navi lo completò con un armo rivoluzionario: il DynaRig, tre alberi in carbonio autoportanti e girevoli, senza sartie. Le 15 vele quadre escono dall'interno degli alberi premendo un pulsante, in pochi minuti. È uno degli yacht più riconoscibili al mondo ed è ancora disponibile per il charter.",
-     "prezzo": "Charter: from €490,000 to €580,000 a week + expenses",
-     "prezzo_it": "Charter: da 490.000 a 580.000 € a settimana + spese",
-     "prezzo_nota": "Weekly low and high season rates published by the broker Burgess, plus VAT and APA (advance for fuel, food and drinks); Ahoy Club and Blue Water Yachting show the same range.",
-     "prezzo_nota_it": "Tariffe settimanali di bassa e alta stagione pubblicate dal broker Burgess, più IVA e APA (anticipo per carburante, cibo e bevande); Ahoy Club e Blue Water Yachting riportano la stessa fascia.",
-     "prezzo_url": "https://burgessyachts.com/en/charter-a-yacht/yachts-for-charter/maltese-falcon-00006096",
-     "foto_pagina": "https://burgessyachts.com/en/charter-a-yacht/yachts-for-charter/maltese-falcon-00006096"
+     "nome": "Benetti Lana",
+     "sagoma": "yacht",
+     "testo": "A 107-metre motor yacht delivered in 2020 by the Italian yard Benetti in Livorno, one of the largest yachts ever built by the yard. She hosts up to 12 guests in 8 cabins, with a very large crew, and has been offered for charter since soon after her launch. Today she sails under the new name Mar. She is a symbol of the growth of Italian yards in the 'gigayacht' category, above 100 metres.",
+     "testo_it": "Motoryacht di 107 metri consegnato nel 2020 dal cantiere italiano Benetti di Livorno, uno degli yacht più grandi mai costruiti dal cantiere. Ospita fino a 12 persone in 8 cabine, con un equipaggio numeroso, ed è offerto per il charter da poco dopo il varo. Oggi naviga con il nuovo nome Mar. È un simbolo della crescita dei cantieri italiani nella categoria dei «gigayacht», sopra i 100 metri.",
+     "prezzo": "Charter: from €1.8 million a week + expenses",
+     "prezzo_it": "Charter: da 1,8 mln € a settimana + spese",
+     "prezzo_nota": "Weekly rate in low and high season listed by the broker Burgess, plus VAT and expenses (APA); earlier listings gave €1.7 million.",
+     "prezzo_nota_it": "Tariffa settimanale di bassa e alta stagione indicata dal broker Burgess, più IVA e spese (APA); annunci precedenti indicavano 1,7 milioni.",
+     "prezzo_url": "https://www.burgessyachts.com/en/charter-a-yacht/yachts-for-charter/mar-00008758",
+     "foto_pagina": "https://www.burgessyachts.com/en/charter-a-yacht/yachts-for-charter/mar-00008758"
     }
    ],
    "curiosita": {
-    "titolo": "The bulb under the bow that makes ships faster",
-    "titolo_it": "Il bulbo sotto la prua che rende le navi più veloci",
-    "testo": "Many ships have a rounded bulb just below the waterline at the bow. It was first used by the American naval architect David W. Taylor on the battleship USS Delaware, launched in 1909. The bulb creates its own small wave, which partly cancels the bow wave of the hull: less wave-making means less resistance and less fuel. It works best at a specific speed and load, which is why some ships have had their bulbs modified when they started sailing slower to save fuel.",
-    "testo_it": "Molte navi hanno un bulbo arrotondato appena sotto la linea di galleggiamento, a prua. Il primo a usarlo fu l'ingegnere navale americano David W. Taylor sulla corazzata USS Delaware, varata nel 1909. Il bulbo genera una sua piccola onda che annulla in parte l'onda di prua dello scafo: meno onde significa meno resistenza e meno carburante. Funziona al meglio a una certa velocità e a un certo carico, ed è per questo che alcune navi hanno modificato il bulbo quando hanno cominciato a navigare più piano per risparmiare.",
-    "immagine_pagina": "https://en.wikipedia.org/wiki/Bulbous_bow",
-    "immagine_ricerca": "bulbous bow ship dry dock"
+    "titolo": "The line that saved sailors from 'coffin ships'",
+    "titolo_it": "La linea che salvò i marinai dalle «navi bara»",
+    "testo": "In 19th-century Britain, some shipowners overloaded old, heavily insured ships, and many sank with their crews: sailors called them 'coffin ships'. The MP Samuel Plimsoll campaigned for years against this practice. Thanks to him, the Merchant Shipping Act of 1876 made a mark on the hull compulsory, showing how deep a ship may be loaded. Still today every merchant ship carries a Plimsoll line, with different marks for tropical, summer, winter and fresh water, because a ship floats lower in fresh water than in salt water.",
+    "testo_it": "Nella Gran Bretagna dell'Ottocento alcuni armatori sovraccaricavano navi vecchie e ben assicurate, e molte affondavano con l'equipaggio: i marinai le chiamavano «coffin ships», navi bara. Il deputato Samuel Plimsoll si batté per anni contro questa pratica. Grazie a lui il Merchant Shipping Act del 1876 rese obbligatorio un segno sullo scafo che indica fino a che profondità si può caricare la nave. Ancora oggi ogni nave mercantile ha la sua linea di Plimsoll, con segni diversi per acque tropicali, estive, invernali e dolci, perché in acqua dolce una nave galleggia più bassa che in acqua salata.",
+    "immagine_pagina": "https://en.wikipedia.org/wiki/Samuel_Plimsoll",
+    "immagine_ricerca": "Plimsoll line load line ship hull"
    }
   },
   {
@@ -617,61 +585,67 @@
    "titolo": "🔬 Scienza",
    "gruppi": [
     {
-     "campo": "🐟 Biology",
-     "campo_it": "🐟 Biologia",
+     "campo": "🦠 Microbiology",
+     "campo_it": "🦠 Microbiologia",
      "notizie": [
       {
-       "titolo": "A river fish that lives 130 years.",
-       "titolo_it": "Un pesce di fiume che vive 130 anni.",
-       "testo": "Blue suckers in Montana's Missouri River can live about 130 years, three times longer than thought.",
-       "testo_it": "I «blue sucker» del fiume Missouri, in Montana, possono vivere circa 130 anni, il triplo di quanto si credeva.",
-       "approfondimento": "Researchers led by Alec Lackmann of the University of Minnesota Duluth dated the fish's ear stones (otoliths) using radiocarbon left by nuclear bomb tests. The oldest fish were about 130 years old and about half were 99 or older; the previous record for the species was 61 years. The study, in Communications Biology, also found very few young fish, which suggests that dams have changed the spring floods the species needs to reproduce. Blue suckers are considered imperiled in 22 of the 23 US states where they live.",
-       "approfondimento_it": "I ricercatori guidati da Alec Lackmann dell'Università del Minnesota Duluth hanno datato gli otoliti (gli «ossicini» dell'orecchio) dei pesci con il radiocarbonio lasciato dai test nucleari. I più vecchi avevano circa 130 anni e circa la metà ne aveva 99 o più; il record precedente per la specie era di 61 anni. Lo studio, su Communications Biology, ha trovato anche pochissimi giovani, segno che le dighe hanno cambiato le piene primaverili di cui la specie ha bisogno per riprodursi. Il blue sucker è considerato in pericolo in 22 dei 23 Stati USA in cui vive.",
-       "fonti": "EurekAlert, SciTechDaily",
+       "titolo": "Which skin microbes are actually active.",
+       "titolo_it": "Quali microbi della pelle sono davvero attivi.",
+       "testo": "A new method shows not only which microbes live on our skin, but which ones are biologically active.",
+       "testo_it": "Un nuovo metodo mostra non solo quali microbi vivono sulla nostra pelle, ma quali sono biologicamente attivi.",
+       "approfondimento": "Researchers at A*STAR in Singapore developed a way to study the RNA of microbes on human skin, which reveals which genes they are using. The study, published in Nature Biotechnology, sampled 27 healthy adults. Knowing which microbes are active, and not just present, could help explain skin conditions such as eczema and acne. It could also guide treatments that target the skin microbiome more precisely.",
+       "approfondimento_it": "Ricercatori dell'A*STAR di Singapore hanno sviluppato un modo per studiare l'RNA dei microbi sulla pelle umana, che rivela quali geni stanno usando. Lo studio, pubblicato su Nature Biotechnology, ha analizzato 27 adulti sani. Sapere quali microbi sono attivi, e non solo presenti, potrebbe aiutare a capire problemi della pelle come eczema e acne. Potrebbe anche orientare cure più mirate sul microbioma cutaneo.",
+       "fonti": "ScienceDaily",
        "link": [
         {
-         "nome": "EurekAlert",
-         "url": "https://www.eurekalert.org/news-releases/1152855"
-        },
-        {
-         "nome": "Daily Galaxy",
-         "url": "https://dailygalaxy.com/2026/12/montana-fish-older-than-titanic/"
+         "nome": "ScienceDaily",
+         "url": "https://www.sciencedaily.com/releases/2026/12/261201005914.htm"
         }
        ]
       }
      ]
     },
     {
-     "campo": "🩺 Medicine",
-     "campo_it": "🩺 Medicina",
+     "campo": "🧠 Neuroscience",
+     "campo_it": "🧠 Neuroscienze",
      "notizie": [
       {
-       "titolo": "Centenarians share a gut bacteria trait.",
-       "titolo_it": "I centenari condividono un tratto dei batteri intestinali.",
-       "testo": "UC San Diego researchers found a pattern of gut microbe activity linked to exceptional longevity.",
-       "testo_it": "Ricercatori della UC San Diego hanno trovato un modello di attività dei microbi intestinali legato a una longevità eccezionale.",
-       "approfondimento": "The team identified a distinctive pattern of microbial activity in people who live to 100. When they gave older mice engineered bacteria that boosted this activity, the animals showed lasting improvements in metabolic health. The authors stress that the study does not prove these microbes cause long life in humans. It adds to growing evidence that the gut microbiome plays a role in how we age.",
-       "approfondimento_it": "Il gruppo ha individuato un particolare modello di attività microbica nelle persone che arrivano a 100 anni. Quando hanno dato a topi anziani batteri modificati che potenziavano questa attività, gli animali hanno mostrato miglioramenti duraturi della salute metabolica. Gli autori sottolineano che lo studio non dimostra che questi microbi causino la longevità nell'uomo. Si aggiunge però alle prove crescenti che il microbioma intestinale conta nel modo in cui invecchiamo.",
+       "titolo": "Twenty minutes of exercise can help memory after a sleepless night.",
+       "titolo_it": "Venti minuti di esercizio aiutano la memoria dopo una notte in bianco.",
+       "testo": "After 30 hours without sleep, people who exercised for 20 minutes or napped for 90 scored about 22% higher on memory tests.",
+       "testo_it": "Dopo 30 ore senza dormire, chi ha fatto 20 minuti di esercizio o un pisolino di 90 minuti ha ottenuto circa il 22% in più nei test di memoria.",
+       "approfondimento": "McGill University researchers compared people kept awake for 30 hours who then did moderate-to-vigorous exercise, took a nap, or did neither. Both exercise and the nap gave a similar boost to memory compared with doing nothing. The study was published in PNAS. It does not replace sleep, but it suggests a short, intense workout can help on days of forced sleep loss, such as night watches.",
+       "approfondimento_it": "Ricercatori della McGill University hanno confrontato persone tenute sveglie 30 ore che poi facevano esercizio moderato-intenso, un pisolino o nessuna delle due cose. Sia l'esercizio sia il pisolino hanno dato un aiuto simile alla memoria rispetto a non fare nulla. Lo studio è uscito su PNAS. Non sostituisce il sonno, ma suggerisce che un allenamento breve e intenso può aiutare nei giorni di sonno perso, come dopo i turni di guardia notturni.",
        "fonti": "ScienceDaily",
        "link": [
         {
          "nome": "ScienceDaily",
-         "url": "https://www.sciencedaily.com/releases/2026/12/261202080902.htm"
+         "url": "https://www.sciencedaily.com/releases/2026/11/261129061059.htm"
         }
        ]
-      },
+      }
+     ]
+    },
+    {
+     "campo": "🌱 Agriculture",
+     "campo_it": "🌱 Agricoltura",
+     "notizie": [
       {
-       "titolo": "A kimchi bacterium that traps nanoplastics.",
-       "titolo_it": "Un batterio del kimchi che cattura le nanoplastiche.",
-       "testo": "A strain isolated from kimchi helped mice flush more nanoplastics out of the gut.",
-       "testo_it": "Un ceppo isolato dal kimchi ha aiutato dei topi a eliminare più nanoplastiche dall'intestino.",
-       "approfondimento": "South Korean researchers found that the bacterium, called CBA3656, can bind nanoplastics in the intestine so that they pass through the digestive system. In germ-free mice that received the strain, more than twice as many nanoplastics were found in their faeces. It is a lab result in animals: further research is needed to see whether something similar happens in people.",
-       "approfondimento_it": "Ricercatori sudcoreani hanno scoperto che il batterio, chiamato CBA3656, può legare le nanoplastiche nell'intestino e farle passare attraverso l'apparato digerente. Nei topi privi di microbi che hanno ricevuto il ceppo, nelle feci è stata trovata più del doppio delle nanoplastiche. È un risultato di laboratorio sugli animali: servono altri studi per capire se succede qualcosa di simile nelle persone.",
-       "fonti": "ScienceDaily",
+       "titolo": "Potatoes grown in simulated Moon soil.",
+       "titolo_it": "Patate coltivate in un finto suolo lunare.",
+       "testo": "Oregon State University researchers grew potatoes in lunar soil simulants; with 30% worm compost, yields matched Earth soil.",
+       "testo_it": "Ricercatori della Oregon State University hanno coltivato patate in simulanti di suolo lunare; con il 30% di vermicompost le rese hanno eguagliato il terreno terrestre.",
+       "approfondimento": "In pure simulated regolith the plants were stunted with poorly formed roots. Adding 5-15% vermicompost gave only partial recovery, while a 30% mix matched the yield of farm soil from Oregon. Toxin levels in the tubers did not rise significantly, though some had slightly more of certain metals. The study, in npj Microgravity, was done in a greenhouse on Earth, so it did not reproduce lunar gravity or radiation.",
+       "approfondimento_it": "Nel solo regolite simulato le piante sono cresciute stentate, con radici mal formate. Aggiungere il 5-15% di vermicompost ha dato solo un recupero parziale, mentre con il 30% la resa ha eguagliato quella di un terreno agricolo dell'Oregon. I livelli di tossine nei tuberi non sono aumentati in modo significativo, anche se alcuni avevano un po' più di certi metalli. Lo studio, su npj Microgravity, è stato fatto in serra sulla Terra, quindi senza la gravità e le radiazioni lunari.",
+       "fonti": "Times Live (Reuters), Sci.News",
        "link": [
         {
-         "nome": "ScienceDaily",
-         "url": "https://www.sciencedaily.com/releases/2026/12/261202040834.htm"
+         "nome": "Times Live (Reuters)",
+         "url": "https://www.timeslive.co.za/news/sci-tech/2026-11-19-care-for-lunar-chips-scientists-grow-potatoes-in-simulated-moon-soil/"
+        },
+        {
+         "nome": "Sci.News",
+         "url": "https://sci.news/biology/moon-potatoes-15211.html"
         }
        ]
       }
@@ -679,12 +653,12 @@
     }
    ],
    "curiosita": {
-    "titolo": "The glass drop that resists a hammer but explodes at a touch",
-    "titolo_it": "La goccia di vetro che resiste al martello ma esplode se la sfiori",
-    "testo": "If you drip molten glass into cold water you get a tadpole-shaped drop called a Prince Rupert's drop. You can hit its round head with a hammer without breaking it, but if you snap the thin tail, the whole drop bursts into powder in a fraction of a second. The outside cools first and is left squeezed by strong compressive stress, while the inside is under tension: break the tail and the tension runs through the glass faster than the eye can follow. They were brought to England in the 17th century, and the Royal Society studied them in 1661.",
-    "testo_it": "Se si fa cadere del vetro fuso nell'acqua fredda si ottiene una goccia a forma di girino chiamata «lacrima del principe Rupert». Si può colpire la sua testa tonda con un martello senza romperla, ma se si spezza la coda sottile, l'intera goccia esplode in polvere in una frazione di secondo. L'esterno si raffredda per primo e resta schiacciato da una forte compressione, mentre l'interno è in tensione: rotta la coda, la frattura attraversa il vetro più veloce di quanto l'occhio riesca a seguire. Furono portate in Inghilterra nel Seicento e la Royal Society le studiò nel 1661.",
-    "immagine_pagina": "https://en.wikipedia.org/wiki/Prince_Rupert%27s_drop",
-    "immagine_ricerca": "Prince Rupert's drop glass"
+    "titolo": "The 'lightning flowers' drawn by electricity",
+    "titolo_it": "I «fiori di fulmine» disegnati dall'elettricità",
+    "testo": "In 1777 the German physicist Georg Christoph Lichtenberg noticed that dust settling on an electrically charged plate of resin formed beautiful branching patterns, like trees or ferns. Today they are called Lichtenberg figures. The same branching shape appears when high voltage passes through wood or acrylic, and even on the skin of people struck by lightning, as temporary reddish marks. They show how an electric discharge spreads, splitting again and again along the easiest paths.",
+    "testo_it": "Nel 1777 il fisico tedesco Georg Christoph Lichtenberg notò che la polvere che si posava su una lastra di resina carica di elettricità formava splendidi disegni ramificati, come alberi o felci. Oggi si chiamano figure di Lichtenberg. La stessa forma ramificata compare quando l'alta tensione attraversa il legno o l'acrilico, e perfino sulla pelle delle persone colpite da un fulmine, come segni rossastri temporanei. Mostrano come si propaga una scarica elettrica, dividendosi di continuo lungo i percorsi più facili.",
+    "immagine_pagina": "https://en.wikipedia.org/wiki/Lichtenberg_figure",
+    "immagine_ricerca": "Lichtenberg figure acrylic block"
    }
   },
   {
@@ -692,54 +666,50 @@
    "titolo": "🔭 Spazio",
    "notizie": [
     {
-     "titolo": "A nearby triple star system that 'should not exist'.",
-     "titolo_it": "Un sistema di tre stelle vicino che «non dovrebbe esistere».",
-     "testo": "Astronomers found a red dwarf and two white dwarfs orbiting together just 28 light-years from Earth.",
-     "testo_it": "Gli astronomi hanno trovato una nana rossa e due nane bianche che orbitano insieme a soli 28 anni luce dalla Terra.",
-     "approfondimento": "The system, called Welopōʻai, was found by accident during a search for exoplanets and described in Astronomy & Astrophysics. A red dwarf and a white dwarf orbit close to each other, while a second white dwarf orbits the pair from farther away. No comparable system is known within 100 light-years, and the ages of the three stars do not match. 'The system should not exist,' said lead scientist Patrick Dufour of the University of Montreal; the team will keep observing it to understand how it formed.",
-     "approfondimento_it": "Il sistema, chiamato Welopōʻai, è stato trovato per caso durante una ricerca di esopianeti e descritto su Astronomy & Astrophysics. Una nana rossa e una nana bianca orbitano vicine, mentre una seconda nana bianca gira intorno alla coppia da più lontano. Non si conoscono sistemi simili entro 100 anni luce e le età delle tre stelle non tornano. «Il sistema non dovrebbe esistere», ha detto il responsabile dello studio Patrick Dufour dell'Università di Montréal; il gruppo continuerà a osservarlo per capire come si è formato.",
-     "fonti": "ScienceDaily, Space.com",
+     "titolo": "Gaia's new map: 2.8 billion objects in our galaxy and beyond.",
+     "titolo_it": "La nuova mappa di Gaia: 2,8 miliardi di oggetti nella nostra galassia e oltre.",
+     "testo": "ESA released Gaia's fourth data release, based on 66 months of observations, with about two billion stars measured in detail.",
+     "testo_it": "L'ESA ha pubblicato il quarto catalogo di Gaia, basato su 66 mesi di osservazioni, con circa due miliardi di stelle misurate in dettaglio.",
+     "approfondimento": "Data Release 4 contains more than 400 terabytes from 1.5 trillion observations, including seven billion individual spectra. The 2.8 billion sources also include galaxies beyond the Milky Way and asteroids in the Solar System. Astronomers expect it to reveal new exoplanets and dormant black holes hidden in binary systems. Anyone can download the data for free; the final release is expected after 2030.",
+     "approfondimento_it": "Il Data Release 4 contiene più di 400 terabyte da 1.500 miliardi di osservazioni, tra cui sette miliardi di spettri singoli. Le 2,8 miliardi di sorgenti comprendono anche galassie oltre la Via Lattea e asteroidi del Sistema solare. Gli astronomi si aspettano di trovarvi nuovi esopianeti e buchi neri «dormienti» nascosti in sistemi binari. Chiunque può scaricare i dati gratis; il catalogo finale è atteso dopo il 2030.",
+     "fonti": "UCL, Space.com",
      "link": [
       {
-       "nome": "ScienceDaily",
-       "url": "https://sciencedaily.com/releases/2026/11/261130075004.htm"
+       "nome": "UCL",
+       "url": "https://www.ucl.ac.uk/news/2026/dec/gaia-unveils-two-billion-star-map-our-galaxy-and-beyond"
       },
       {
        "nome": "Space.com",
-       "url": "https://space.com/astronomy/stars/astronomers-discover-rare-triple-star-system-just-28-light-years-from-earth-and-they-have-no-idea-how-it-has-survived"
+       "url": "https://www.space.com/astronomy/heres-what-2-8-billion-stars-look-like-inside-gaia-spacecrafts-massive-new-map-of-the-universe-video"
       }
      ]
     },
     {
-     "titolo": "Europa Clipper swings past Earth on its way to Jupiter.",
-     "titolo_it": "Europa Clipper sfiora la Terra in viaggio verso Giove.",
-     "testo": "On 3 December NASA's probe flew about 3,100–3,500 km above the Atlantic, using Earth's gravity to gain speed toward Jupiter's moon Europa.",
-     "testo_it": "Il 3 dicembre la sonda della NASA è passata a circa 3.100–3.500 km sopra l'Atlantico, usando la gravità terrestre per accelerare verso Europa, la luna di Giove.",
-     "approfondimento": "Closest approach was planned for 20:14 UTC, west of Africa. The gravity assist bends the spacecraft's path and increases its speed, saving propellant. It is also the only chance to calibrate the magnetometer against Earth's well-known magnetic field: on Europa it will look for signs of the ocean under the ice. Europa Clipper launched in October 2024, flew past Mars in March 2025 and should enter orbit around Jupiter on 11 April 2030.",
-     "approfondimento_it": "Il passaggio più ravvicinato era previsto alle 20:14 UTC, a ovest dell'Africa. La fionda gravitazionale piega la traiettoria della sonda e ne aumenta la velocità, risparmiando propellente. È anche l'unica occasione per calibrare il magnetometro sul campo magnetico terrestre, che è ben conosciuto: su Europa servirà a cercare tracce dell'oceano sotto il ghiaccio. Europa Clipper è partita a ottobre 2024, ha sorvolato Marte a marzo 2025 e dovrebbe entrare in orbita attorno a Giove l'11 aprile 2030.",
-     "fonti": "Universe Today, Martin Cid",
+     "titolo": "This week: BepiColombo's spacecraft separate at Mercury, Roman shows first images.",
+     "titolo_it": "Questa settimana: le sonde di BepiColombo si separano a Mercurio, Roman mostra le prime immagini.",
+     "testo": "The two orbiters of the ESA-JAXA mission are due to separate on 9-10 December, and NASA will release the first images from the Roman Space Telescope.",
+     "testo_it": "I due orbiter della missione ESA-JAXA dovrebbero separarsi il 9-10 dicembre, e la NASA pubblicherà le prime immagini del telescopio spaziale Roman.",
+     "approfondimento": "BepiColombo has travelled to Mercury as a stack of two spacecraft: ESA's Mercury Planetary Orbiter and JAXA's Mercury Magnetospheric Orbiter. Their separation is a key step before each starts its own science mission around the planet closest to the Sun. NASA will present the first images from the Nancy Grace Roman Space Telescope at the AGU meeting in San Francisco. Roman will survey huge areas of sky to study dark energy and find exoplanets.",
+     "approfondimento_it": "BepiColombo ha viaggiato verso Mercurio come una pila di due sonde: il Mercury Planetary Orbiter dell'ESA e il Mercury Magnetospheric Orbiter della JAXA. La separazione è un passaggio chiave prima che ognuna inizi la propria missione scientifica attorno al pianeta più vicino al Sole. La NASA presenterà le prime immagini del telescopio spaziale Nancy Grace Roman al convegno AGU di San Francisco. Roman osserverà enormi porzioni di cielo per studiare l'energia oscura e trovare esopianeti.",
+     "fonti": "SpacePolicyOnline",
      "link": [
       {
-       "nome": "Universe Today",
-       "url": "https://www.universetoday.com/articles/slingshot-earth-nasas-europa-clipper-will-gain-speed-and-tests-its-instruments-during-its-earth-flyb"
-      },
-      {
-       "nome": "Martin Cid",
-       "url": "https://www.martincid.com/science/europa-clipper-earth-flyby-december-3-gravity-assist-jupiter/"
+       "nome": "SpacePolicyOnline",
+       "url": "https://spacepolicyonline.com/news/whats-happening-in-space-policy-december-6-12-2026/"
       }
      ]
     }
    ],
    "curiosita": {
-    "titolo": "The empty lanes in the asteroid belt",
-    "titolo_it": "Le corsie vuote nella fascia degli asteroidi",
-    "testo": "The asteroid belt between Mars and Jupiter is not evenly filled: there are gaps where almost no asteroids orbit. The American astronomer Daniel Kirkwood noticed them in 1866 and explained why. An asteroid in one of those gaps would go around the Sun exactly 3 times for every orbit of Jupiter, or 5 times for every 2, or 2 times for every 1. These regular meetings with the giant planet add up, push the asteroid into a stretched orbit and finally clear it out of the lane.",
-    "testo_it": "La fascia degli asteroidi tra Marte e Giove non è riempita in modo uniforme: ci sono vuoti in cui quasi nessun asteroide orbita. L'astronomo americano Daniel Kirkwood li notò nel 1866 e ne spiegò il motivo. Un asteroide in uno di quei vuoti farebbe il giro del Sole esattamente 3 volte per ogni giro di Giove, oppure 5 volte ogni 2, oppure 2 volte ogni 1. Questi incontri regolari con il pianeta gigante si sommano, spingono l'asteroide su un'orbita allungata e alla fine lo tolgono dalla corsia.",
-    "immagine_pagina": "https://en.wikipedia.org/wiki/Kirkwood_gap",
-    "immagine_ricerca": "Kirkwood gaps asteroid belt histogram"
+    "titolo": "Mirrors on the Moon show it is slowly drifting away",
+    "titolo_it": "Specchi sulla Luna mostrano che si sta lentamente allontanando",
+    "testo": "The Apollo 11, 14 and 15 astronauts left special reflectors on the Moon, and two Soviet Lunokhod rovers carried more. Observatories on Earth fire laser pulses at them and time how long the light takes to come back, measuring the distance to the Moon to within a few millimetres. These measurements show that the Moon moves about 3.8 cm farther from Earth every year. The cause is the tides: they slowly brake Earth's rotation, and the Moon gains the energy that Earth loses.",
+    "testo_it": "Gli astronauti delle missioni Apollo 11, 14 e 15 lasciarono sulla Luna speciali riflettori, e altri erano a bordo di due rover sovietici Lunokhod. Gli osservatori sulla Terra vi sparano impulsi laser e cronometrano quanto impiega la luce a tornare, misurando la distanza della Luna con un errore di pochi millimetri. Queste misure mostrano che la Luna si allontana dalla Terra di circa 3,8 cm ogni anno. La causa sono le maree: frenano lentamente la rotazione terrestre, e la Luna guadagna l'energia che la Terra perde.",
+    "immagine_pagina": "https://en.wikipedia.org/wiki/Lunar_Laser_Ranging_experiments",
+    "immagine_ricerca": "Apollo 11 lunar laser ranging retroreflector"
    }
   }
  ],
- "incoraggiamento": "Sunday in Miami: stretch, read twenty pages and enjoy the day with Giulia and Manuela. Rest is part of the job too, and the boat will still be there on Monday.",
- "incoraggiamento_it": "Domenica a Miami: un po' di stretching, venti pagine e la giornata con Giulia e Manuela. Anche il riposo fa parte del mestiere, e la barca sarà lì anche lunedì."
+ "incoraggiamento": "Monday, last full day in Miami: chest and triceps, twenty pages, and time with Giulia before Puerto Rico. One step at a time is still how every long passage gets done.",
+ "incoraggiamento_it": "Lunedì, ultimo giorno intero a Miami: petto e tricipiti, venti pagine e un po' di tempo con Giulia prima di Porto Rico. Un passo alla volta è ancora il modo in cui si fa ogni lunga traversata."
 }
