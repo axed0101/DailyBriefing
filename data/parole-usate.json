@@ -215,7 +215,12 @@
   "Stuck",
   "Cozy",
   "To pass out",
-  "Broke"
+  "Broke",
+  "To sleep in",
+  "Gross",
+  "To bump into",
+  "Nosy",
+  "To turn down"
  ],
  "nautici": [
   "Leech",
@@ -472,7 +477,17 @@
   "Sirocco",
   "Hawser",
   "Shallow water",
-  "Underwater body"
+  "Underwater body",
+  "Lighthouse",
+  "Fixed light",
+  "Running knot",
+  "Sail locker",
+  "Self-righting",
+  "Smooth sea",
+  "Slow ahead",
+  "Watch on deck",
+  "Rising tide",
+  "Low tide"
  ],
  "grammatica": [
   "Mixed conditionals",
@@ -500,7 +515,8 @@
   "Unless, as long as, provided that: le alternative a if",
   "Articolo zero e the nelle generalizzazioni",
   "Pronomi riflessivi ed each other",
-  "Few / a few, little / a little"
+  "Few / a few, little / a little",
+  "Like vs as"
  ],
  "modi_di_dire": [
   "To cut corners",
@@ -528,7 +544,8 @@
   "To break the ice",
   "To hit the road",
   "To be over the moon",
-  "To get cold feet"
+  "To get cold feet",
+  "To call the shots"
  ],
  "barche_vela": [
   "Outremer 51",
@@ -556,7 +573,8 @@
   "Excess 11",
   "Bavaria C42",
   "Fountaine Pajot Aura 51",
-  "Beneteau Oceanis 46.1"
+  "Beneteau Oceanis 46.1",
+  "Leopard 50"
  ],
  "barche_motore": [
   "Riva Aquarama",
@@ -584,7 +602,8 @@
   "Sea Ray Sundancer 320",
   "Sessa Key Largo 34",
   "Beneteau Gran Turismo 41",
-  "Azimut Fly 53"
+  "Azimut Fly 53",
+  "Princess V55"
  ],
  "riflessioni": [
   "Montaigne – Il nostro grande e glorioso capolavoro è vivere a proposito (vita)",
@@ -598,7 +617,8 @@
   "Henry David Thoreau – La nostra vita è sprecata nei dettagli (semplicità)",
   "Antoine de Saint-Exupéry – Amare non è guardarsi l'un l'altro (amore e relazioni)",
   "Kahlil Gibran – Il lavoro è amore reso visibile (lavoro e vocazione)",
-  "Lao Tzu – Un viaggio di mille miglia comincia con un solo passo (coraggio e inizio)"
+  "Lao Tzu – Un viaggio di mille miglia comincia con un solo passo (coraggio e inizio)",
+  "Rachel Carson – Chi contempla la bellezza della terra trova riserve di forza (natura e mare)"
  ],
  "curiosita": {
   "ai": [
@@ -606,28 +626,32 @@
    "Origine del nome «intelligenza artificiale» (Dartmouth, McCarthy)",
    "TD-Gammon: backgammon con apprendimento per rinforzo (Tesauro, IBM, 1992)",
    "Shakey the robot (SRI, 1966-72) e algoritmo A* (1968)",
-   "Mark I Perceptron (Rosenblatt 1958, fotocellule e potenziometri)"
+   "Mark I Perceptron (Rosenblatt 1958, fotocellule e potenziometri)",
+   "Arthur Samuel, dama su IBM 701 e termine «machine learning» (1959)"
   ],
   "nautica": [
    "Port e starboard: origine dei nomi (steerboard, larboard)",
    "Mayday: origine del segnale di soccorso",
    "Carte a bastoncini delle Isole Marshall (onde lunghe e atolli)",
    "Bulbo di prua (David W. Taylor, USS Delaware 1909)",
-   "Linea di Plimsoll e «coffin ships» (Merchant Shipping Act 1876)"
+   "Linea di Plimsoll e «coffin ships» (Merchant Shipping Act 1876)",
+   "Log a barchetta e origine del «nodo» (chip log, clessidra)"
   ],
   "scienza": [
    "DNA: circa due metri in ogni cellula",
    "Il vetro delle vetrate medievali non cola",
    "Blu egiziano: luminescenza nell'infrarosso usata in archeologia",
    "Lacrime del principe Rupert (vetro temprato, Royal Society 1661)",
-   "Figure di Lichtenberg (1777, scariche elettriche ramificate)"
+   "Figure di Lichtenberg (1777, scariche elettriche ramificate)",
+   "Reazione di Belousov-Zhabotinsky (reazione oscillante)"
   ],
   "spazio": [
    "Su Venere il giorno dura più dell'anno",
    "Il Sole perde circa 4 milioni di tonnellate di massa al secondo",
    "Stelle di ipervelocità e meccanismo di Hills (S5-HVS1)",
    "Lacune di Kirkwood nella fascia degli asteroidi (risonanze con Giove, 1866)",
-   "Lunar Laser Ranging: la Luna si allontana di 3,8 cm l'anno"
+   "Lunar Laser Ranging: la Luna si allontana di 3,8 cm l'anno",
+   "Paradosso di Olbers (perché il cielo notturno è buio)"
   ]
  },
  "fisco": [
@@ -636,6 +660,7 @@
  "superyacht": [
   "Feadship Savannah (83,5 m, 2015, ibrido)",
   "Perini Navi Maltese Falcon (88 m, 2006, DynaRig)",
-  "Benetti Lana / Mar (107 m, 2020)"
+  "Benetti Lana / Mar (107 m, 2020)",
+  "Heesen Galactica Star (65 m, 2013, FDHF)"
  ]
 }
