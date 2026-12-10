@@ -225,7 +225,12 @@
   "To cheer up",
   "Hungover",
   "To show around",
-  "Picky"
+  "Picky",
+  "Bossy",
+  "Clumsy",
+  "To run errands",
+  "Stingy",
+  "To be into"
  ],
  "nautici": [
   "Leech",
@@ -502,7 +507,17 @@
   "Salvage",
   "Survey",
   "Gross tonnage",
-  "Insurance"
+  "Insurance",
+  "Pilotage",
+  "Provisions",
+  "Rudder head",
+  "Waterline",
+  "Wharf",
+  "Sound signal",
+  "Chain cable",
+  "Deck cadet",
+  "Engine room",
+  "Ephemeris"
  ],
  "grammatica": [
   "Mixed conditionals",
@@ -532,7 +547,8 @@
   "Pronomi riflessivi ed each other",
   "Few / a few, little / a little",
   "Like vs as",
-  "Present perfect vs past simple"
+  "Present perfect vs past simple",
+  "So vs such"
  ],
  "modi_di_dire": [
   "To cut corners",
@@ -562,7 +578,8 @@
   "To be over the moon",
   "To get cold feet",
   "To call the shots",
-  "To hit the nail on the head"
+  "To hit the nail on the head",
+  "To keep your head above water"
  ],
  "barche_vela": [
   "Outremer 51",
@@ -592,7 +609,8 @@
   "Fountaine Pajot Aura 51",
   "Beneteau Oceanis 46.1",
   "Leopard 50",
-  "Hanse 510"
+  "Hanse 510",
+  "Nautor Swan 55"
  ],
  "barche_motore": [
   "Riva Aquarama",
@@ -622,7 +640,8 @@
   "Beneteau Gran Turismo 41",
   "Azimut Fly 53",
   "Princess V55",
-  "Pardo 50"
+  "Pardo 50",
+  "Riva Rivamare"
  ],
  "riflessioni": [
   "Montaigne – Il nostro grande e glorioso capolavoro è vivere a proposito (vita)",
@@ -638,7 +657,8 @@
   "Kahlil Gibran – Il lavoro è amore reso visibile (lavoro e vocazione)",
   "Lao Tzu – Un viaggio di mille miglia comincia con un solo passo (coraggio e inizio)",
   "Rachel Carson – Chi contempla la bellezza della terra trova riserve di forza (natura e mare)",
-  "Cicerone – La gratitudine non è solo la più grande delle virtù (felicità e gratitudine)"
+  "Cicerone – La gratitudine non è solo la più grande delle virtù (felicità e gratitudine)",
+  "Aristotele – L'amico è un'anima sola che abita in due corpi (amicizia)"
  ],
  "curiosita": {
   "ai": [
@@ -648,7 +668,8 @@
    "Shakey the robot (SRI, 1966-72) e algoritmo A* (1968)",
    "Mark I Perceptron (Rosenblatt 1958, fotocellule e potenziometri)",
    "Arthur Samuel, dama su IBM 701 e termine «machine learning» (1959)",
-   "Dendral, primo sistema esperto (Stanford 1965)"
+   "Dendral, primo sistema esperto (Stanford 1965)",
+   "ALVINN e NavLab, guida autonoma con rete neurale (CMU 1989-1995)"
   ],
   "nautica": [
    "Port e starboard: origine dei nomi (steerboard, larboard)",
@@ -657,7 +678,8 @@
    "Bulbo di prua (David W. Taylor, USS Delaware 1909)",
    "Linea di Plimsoll e «coffin ships» (Merchant Shipping Act 1876)",
    "Log a barchetta e origine del «nodo» (chip log, clessidra)",
-   "Campana di bordo e «eight bells» (turni di guardia)"
+   "Campana di bordo e «eight bells» (turni di guardia)",
+   "Onda di Draupner, prima onda anomala misurata (1995)"
   ],
   "scienza": [
    "DNA: circa due metri in ogni cellula",
@@ -666,7 +688,8 @@
    "Lacrime del principe Rupert (vetro temprato, Royal Society 1661)",
    "Figure di Lichtenberg (1777, scariche elettriche ramificate)",
    "Reazione di Belousov-Zhabotinsky (reazione oscillante)",
-   "Effetto Leidenfrost (gocce su superficie rovente)"
+   "Effetto Leidenfrost (gocce su superficie rovente)",
+   "Teorema della palla pelosa e punti senza vento (Brouwer 1912)"
   ],
   "spazio": [
    "Su Venere il giorno dura più dell'anno",
@@ -675,7 +698,8 @@
    "Lacune di Kirkwood nella fascia degli asteroidi (risonanze con Giove, 1866)",
    "Lunar Laser Ranging: la Luna si allontana di 3,8 cm l'anno",
    "Paradosso di Olbers (perché il cielo notturno è buio)",
-   "Linea di Kármán (100 km) e confine dello spazio"
+   "Linea di Kármán (100 km) e confine dello spazio",
+   "Esagono di Saturno (corrente a getto polare)"
   ]
  },
  "fisco": [
@@ -686,6 +710,7 @@
   "Perini Navi Maltese Falcon (88 m, 2006, DynaRig)",
   "Benetti Lana / Mar (107 m, 2020)",
   "Heesen Galactica Star (65 m, 2013, FDHF)",
-  "Sanlorenzo 44Alloy (44,5 m, 2020, alluminio)"
+  "Sanlorenzo 44Alloy (44,5 m, 2020, alluminio)",
+  "Benetti Oasis 40M (40,8 m, Oasis Deck)"
  ]
 }
