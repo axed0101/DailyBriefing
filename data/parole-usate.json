@@ -230,7 +230,12 @@
   "Clumsy",
   "To run errands",
   "Stingy",
-  "To be into"
+  "To be into",
+  "To hold up",
+  "Overrated",
+  "Shady",
+  "To crash",
+  "Rough"
  ],
  "nautici": [
   "Leech",
@@ -517,7 +522,17 @@
   "Chain cable",
   "Deck cadet",
   "Engine room",
-  "Ephemeris"
+  "Ephemeris",
+  "Beating",
+  "Caulker",
+  "Cast iron",
+  "Breaking load",
+  "Compass error",
+  "Time charter",
+  "Yacht owner",
+  "Crew",
+  "Crane",
+  "Measurer"
  ],
  "grammatica": [
   "Mixed conditionals",
@@ -548,7 +563,8 @@
   "Few / a few, little / a little",
   "Like vs as",
   "Present perfect vs past simple",
-  "So vs such"
+  "So vs such",
+  "Too e enough"
  ],
  "modi_di_dire": [
   "To cut corners",
@@ -579,7 +595,8 @@
   "To get cold feet",
   "To call the shots",
   "To hit the nail on the head",
-  "To keep your head above water"
+  "To keep your head above water",
+  "To be in deep water"
  ],
  "barche_vela": [
   "Outremer 51",
@@ -610,7 +627,8 @@
   "Beneteau Oceanis 46.1",
   "Leopard 50",
   "Hanse 510",
-  "Nautor Swan 55"
+  "Nautor Swan 55",
+  "Dufour 48"
  ],
  "barche_motore": [
   "Riva Aquarama",
@@ -641,7 +659,8 @@
   "Azimut Fly 53",
   "Princess V55",
   "Pardo 50",
-  "Riva Rivamare"
+  "Riva Rivamare",
+  "Absolute 52 Fly"
  ],
  "riflessioni": [
   "Montaigne – Il nostro grande e glorioso capolavoro è vivere a proposito (vita)",
@@ -658,7 +677,8 @@
   "Lao Tzu – Un viaggio di mille miglia comincia con un solo passo (coraggio e inizio)",
   "Rachel Carson – Chi contempla la bellezza della terra trova riserve di forza (natura e mare)",
   "Cicerone – La gratitudine non è solo la più grande delle virtù (felicità e gratitudine)",
-  "Aristotele – L'amico è un'anima sola che abita in due corpi (amicizia)"
+  "Aristotele – L'amico è un'anima sola che abita in due corpi (amicizia)",
+  "Marie Curie – Nella vita non c'è nulla da temere, c'è solo da capire (paura e conoscenza)"
  ],
  "curiosita": {
   "ai": [
@@ -669,7 +689,8 @@
    "Mark I Perceptron (Rosenblatt 1958, fotocellule e potenziometri)",
    "Arthur Samuel, dama su IBM 701 e termine «machine learning» (1959)",
    "Dendral, primo sistema esperto (Stanford 1965)",
-   "ALVINN e NavLab, guida autonoma con rete neurale (CMU 1989-1995)"
+   "ALVINN e NavLab, guida autonoma con rete neurale (CMU 1989-1995)",
+   "Rapporto Lighthill (1973) e primo inverno dell'AI"
   ],
   "nautica": [
    "Port e starboard: origine dei nomi (steerboard, larboard)",
@@ -679,7 +700,8 @@
    "Linea di Plimsoll e «coffin ships» (Merchant Shipping Act 1876)",
    "Log a barchetta e origine del «nodo» (chip log, clessidra)",
    "Campana di bordo e «eight bells» (turni di guardia)",
-   "Onda di Draupner, prima onda anomala misurata (1995)"
+   "Onda di Draupner, prima onda anomala misurata (1995)",
+   "Hōkūleʻa e Mau Piailug, Hawaii-Tahiti senza strumenti (1976)"
   ],
   "scienza": [
    "DNA: circa due metri in ogni cellula",
@@ -689,7 +711,8 @@
    "Figure di Lichtenberg (1777, scariche elettriche ramificate)",
    "Reazione di Belousov-Zhabotinsky (reazione oscillante)",
    "Effetto Leidenfrost (gocce su superficie rovente)",
-   "Teorema della palla pelosa e punti senza vento (Brouwer 1912)"
+   "Teorema della palla pelosa e punti senza vento (Brouwer 1912)",
+   "Effetto noce del Brasile (convezione granulare)"
   ],
   "spazio": [
    "Su Venere il giorno dura più dell'anno",
@@ -699,7 +722,8 @@
    "Lunar Laser Ranging: la Luna si allontana di 3,8 cm l'anno",
    "Paradosso di Olbers (perché il cielo notturno è buio)",
    "Linea di Kármán (100 km) e confine dello spazio",
-   "Esagono di Saturno (corrente a getto polare)"
+   "Esagono di Saturno (corrente a getto polare)",
+   "Luce cinerea della Luna spiegata da Leonardo (Codice Leicester)"
   ]
  },
  "fisco": [
@@ -711,6 +735,7 @@
   "Benetti Lana / Mar (107 m, 2020)",
   "Heesen Galactica Star (65 m, 2013, FDHF)",
   "Sanlorenzo 44Alloy (44,5 m, 2020, alluminio)",
-  "Benetti Oasis 40M (40,8 m, Oasis Deck)"
+  "Benetti Oasis 40M (40,8 m, Oasis Deck)",
+  "Amels 60 (60 m, Limited Editions, ibrido)"
  ]
 }
