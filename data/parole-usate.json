@@ -235,7 +235,12 @@
   "Overrated",
   "Shady",
   "To crash",
-  "Rough"
+  "Rough",
+  "To take off",
+  "Swamped",
+  "Bucket list",
+  "To back up",
+  "Pricey"
  ],
  "nautici": [
   "Leech",
@@ -532,7 +537,17 @@
   "Yacht owner",
   "Crew",
   "Crane",
-  "Measurer"
+  "Measurer",
+  "Bill",
+  "Breadth",
+  "Chart room",
+  "Clutch",
+  "Coupling",
+  "Customs",
+  "Displacement",
+  "Deck",
+  "Forecastle",
+  "Inboard"
  ],
  "grammatica": [
   "Mixed conditionals",
@@ -564,7 +579,8 @@
   "Like vs as",
   "Present perfect vs past simple",
   "So vs such",
-  "Too e enough"
+  "Too e enough",
+  "Must, have to, mustn't, don't have to"
  ],
  "modi_di_dire": [
   "To cut corners",
@@ -596,7 +612,8 @@
   "To call the shots",
   "To hit the nail on the head",
   "To keep your head above water",
-  "To be in deep water"
+  "To be in deep water",
+  "To go overboard"
  ],
  "barche_vela": [
   "Outremer 51",
@@ -628,7 +645,8 @@
   "Leopard 50",
   "Hanse 510",
   "Nautor Swan 55",
-  "Dufour 48"
+  "Dufour 48",
+  "Jeanneau Sun Odyssey 490"
  ],
  "barche_motore": [
   "Riva Aquarama",
@@ -660,7 +678,8 @@
   "Princess V55",
   "Pardo 50",
   "Riva Rivamare",
-  "Absolute 52 Fly"
+  "Absolute 52 Fly",
+  "Sunseeker Manhattan 55"
  ],
  "riflessioni": [
   "Montaigne – Il nostro grande e glorioso capolavoro è vivere a proposito (vita)",
@@ -678,7 +697,8 @@
   "Rachel Carson – Chi contempla la bellezza della terra trova riserve di forza (natura e mare)",
   "Cicerone – La gratitudine non è solo la più grande delle virtù (felicità e gratitudine)",
   "Aristotele – L'amico è un'anima sola che abita in due corpi (amicizia)",
-  "Marie Curie – Nella vita non c'è nulla da temere, c'è solo da capire (paura e conoscenza)"
+  "Marie Curie – Nella vita non c'è nulla da temere, c'è solo da capire (paura e conoscenza)",
+  "Orazio – Cogli l'attimo, confidando il meno possibile nel domani (tempo)"
  ],
  "curiosita": {
   "ai": [
@@ -690,7 +710,8 @@
    "Arthur Samuel, dama su IBM 701 e termine «machine learning» (1959)",
    "Dendral, primo sistema esperto (Stanford 1965)",
    "ALVINN e NavLab, guida autonoma con rete neurale (CMU 1989-1995)",
-   "Rapporto Lighthill (1973) e primo inverno dell'AI"
+   "Rapporto Lighthill (1973) e primo inverno dell'AI",
+   "Effetto Clever Hans (cavallo di Berlino, Pfungst 1907)"
   ],
   "nautica": [
    "Port e starboard: origine dei nomi (steerboard, larboard)",
@@ -701,7 +722,8 @@
    "Log a barchetta e origine del «nodo» (chip log, clessidra)",
    "Campana di bordo e «eight bells» (turni di guardia)",
    "Onda di Draupner, prima onda anomala misurata (1995)",
-   "Hōkūleʻa e Mau Piailug, Hawaii-Tahiti senza strumenti (1976)"
+   "Hōkūleʻa e Mau Piailug, Hawaii-Tahiti senza strumenti (1976)",
+   "Rotta di Brouwer e Quaranta ruggenti (1611, VOC)"
   ],
   "scienza": [
    "DNA: circa due metri in ogni cellula",
@@ -712,7 +734,8 @@
    "Reazione di Belousov-Zhabotinsky (reazione oscillante)",
    "Effetto Leidenfrost (gocce su superficie rovente)",
    "Teorema della palla pelosa e punti senza vento (Brouwer 1912)",
-   "Effetto noce del Brasile (convezione granulare)"
+   "Effetto noce del Brasile (convezione granulare)",
+   "Perché la cipolla fa piangere (syn-propanetiale-S-ossido)"
   ],
   "spazio": [
    "Su Venere il giorno dura più dell'anno",
@@ -723,7 +746,8 @@
    "Paradosso di Olbers (perché il cielo notturno è buio)",
    "Linea di Kármán (100 km) e confine dello spazio",
    "Esagono di Saturno (corrente a getto polare)",
-   "Luce cinerea della Luna spiegata da Leonardo (Codice Leicester)"
+   "Luce cinerea della Luna spiegata da Leonardo (Codice Leicester)",
+   "3200 Fetonte, «cometa di roccia» madre delle Geminidi"
   ]
  },
  "fisco": [
@@ -736,6 +760,7 @@
   "Heesen Galactica Star (65 m, 2013, FDHF)",
   "Sanlorenzo 44Alloy (44,5 m, 2020, alluminio)",
   "Benetti Oasis 40M (40,8 m, Oasis Deck)",
-  "Amels 60 (60 m, Limited Editions, ibrido)"
+  "Amels 60 (60 m, Limited Editions, ibrido)",
+  "Sanlorenzo 52Steel (52 m, acciaio)"
  ]
 }
