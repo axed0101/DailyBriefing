@@ -240,7 +240,12 @@
   "Swamped",
   "Bucket list",
   "To back up",
-  "Pricey"
+  "Pricey",
+  "To bail",
+  "Hangover",
+  "To binge",
+  "Stoked",
+  "To wing it"
  ],
  "nautici": [
   "Leech",
@@ -547,7 +552,17 @@
   "Displacement",
   "Deck",
   "Forecastle",
-  "Inboard"
+  "Inboard",
+  "Fin keel",
+  "Fisherman's knot",
+  "Floating anchor",
+  "Following wind",
+  "Full dress",
+  "Gangboard",
+  "Gasket",
+  "Great circle sailing",
+  "Flywheel",
+  "Turn of the bilge"
  ],
  "grammatica": [
   "Mixed conditionals",
@@ -580,7 +595,8 @@
   "Present perfect vs past simple",
   "So vs such",
   "Too e enough",
-  "Must, have to, mustn't, don't have to"
+  "Must, have to, mustn't, don't have to",
+  "Preposizioni di tempo: at, on, in"
  ],
  "modi_di_dire": [
   "To cut corners",
@@ -613,7 +629,8 @@
   "To hit the nail on the head",
   "To keep your head above water",
   "To be in deep water",
-  "To go overboard"
+  "To go overboard",
+  "Three sheets to the wind"
  ],
  "barche_vela": [
   "Outremer 51",
@@ -646,7 +663,8 @@
   "Hanse 510",
   "Nautor Swan 55",
   "Dufour 48",
-  "Jeanneau Sun Odyssey 490"
+  "Jeanneau Sun Odyssey 490",
+  "Bavaria C38"
  ],
  "barche_motore": [
   "Riva Aquarama",
@@ -679,7 +697,8 @@
   "Pardo 50",
   "Riva Rivamare",
   "Absolute 52 Fly",
-  "Sunseeker Manhattan 55"
+  "Sunseeker Manhattan 55",
+  "Axopar 29 XC Cross Cabin"
  ],
  "riflessioni": [
   "Montaigne – Il nostro grande e glorioso capolavoro è vivere a proposito (vita)",
@@ -698,7 +717,8 @@
   "Cicerone – La gratitudine non è solo la più grande delle virtù (felicità e gratitudine)",
   "Aristotele – L'amico è un'anima sola che abita in due corpi (amicizia)",
   "Marie Curie – Nella vita non c'è nulla da temere, c'è solo da capire (paura e conoscenza)",
-  "Orazio – Cogli l'attimo, confidando il meno possibile nel domani (tempo)"
+  "Orazio – Cogli l'attimo, confidando il meno possibile nel domani (tempo)",
+  "Seneca – Se non sai verso quale porto navighi, nessun vento è favorevole (scopo e direzione)"
  ],
  "curiosita": {
   "ai": [
@@ -711,7 +731,8 @@
    "Dendral, primo sistema esperto (Stanford 1965)",
    "ALVINN e NavLab, guida autonoma con rete neurale (CMU 1989-1995)",
    "Rapporto Lighthill (1973) e primo inverno dell'AI",
-   "Effetto Clever Hans (cavallo di Berlino, Pfungst 1907)"
+   "Effetto Clever Hans (cavallo di Berlino, Pfungst 1907)",
+   "ELIZA ed effetto ELIZA (Weizenbaum, MIT 1966)"
   ],
   "nautica": [
    "Port e starboard: origine dei nomi (steerboard, larboard)",
@@ -723,7 +744,8 @@
    "Campana di bordo e «eight bells» (turni di guardia)",
    "Onda di Draupner, prima onda anomala misurata (1995)",
    "Hōkūleʻa e Mau Piailug, Hawaii-Tahiti senza strumenti (1976)",
-   "Rotta di Brouwer e Quaranta ruggenti (1611, VOC)"
+   "Rotta di Brouwer e Quaranta ruggenti (1611, VOC)",
+   "Chiglia alata di Australia II (America's Cup 1983)"
   ],
   "scienza": [
    "DNA: circa due metri in ogni cellula",
@@ -735,7 +757,8 @@
    "Effetto Leidenfrost (gocce su superficie rovente)",
    "Teorema della palla pelosa e punti senza vento (Brouwer 1912)",
    "Effetto noce del Brasile (convezione granulare)",
-   "Perché la cipolla fa piangere (syn-propanetiale-S-ossido)"
+   "Perché la cipolla fa piangere (syn-propanetiale-S-ossido)",
+   "Perché il ghiaccio è scivoloso (strato quasi liquido, premelting)"
   ],
   "spazio": [
    "Su Venere il giorno dura più dell'anno",
@@ -747,7 +770,8 @@
    "Linea di Kármán (100 km) e confine dello spazio",
    "Esagono di Saturno (corrente a getto polare)",
    "Luce cinerea della Luna spiegata da Leonardo (Codice Leicester)",
-   "3200 Fetonte, «cometa di roccia» madre delle Geminidi"
+   "3200 Fetonte, «cometa di roccia» madre delle Geminidi",
+   "Eta Carinae e la Grande Eruzione del 1843 (Nebulosa Omuncolo)"
   ]
  },
  "fisco": [
@@ -761,6 +785,7 @@
   "Sanlorenzo 44Alloy (44,5 m, 2020, alluminio)",
   "Benetti Oasis 40M (40,8 m, Oasis Deck)",
   "Amels 60 (60 m, Limited Editions, ibrido)",
-  "Sanlorenzo 52Steel (52 m, acciaio)"
+  "Sanlorenzo 52Steel (52 m, acciaio)",
+  "Custom Line Navetta 38 (38 m, dislocante)"
  ]
 }
