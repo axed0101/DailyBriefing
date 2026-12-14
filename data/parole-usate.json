@@ -245,7 +245,12 @@
   "Hangover",
   "To binge",
   "Stoked",
-  "To wing it"
+  "To wing it",
+  "Layover",
+  "To kill time",
+  "Red-eye",
+  "To doze off",
+  "Groggy"
  ],
  "nautici": [
   "Leech",
@@ -562,7 +567,17 @@
   "Gasket",
   "Great circle sailing",
   "Flywheel",
-  "Turn of the bilge"
+  "Turn of the bilge",
+  "Jib halyard",
+  "Hawser bend",
+  "Helmstock",
+  "Hold",
+  "Jack ladder",
+  "Jumper strut",
+  "Leak",
+  "Inner harbour",
+  "Launching cradle",
+  "Lifebuoy"
  ],
  "grammatica": [
   "Mixed conditionals",
@@ -596,7 +611,8 @@
   "So vs such",
   "Too e enough",
   "Must, have to, mustn't, don't have to",
-  "Preposizioni di tempo: at, on, in"
+  "Preposizioni di tempo: at, on, in",
+  "Can, could, be able to: capacità e possibilità"
  ],
  "modi_di_dire": [
   "To cut corners",
@@ -630,7 +646,8 @@
   "To keep your head above water",
   "To be in deep water",
   "To go overboard",
-  "Three sheets to the wind"
+  "Three sheets to the wind",
+  "To jump ship"
  ],
  "barche_vela": [
   "Outremer 51",
@@ -664,7 +681,8 @@
   "Nautor Swan 55",
   "Dufour 48",
   "Jeanneau Sun Odyssey 490",
-  "Bavaria C38"
+  "Bavaria C38",
+  "Beneteau Oceanis 37.1"
  ],
  "barche_motore": [
   "Riva Aquarama",
@@ -698,7 +716,8 @@
   "Riva Rivamare",
   "Absolute 52 Fly",
   "Sunseeker Manhattan 55",
-  "Axopar 29 XC Cross Cabin"
+  "Axopar 29 XC Cross Cabin",
+  "Fjord 38 Xpress"
  ],
  "riflessioni": [
   "Montaigne – Il nostro grande e glorioso capolavoro è vivere a proposito (vita)",
@@ -718,7 +737,8 @@
   "Aristotele – L'amico è un'anima sola che abita in due corpi (amicizia)",
   "Marie Curie – Nella vita non c'è nulla da temere, c'è solo da capire (paura e conoscenza)",
   "Orazio – Cogli l'attimo, confidando il meno possibile nel domani (tempo)",
-  "Seneca – Se non sai verso quale porto navighi, nessun vento è favorevole (scopo e direzione)"
+  "Seneca – Se non sai verso quale porto navighi, nessun vento è favorevole (scopo e direzione)",
+  "Viktor Frankl – All'uomo si può togliere tutto tranne una cosa (libertà interiore e atteggiamento)"
  ],
  "curiosita": {
   "ai": [
@@ -732,7 +752,8 @@
    "ALVINN e NavLab, guida autonoma con rete neurale (CMU 1989-1995)",
    "Rapporto Lighthill (1973) e primo inverno dell'AI",
    "Effetto Clever Hans (cavallo di Berlino, Pfungst 1907)",
-   "ELIZA ed effetto ELIZA (Weizenbaum, MIT 1966)"
+   "ELIZA ed effetto ELIZA (Weizenbaum, MIT 1966)",
+   "Deep Blue contro Kasparov (1997) e la mossa del bug"
   ],
   "nautica": [
    "Port e starboard: origine dei nomi (steerboard, larboard)",
@@ -745,7 +766,8 @@
    "Onda di Draupner, prima onda anomala misurata (1995)",
    "Hōkūleʻa e Mau Piailug, Hawaii-Tahiti senza strumenti (1976)",
    "Rotta di Brouwer e Quaranta ruggenti (1611, VOC)",
-   "Chiglia alata di Australia II (America's Cup 1983)"
+   "Chiglia alata di Australia II (America's Cup 1983)",
+   "Il Vasa (1628), affondato al varo per instabilità"
   ],
   "scienza": [
    "DNA: circa due metri in ogni cellula",
@@ -758,7 +780,8 @@
    "Teorema della palla pelosa e punti senza vento (Brouwer 1912)",
    "Effetto noce del Brasile (convezione granulare)",
    "Perché la cipolla fa piangere (syn-propanetiale-S-ossido)",
-   "Perché il ghiaccio è scivoloso (strato quasi liquido, premelting)"
+   "Perché il ghiaccio è scivoloso (strato quasi liquido, premelting)",
+   "Perché il cielo è blu (diffusione di Rayleigh, 1871)"
   ],
   "spazio": [
    "Su Venere il giorno dura più dell'anno",
@@ -771,7 +794,8 @@
    "Esagono di Saturno (corrente a getto polare)",
    "Luce cinerea della Luna spiegata da Leonardo (Codice Leicester)",
    "3200 Fetonte, «cometa di roccia» madre delle Geminidi",
-   "Eta Carinae e la Grande Eruzione del 1843 (Nebulosa Omuncolo)"
+   "Eta Carinae e la Grande Eruzione del 1843 (Nebulosa Omuncolo)",
+   "Chang'e-2 e l'asteroide Toutatis (13 dicembre 2012)"
   ]
  },
  "fisco": [
@@ -786,6 +810,7 @@
   "Benetti Oasis 40M (40,8 m, Oasis Deck)",
   "Amels 60 (60 m, Limited Editions, ibrido)",
   "Sanlorenzo 52Steel (52 m, acciaio)",
-  "Custom Line Navetta 38 (38 m, dislocante)"
+  "Custom Line Navetta 38 (38 m, dislocante)",
+  "Sanlorenzo SX112 (34 m, crossover)"
  ]
 }
