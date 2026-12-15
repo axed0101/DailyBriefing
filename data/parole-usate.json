@@ -250,7 +250,12 @@
   "To kill time",
   "Red-eye",
   "To doze off",
-  "Groggy"
+  "Groggy",
+  "Homesick",
+  "To unwind",
+  "Carry-on",
+  "To catch up",
+  "Worn out"
  ],
  "nautici": [
   "Leech",
@@ -577,7 +582,17 @@
   "Leak",
   "Inner harbour",
   "Launching cradle",
-  "Lifebuoy"
+  "Lifebuoy",
+  "Lifeboat",
+  "Lift",
+  "List",
+  "Loof",
+  "Luff cord",
+  "Lug sail",
+  "Light buoy",
+  "Low water",
+  "Long blast",
+  "Locker"
  ],
  "grammatica": [
   "Mixed conditionals",
@@ -612,7 +627,8 @@
   "Too e enough",
   "Must, have to, mustn't, don't have to",
   "Preposizioni di tempo: at, on, in",
-  "Can, could, be able to: capacità e possibilità"
+  "Can, could, be able to: capacità e possibilità",
+  "Make vs do"
  ],
  "modi_di_dire": [
   "To cut corners",
@@ -647,7 +663,8 @@
   "To be in deep water",
   "To go overboard",
   "Three sheets to the wind",
-  "To jump ship"
+  "To jump ship",
+  "To be left high and dry"
  ],
  "barche_vela": [
   "Outremer 51",
@@ -682,7 +699,8 @@
   "Dufour 48",
   "Jeanneau Sun Odyssey 490",
   "Bavaria C38",
-  "Beneteau Oceanis 37.1"
+  "Beneteau Oceanis 37.1",
+  "Hallberg-Rassy 40C"
  ],
  "barche_motore": [
   "Riva Aquarama",
@@ -717,7 +735,8 @@
   "Absolute 52 Fly",
   "Sunseeker Manhattan 55",
   "Axopar 29 XC Cross Cabin",
-  "Fjord 38 Xpress"
+  "Fjord 38 Xpress",
+  "Wally WallyPower58"
  ],
  "riflessioni": [
   "Montaigne – Il nostro grande e glorioso capolavoro è vivere a proposito (vita)",
@@ -738,7 +757,8 @@
   "Marie Curie – Nella vita non c'è nulla da temere, c'è solo da capire (paura e conoscenza)",
   "Orazio – Cogli l'attimo, confidando il meno possibile nel domani (tempo)",
   "Seneca – Se non sai verso quale porto navighi, nessun vento è favorevole (scopo e direzione)",
-  "Viktor Frankl – All'uomo si può togliere tutto tranne una cosa (libertà interiore e atteggiamento)"
+  "Viktor Frankl – All'uomo si può togliere tutto tranne una cosa (libertà interiore e atteggiamento)",
+  "Mark Twain – Viaggiare è fatale per i pregiudizi (viaggio e apertura mentale)"
  ],
  "curiosita": {
   "ai": [
@@ -753,7 +773,8 @@
    "Rapporto Lighthill (1973) e primo inverno dell'AI",
    "Effetto Clever Hans (cavallo di Berlino, Pfungst 1907)",
    "ELIZA ed effetto ELIZA (Weizenbaum, MIT 1966)",
-   "Deep Blue contro Kasparov (1997) e la mossa del bug"
+   "Deep Blue contro Kasparov (1997) e la mossa del bug",
+   "Il Turco meccanico di von Kempelen (1770)"
   ],
   "nautica": [
    "Port e starboard: origine dei nomi (steerboard, larboard)",
@@ -767,7 +788,8 @@
    "Hōkūleʻa e Mau Piailug, Hawaii-Tahiti senza strumenti (1976)",
    "Rotta di Brouwer e Quaranta ruggenti (1611, VOC)",
    "Chiglia alata di Australia II (America's Cup 1983)",
-   "Il Vasa (1628), affondato al varo per instabilità"
+   "Il Vasa (1628), affondato al varo per instabilità",
+   "Kon-Tiki di Heyerdahl (1947)"
   ],
   "scienza": [
    "DNA: circa due metri in ogni cellula",
@@ -781,7 +803,8 @@
    "Effetto noce del Brasile (convezione granulare)",
    "Perché la cipolla fa piangere (syn-propanetiale-S-ossido)",
    "Perché il ghiaccio è scivoloso (strato quasi liquido, premelting)",
-   "Perché il cielo è blu (diffusione di Rayleigh, 1871)"
+   "Perché il cielo è blu (diffusione di Rayleigh, 1871)",
+   "Tardigradi, gli orsetti d'acqua (criptobiosi, spazio 2007)"
   ],
   "spazio": [
    "Su Venere il giorno dura più dell'anno",
@@ -795,7 +818,8 @@
    "Luce cinerea della Luna spiegata da Leonardo (Codice Leicester)",
    "3200 Fetonte, «cometa di roccia» madre delle Geminidi",
    "Eta Carinae e la Grande Eruzione del 1843 (Nebulosa Omuncolo)",
-   "Chang'e-2 e l'asteroide Toutatis (13 dicembre 2012)"
+   "Chang'e-2 e l'asteroide Toutatis (13 dicembre 2012)",
+   "Scoperta di Nettuno con i calcoli di Le Verrier (1846)"
   ]
  },
  "fisco": [
@@ -811,6 +835,7 @@
   "Amels 60 (60 m, Limited Editions, ibrido)",
   "Sanlorenzo 52Steel (52 m, acciaio)",
   "Custom Line Navetta 38 (38 m, dislocante)",
-  "Sanlorenzo SX112 (34 m, crossover)"
+  "Sanlorenzo SX112 (34 m, crossover)",
+  "Benetti Motopanfilo 37M (37 m)"
  ]
 }
