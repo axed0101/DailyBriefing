@@ -12,6 +12,7 @@ Dove si trova a dicembre 2026 (guarda la data di oggi per capire in quale tappa 
 COME FUNZIONA IL SITO
 Il sito è pubblicato con GitHub Pages dal branch `main` del repository GitHub `axed0101/DailyBriefing`:
 - index.html: la pagina FISSA (copertina con "Inizia", tappe, allenamento parole, notizie con foto, barche, registro e calendario). NON va modificata dal briefing quotidiano.
+- sw.js: la lettura offline dell'app installata sul telefono (salva l'ultimo briefing e le sue foto). Non va toccato.
 - data/oggi.json: i contenuti del giorno. È l'unico file di contenuto da riscrivere ogni mattina.
 - data/parole-usate.json: lo storico degli elementi già proposti, da non ripetere (parole generali, termini nautici, argomenti di grammatica, modi di dire, barche a vela, barche a motore, riflessioni e, nell'oggetto "curiosita", le curiosità già usate divise in "ai", "nautica", "scienza", "spazio"; nell'elenco "superyacht" i superyacht già presentati; nell'elenco "fisco" le notizie fiscali già date).
 - data/vocabolario-nautico.txt: il vocabolario nautico di Alessio (coppie estratte dal suo PDF). Non va modificato.

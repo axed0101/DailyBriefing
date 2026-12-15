@@ -4,6 +4,7 @@ Il briefing di Alessio come sito web, pubblicato con **GitHub Pages**:
 https://axed0101.github.io/DailyBriefing/
 
 ## File
+- `sw.js` — service worker per la lettura offline: online la pagina prende sempre il briefing nuovo, senza rete mostra l'ultimo scaricato con le sue foto.
 - `index.html` — l'app a tappe (rotta in alto, Indietro/Avanti, allenamento parole con ripasso a intervalli, registro dei giorni, calendario). Legge `data/oggi.json`.
 - `data/oggi.json` — i contenuti del giorno. È l'unico file da riscrivere ogni mattina.
 - `data/parole-usate.json` — storico di parole, termini, grammatica, modi di dire, barche, riflessioni e curiosità già usati.

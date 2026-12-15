@@ -718,5 +718,9 @@ async function main(){
 main();
 }
 </script>
+<script>
+/* lettura offline: salva sul telefono l'ultimo briefing scaricato (vedi sw.js) */
+if('serviceWorker' in navigator&&location.protocol!=='file:'){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});}
+</script>
 </body>
 </html>
