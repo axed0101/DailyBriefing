@@ -1,18 +1,18 @@
 {
- "data": "Martedì 15 dicembre 2026",
+ "data": "Mercoledì 16 dicembre 2026",
  "riflessione": {
-  "testo": "Travel is fatal to prejudice, bigotry, and narrow-mindedness.",
-  "testo_it": "Viaggiare è fatale per i pregiudizi, il fanatismo e la ristrettezza mentale.",
-  "autore": "Mark Twain, The Innocents Abroad (1869)",
-  "commento": "Today you leave Puerto Rico for Madrid: twelve days between Miami and the Caribbean have given you new words, new people and new ways of seeing things. Bring them home with you.",
-  "commento_it": "Oggi lasci Porto Rico per Madrid: dodici giorni tra Miami e i Caraibi ti hanno dato parole nuove, persone nuove e modi nuovi di vedere le cose. Portali a casa con te."
+  "testo": "There is nothing sweeter than a man's own country and his parents, even if he lives far away in a rich house in a foreign land.",
+  "testo_it": "Nulla è più dolce della propria patria e dei propri genitori, anche se si vive lontano, in una casa ricca, in terra straniera.",
+  "autore": "Omero, Odissea, IX",
+  "commento": "One last night in Madrid, then Olbia tomorrow. Like Ulysses, you have seen beautiful places these weeks: now enjoy the return.",
+  "commento_it": "Un'ultima notte a Madrid, poi domani Olbia. Come Ulisse, in queste settimane hai visto posti bellissimi: ora goditi il ritorno."
  },
  "obiettivi": [
   {
    "nome": "Workout",
    "nome_it": "Allenamento",
-   "testo": "Daily workout: back and biceps.",
-   "testo_it": "Allenamento giornaliero: dorso e bicipiti."
+   "testo": "Daily workout: legs and core.",
+   "testo_it": "Allenamento giornaliero: gambe e core."
   },
   {
    "nome": "Yachtmaster",
@@ -23,8 +23,8 @@
   {
    "nome": "Reading",
    "nome_it": "Lettura",
-   "testo": "On the plane, read a chapter of Mark Twain's 'The Innocents Abroad', his funny account of a cruise across the Mediterranean in 1867.",
-   "testo_it": "In aereo leggi un capitolo di «Gli innocenti all'estero» di Mark Twain, il racconto ironico della sua crociera nel Mediterraneo del 1867."
+   "testo": "Read Book IX of the Odyssey, Ulysses and the Cyclops: one of the great sea stories, and a good companion for the trip home.",
+   "testo_it": "Leggi il libro IX dell'Odissea, Ulisse e il Ciclope: una delle grandi storie di mare, e una buona compagna per il viaggio di ritorno."
   },
   {
    "nome": "Project",
@@ -36,122 +36,122 @@
  "inglese": {
   "parole": [
    {
-    "en": "Layover",
-    "it": "Scalo",
-    "spiegazione": "La sosta in un aeroporto tra due voli, di solito di qualche ora. Americano; in Gran Bretagna si dice anche «stopover», soprattutto se la sosta dura più di un giorno. «We have a four-hour layover in Madrid before the flight to Olbia.»",
-    "ripasso": true
-   },
-   {
-    "en": "To kill time",
-    "it": "Ammazzare il tempo",
-    "spiegazione": "Fare qualcosa solo per far passare il tempo mentre si aspetta. Comune e informale, identico all'italiano. «We killed time at the airport reading and drinking coffee.»",
-    "ripasso": true
-   },
-   {
-    "en": "Red-eye",
-    "it": "Volo notturno",
-    "spiegazione": "Un volo che parte la sera tardi e arriva la mattina presto, dopo una notte quasi senza dormire: arrivi con gli occhi rossi. Americano, molto usato. «I took the red-eye and went straight to work.» Si dice anche «red-eye flight».",
-    "ripasso": true
-   },
-   {
-    "en": "To doze off",
-    "it": "Appisolarsi",
-    "spiegazione": "Addormentarsi leggermente, spesso senza volerlo. Informale. «I dozed off during the film and missed the ending.» «A doze» è un pisolino; simile a «to nod off».",
-    "ripasso": true
-   },
-   {
-    "en": "Groggy",
-    "it": "Intontito",
-    "spiegazione": "Stordito, poco lucido, per sonno, stanchezza o un farmaco. Informale e comune. «I always feel groggy after a long flight.» In origine voleva dire ubriaco di «grog», il rum allungato con acqua dei marinai inglesi.",
-    "ripasso": true
-   },
-   {
     "en": "Homesick",
     "it": "Nostalgico di casa",
-    "spiegazione": "Che sente la mancanza di casa, della famiglia o del proprio Paese quando è lontano. Comune e informale. «After three months abroad I was starting to feel homesick.» Il nome è «homesickness»."
+    "spiegazione": "Che sente la mancanza di casa, della famiglia o del proprio Paese quando è lontano. Comune e informale. «After three months abroad I was starting to feel homesick.» Il nome è «homesickness».",
+    "ripasso": true
    },
    {
     "en": "To unwind",
     "it": "Rilassarsi",
-    "spiegazione": "Staccare e scaricare la tensione dopo un periodo di lavoro o stress. Letteralmente «srotolarsi», come una cima che si allenta. «After the long flight I just want to unwind at home.»"
+    "spiegazione": "Staccare e scaricare la tensione dopo un periodo di lavoro o stress. Letteralmente «srotolarsi», come una cima che si allenta. «After the long flight I just want to unwind at home.»",
+    "ripasso": true
    },
    {
     "en": "Carry-on",
     "it": "Bagaglio a mano",
-    "spiegazione": "La valigia piccola che si porta in cabina sull'aereo. Americano; in Gran Bretagna si dice anche «hand luggage». «I only travel with a carry-on, so I never wait at baggage claim.»"
+    "spiegazione": "La valigia piccola che si porta in cabina sull'aereo. Americano; in Gran Bretagna si dice anche «hand luggage». «I only travel with a carry-on, so I never wait at baggage claim.»",
+    "ripasso": true
    },
    {
     "en": "To catch up",
     "it": "Rimettersi in pari",
-    "spiegazione": "Recuperare il lavoro arretrato, oppure aggiornarsi con qualcuno dopo tanto tempo. «I need to catch up on my emails.» / «Let's meet for a coffee and catch up!» «To catch up with someone» è anche raggiungere chi è davanti."
+    "spiegazione": "Recuperare il lavoro arretrato, oppure aggiornarsi con qualcuno dopo tanto tempo. «I need to catch up on my emails.» / «Let's meet for a coffee and catch up!» «To catch up with someone» è anche raggiungere chi è davanti.",
+    "ripasso": true
    },
    {
     "en": "Worn out",
     "it": "Sfinito",
-    "spiegazione": "Stanchissimo, esausto; detto di un oggetto, consumato dall'uso. Informale e comune. «I'm completely worn out after two flights.» / «These sails are worn out, we need new ones.»"
+    "spiegazione": "Stanchissimo, esausto; detto di un oggetto, consumato dall'uso. Informale e comune. «I'm completely worn out after two flights.» / «These sails are worn out, we need new ones.»",
+    "ripasso": true
+   },
+   {
+    "en": "To head home",
+    "it": "Tornare a casa",
+    "spiegazione": "Mettersi in viaggio verso casa, avviarsi. Informale e molto comune. «It's getting late, I think I'll head home.» «To head» + direzione si usa per qualsiasi meta: «We're heading to Olbia tomorrow.»"
+   },
+   {
+    "en": "To settle in",
+    "it": "Ambientarsi",
+    "spiegazione": "Abituarsi a un posto nuovo o tornare alla normalità dopo un viaggio o un trasloco. «It took me a few days to settle in after the trip.» Simile a «to get used to»; «to settle down» invece è mettere la testa a posto."
+   },
+   {
+    "en": "Chores",
+    "it": "Faccende",
+    "spiegazione": "I lavori di casa e le piccole incombenze quotidiane: lavare, fare la spesa, pulire. Si usa quasi sempre al plurale. «I spent Sunday doing chores.» Per la barca si dice spesso «jobs» o «maintenance»."
+   },
+   {
+    "en": "To tidy up",
+    "it": "Mettere in ordine",
+    "spiegazione": "Rimettere le cose al loro posto in una stanza, una scrivania o una barca. Più britannico; in americano si dice anche «to clean up» o «to straighten up». «Let's tidy up the cockpit before the guests arrive.»"
+   },
+   {
+    "en": "To drop by",
+    "it": "Fare un salto",
+    "spiegazione": "Passare a trovare qualcuno per poco tempo, spesso senza appuntamento. Informale. «Drop by the marina tomorrow if you have time.» Simili: «to drop in», «to stop by», «to swing by»."
    }
   ],
   "grammatica": {
-   "titolo": "Make vs do: due modi di dire «fare»",
-   "testo": "<p><b>📌 A cosa serve</b><br>In italiano diciamo «fare» per quasi tutto; in inglese si divide tra <b>make</b> e <b>do</b>. In generale: <b>make</b> = creare, produrre qualcosa che prima non c'era; <b>do</b> = svolgere un'attività, un lavoro, un compito.</p><p><b>🧩 Struttura</b></p><ul><li>make → a decision, a mistake, a plan, a phone call, money, friends, an effort, noise, the bed</li><li>do → homework, the shopping, the washing-up, a job, your best, business, exercise, a favour</li><li>do + something / anything / nothing → What are you doing? I did nothing all day.</li><li>make + persona + verbo base → costringere o far succedere: The wind made us turn back.</li></ul><p><b>💬 Esempi</b></p><ul><li><i>We <b>made</b> a plan for the passage and <b>did</b> all the safety checks.</i><br>Abbiamo fatto un piano per la traversata e tutti i controlli di sicurezza.</li><li><i>Could you <b>do</b> me a favour and <b>make</b> a phone call to the marina?</i><br>Mi fai un favore e chiami il porto?</li><li><i>Don't worry, everybody <b>makes</b> mistakes when they <b>do</b> their first night watch.</i><br>Non preoccuparti, tutti sbagliano al primo turno di guardia notturno.</li></ul><p><b>⚠️ Errore tipico</b><br>Dire «do a mistake» o «make homework»: si dice «<b>make</b> a mistake» e «<b>do</b> homework». Anche «make a photo» è un errore: si dice «<b>take</b> a photo». E «fare una domanda» è «<b>ask</b> a question», non «make a question».</p><p><b>✏️ Esercizio</b> · completa con make o do (nella forma giusta)</p><ol><li>I need to ___ a decision about the job before Friday.</li><li>She ___ exercise every morning, even on holiday.</li><li>The storm ___ us stay in port for two days.</li></ol><details><summary>Soluzioni</summary><div class=\"deep\">1. make (a decision) <br>2. does (exercise) <br>3. made (make + persona + verbo)</div></details>"
+   "titolo": "Both, either, neither",
+   "testo": "<p><b>📌 A cosa serve</b><br><b>Both</b>, <b>either</b> e <b>neither</b> parlano di due cose o persone: both = tutti e due, either = l'uno o l'altro (o nessuno dei due, nelle negative), neither = né l'uno né l'altro.</p><p><b>🧩 Struttura</b></p><ul><li>both + plurale / both ... and ... → verbo al plurale: Both engines are new.</li><li>either + singolare / either ... or ... → l'uno o l'altro: Either day is fine.</li><li>neither + singolare / neither ... nor ... → senso negativo, verbo affermativo: Neither answer is correct.</li><li>both of / either of / neither of + us, them, the boats</li><li>not ... either = neither: I don't like it either = Neither do I.</li></ul><p><b>💬 Esempi</b></p><ul><li><i><b>Both</b> marinas are full, so we'll anchor.</i><br>Tutti e due i porti sono pieni, quindi diamo ancora.</li><li><i>You can moor on <b>either</b> side of the pontoon.</i><br>Puoi ormeggiare su un lato o sull'altro del pontile.</li><li><i><b>Neither</b> the skipper <b>nor</b> the crew saw the buoy.</i><br>Né lo skipper né l'equipaggio hanno visto la boa.</li></ul><p><b>⚠️ Errore tipico</b><br>Usare due negazioni: «Neither of them didn't come» è sbagliato. Neither è già negativo: «<b>Neither</b> of them came». E nelle frasi negative «anche» si dice <b>either</b>, non «too»: «I can't sail tomorrow <b>either</b>.»</p><p><b>✏️ Esercizio</b> · completa con both, either o neither</p><ol><li>___ my brothers are sailors: one in Olbia, one in Genoa.</li><li>I didn't like the first boat, and I didn't like the second one ___.</li><li>___ of the two engines started, so we called for a tow.</li></ol><details><summary>Soluzioni</summary><div class=\"deep\">1. Both <br>2. either (not ... either) <br>3. Neither</div></details>"
   },
   "modo_di_dire": {
-   "espressione": "To be left high and dry",
-   "significato": "Essere lasciati soli e in difficoltà, senza aiuto.",
-   "esempio": "«When the charter company went bust, many customers were left high and dry.»",
-   "nota": "Origine nautica: una barca «high and dry» è rimasta in secca con la bassa marea, fuori dall'acqua e impossibilitata a muoversi. Comune in inglese britannico e americano, si usa per persone abbandonate da un'azienda, un collega o un partner."
+   "espressione": "Shipshape and Bristol fashion",
+   "significato": "In perfetto ordine, tutto al suo posto.",
+   "esempio": "«Before the owner comes aboard, make sure everything is shipshape and Bristol fashion.»",
+   "nota": "Espressione britannica di origine nautica. Il porto di Bristol aveva maree fortissime: con la bassa marea le navi si posavano sul fondo, quindi tutto a bordo doveva essere ben fissato e stivato. Spesso si usa solo «shipshape» (in ordine, ben tenuto), anche fuori dal mondo della barca."
   }
  },
  "vocab_nautico": [
   {
-   "en": "Lifeboat",
-   "it": "Imbarcazione di salvataggio",
-   "spiegazione": "La lancia di salvataggio di una nave; sugli yacht si usa invece la zattera autogonfiabile («liferaft»). Nel Regno Unito «lifeboat» è anche la motovedetta di soccorso della RNLI. «The ferry carries enough lifeboats for every passenger.»"
+   "en": "Mist",
+   "it": "Foschia",
+   "spiegazione": "Una leggera nebbia che riduce la visibilità ma meno della «fog»: per convenzione con la foschia si vede oltre 1 km, con la nebbia meno. «Misty weather» è il tempo foschioso. «The mist lifted and we could see the lighthouse.»"
   },
   {
-   "en": "Lift",
-   "it": "Amantiglio",
-   "spiegazione": "La cima che sostiene un pennone o il boma dall'alto; sulle barche a vela moderne si dice «topping lift» (amantiglio del boma). Il PDF dà sia «amantiglio» sia «mantiglio», varianti della stessa parola. «Ease the topping lift once the main is hoisted.»"
+   "en": "Mizzen sail",
+   "it": "Vela di mezzana",
+   "spiegazione": "La vela issata sull'albero di mezzana, il più piccolo a poppa su ketch e yawl. «Mizzen» da solo può indicare sia l'albero sia la vela. «At anchor we set the mizzen to keep her head to wind.»"
   },
   {
-   "en": "List",
-   "it": "Sbandamento",
-   "spiegazione": "L'inclinazione laterale permanente di una nave dovuta a un carico mal distribuito o ad acqua imbarcata, diversa da «heel», lo sbandamento causato dal vento. Il PDF dà anche «ruolo»: è il ruolo d'equipaggio, «crew list». «The ship had a slight list to port.»"
+   "en": "Mooring post",
+   "it": "Bitta di banchina",
+   "spiegazione": "Il palo o la colonnina in banchina a cui si danno volta le cime; si dice anche «bollard». Il PDF lo traduce «corpo morto», ma il corpo morto è il blocco sul fondo a cui è legata una boa d'ormeggio («mooring block» o «sinker»). «Take the bow line round the mooring post.»"
   },
   {
-   "en": "Loof",
-   "it": "Mascone",
-   "spiegazione": "La parte curva della prua dove lo scafo comincia ad allargarsi, a destra e a sinistra; termine antico, oggi si dice «bow» o «shoulder». «The wave broke over the starboard loof.»"
+   "en": "Moveable stock",
+   "it": "Ceppo mobile dell'ancora",
+   "spiegazione": "Il ceppo è la barra trasversale delle ancore tradizionali (tipo ammiragliato) che fa girare l'ancora perché la marra entri nel fondo; se è mobile si può ripiegare per stivarla. «Fold the moveable stock before you stow the anchor.»"
   },
   {
-   "en": "Luff cord",
-   "it": "Gratile",
-   "spiegazione": "Il cordino cucito lungo l'inferitura della vela per rinforzarla. Il PDF lo chiama «luff cord», ma il gratile in generale è la «boltrope», che corre lungo i bordi della vela. «The boltrope slides into the groove of the mast.»"
+   "en": "Motorsailer",
+   "it": "Motoveliero",
+   "spiegazione": "Una barca a vela con un motore potente e una timoneria interna riparata, che naviga bene anche a motore; un compromesso tra vela e motore. «The old motorsailer is perfect for winter cruising in the north.»"
   },
   {
-   "en": "Lug sail",
-   "it": "Vela al terzo",
-   "spiegazione": "Una vela quadrangolare inferita su un pennone appeso all'albero a circa un terzo della sua lunghezza; tipica di piccole barche da lavoro e da pesca tradizionali. «Old fishing boats in Brittany carried lug sails.»"
+   "en": "North-west wind",
+   "it": "Maestrale",
+   "spiegazione": "Il vento da nord-ovest, in Francia «mistral», forte e freddo, il vento più importante della Sardegna settentrionale e delle Bocche di Bonifacio. Gli altri: «north-east wind» grecale, «north wind» tramontana. «A strong north-west wind is forecast for the Strait of Bonifacio.»"
   },
   {
-   "en": "Light buoy",
-   "it": "Boa luminosa",
-   "spiegazione": "Una boa dotata di luce con una caratteristica precisa (colore e ritmo) indicata sulla carta, per segnalare pericoli o canali di notte. «Look for the green light buoy at the harbour entrance.»"
+   "en": "Neutral",
+   "it": "Folle",
+   "spiegazione": "La posizione della leva del motore in cui l'elica non gira, tra marcia avanti e marcia indietro. «Put the engine in neutral while we pick up the mooring.»"
   },
   {
-   "en": "Low water",
-   "it": "Bassa marea",
-   "spiegazione": "Il livello più basso raggiunto dalla marea; il contrario è «high water». È fondamentale per calcolare quanta acqua c'è sotto la chiglia. «We can't enter the river until two hours after low water.»"
+   "en": "Oarlock",
+   "it": "Scalmiera",
+   "spiegazione": "Il supporto a forcella sul bordo della barca dove si appoggia il remo; termine americano, in Gran Bretagna si dice «rowlock». «One of the oarlocks on the tender is broken.»"
   },
   {
-   "en": "Long blast",
-   "it": "Fischio lungo",
-   "spiegazione": "Un suono di 4-6 secondi secondo il regolamento per prevenire gli abbordi in mare (COLREG); quello breve, «short blast», dura circa un secondo. «One long blast every two minutes means a power-driven vessel making way in fog.»"
+   "en": "Net tonnage",
+   "it": "Stazza netta",
+   "spiegazione": "Il volume degli spazi utili al carico o ai passeggeri, al netto di quelli per macchine, equipaggio e navigazione; si usa per tasse portuali e diritti. Il contrario è «gross tonnage» (stazza lorda). Il PDF dà anche «tonnellaggio netto»."
   },
   {
-   "en": "Locker",
-   "it": "Gavone",
-   "spiegazione": "Un vano di stivaggio chiuso, a bordo, per vele, cime, parabordi o attrezzatura; il «cockpit locker» è sotto le sedute del pozzetto, il «chain locker» è il pozzo delle catene. Il PDF dà anche «locale»."
+   "en": "Spring hook",
+   "it": "Moschettone",
+   "spiegazione": "Un gancio con una molla che chiude l'apertura; a bordo si dice più spesso «snap hook» o «snap shackle» (moschettone a scatto). «Clip the snap hook of your harness onto the jackstay.»"
   }
  ],
  "sezioni": [
@@ -160,63 +160,55 @@
    "titolo": "🌍 Mondo",
    "notizie": [
     {
-     "titolo": "At the G20 Putin denies invading Ukraine; European leaders hit back.",
-     "titolo_it": "Al G20 Putin nega l'invasione dell'Ucraina; i leader europei reagiscono.",
-     "testo": "Speaking by video to the G20 in Miami, Putin said the war was about self-determination, not an invasion, and attacked Western sanctions; Meloni, Merz and the British prime minister replied that it was an invasion.",
-     "testo_it": "Intervenendo in video al G20 di Miami, Putin ha detto che la guerra riguarda l'autodeterminazione, non un'invasione, e ha attaccato le sanzioni occidentali; Meloni, Merz e il premier britannico hanno risposto che è stata un'invasione.",
-     "approfondimento": "Meloni called Russia's attack the main threat to peace and growth in recent years and urged Moscow to accept a lasting ceasefire. Ukraine's foreign minister called Putin's speech 'an absurd stream of lies', while Trump said Ukraine must also make a deal. The Kremlin said Putin followed the session for about half an hour. Meanwhile Russia's defence ministry confirmed holiday ceasefires from 24 to 26 December, 31 December to 2 January and 6 to 8 January, and Belarus says a large prisoner exchange is planned for today and tomorrow.",
-     "approfondimento_it": "Meloni ha definito l'attacco russo la principale minaccia alla pace e alla crescita degli ultimi anni e ha chiesto a Mosca di accettare un cessate il fuoco duraturo. Il ministro degli Esteri ucraino ha definito il discorso di Putin «un assurdo fiume di bugie», mentre Trump ha detto che anche l'Ucraina deve trovare un accordo. Il Cremlino ha detto che Putin ha seguito la sessione per circa mezz'ora. Intanto il ministero della Difesa russo ha confermato le tregue per le feste, dal 24 al 26 dicembre, dal 31 dicembre al 2 gennaio e dal 6 all'8 gennaio, e la Bielorussia annuncia un grande scambio di prigionieri per oggi e domani.",
-     "fonti": "Euronews, ANSA",
+     "titolo": "Iran says it has begun breaking the US naval blockade and threatens American warships.",
+     "titolo_it": "L'Iran dice di aver iniziato a rompere il blocco navale USA e minaccia le navi da guerra americane.",
+     "testo": "Mohsen Rezaei, secretary of Iran's Supreme National Security Council, said the first order to break the blockade of Iranian ports had been given and that US warships coming too close would be targeted.",
+     "testo_it": "Mohsen Rezaei, segretario del Consiglio supremo di sicurezza nazionale iraniano, ha detto che il primo ordine per rompere il blocco dei porti iraniani è stato dato e che le navi da guerra americane troppo vicine verranno colpite.",
+     "approfondimento": "He also warned that Iran would strike any country from which US or Israeli aircraft take off to attack it. US Central Command says it has redirected 170 commercial ships since the blockade resumed in July; Trump said Iran had been 'crushed'. Diplomacy is stuck: a US letter delivered through Qatar has had no reply. Tension in the Gulf keeps oil prices volatile, which weighs on fuel and energy costs in Europe too.",
+     "approfondimento_it": "Ha anche avvertito che l'Iran colpirà qualsiasi Paese da cui decollino aerei americani o israeliani per attaccarlo. Il Comando centrale USA dice di aver deviato 170 navi commerciali da quando il blocco è ripreso a luglio; Trump ha detto che l'Iran è stato «schiacciato». La diplomazia è ferma: una lettera americana consegnata tramite il Qatar non ha avuto risposta. La tensione nel Golfo mantiene instabile il prezzo del petrolio, con effetti su carburanti ed energia anche in Europa.",
+     "fonti": "Euronews",
      "link": [
       {
        "nome": "Euronews",
-       "url": "https://www.euronews.com/2026/12/14/putin-hits-out-at-western-sanctions-and-denies-invasion-of-ukraine-at-g20-summit"
-      },
-      {
-       "nome": "ANSA (Meloni)",
-       "url": "https://www.ansa.it/sito/notizie/mondo/europa/2026/12/14/meloni-quella-della-russia-e-stata-una-invasione-che-continuiamo-a-condannare_c520be6b-80d8-425c-8cd7-87059332b6d3.html"
-      },
-      {
-       "nome": "Euronews (tregue)",
-       "url": "https://www.euronews.com/2026/12/14/russian-defence-ministry-confirms-holiday-ceasefires"
+       "url": "https://www.euronews.com/2026/12/15/iran-threatens-us-warships-as-it-says-blockade-breaking-has-begun"
       }
      ]
     },
     {
-     "titolo": "Earthquake in China's Gansu province kills at least 62.",
-     "titolo_it": "Terremoto nel Gansu, in Cina: almeno 62 morti.",
-     "testo": "A magnitude 5.8 earthquake struck Huining County in Gansu early on Monday, killing at least 62 people and injuring more than 150.",
-     "testo_it": "Un terremoto di magnitudo 5,8 ha colpito la contea di Huining, nel Gansu, all'alba di lunedì, uccidendo almeno 62 persone e ferendone più di 150.",
-     "approfondimento": "The quake hit at 5:13 local time at a depth of 10 km; the US Geological Survey measured it at 5.4. Two of the victims were in the neighbouring region of Ningxia. About 1,600 rescuers were mobilised, and more than 7,000 people were moved from damaged homes into shelters, where they now face freezing temperatures. Old houses built of earth and brick are common in this poor rural area, which makes even moderate quakes deadly.",
-     "approfondimento_it": "La scossa è arrivata alle 5:13 ora locale a 10 km di profondità; l'Istituto geologico americano l'ha misurata a 5,4. Due delle vittime erano nella vicina regione del Ningxia. Sono stati mobilitati circa 1.600 soccorritori, e più di 7.000 persone sono state spostate dalle case danneggiate in rifugi, dove ora affrontano temperature sotto lo zero. In questa zona rurale povera sono comuni vecchie case di terra e mattoni, che rendono mortali anche terremoti moderati.",
+     "titolo": "Russia and Ukraine begin their largest prisoner exchange.",
+     "titolo_it": "Russia e Ucraina avviano il più grande scambio di prigionieri.",
+     "testo": "The first phase took place in Belarus on Tuesday, with 500 prisoners released by each side; Trump says 1,702 per side should return home in total.",
+     "testo_it": "La prima fase si è svolta martedì in Bielorussia, con 500 prigionieri liberati da ciascuna parte; secondo Trump in tutto dovrebbero tornare a casa 1.702 persone per parte.",
+     "approfondimento": "The exchange continues today, and Moscow says the final total will be announced at the end. It comes alongside the holiday ceasefires confirmed by Moscow for Christmas and New Year. At the G20 in Miami, Merz accused Russia of 'sacrificing' 700,000 soldiers, while on the sidelines the US and India signed a trade deal that Trump says is worth at least $500 billion, without confirming the final tariff rate.",
+     "approfondimento_it": "Lo scambio prosegue oggi, e Mosca dice che il totale sarà comunicato alla fine. Arriva insieme alle tregue per Natale e Capodanno confermate da Mosca. Al G20 di Miami Merz ha accusato la Russia di aver «sacrificato» 700.000 soldati, mentre a margine Stati Uniti e India hanno firmato un accordo commerciale che secondo Trump vale almeno 500 miliardi di dollari, senza confermare i dazi finali.",
      "fonti": "Euronews, ANSA",
      "link": [
       {
        "nome": "Euronews",
-       "url": "https://www.euronews.com/2026/12/15/people-displaced-by-earthquake-in-northwestern-china-face-freezing-temperatures-as-relief-"
+       "url": "https://www.euronews.com/2026/12/15/ukraine-and-russia-swap-500-pows-each-in-large-scale-exchange-zelenskyy-says"
       },
       {
        "nome": "ANSA",
-       "url": "https://www.ansa.it/sito/notizie/mondo/2026/12/14/terremoto-in-cina-di-magnitudo-58.-almeno-61-i-morti_6f0a98f0-dabd-4824-ba99-75f6c002abf6.html"
+       "url": "https://ansa.it/sito/notizie/mondo/2026/12/15/mosca-scambio-di-prigionieri-con-kiev-500-per-parte-_8743fb1e-49f4-4171-ae8d-736761d98df1.html"
+      },
+      {
+       "nome": "Euronews (USA-India)",
+       "url": "https://www.euronews.com/2026/12/15/us-and-india-sign-trade-deal-worth-at-least-500-billion-on-sidelines-of-g20-summit"
       }
      ]
     },
     {
-     "titolo": "Raoni, the Kayapó chief who defended the Amazon, dies at 94.",
-     "titolo_it": "Morto a 94 anni Raoni, il capo kayapó che difendeva l'Amazzonia.",
-     "testo": "Raoni Metuktire, the Indigenous leader who became a world symbol of the fight to protect the Amazon rainforest, died on Monday; President Lula declared three days of national mourning.",
-     "testo_it": "Raoni Metuktire, il leader indigeno diventato simbolo mondiale della lotta per proteggere la foresta amazzonica, è morto lunedì; il presidente Lula ha proclamato tre giorni di lutto nazionale.",
-     "approfondimento": "Raoni, recognisable by the wooden disc in his lower lip, first became known in the 1970s by campaigning against a trans-Amazonian highway under Brazil's military dictatorship. In 1989 he toured the world with the singer Sting to raise money for the protection of his people's land. He had been diagnosed with cancer in September. Lula called him 'a giant', and Macron said he had lost a friend.",
-     "approfondimento_it": "Raoni, riconoscibile per il disco di legno nel labbro inferiore, diventò noto negli anni Settanta battendosi contro un'autostrada transamazzonica durante la dittatura militare brasiliana. Nel 1989 girò il mondo con il cantante Sting per raccogliere fondi a protezione delle terre del suo popolo. A settembre gli era stato diagnosticato un tumore. Lula lo ha definito «un gigante», e Macron ha detto di aver perso un amico.",
-     "fonti": "Euronews, ANSA",
+     "titolo": "Six countries sign the 'Trump Route' declaration for the South Caucasus.",
+     "titolo_it": "Sei Paesi firmano la dichiarazione sulla «Rotta Trump» nel Caucaso meridionale.",
+     "testo": "The leaders of Azerbaijan, Armenia, Uzbekistan, Kazakhstan, Turkey and the US adopted the Trump Route Accords Declaration to support a key transit corridor between Europe and Central Asia.",
+     "testo_it": "I leader di Azerbaigian, Armenia, Uzbekistan, Kazakistan, Turchia e Stati Uniti hanno adottato la Dichiarazione degli accordi sulla Rotta Trump, per sostenere un corridoio di transito chiave tra Europa e Asia centrale.",
+     "approfondimento": "The route crosses southern Armenia and connects Azerbaijan to its exclave of Nakhchivan, an issue at the heart of decades of conflict between the two countries. The signatories say the aim is 'lasting peace' and more trade along a land route that avoids Russia and Iran. For Europe it could become an alternative path for goods and energy from Central Asia.",
+     "approfondimento_it": "La rotta attraversa il sud dell'Armenia e collega l'Azerbaigian alla sua exclave del Nakhchivan, una questione al centro di decenni di conflitto tra i due Paesi. I firmatari dicono che l'obiettivo è una «pace duratura» e più commercio lungo una via di terra che evita Russia e Iran. Per l'Europa potrebbe diventare un percorso alternativo per merci ed energia dall'Asia centrale.",
+     "fonti": "Euronews",
      "link": [
       {
        "nome": "Euronews",
-       "url": "https://www.euronews.com/2026/12/14/brazil-declares-three-days-of-national-mourning-for-amazon-activist-chief-raoni"
-      },
-      {
-       "nome": "ANSA",
-       "url": "https://www.ansa.it/sito/notizie/mondo/2026/12/14/morto-lo-storico-leader-indigeno-raoni-simbolo-della-difesa-dellamazzonia_96cc5528-bf16-45fb-b511-bf0fa2e08992.html"
+       "url": "https://euronews.com/2026/12/15/leaders-sign-historic-trump-route-accords-declaration-to-reinforce-key-eurasian-transit-pr"
       }
      ]
     }
@@ -227,36 +219,36 @@
    "titolo": "🇮🇹 Italia",
    "notizie": [
     {
-     "titolo": "Budget: 'Quota 64' early retirement arrives from May 2027.",
-     "titolo_it": "Manovra: arriva Quota 64, dal maggio 2027.",
-     "testo": "A government amendment will bring an experimental early-retirement option for 2027 into the budget, starting no earlier than 1 May 2027.",
-     "testo_it": "Un emendamento del governo porterà nella manovra un'uscita anticipata sperimentale per il 2027, con decorrenza non prima del primo maggio 2027.",
-     "approfondimento": "According to ANSA, 39 years of contributions would be required for men and 38 for women, matured by 31 December 2026, with applications by 30 April 2027; the text is not yet final. The budget sets aside €850 million a year until 2029. The government is also working on €600 million more for healthcare, mostly for doctors' and nurses' pay. The Chamber's Budget Committee resumes today with hundreds of amendments still to vote, so reaching the floor by Friday looks difficult.",
-     "approfondimento_it": "Secondo l'ANSA servirebbero 39 anni di contributi per gli uomini e 38 per le donne, maturati entro il 31 dicembre 2026, con domanda entro il 30 aprile 2027; il testo non è ancora definitivo. La manovra stanzia 850 milioni l'anno fino al 2029. Il governo lavora anche a 600 milioni in più per la sanità, soprattutto per gli stipendi di medici e infermieri. Oggi riprende la commissione Bilancio della Camera con centinaia di emendamenti ancora da votare, quindi arrivare in Aula entro venerdì appare difficile.",
-     "fonti": "ANSA, Teleborsa",
+     "titolo": "Budget: no extra tax rise for banks, help for schools and pensions.",
+     "titolo_it": "Manovra: salta l'aumento Ires per le banche, novità su scuola e pensioni.",
+     "testo": "A package of government amendments cancels the planned 3-point corporate tax surcharge on banks and insurers for 2027-2028, replacing it with a 23% limit on certain deductions.",
+     "testo_it": "Un pacchetto di emendamenti del governo cancella l'addizionale Ires di 3 punti prevista per banche e assicurazioni nel 2027-2028, sostituendola con una quota di indeducibilità del 23%.",
+     "approfondimento": "The €300 bonus for people over 75 becomes a one-off payment with the pension, further cuts to school staff for 2027-2028 are cancelled, and pensions between four and five times the minimum will be indexed at 90% instead of 85%, at a cost of €153 million a year. The super-depreciation for business investment is extended to June 2029. The Chamber's Budget Committee should finish by Friday, so the text can reach the floor by Sunday and the Senate before Christmas.",
+     "approfondimento_it": "Il bonus da 300 euro per gli over 75 diventa un contributo una tantum con la pensione, salta l'ulteriore taglio degli organici della scuola per il 2027-2028, e le pensioni tra quattro e cinque volte il minimo saranno rivalutate al 90% invece che all'85%, con un costo di 153 milioni l'anno. L'iperammortamento per gli investimenti delle imprese è prorogato fino a giugno 2029. La commissione Bilancio della Camera dovrebbe chiudere entro venerdì, così il testo potrà arrivare in Aula entro domenica e al Senato prima di Natale.",
+     "fonti": "ANSA",
      "link": [
       {
-       "nome": "ANSA",
-       "url": "https://www.ansa.it/sito/notizie/politica/2026/12/15/quota-64-in-manovra-con-un-emendamento-del-governo-al-via-da-maggio-2027_2473adcc-0fcd-41c7-ae7b-43b432d52eba.html"
+       "nome": "ANSA (banche)",
+       "url": "https://www.ansa.it/sito/notizie/politica/2026/12/15/manovra-pacchetto-di-7-emendamenti-del-governo-da-norme-sulle-banche-al-tfr_080a3cc2-3e13-4e87-807b-033aac532b16.html"
       },
       {
-       "nome": "Teleborsa (sanità)",
-       "url": "https://teleborsa.ansa.it/notiziario/economia/manovra-il-governo-lavora-a-600-milioni-in-piu-per-la-sanita/"
+       "nome": "ANSA (scuola e anziani)",
+       "url": "https://www.ansa.it/sito/notizie/politica/2026/12/15/la-manovra-cambia-restyling-card-anziani-stop-tagli-scuola-e-fondi-a-cpr_22a43a4e-6f20-42d8-bfac-a42afb4d6cdd.html"
       }
      ]
     },
     {
-     "titolo": "State museum tickets to rise, in some cases by 67%.",
-     "titolo_it": "In arrivo rincari per i musei statali, in alcuni casi del 67%.",
-     "testo": "Ticket prices for Italy's state museums are set to rise, in some cases by up to 67%, and the Democratic Party has announced a question to Culture Minister Giuli.",
-     "testo_it": "I biglietti dei musei statali sono destinati ad aumentare, in alcuni casi fino al 67%, e il Pd ha annunciato un'interrogazione al ministro della Cultura Giuli.",
-     "approfondimento": "State museums include some of Italy's most visited sites, from the Uffizi to the Colosseum archaeological park. Supporters of higher prices say foreign tourists pay much more abroad and that the money helps maintain the heritage; critics fear it will discourage families and residents. Free Sundays and discounts for young people are not affected by the news reported so far.",
-     "approfondimento_it": "I musei statali comprendono alcuni dei luoghi più visitati d'Italia, dagli Uffizi al parco archeologico del Colosseo. Chi sostiene i rincari dice che all'estero i turisti pagano molto di più e che gli incassi aiutano a mantenere il patrimonio; i critici temono che scoraggino famiglie e residenti. Le notizie uscite finora non riguardano le domeniche gratuite e gli sconti per i giovani.",
-     "fonti": "ANSA",
+     "titolo": "European Parliament votes to soften the 2035 combustion-engine ban.",
+     "titolo_it": "Il Parlamento europeo vota per ammorbidire lo stop ai motori a combustione del 2035.",
+     "testo": "MEPs approved, by 363 votes to 189, a position that lowers the 2035 CO2 cut for new cars to 87.5% instead of 100%, leaving room for combustion engines after 2035.",
+     "testo_it": "Gli eurodeputati hanno approvato, con 363 voti contro 189, una posizione che abbassa al 87,5% invece che al 100% il taglio della CO2 per le auto nuove nel 2035, lasciando spazio ai motori a combustione dopo quella data.",
+     "approfondimento": "The original 2023 rule amounted to a ban on selling new petrol and diesel cars from 2035. The compromise, backed by the centre-right EPP, Socialists and liberals, also adds credits for carmakers using low-carbon European steel. It is not yet law: Parliament must now negotiate with member states. Italy's government has pushed for more flexibility, and the change matters for groups like Stellantis, under pressure from production cuts.",
+     "approfondimento_it": "La regola originale del 2023 equivaleva a vietare la vendita di auto nuove a benzina e diesel dal 2035. Il compromesso, sostenuto da Ppe, Socialisti e liberali, aggiunge anche crediti per i costruttori che usano acciaio europeo a basse emissioni. Non è ancora legge: ora il Parlamento deve negoziare con gli Stati membri. Il governo italiano ha spinto per più flessibilità, e la modifica conta per gruppi come Stellantis, sotto pressione per i tagli alla produzione.",
+     "fonti": "Euronews",
      "link": [
       {
-       "nome": "ANSA",
-       "url": "https://www.ansa.it/sito/notizie/cultura/2026/12/14/rincari-in-arrivo-per-i-musei-in-alcuni-casi-67_a4196a5b-ef01-4bcf-a09b-3bfdb070b0cb.html"
+       "nome": "Euronews",
+       "url": "https://www.euronews.com/2026/12/15/meps-vote-to-scrap-eus-2035-combustion-engine-ban"
       }
      ]
     }
@@ -267,40 +259,40 @@
    "titolo": "🏝️ Sardegna e Olbia",
    "notizie": [
     {
-     "titolo": "North-east Sardinia's nautical industry is worth €654 million.",
-     "titolo_it": "La nautica del nord-est Sardegna vale 654 milioni.",
-     "testo": "A TEHA (Ambrosetti) study for the Cipnes Gallura estimates that the nautical sector in north-east Sardinia generated €654 million in 2025, 84% of it from yacht traffic.",
-     "testo_it": "Uno studio TEHA (Ambrosetti) per il Cipnes Gallura stima che la nautica del nord-est della Sardegna abbia generato 654 milioni di euro nel 2025, l'84% dai flussi degli yacht.",
-     "approfondimento": "€549 million come from managing yachts in marinas and boatyards and €105 million from new boat building. The sector creates €178 million of added value and about 1,800 full-time jobs, and almost three quarters of the value of yacht traffic goes to other sectors such as shops, restaurants and hotels. For 2026 yacht traffic alone is expected to reach €601 million, up 9.5%. It is a clear picture of the job market Alessio is coming back to.",
-     "approfondimento_it": "549 milioni arrivano dalla gestione degli yacht in porti e cantieri e 105 milioni dalle nuove costruzioni. Il settore genera 178 milioni di valore aggiunto e circa 1.800 posti di lavoro a tempo pieno, e quasi tre quarti del valore dei flussi ricade su altri settori come negozi, ristoranti e alberghi. Per il 2026 i soli flussi degli yacht dovrebbero arrivare a 601 milioni, +9,5%. È un quadro chiaro del mercato del lavoro a cui Alessio sta tornando.",
-     "fonti": "ANSA, Olbia.it",
+     "titolo": "New train timetables: commuters and students protest in Sardinia.",
+     "titolo_it": "Nuovi orari dei treni: proteste di pendolari e studenti in Sardegna.",
+     "testo": "The new rail timetable in force since 14 December cuts two of the five daily pairs of trains between Sassari and Porto Torres, and the Democrats and Progressives ask the Region to correct it.",
+     "testo_it": "Il nuovo orario ferroviario in vigore dal 14 dicembre sopprime due delle cinque coppie di corse giornaliere tra Sassari e Porto Torres, e il gruppo Pd-Progressisti chiede alla Regione di correggerlo.",
+     "approfondimento": "After a meeting with Trenitalia, the regional transport councillor Barbara Manca proposed an extra morning train from Decimomannu to Cagliari between 7 and 8, which could start in the coming days. Many commuters complain about delays and cancelled trains caused by breakdowns and accidents. For north-east Sardinia the rail network remains thin, so most people still depend on the car.",
+     "approfondimento_it": "Dopo un incontro con Trenitalia, l'assessora regionale ai Trasporti Barbara Manca ha proposto una corsa mattutina in più da Decimomannu a Cagliari tra le 7 e le 8, che potrebbe partire nei prossimi giorni. Molti pendolari lamentano ritardi e corse saltate per guasti e incidenti. Nel nord-est della Sardegna la rete ferroviaria resta scarsa, quindi quasi tutti dipendono ancora dall'auto.",
+     "fonti": "ANSA, L'Unione Sarda",
      "link": [
       {
        "nome": "ANSA",
-       "url": "https://www.ansa.it/sardegna/notizie/2026/12/14/industria-nautica-del-nord-est-sardegna-vale-654-milioni-84-da-flussi_e5d15150-e701-44a1-b858-6eeba88ae8d8.html"
+       "url": "https://www.ansa.it/sardegna/notizie/2026/12/15/pd-progressisti-correggere-nuovi-orari-treni-per-studenti-e-pendolari_d2382313-785f-4428-84b8-a5a8714ce86b.html"
       },
       {
-       "nome": "Olbia.it",
-       "url": "https://www.olbia.it/gallura-la-nautica-vale-654-milioni-l84-dai-flussi-degli-yacht"
+       "nome": "L'Unione Sarda",
+       "url": "https://www.unionesarda.it/news-sardegna/caos-sui-binari-in-sardegna-mancano-i-treni-per-imprevisti-e-incidenti-asoh78qg"
       }
      ]
     },
     {
-     "titolo": "Nuragic Sardinia: a regional network of 32 monuments.",
-     "titolo_it": "Sardegna Nuragica: una rete regionale di 32 monumenti.",
-     "testo": "In Cabras the Region presented the results of the 2024-2026 'Sardegna Nuragica' project, built around a network of 32 monuments, with €33.56 million allocated last August.",
-     "testo_it": "A Cabras la Regione ha presentato i risultati del triennio 2024-2026 del progetto «Sardegna Nuragica», costruito attorno a una rete di 32 monumenti, con 33,56 milioni stanziati lo scorso agosto.",
-     "approfondimento": "The project aims to protect and promote the island's Bronze Age sites, from nuraghi to giants' tombs, and supports the bid to have Sardinia's nuragic monuments recognised as a UNESCO World Heritage Site. Gallura has several of them close to Olbia and Arzachena, such as the giants' tomb of Coddu Vecchiu and the nuraghe La Prisgiona. Weather today in Olbia: few clouds, between 8 and 17 degrees.",
-     "approfondimento_it": "Il progetto punta a tutelare e valorizzare i siti dell'età del Bronzo dell'isola, dai nuraghi alle tombe dei giganti, e sostiene la candidatura dei monumenti nuragici della Sardegna a Patrimonio dell'umanità UNESCO. La Gallura ne ha diversi vicino a Olbia e Arzachena, come la tomba dei giganti di Coddu Vecchiu e il nuraghe La Prisgiona. Il tempo oggi a Olbia: poco nuvoloso, tra 8 e 17 gradi.",
+     "titolo": "Cagliari-Rome flights: €96 million to put the route back out to tender.",
+     "titolo_it": "Voli Cagliari-Roma: 96 milioni per rimettere a gara la rotta.",
+     "testo": "Transport councillor Manca asks the Regional Council to quickly approve a €96 million bill to put the subsidised Cagliari-Rome Fiumicino route back out to tender, after Aeroitalia withdrew.",
+     "testo_it": "L'assessora ai Trasporti Manca chiede al Consiglio regionale di approvare in fretta il disegno di legge da 96 milioni per rimettere a gara la rotta in continuità territoriale Cagliari-Roma Fiumicino, dopo la rinuncia di Aeroitalia.",
+     "approfondimento": "Territorial continuity flights guarantee capped fares for Sardinian residents on key routes to the mainland. By 31 December the Council must also approve the 2027 regional budget to avoid provisional management. In Olbia today: few clouds, with high veils in the afternoon and temperatures between 7 and 17 degrees, perfect for arriving home tomorrow.",
+     "approfondimento_it": "I voli in continuità territoriale garantiscono tariffe agevolate ai residenti sardi sulle rotte principali verso la penisola. Entro il 31 dicembre il Consiglio deve approvare anche la Finanziaria 2027 per evitare l'esercizio provvisorio. A Olbia oggi poco nuvoloso, con velature nel pomeriggio e temperature tra 7 e 17 gradi, ideale per il rientro di domani.",
      "fonti": "ANSA, Olbia.it",
      "link": [
       {
        "nome": "ANSA",
-       "url": "https://www.ansa.it/sardegna/notizie/2026/12/14/sardegna-nuragica-la-rete-regionale-composta-da-32-monumenti_ced2db97-4d8c-4838-8c9d-bfc10c980ecc.html"
+       "url": "https://www.ansa.it/sardegna/notizie/2026/12/15/manca-consiglio-approvi-presto-la-copertura-per-la-gara-cagliari-roma_c3a6db5e-ce93-4606-b9e4-8c0fc53624b3.html"
       },
       {
        "nome": "Olbia.it (meteo)",
-       "url": "https://www.olbia.it/meteo-olbia-e-gallura-martedi-15-dicembre-2026-poco-nuvoloso"
+       "url": "https://www.olbia.it/meteo-olbia-e-gallura-mercoledi-16-dicembre-2026"
       }
      ]
     }
@@ -311,36 +303,32 @@
    "titolo": "💻 Tech",
    "notizie": [
     {
-     "titolo": "Tencent agrees to invest €448 million in Ubisoft.",
-     "titolo_it": "Tencent investirà 448 milioni in Ubisoft.",
-     "testo": "Ubisoft signed a binding agreement for a €448 million investment from Tencent, which will raise the Chinese group's stake in the subsidiary Vantage Studios to 29.56%.",
-     "testo_it": "Ubisoft ha firmato un accordo vincolante per un investimento di 448 milioni da parte di Tencent, che porterà la quota del gruppo cinese nella controllata Vantage Studios al 29,56%.",
-     "approfondimento": "Vantage Studios holds Ubisoft's biggest series: Assassin's Creed, Far Cry and Rainbow Six. The money comes as €175 million of new shares, €175 million in interest-free bonds and €98 million in convertible bonds. Tencent also gains a veto over large borrowing by Vantage. Ubisoft shares rose about 17% after the announcement; the French publisher has been struggling with debt, cancellations and layoffs.",
-     "approfondimento_it": "Vantage Studios contiene le serie più importanti di Ubisoft: Assassin's Creed, Far Cry e Rainbow Six. I soldi arrivano come 175 milioni di nuove azioni, 175 milioni di obbligazioni senza interessi e 98 milioni di obbligazioni convertibili. Tencent ottiene anche un veto sui grandi prestiti di Vantage. Dopo l'annuncio le azioni Ubisoft sono salite di circa il 17%; l'editore francese è in difficoltà tra debiti, cancellazioni e licenziamenti.",
-     "fonti": "Notebookcheck",
+     "titolo": "Microsoft rewrites the Xbox PC app in Rust: it starts in 1.7 seconds.",
+     "titolo_it": "Microsoft riscrive in Rust l'app Xbox per PC: si avvia in 1,7 secondi.",
+     "testo": "A small team rewrote the Xbox app for Windows in Rust, cutting memory use by up to 70%; an experimental version is available to Xbox Insiders.",
+     "testo_it": "Un piccolo gruppo ha riscritto in Rust l'app Xbox per Windows, riducendo l'uso di memoria fino al 70%; una versione sperimentale è disponibile per gli Xbox Insider.",
+     "approfondimento": "In Microsoft's internal tests on a handheld PC, the new app loaded in 1.7 seconds, against 10.7 seconds for the current version. It replaces a framework based on JavaScript. It follows Discord's recent Rust rebuild: Rust is becoming a popular choice to make apps faster and lighter. Microsoft says it is still improving the app before releasing it to everyone.",
+     "approfondimento_it": "Nei test interni di Microsoft su un PC portatile da gioco la nuova app si è caricata in 1,7 secondi, contro i 10,7 della versione attuale. Sostituisce un framework basato su JavaScript. Arriva dopo la recente ricostruzione di Discord in Rust: Rust sta diventando una scelta diffusa per rendere le app più veloci e leggere. Microsoft dice che sta ancora migliorando l'app prima di renderla disponibile a tutti.",
+     "fonti": "Tom's Hardware",
      "link": [
       {
-       "nome": "Notebookcheck",
-       "url": "https://www.notebookcheck.net/Tencent-agrees-to-invest-EUR448-million-in-Ubisoft-raising-its-Vantage-Studios-stake-to-nearly-30.1477597.0.html"
+       "nome": "Tom's Hardware",
+       "url": "https://www.tomshardware.com/software/windows/microsoft-rewrites-xbox-pc-app-in-rust-cutting-start-up-time-to-1-7-seconds-and-ram-usage-by-up-to-70-percent-experimental-preview-build-now-live-for-xbox-insiders-to-begin-testing"
       }
      ]
     },
     {
-     "titolo": "A new wave of AI-led hacks hits US government websites.",
-     "titolo_it": "Una nuova ondata di attacchi guidati dall'AI colpisce siti del governo USA.",
-     "testo": "Security firms detected attacks on at least 80 US government systems using Artex, an AI tool in which agents carry out each step of an attack with little human input.",
-     "testo_it": "Società di sicurezza hanno rilevato attacchi ad almeno 80 sistemi del governo americano con Artex, uno strumento in cui agenti AI svolgono ogni fase dell'attacco con poco intervento umano.",
-     "approfondimento": "According to a Reuters review, NASA, the National Park Service and the Department of Energy are among the breached domains, and the US Patent Office confirmed a 'very limited' breach. A researcher counted at least 1,800 vulnerable federal servers still unpatched. Investigators do not know who is behind the attacks. Artex's public code was removed in October, but copies and a paid version keep circulating.",
-     "approfondimento_it": "Secondo una verifica di Reuters, tra i domini violati ci sono la NASA, il Servizio dei parchi nazionali e il Dipartimento dell'Energia, e l'Ufficio brevetti americano ha confermato una violazione «molto limitata». Un ricercatore ha contato almeno 1.800 server federali vulnerabili ancora senza aggiornamenti. Gli investigatori non sanno chi ci sia dietro. Il codice pubblico di Artex è stato rimosso a ottobre, ma copie e una versione a pagamento continuano a circolare.",
-     "fonti": "TechCrunch, The Next Web",
+     "titolo": "Renesas takes over a Sharp plant to make chips for AI data centres.",
+     "titolo_it": "Renesas rileva un impianto Sharp per produrre chip per i data center dell'AI.",
+     "testo": "The Japanese chipmaker Renesas agreed to take over Sharp's Kameyama plant, for about ¥85 billion, and convert it to make power and analogue chips for AI data centres.",
+     "testo_it": "Il produttore giapponese di chip Renesas ha concordato di rilevare l'impianto Sharp di Kameyama, per circa 85 miliardi di yen, e di convertirlo alla produzione di chip di potenza e analogici per i data center dell'AI.",
+     "approfondimento": "Kameyama was once famous for making Sharp's LCD TV panels, a business that has struggled against Chinese and Korean competitors. Power chips manage electricity in servers, and AI data centres need enormous amounts of it. It is another sign of how AI is reshaping industry: old factories are being converted to serve the new demand.",
+     "approfondimento_it": "Kameyama era famoso per i pannelli LCD dei televisori Sharp, un settore in difficoltà davanti alla concorrenza cinese e coreana. I chip di potenza gestiscono l'elettricità nei server, e i data center dell'AI ne consumano quantità enormi. È un altro segno di come l'AI stia ridisegnando l'industria: vecchie fabbriche vengono convertite per servire la nuova domanda.",
+     "fonti": "The Next Web",
      "link": [
       {
-       "nome": "TechCrunch",
-       "url": "https://techcrunch.com/2026/12/14/a-fresh-wave-of-ai-led-hacks-hit-dozens-of-u-s-government-websites/"
-      },
-      {
        "nome": "The Next Web",
-       "url": "https://thenextweb.com/news/fbi-ai-cyberattacks-artex-government-critical-infrastructure"
+       "url": "https://thenextweb.com/news/renesas-sharp-kameyama-plant-85bn-yen-power-chips"
       }
      ]
     }
@@ -351,47 +339,51 @@
    "titolo": "🤖 AI",
    "notizie": [
     {
-     "titolo": "OpenAI's Skydive lets ChatGPT control your Mac by voice.",
-     "titolo_it": "Skydive di OpenAI permette a ChatGPT di controllare il Mac con la voce.",
-     "testo": "OpenAI launched Skydive, a feature of the ChatGPT desktop app that controls the computer by voice: it opens apps, writes emails, moves windows and scrolls through messages.",
-     "testo_it": "OpenAI ha lanciato Skydive, una funzione dell'app desktop di ChatGPT che controlla il computer con la voce: apre app, scrive email, sposta finestre e scorre i messaggi.",
-     "approfondimento": "Instead of taking screenshots in a loop like earlier computer-use tools, Skydive streams live video of the whole desktop to the model, which OpenAI says makes it 17 times faster, and 26 times on the fastest setting. It is launching on Mac for Pro and Business Premium users, but not yet in the EU, UK and Switzerland; Windows is coming soon. It uses a lot of tokens: on the $100 plan, about 5 hours a week. OpenAI says it never stores screen video or audio.",
-     "approfondimento_it": "Invece di scattare schermate a ripetizione come i sistemi precedenti, Skydive trasmette al modello un video in diretta di tutto lo schermo, il che secondo OpenAI lo rende 17 volte più veloce, e 26 volte con l'impostazione più rapida. Arriva su Mac per gli utenti Pro e Business Premium, ma non ancora in UE, Regno Unito e Svizzera; Windows arriverà presto. Consuma molti token: con il piano da 100 dollari, circa 5 ore a settimana. OpenAI dice di non conservare mai video o audio dello schermo.",
-     "fonti": "TechCrunch, The Next Web",
+     "titolo": "Nvidia reportedly pauses AI chip shipments to China, even legal ones.",
+     "titolo_it": "Nvidia avrebbe sospeso le spedizioni di chip AI in Cina, anche quelli consentiti.",
+     "testo": "According to Reuters, Nvidia has paused shipments to China of several AI chips still allowed under US export rules, such as the L20 and RTX Pro 6000D, and cancelled planned shipments of the RTX Pro 5500.",
+     "testo_it": "Secondo Reuters, Nvidia ha sospeso le spedizioni in Cina di diversi chip AI ancora consentiti dalle regole americane sull'export, come L20 e RTX Pro 6000D, e annullato le spedizioni previste dell'RTX Pro 5500.",
+     "approfondimento": "ByteDance, Alibaba and Tencent had reportedly prepared more than $35 billion for those cards. The move comes amid scrutiny of CEO Jensen Huang and investigations into chips diverted to China through companies such as Megaspeed. Nvidia has not announced the pause officially, and it is unclear how long it will last. Its shares fell to a new low for the year.",
+     "approfondimento_it": "ByteDance, Alibaba e Tencent avrebbero preparato oltre 35 miliardi di dollari per quelle schede. La mossa arriva tra le indagini sull'amministratore delegato Jensen Huang e sui chip dirottati in Cina attraverso società come Megaspeed. Nvidia non ha annunciato ufficialmente la pausa, e non si sa quanto durerà. Le sue azioni sono scese al minimo dell'anno.",
+     "fonti": "TechCrunch, Tom's Hardware",
      "link": [
       {
        "nome": "TechCrunch",
-       "url": "https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/"
+       "url": "https://techcrunch.com/2026/12/15/nvidia-reportedly-pauses-ai-chip-shipments-to-china/"
       },
       {
-       "nome": "The Next Web",
-       "url": "https://thenextweb.com/news/openai-skydive-chatgpt-mac-computer-use-voice"
+       "nome": "Tom's Hardware",
+       "url": "https://www.tomshardware.com/tech-industry/policy/nvidia-suspends-china-shipments-of-ai-chips-permitted-under-us-export-rules-cancels-planned-rtx-pro-5500-servers-move-comes-amid-heightened-scrutiny-on-firms-china-business"
       }
      ]
     },
     {
-     "titolo": "Google launches its Gemini agent for everyone in four countries.",
-     "titolo_it": "Google lancia il suo agente Gemini per tutti in quattro Paesi.",
-     "testo": "Google is rolling out a Gemini agent with its own 'Agent' tab to all users in the US, Canada, Australia and South Korea, on Android, iOS, web, macOS and Windows.",
-     "testo_it": "Google sta distribuendo un agente Gemini, con una sua scheda «Agent», a tutti gli utenti di Stati Uniti, Canada, Australia e Corea del Sud, su Android, iOS, web, macOS e Windows.",
-     "approfondimento": "AI agents are assistants that do not just answer questions but carry out tasks on the user's behalf. Google's move puts it in direct competition with Meta's Muse, which has just become the only general AI agent on WhatsApp outside Europe, and with Instinct, the start-up that launched its own app after being removed from WhatsApp. Europe is not included for now.",
-     "approfondimento_it": "Gli agenti AI sono assistenti che non si limitano a rispondere, ma svolgono compiti al posto dell'utente. La mossa di Google la mette in diretta concorrenza con Muse di Meta, appena diventato l'unico agente AI generico su WhatsApp fuori dall'Europa, e con Instinct, la start-up che ha lanciato una sua app dopo essere stata tolta da WhatsApp. L'Europa per ora non è inclusa.",
-     "fonti": "TechCrunch",
+     "titolo": "Gemini can use your Mac for free, but not in Europe.",
+     "titolo_it": "Gemini può usare il tuo Mac gratis, ma non in Europa.",
+     "testo": "Google is extending Gemini's 'computer use' on Mac to free users in the US, India, Japan and South Korea, a month after launching it for paid plans.",
+     "testo_it": "Google estende l'«uso del computer» di Gemini su Mac agli utenti gratuiti di Stati Uniti, India, Giappone e Corea del Sud, un mese dopo averlo lanciato per i piani a pagamento.",
+     "approfondimento": "Gemini works in its own virtual display, so the user's screen and cursor stay free; users choose which apps it can access and can stop it with one click, and sensitive actions need confirmation. Europe and the UK are excluded, as for OpenAI's Skydive: European rules on privacy and digital markets are slowing the arrival of AI agents. Meanwhile Meta launched its Muse agent in India, just after removing rival assistants from WhatsApp.",
+     "approfondimento_it": "Gemini lavora in uno schermo virtuale tutto suo, così schermo e cursore dell'utente restano liberi; l'utente sceglie a quali app può accedere e può fermarlo con un clic, e le azioni delicate richiedono conferma. Europa e Regno Unito sono esclusi, come per Skydive di OpenAI: le regole europee su privacy e mercati digitali rallentano l'arrivo degli agenti AI. Intanto Meta ha lanciato il suo agente Muse in India, subito dopo aver tolto gli assistenti rivali da WhatsApp.",
+     "fonti": "The Next Web, TechCrunch",
      "link": [
       {
-       "nome": "TechCrunch",
-       "url": "https://techcrunch.com/2026/12/14/googles-new-gemini-agent-takes-on-muse-and-instinct/"
+       "nome": "The Next Web",
+       "url": "https://thenextweb.com/news/google-gemini-mac-computer-use-free-four-countries"
+      },
+      {
+       "nome": "TechCrunch (Muse)",
+       "url": "https://techcrunch.com/2026/12/15/meta-brings-muse-to-india-after-forcing-instinct-off-whatsapp/"
       }
      ]
     }
    ],
    "curiosita": {
-    "titolo": "The Mechanical Turk, the chess-playing 'machine' with a man inside",
-    "titolo_it": "Il Turco meccanico, la «macchina» che giocava a scacchi con un uomo dentro",
-    "testo": "In 1770 the Hungarian inventor Wolfgang von Kempelen presented to Empress Maria Theresa an automaton dressed as an Ottoman sage, sitting at a cabinet with a chessboard. For more than 80 years the 'Mechanical Turk' toured Europe and America, beating players such as Napoleon and Benjamin Franklin. In reality a strong chess player was hidden inside the cabinet, moving the arm with levers and following the game through magnets under the board. Today Amazon's 'Mechanical Turk' service, where humans do small tasks that computers can't, is named after it.",
-    "testo_it": "Nel 1770 l'inventore ungherese Wolfgang von Kempelen presentò all'imperatrice Maria Teresa un automa vestito da saggio ottomano, seduto davanti a un mobile con una scacchiera. Per oltre 80 anni il «Turco meccanico» girò Europa e America, battendo giocatori come Napoleone e Benjamin Franklin. In realtà dentro il mobile era nascosto un forte scacchista, che muoveva il braccio con delle leve e seguiva la partita grazie a calamite sotto la scacchiera. Oggi prende il nome da lui il servizio «Mechanical Turk» di Amazon, dove persone svolgono piccoli compiti che i computer non sanno fare.",
-    "immagine_pagina": "https://en.wikipedia.org/wiki/Mechanical_Turk",
-    "immagine_ricerca": "Mechanical Turk chess automaton Kempelen engraving"
+    "titolo": "Logic Theorist, the first program to prove theorems",
+    "titolo_it": "Logic Theorist, il primo programma che dimostrava teoremi",
+    "testo": "In 1955-56 Allen Newell, Herbert Simon and Cliff Shaw wrote Logic Theorist, often called the first artificial intelligence program. It proved 38 of the first 52 theorems of Whitehead and Russell's 'Principia Mathematica', and for one of them it found a shorter, more elegant proof than the original. Simon was so excited that he told his students: 'Over Christmas, Allen Newell and I invented a thinking machine.' The program was presented at the 1956 Dartmouth workshop, where the term 'artificial intelligence' was born.",
+    "testo_it": "Nel 1955-56 Allen Newell, Herbert Simon e Cliff Shaw scrissero Logic Theorist, spesso definito il primo programma di intelligenza artificiale. Dimostrò 38 dei primi 52 teoremi dei «Principia Mathematica» di Whitehead e Russell, e per uno di essi trovò una dimostrazione più breve ed elegante dell'originale. Simon era così entusiasta che disse ai suoi studenti: «A Natale, Allen Newell e io abbiamo inventato una macchina che pensa». Il programma fu presentato al convegno di Dartmouth del 1956, dove nacque il termine «intelligenza artificiale».",
+    "immagine_pagina": "https://en.wikipedia.org/wiki/Logic_Theorist",
+    "immagine_ricerca": "Logic Theorist Newell Simon 1956"
    }
   },
   {
@@ -399,40 +391,36 @@
    "titolo": "📈 Finanza",
    "notizie": [
     {
-     "titolo": "Wall Street falls over 1% before Oracle's results; Stellantis and Bitcoin slide.",
-     "titolo_it": "Wall Street perde oltre l'1% in attesa di Oracle; giù Stellantis e Bitcoin.",
-     "testo": "On Monday the S&P 500 lost about 1.15% to around 6,985, the Nasdaq 1.18% and the Dow 1.01%, as early gains faded.",
-     "testo_it": "Lunedì l'S&P 500 ha perso circa l'1,15% a quota 6.985, il Nasdaq l'1,18% e il Dow l'1,01%, dopo che i guadagni iniziali sono svaniti.",
-     "approfondimento": "Stellantis fell 8% to a 52-week low after announcing production cuts and analyst downgrades, and Bitcoin dropped about 7% to around $44,000. After the close, Oracle reported cloud infrastructure revenue up 146% to $10 billion and total revenue up 38%, but its huge spending on data centres and its dependence on OpenAI worry investors. The Fed's rate rise makes debt for building data centres more expensive.",
-     "approfondimento_it": "Stellantis è scesa dell'8% al minimo di 52 settimane dopo aver annunciato tagli alla produzione e declassamenti degli analisti, e il Bitcoin è calato di circa il 7% intorno ai 44.000 dollari. A mercati chiusi Oracle ha comunicato ricavi dal cloud in crescita del 146% a 10 miliardi e ricavi totali in crescita del 38%, ma le enormi spese per i data center e la dipendenza da OpenAI preoccupano gli investitori. Il rialzo dei tassi della Fed rende più caro il debito per costruire data center.",
+     "titolo": "Wall Street falls on sticky inflation; the Dow wipes out its 2026 gains.",
+     "titolo_it": "Wall Street scende per l'inflazione ostinata; il Dow cancella i guadagni del 2026.",
+     "testo": "On Tuesday the Dow closed around 47,714, the S&P 500 around 6,893 and the Nasdaq around 23,106, after wholesale inflation data came in higher than hoped.",
+     "testo_it": "Martedì il Dow ha chiuso intorno a 47.714 punti, l'S&P 500 intorno a 6.893 e il Nasdaq intorno a 23.106, dopo dati sull'inflazione all'ingrosso più alti del previsto.",
+     "approfondimento": "Investors fear stubborn inflation will push the Fed to raise rates again; with this fall the Dow erased its gains since the start of the year. Oracle rose about 10% after beating estimates and raising its guidance, while Nvidia fell about 3.6% to a new annual low after the reports on China. Pfizer lost about 5% after giving 2027 guidance below expectations. Tomorrow the ECB and the Bank of England decide on rates.",
+     "approfondimento_it": "Gli investitori temono che l'inflazione ostinata spinga la Fed ad alzare ancora i tassi; con questo calo il Dow ha cancellato i guadagni da inizio anno. Oracle è salita di circa il 10% dopo conti migliori delle attese e previsioni alzate, mentre Nvidia ha perso circa il 3,6% al nuovo minimo annuale dopo le notizie sulla Cina. Pfizer ha perso circa il 5% dopo aver dato previsioni per il 2027 sotto le attese. Domani BCE e Banca d'Inghilterra decidono sui tassi.",
      "fonti": "The Motley Fool",
      "link": [
       {
-       "nome": "The Motley Fool (mercato)",
-       "url": "https://www.fool.com/coverage/stock-market-today/2026/12/14/stock-market-today-dec-14-s-and-p-500-sinks-1-as-oracle-earnings-raise-the-stakes-for-micron-and-the-ai-trade/"
+       "nome": "The Motley Fool",
+       "url": "https://www.fool.com/coverage/stock-market-today/2026/12/15/stock-market-today-dec-15-oracle-s-surge-isn-t-enough-to-overcome-sticky-inflation-data/"
       },
       {
-       "nome": "The Motley Fool (Oracle)",
-       "url": "https://www.fool.com/coverage/stock-market-today/2026/12/14/stock-market-today-dec-14-oracle-s-ai-revenue-surges-146-but-massive-spending-raises-questions/"
-      },
-      {
-       "nome": "The Motley Fool (Stellantis)",
-       "url": "https://www.fool.com/coverage/stock-market-today/2026/12/14/stock-market-today-dec-14-stellantis-slides-after-production-cuts-and-analyst-downgrades/"
+       "nome": "The Motley Fool (Nvidia)",
+       "url": "https://www.fool.com/coverage/stock-market-today/2026/12/15/stock-market-today-dec-15-why-nvidia-stock-plunged-today-as-amd-and-broadcom-bucked-the-semiconductor-sell-off/"
       }
      ]
     },
     {
-     "titolo": "New euro banknotes: rivers and birds replace bridges and windows.",
-     "titolo_it": "Nuove banconote in euro: fiumi e uccelli al posto di ponti e finestre.",
-     "testo": "The ECB chose the 'Rivers and birds' design for the next euro banknotes, after a public vote with almost 10 million participants.",
-     "testo_it": "La BCE ha scelto il tema «Fiumi e uccelli» per le prossime banconote in euro, dopo un voto pubblico con quasi 10 milioni di partecipanti.",
-     "approfondimento": "The series follows a river from source to sea: a wallcreeper on the €5, a kingfisher on the €10, bee-eaters on the €20, a white stork on the €50 and an avocet on the €100. The designers are the Germans Gisela Goppel and Florian Toperngpong. The notes still need years of work on security features and compatibility with cash machines and should be in use by 2030. On Thursday the ECB is expected to raise rates.",
-     "approfondimento_it": "La serie segue un fiume dalla sorgente al mare: un picchio muraiolo sui 5 euro, un martin pescatore sui 10, i gruccioni sui 20, una cicogna bianca sui 50 e un'avocetta sui 100. I progettisti sono i tedeschi Gisela Goppel e Florian Toperngpong. Le banconote richiedono ancora anni di lavoro su sicurezza e compatibilità con bancomat e distributori, e dovrebbero entrare in uso entro il 2030. Giovedì la BCE dovrebbe alzare i tassi.",
-     "fonti": "Euronews",
+     "titolo": "Stripe still won't go public, so Sequoia raises a fund just for its shares.",
+     "titolo_it": "Stripe non va in Borsa, così Sequoia raccoglie un fondo solo per le sue azioni.",
+     "testo": "The venture capital firm Sequoia is raising a fund dedicated to its Stripe holdings, valuing the payments company at $159 billion, the same as February's share sale to employees.",
+     "testo_it": "Il fondo di venture capital Sequoia sta raccogliendo un fondo dedicato alle sue quote di Stripe, che valuta la società dei pagamenti 159 miliardi di dollari, come nella vendita di azioni ai dipendenti di febbraio.",
+     "approfondimento": "Stripe processes online payments for millions of businesses and is one of the most valuable private tech companies in the world. Many large companies now stay private for longer, raising money from investors and letting employees sell shares without listing on the stock market. For investors who want liquidity, special funds like this one are an alternative to waiting for an IPO.",
+     "approfondimento_it": "Stripe gestisce i pagamenti online di milioni di aziende ed è una delle società tecnologiche private più preziose al mondo. Molte grandi aziende oggi restano private più a lungo, raccogliendo capitali dagli investitori e lasciando vendere azioni ai dipendenti senza quotarsi in Borsa. Per gli investitori che vogliono liquidità, fondi speciali come questo sono un'alternativa all'attesa di una quotazione.",
+     "fonti": "TechCrunch",
      "link": [
       {
-       "nome": "Euronews",
-       "url": "https://www.euronews.com/2026/12/14/ecb-unveils-new-euro-banknotes-featuring-rivers-and-birds-to-replace-bridges-and-windows"
+       "nome": "TechCrunch",
+       "url": "https://techcrunch.com/2026/12/15/as-stripe-shows-no-signs-of-an-ipo-sequoia-raises-massive-new-stripe-only-fund/"
       }
      ]
     }
@@ -443,21 +431,40 @@
    "titolo": "⛵ Nautica",
    "notizie": [
     {
-     "titolo": "Women's America's Cup: Italian world champion Maelle Frascari will sail for France.",
-     "titolo_it": "Women's America's Cup: la campionessa del mondo Maelle Frascari correrà per la Francia.",
-     "testo": "Maelle Frascari, world champion in the Olympic Nacra 17 class under the Italian flag, will be a trimmer on the French AC40 at the Women's America's Cup in Naples in 2027.",
-     "testo_it": "Maelle Frascari, campionessa del mondo nella classe olimpica Nacra 17 con i colori italiani, sarà trimmer sull'AC40 francese alla Women's America's Cup di Napoli nel 2027.",
-     "approfondimento": "The Women's America's Cup is raced on AC40s, the smaller foiling monohulls that also train the young crews of the America's Cup teams. Nationality rules allow sailors to race for a country they have links with. Meanwhile the winter championships continue: in the Tigullio, Chestress 3, the J/122 of Giancarlo Ghislanzoni, won the first leg in ORC A/B at the last race.",
-     "approfondimento_it": "La Women's America's Cup si corre sugli AC40, i monoscafi volanti più piccoli che servono anche ad allenare gli equipaggi giovani dei team di Coppa America. Le regole sulla nazionalità permettono di correre per un Paese con cui si hanno legami. Intanto proseguono gli invernali: nel Tigullio Chestress 3, il J/122 di Giancarlo Ghislanzoni, ha vinto la prima manche in ORC A/B all'ultima regata.",
-     "fonti": "Pressmare, SoloVela",
+     "titolo": "The Ocean Race 2027 is presented tomorrow in Alicante.",
+     "titolo_it": "The Ocean Race 2027 si presenta domani ad Alicante.",
+     "testo": "On Thursday 17 December at 17:00 Italian time, a 45-minute special from Alicante will present the teams and some of the sailors of the round-the-world race, which starts on 17 January 2027.",
+     "testo_it": "Giovedì 17 dicembre alle 17 ora italiana, uno speciale di 45 minuti da Alicante presenterà i team e alcuni velisti del giro del mondo, che parte il 17 gennaio 2027.",
+     "approfondimento": "The first leg, about 14,000 miles from Alicante to Auckland, will be the longest opening leg in the race's history. The route then touches Itajaí in Brazil, the US, Cascais in Portugal and the Mediterranean, finishing for the first time in the Red Sea, at Amaala in Saudi Arabia, in July 2027. The Italian Ambrogio Beccaria will race the first leg on 'United by the Ocean'. The presentation is free on the race's website, app and YouTube.",
+     "approfondimento_it": "La prima tappa, circa 14.000 miglia da Alicante ad Auckland, sarà la più lunga tappa d'apertura nella storia della regata. Il percorso tocca poi Itajaí in Brasile, gli Stati Uniti, Cascais in Portogallo e il Mediterraneo, con arrivo per la prima volta nel Mar Rosso, ad Amaala in Arabia Saudita, a luglio 2027. L'italiano Ambrogio Beccaria correrà la prima tappa su «United by the Ocean». La presentazione è gratuita su sito, app e YouTube della regata.",
+     "fonti": "SoloVela, Pressmare",
+     "link": [
+      {
+       "nome": "SoloVela",
+       "url": "https://www.solovela.net/notizie/3/the-ocean-race-2027-presentazione-alicante/1355444/"
+      },
+      {
+       "nome": "Pressmare",
+       "url": "https://pressmare.it/it/team/ambrogio-beccaria/2026-12-14/bordo-united-by-the-ocean-prima-tappa-the-ocean-race-2027-94634"
+      }
+     ]
+    },
+    {
+     "titolo": "Youth Sailing World Championships: Italians lead after day one.",
+     "titolo_it": "Mondiali giovanili di vela: azzurri al comando dopo la prima giornata.",
+     "testo": "At the Youth Sailing World Championships in Vilamoura, Portugal, Medea Falcioni and the crew Di Martino/Cittar lead their classes after the first day of racing; the event runs until 18 December.",
+     "testo_it": "Ai Mondiali giovanili di vela a Vilamoura, in Portogallo, Medea Falcioni e l'equipaggio Di Martino/Cittar sono al comando delle rispettive classi dopo la prima giornata di regate; l'evento dura fino al 18 dicembre.",
+     "approfondimento": "The Youth Worlds, organised by World Sailing for sailors under 19, are often the first step towards the Olympics. Meanwhile Naples hosts the free 'America's Cup Live Experience' at Castel dell'Ovo from 17 to 19 December, ahead of the Cup races that start in May.",
+     "approfondimento_it": "I Mondiali giovanili, organizzati da World Sailing per velisti sotto i 19 anni, sono spesso il primo passo verso le Olimpiadi. Intanto Napoli ospita dal 17 al 19 dicembre a Castel dell'Ovo l'«America's Cup Live Experience», gratuita, in vista delle regate della Coppa che partono a maggio.",
+     "fonti": "Pressmare, ANSA",
      "link": [
       {
        "nome": "Pressmare",
-       "url": "https://pressmare.it/it/comunicazione/press-mare/2026-12-15/women-america-cup-maelle-frascari-trimmer-ac40-francese-94659"
+       "url": "https://pressmare.it/it/istituzioni/federazione-italiana-vela/2026-12-14/mondiali-giovanili-falcioni-martino-cittar-comando-94657"
       },
       {
-       "nome": "SoloVela",
-       "url": "https://www.solovela.net/notizie/3/invernale-del-tigullio-chestress-3-vince-ultima-regata/1355454/"
+       "nome": "ANSA",
+       "url": "https://ansa.it/campania/notizie/2026/12/15/a-napoli-americas-cup-live-experience-una-tre-giorni-per-vivere_8e89f5e1-e57b-4c4f-b6e8-0dc77e00ee43.html"
       }
      ]
     }
@@ -465,51 +472,51 @@
    "barche": [
     {
      "tipo": "Vela",
-     "nome": "Hallberg-Rassy 40C",
-     "sagoma": "monoscafo",
-     "testo": "A 12-metre blue-water cruiser from Hallberg-Rassy, the Swedish yard on the island of Orust famous for its solid, comfortable boats and the classic windscreen over the cockpit. The 40C, designed by Germán Frers, has a centre cockpit, an owner's cabin aft and very high build quality. It is built for long ocean passages and is a favourite among sailors crossing the Atlantic as a couple.",
-     "testo_it": "Barca da crociera d'altura di 12 metri di Hallberg-Rassy, il cantiere svedese dell'isola di Orust famoso per le sue barche solide e comode e per il classico parabrezza sopra il pozzetto. La 40C, disegnata da Germán Frers, ha il pozzetto centrale, la cabina armatoriale a poppa e una qualità costruttiva altissima. È pensata per lunghe traversate oceaniche ed è tra le preferite di chi attraversa l'Atlantico in coppia.",
-     "prezzo": "From €641,500 incl. VAT (Germany, YACHT test)",
-     "prezzo_it": "Da 641.500 € IVA inclusa (Germania, test YACHT)",
-     "prezzo_nota": "Base price ex yard including 19% German VAT, as reported in the YACHT magazine test; a UK review gives £589,900 including VAT as tested.",
-     "prezzo_nota_it": "Prezzo base franco cantiere con IVA tedesca al 19%, come riportato nel test della rivista YACHT; una prova britannica indica 589.900 sterline IVA inclusa per la barca provata.",
-     "prezzo_url": "https://www.yacht.de/en/yachts/cruising-yachts/hallberg-rassy-40c-cruising-tourer-of-impeccable-quality-in-the-yacht-test/",
-     "foto_pagina": "https://www.hallberg-rassy.com/yachts/hallberg-rassy-40c"
+     "nome": "Lagoon 38",
+     "sagoma": "catamarano",
+     "testo": "The entry model of Lagoon, the French catamaran brand of the Beneteau group and the world's best-selling cruising catamaran maker. At about 11.7 metres, it replaces the famous Lagoon 380, one of the most common charter catamarans ever. It offers three or four cabins, a saloon on the same level as the cockpit and a lot of space for its size, which makes it popular with charter companies and families.",
+     "testo_it": "Il modello d'ingresso di Lagoon, il marchio francese di catamarani del gruppo Beneteau e il più venduto al mondo tra i catamarani da crociera. Lungo circa 11,7 metri, sostituisce il famoso Lagoon 380, uno dei catamarani più diffusi di sempre nel charter. Offre tre o quattro cabine, un salone allo stesso livello del pozzetto e molto spazio per la sua taglia, il che lo rende amato da società di charter e famiglie.",
+     "prezzo": "From €342,000 excl. VAT (base)",
+     "prezzo_it": "Da 342.000 € IVA esclusa (base)",
+     "prezzo_nota": "Base price excluding VAT and options reported by the dealer Ancasta and by Multihulls World; boats with equipment are listed around €370,000-420,000 excluding VAT.",
+     "prezzo_nota_it": "Prezzo base IVA e optional esclusi indicato dal concessionario Ancasta e da Multihulls World; le barche accessoriate sono proposte intorno a 370.000-420.000 € IVA esclusa.",
+     "prezzo_url": "https://ancasta.com/boats-for-sale/new/sail/lagoon/38/45659",
+     "foto_pagina": "https://ancasta.com/boats-for-sale/new-boats/lagoon/sailing-catamarans/38"
     },
     {
      "tipo": "Motore",
-     "nome": "Wally WallyPower58",
-     "sagoma": "motoscafo",
-     "testo": "A 17.5-metre open motor yacht from Wally, the brand founded by Luca Bassani and now part of the Ferretti Group. It is known for its bold, angular lines, a large cockpit and a fast planing hull. The second generation, built since 2022, has a cabin forward and a big sundeck, and is designed for fast day trips between bays.",
-     "testo_it": "Open di 17,5 metri di Wally, il marchio fondato da Luca Bassani e oggi parte del Gruppo Ferretti. È noto per le linee spigolose e audaci, il grande pozzetto e uno scafo planante veloce. La seconda generazione, costruita dal 2022, ha le cabine a prua e un grande prendisole, ed è pensata per spostamenti rapidi tra le baie.",
-     "prezzo": "Used: €1.85 million VAT paid (2022, Ferretti)",
-     "prezzo_it": "Usato: 1,85 mln € IVA pagata (2022, Ferretti)",
-     "prezzo_nota": "Asking price of a 2022 boat on the Ferretti Group pre-owned site; other used boats are listed at about €1.75-1.8 million, and a new 2026 boat at about €2.7 million.",
-     "prezzo_nota_it": "Prezzo richiesto per una barca del 2022 sul sito dell'usato del Gruppo Ferretti; altre barche usate sono proposte a circa 1,75-1,8 milioni, e una nuova del 2026 a circa 2,7 milioni.",
-     "prezzo_url": "https://preowned.ferrettigroup.com/en-us/Boat/2022-wally--wallypower58/b4034c5c-aba4-4fe3-9ef7-235837fc0286",
-     "foto_pagina": "https://preowned.ferrettigroup.com/en-us/Boat/2022-wally--wallypower58/b4034c5c-aba4-4fe3-9ef7-235837fc0286"
+     "nome": "Pardo GT52",
+     "sagoma": "yacht",
+     "testo": "A 16.6-metre motor yacht from Pardo Yachts, the brand of Cantiere del Pardo in Forlì, known for its dark hulls and sporty lines. The GT52 mixes the comfort of a cruising yacht with fast performance, with two Volvo IPS 650 engines of 480 hp each as standard. Design is by Nauta and naval architecture by Zuccheri. It sleeps four guests plus one crew member.",
+     "testo_it": "Yacht a motore di 16,6 metri di Pardo Yachts, il marchio del Cantiere del Pardo di Forlì, noto per gli scafi scuri e le linee sportive. Il GT52 unisce il comfort di uno yacht da crociera a prestazioni veloci, con due Volvo IPS 650 da 480 cv ciascuno di serie. Il design è di Nauta e l'architettura navale di Zuccheri. Ospita quattro persone più un membro dell'equipaggio.",
+     "prezzo": "About €1.2-1.7 million (new and used)",
+     "prezzo_it": "Circa 1,2-1,7 mln € (nuovo e usato)",
+     "prezzo_nota": "A 2024 dealer price list gives about €1.21 million excluding VAT for a new boat; used 2023 boats are listed from about €1.25 million to €1.74 million tax paid.",
+     "prezzo_nota_it": "Un listino di un concessionario del 2024 indica circa 1,21 milioni IVA esclusa per una barca nuova; le barche usate del 2023 sono proposte da circa 1,25 a 1,74 milioni tasse pagate.",
+     "prezzo_url": "https://yachtbuyer.com/en-gb/cantiere-del-pardo/for-sale/gt52",
+     "foto_pagina": "https://pardoyachts.com/products/gt52"
     },
     {
      "tipo": "Superyacht",
-     "nome": "Benetti Motopanfilo 37M",
-     "sagoma": "yacht",
-     "testo": "A 37-metre motor yacht from Benetti, the historic Viareggio yard, inspired by the classic 'motopanfili' of the 1960s and 70s, with a vertical bow and elegant retro lines. Inside it is modern, with large windows and wide open spaces. It is still in production and has been one of Benetti's most successful recent models among owners who like classic style.",
-     "testo_it": "Motoryacht di 37 metri della Benetti, lo storico cantiere di Viareggio, ispirato ai classici motopanfili degli anni Sessanta e Settanta, con prua verticale e linee eleganti dal sapore d'epoca. Dentro è moderno, con grandi finestrature e ampi spazi aperti. È ancora in produzione ed è uno dei modelli recenti di maggior successo della Benetti tra gli armatori amanti dello stile classico.",
-     "prezzo": "Used: from about €15.9 million (2022)",
-     "prezzo_it": "Usato: da circa 15,9 mln € (2022)",
-     "prezzo_nota": "Asking price of a 2022 boat; according to YachtBuyer, listings range from about €15.9 to €18.9 million, and new boats can still be ordered from the yard.",
-     "prezzo_nota_it": "Prezzo richiesto per una barca del 2022; secondo YachtBuyer gli annunci vanno da circa 15,9 a 18,9 milioni, e si può ancora ordinare nuovo al cantiere.",
-     "prezzo_url": "https://yachtbuyer.com/en/benetti/for-sale/motopanfilo-37m",
-     "foto_pagina": "https://yachtbuyer.com/en/benetti/for-sale/motopanfilo-37m"
+     "nome": "Perini Navi 47M",
+     "sagoma": "monoscafo",
+     "testo": "A 47-metre sailing superyacht from Perini Navi, the Viareggio yard famous for large, easy-to-handle sailing yachts with automated sail systems. The 47M is a sloop with a single mast, designed so that a small crew can sail it, with large living spaces on deck. New hulls are offered by the yard, now part of The Italian Sea Group.",
+     "testo_it": "Superyacht a vela di 47 metri di Perini Navi, il cantiere di Viareggio famoso per i grandi velieri facili da manovrare grazie ai sistemi automatici di gestione delle vele. Il 47M è uno sloop con un solo albero, pensato per essere condotto da un equipaggio ridotto, con ampi spazi di vita in coperta. I nuovi scafi sono offerti dal cantiere, oggi parte di The Italian Sea Group.",
+     "prezzo": "New: €39.5 million (tax not paid)",
+     "prezzo_it": "Nuovo: 39,5 mln € (tasse non pagate)",
+     "prezzo_nota": "Asking price of a new-build hull listed by Allied Yachting, tax not paid; another broker lists one at €39 million with delivery 24 months after signing.",
+     "prezzo_nota_it": "Prezzo richiesto per uno scafo di nuova costruzione proposto da Allied Yachting, tasse non pagate; un altro broker ne propone uno a 39 milioni con consegna 24 mesi dopo la firma.",
+     "prezzo_url": "https://alliedyachting.com/yacht-for-sale/perini-navi-47m-sy-new/",
+     "foto_pagina": "https://alliedyachting.com/yacht-for-sale/perini-navi-47m-sy-new/"
     }
    ],
    "curiosita": {
-    "titolo": "Kon-Tiki, 101 days on a balsa raft",
-    "titolo_it": "Kon-Tiki, 101 giorni su una zattera di balsa",
-    "testo": "In 1947 the Norwegian explorer Thor Heyerdahl and five companions sailed from Peru on Kon-Tiki, a raft built only with balsa logs, ropes and a square sail, like those of ancient South Americans. Pushed by the Humboldt Current and the trade winds, they crossed about 8,000 km of the Pacific in 101 days, until they crashed on a reef in the Tuamotu Islands in Polynesia. Heyerdahl wanted to show that South Americans could have reached Polynesia; DNA studies now show some contact did happen, though Polynesians mainly came from Asia.",
-    "testo_it": "Nel 1947 l'esploratore norvegese Thor Heyerdahl e cinque compagni partirono dal Perù sul Kon-Tiki, una zattera costruita solo con tronchi di balsa, corde e una vela quadra, come quelle degli antichi sudamericani. Spinti dalla corrente di Humboldt e dagli alisei, attraversarono circa 8.000 km di Pacifico in 101 giorni, fino a schiantarsi su una barriera corallina nelle Tuamotu, in Polinesia. Heyerdahl voleva dimostrare che i sudamericani avrebbero potuto raggiungere la Polinesia; oggi studi sul DNA mostrano che un contatto ci fu davvero, anche se i polinesiani arrivarono soprattutto dall'Asia.",
-    "immagine_pagina": "https://en.wikipedia.org/wiki/Kon-Tiki_expedition",
-    "immagine_ricerca": "Kon-Tiki raft Heyerdahl 1947"
+    "titolo": "The Hundred Guinea Cup: how the America's Cup was born",
+    "titolo_it": "La Coppa delle Cento Ghinee: come nacque l'America's Cup",
+    "testo": "On 22 August 1851 the American schooner America raced against 15 British yachts around the Isle of Wight and won by a wide margin. According to legend, Queen Victoria asked who was second and was told: 'There is no second, Your Majesty.' The prize, a silver jug called the Hundred Guinea Cup, was given to the New York Yacht Club and renamed the America's Cup after the boat. It is the oldest international trophy in sport, and the next edition will be raced in Naples in 2027.",
+    "testo_it": "Il 22 agosto 1851 la goletta americana America corse contro 15 yacht britannici attorno all'isola di Wight e vinse con grande distacco. Secondo la leggenda la regina Vittoria chiese chi fosse secondo e le risposero: «Non c'è un secondo, Maestà». Il premio, una brocca d'argento chiamata Coppa delle Cento Ghinee, fu donato al New York Yacht Club e ribattezzato America's Cup dal nome della barca. È il trofeo internazionale più antico dello sport, e la prossima edizione si correrà a Napoli nel 2027.",
+    "immagine_pagina": "https://en.wikipedia.org/wiki/America_(yacht)",
+    "immagine_ricerca": "schooner America 1851 yacht"
    }
   },
   {
@@ -517,46 +524,42 @@
    "titolo": "🔬 Scienza",
    "gruppi": [
     {
-     "campo": "🦠 Biology",
-     "campo_it": "🦠 Biologia",
+     "campo": "🌋 Geology",
+     "campo_it": "🌋 Geologia",
      "notizie": [
       {
-       "titolo": "A 'fire amoeba' lives at temperatures thought impossible for complex cells.",
-       "titolo_it": "Una «ameba di fuoco» vive a temperature ritenute impossibili per le cellule complesse.",
-       "testo": "Researchers described a new amoeba from the volcanic hot springs of Lassen Volcanic National Park, California, that feeds and reproduces in water at 63°C.",
-       "testo_it": "I ricercatori hanno descritto una nuova ameba delle sorgenti calde vulcaniche del Lassen Volcanic National Park, in California, che si nutre e si riproduce in acqua a 63 °C.",
-       "approfondimento": "Until now no eukaryotic cell, the complex type that makes up animals, plants and fungi, was known to reproduce above 60°C. Named Incendiamoeba cascadensis, it survives brief exposure to 70°C by forming a protective shell, but dies at 80°C. Its genome has extra genes for protecting proteins and repairing DNA. Bacteria and archaea still hold the overall record: one archaeon grows at 122°C. The study is in Cell.",
-       "approfondimento_it": "Finora non si conosceva nessuna cellula eucariote, il tipo complesso che forma animali, piante e funghi, capace di riprodursi sopra i 60 °C. Chiamata Incendiamoeba cascadensis, sopravvive brevemente a 70 °C formando un guscio protettivo, ma muore a 80 °C. Il suo genoma ha geni in più per proteggere le proteine e riparare il DNA. Batteri e archei restano i campioni assoluti: un archeo cresce a 122 °C. Lo studio è su Cell.",
-       "fonti": "ScienceDaily, Live Science",
+       "titolo": "Earth's oldest crystals suggest continents and subduction over 4 billion years ago.",
+       "titolo_it": "I cristalli più antichi della Terra indicano continenti e subduzione oltre 4 miliardi di anni fa.",
+       "testo": "A University of Wisconsin-Madison study in Nature analysed zircons from the Jack Hills of Western Australia and found chemical signs of continental crust formed above subduction zones more than 4 billion years ago.",
+       "testo_it": "Uno studio dell'Università del Wisconsin-Madison pubblicato su Nature ha analizzato zirconi delle Jack Hills, in Australia occidentale, trovando segni chimici di crosta continentale formata sopra zone di subduzione oltre 4 miliardi di anni fa.",
+       "approfondimento": "Zircons are tiny, very hard crystals that survive almost anything, which is why they are the only witnesses of the Hadean, Earth's first eon. The team measured trace elements inside single crystals and concluded that early Earth was not covered by a single motionless crust. Lead author John Valley says it was a form of subduction different from today's plate tectonics. It suggests conditions suitable for life appeared earlier than thought.",
+       "approfondimento_it": "Gli zirconi sono cristalli minuscoli e durissimi che sopravvivono quasi a tutto, ed è per questo che sono gli unici testimoni dell'Adeano, il primo eone della Terra. Il gruppo ha misurato gli elementi in traccia dentro singoli cristalli e ha concluso che la Terra primordiale non era coperta da un'unica crosta immobile. Il primo autore John Valley parla di una forma di subduzione diversa dalla tettonica a placche di oggi. Suggerisce che condizioni adatte alla vita siano comparse prima di quanto si pensasse.",
+       "fonti": "ScienceDaily",
        "link": [
         {
          "nome": "ScienceDaily",
-         "url": "https://www.sciencedaily.com/releases/2026/12/261211205703.htm"
-        },
-        {
-         "nome": "Live Science",
-         "url": "https://www.livescience.com/planet-earth/evolution/newfound-fire-amoeba-from-the-cascades-sets-record-for-the-hottest-temperature-complex-life-can-survive-at"
+         "url": "https://www.sciencedaily.com/releases/2026/12/261212075415.htm"
         }
        ]
       }
      ]
     },
     {
-     "campo": "⚗️ Chemistry",
-     "campo_it": "⚗️ Chimica",
+     "campo": "⚡ Engineering",
+     "campo_it": "⚡ Ingegneria",
      "notizie": [
       {
-       "titolo": "Chemists challenge a concept taught for almost a century.",
-       "titolo_it": "Alcuni chimici contestano un concetto insegnato da quasi un secolo.",
-       "testo": "Newcastle University researchers argue in the Journal of Chemical Education that the 'inductive effect', found in every organic chemistry textbook, may need rewriting.",
-       "testo_it": "Ricercatori dell'Università di Newcastle sostengono sul Journal of Chemical Education che l'«effetto induttivo», presente in ogni manuale di chimica organica, potrebbe dover essere riscritto.",
-       "approfondimento": "The inductive effect describes how atoms that attract electrons strongly, such as fluorine or chlorine, pull electrons along the chemical bonds of a molecule, changing how it reacts. Students use it to explain why some acids are stronger than others. The researchers argue that this simple textbook picture does not hold up well and should be taught differently. It is a reminder that even basic science taught in school can be revised.",
-       "approfondimento_it": "L'effetto induttivo descrive come gli atomi che attirano fortemente gli elettroni, come fluoro o cloro, li tirino lungo i legami di una molecola, cambiandone il comportamento nelle reazioni. Gli studenti lo usano per spiegare perché alcuni acidi sono più forti di altri. I ricercatori sostengono che questa immagine semplice dei manuali non regge bene e andrebbe insegnata in modo diverso. È un promemoria che anche la scienza di base insegnata a scuola può essere rivista.",
+       "titolo": "A transistor that keeps working at 600°C.",
+       "titolo_it": "Un transistor che continua a funzionare a 600 °C.",
+       "testo": "Kyoto University researchers built a silicon carbide transistor that works at up to 600°C, published in APL Electronic Devices.",
+       "testo_it": "Ricercatori dell'Università di Kyoto hanno costruito un transistor in carburo di silicio che funziona fino a 600 °C, pubblicato su APL Electronic Devices.",
+       "approfondimento": "Ordinary silicon electronics stop working well above about 150-200°C. The team redesigned the device with the gate underneath and better electrical isolation, keeping leakage close to the theoretical minimum, and it worked on the first attempt using established industrial processes. Electronics this tough could be used inside engines, in deep wells, in industrial plants or on probes to hot planets like Venus.",
+       "approfondimento_it": "L'elettronica comune al silicio smette di funzionare bene sopra circa 150-200 °C. Il gruppo ha riprogettato il dispositivo con il gate sotto e un isolamento elettrico migliore, mantenendo le perdite vicine al minimo teorico, e ha funzionato al primo tentativo con processi industriali già esistenti. Un'elettronica così resistente potrebbe servire dentro i motori, nei pozzi profondi, negli impianti industriali o su sonde verso pianeti caldi come Venere.",
        "fonti": "ScienceDaily",
        "link": [
         {
          "nome": "ScienceDaily",
-         "url": "http://www.sciencedaily.com/releases/2026/12/261214203256.htm"
+         "url": "http://www.sciencedaily.com/releases/2026/12/261211205705.htm"
         }
        ]
       }
@@ -564,12 +567,12 @@
     }
    ],
    "curiosita": {
-    "titolo": "Tardigrades, the near-indestructible 'water bears'",
-    "titolo_it": "I tardigradi, gli «orsetti d'acqua» quasi indistruttibili",
-    "testo": "Tardigrades are animals less than a millimetre long with eight stubby legs, found from mountain moss to the deep sea. When their environment dries out they curl up into a state called a 'tun', almost stopping their metabolism, and can survive for years. In this state they have survived temperatures close to absolute zero, heat above 100 °C for short periods, huge pressures and, in 2007, ten days exposed to space on a satellite. They are not immortal, but they are among the toughest animals known.",
-    "testo_it": "I tardigradi sono animali lunghi meno di un millimetro con otto zampette tozze, che vivono dal muschio di montagna agli abissi marini. Quando l'ambiente si secca si raggomitolano in uno stato detto «tun», fermando quasi del tutto il metabolismo, e possono sopravvivere per anni. In questo stato hanno resistito a temperature vicine allo zero assoluto, a oltre 100 °C per brevi periodi, a pressioni enormi e, nel 2007, a dieci giorni esposti allo spazio su un satellite. Non sono immortali, ma sono tra gli animali più resistenti conosciuti.",
-    "immagine_pagina": "https://en.wikipedia.org/wiki/Tardigrade",
-    "immagine_ricerca": "tardigrade water bear microscope"
+    "titolo": "The Mohs scale: why diamond scratches everything",
+    "titolo_it": "La scala di Mohs: perché il diamante graffia tutto",
+    "testo": "In 1812 the German mineralogist Friedrich Mohs proposed a simple way to compare minerals: a mineral is harder than another if it can scratch it. He chose ten reference minerals, from talc (1) to diamond (10), with quartz at 7 and corundum, the mineral of rubies and sapphires, at 9. The scale is not proportional: diamond is about four times harder than corundum, even though they are only one step apart. Zircon, the crystal that preserves Earth's oldest history, is around 7.5.",
+    "testo_it": "Nel 1812 il mineralogista tedesco Friedrich Mohs propose un modo semplice per confrontare i minerali: un minerale è più duro di un altro se riesce a graffiarlo. Scelse dieci minerali di riferimento, dal talco (1) al diamante (10), con il quarzo a 7 e il corindone, il minerale di rubini e zaffiri, a 9. La scala non è proporzionale: il diamante è circa quattro volte più duro del corindone, anche se sono a un solo gradino di distanza. Lo zircone, il cristallo che conserva la storia più antica della Terra, è intorno a 7,5.",
+    "immagine_pagina": "https://en.wikipedia.org/wiki/Mohs_scale",
+    "immagine_ricerca": "Mohs hardness scale minerals"
    }
   },
   {
@@ -577,50 +580,50 @@
    "titolo": "🔭 Spazio",
    "notizie": [
     {
-     "titolo": "A planet up to twice Earth's mass may be hiding beyond Neptune.",
-     "titolo_it": "Un pianeta grande fino al doppio della Terra potrebbe nascondersi oltre Nettuno.",
-     "testo": "Simulations published in the Monthly Notices of the Royal Astronomical Society suggest a hypothetical 'Planet X2' of 1.5 to 2 Earth masses, hundreds of times farther from the Sun than Earth.",
-     "testo_it": "Simulazioni pubblicate sui Monthly Notices della Royal Astronomical Society suggeriscono un ipotetico «Pianeta X2» di 1,5-2 masse terrestri, centinaia di volte più lontano dal Sole della Terra.",
-     "approfondimento": "The planet, proposed by a team led by Patryk Sofia Lykawka, could explain the unusual orbits of some icy bodies beyond Neptune. It has not been seen: at that distance it would be very faint. The Vera C. Rubin Observatory in Chile, which is scanning the whole southern sky, could confirm or rule it out in the coming years. It is different from the more famous 'Planet Nine', which would be several times larger.",
-     "approfondimento_it": "Il pianeta, proposto da un gruppo guidato da Patryk Sofia Lykawka, potrebbe spiegare le orbite insolite di alcuni corpi ghiacciati oltre Nettuno. Non è stato visto: a quella distanza sarebbe debolissimo. L'osservatorio Vera C. Rubin in Cile, che sta scandagliando tutto il cielo australe, potrebbe confermarlo o escluderlo nei prossimi anni. È diverso dal più famoso «Pianeta Nove», che sarebbe parecchie volte più grande.",
-     "fonti": "ScienceDaily, Space.com",
+     "titolo": "ESA prepares Europe's own spacecraft to fly astronauts.",
+     "titolo_it": "L'ESA prepara un veicolo europeo per portare in orbita gli astronauti.",
+     "testo": "Meeting in Rome on 15 December, ESA member states adopted a resolution to start preparing an autonomous European capability to carry astronauts to and from low Earth orbit.",
+     "testo_it": "Riuniti a Roma il 15 dicembre, gli Stati membri dell'ESA hanno adottato una risoluzione per avviare la preparazione di una capacità europea autonoma di portare astronauti in orbita bassa e riportarli a terra.",
+     "approfondimento": "€100 million will go to studies and technology for a future crew vehicle, with Ariane 6 as the reference rocket, and another €100 million to robotic lunar missions, including joint missions with Japan. ESA will also study options for a European presence in orbit after the end of the International Space Station, and will prioritise the Rosalind Franklin Mars rover, due to launch in 2028. Until now Europe has always depended on the US or Russia to fly its astronauts.",
+     "approfondimento_it": "100 milioni andranno a studi e tecnologie per un futuro veicolo con equipaggio, con Ariane 6 come razzo di riferimento, e altri 100 milioni a missioni robotiche sulla Luna, anche insieme al Giappone. L'ESA studierà anche come mantenere una presenza europea in orbita dopo la fine della Stazione spaziale internazionale, e darà priorità al rover marziano Rosalind Franklin, previsto al lancio nel 2028. Finora l'Europa è sempre dipesa da Stati Uniti o Russia per far volare i suoi astronauti.",
+     "fonti": "ESA",
      "link": [
       {
-       "nome": "ScienceDaily",
-       "url": "https://www.sciencedaily.com/releases/2026/12/261214013817.htm"
+       "nome": "ESA",
+       "url": "https://www.esa.int/articles/esa-member-states-make-historic-decision-for-europe-s-future-in-space-exploration"
       },
       {
-       "nome": "Space.com",
-       "url": "https://www.space.com/astronomy/solar-system/astronomers-uncover-new-evidence-in-the-hunt-for-a-missing-planet-beyond-neptune"
+       "nome": "ESA (incontro)",
+       "url": "https://www.esa.int/events/esa-intermediate-ministerial-meeting-2026"
       }
      ]
     },
     {
-     "titolo": "Dark matter: one of the biggest assumptions may be wrong.",
-     "titolo_it": "Materia oscura: una delle ipotesi più diffuse potrebbe essere sbagliata.",
-     "testo": "A UC Santa Cruz physicist argues that some models in which dark matter is made of primordial black holes may be more natural than the popular theories based on new particles.",
-     "testo_it": "Un fisico dell'Università della California a Santa Cruz sostiene che alcuni modelli in cui la materia oscura è fatta di buchi neri primordiali potrebbero essere più naturali delle teorie più diffuse basate su nuove particelle.",
-     "approfondimento": "Dark matter makes up most of the matter in the universe but has never been seen directly; we only notice its gravity. For decades the favourite explanation has been an unknown particle, but experiments have not found it. Primordial black holes would have formed in the first instants after the Big Bang, not from collapsing stars. The work is theoretical and does not prove they exist, but it reopens a debate many had considered closed.",
-     "approfondimento_it": "La materia oscura costituisce la maggior parte della materia dell'universo ma non è mai stata vista direttamente; ne notiamo solo la gravità. Da decenni la spiegazione preferita è una particella sconosciuta, ma gli esperimenti non l'hanno trovata. I buchi neri primordiali si sarebbero formati nei primi istanti dopo il Big Bang, non dal collasso di stelle. Il lavoro è teorico e non dimostra che esistano, ma riapre un dibattito che molti consideravano chiuso.",
-     "fonti": "ScienceDaily",
+     "titolo": "Europe's Hera probe photographs the asteroid hit by NASA's DART.",
+     "titolo_it": "La sonda europea Hera fotografa l'asteroide colpito da DART della NASA.",
+     "testo": "ESA's Hera spacecraft imaged the asteroid Didymos and its small moon Dimorphos on 7 December from 27 kilometres away.",
+     "testo_it": "La sonda Hera dell'ESA ha fotografato il 7 dicembre l'asteroide Didymos e la sua piccola luna Dimorphos da 27 chilometri di distanza.",
+     "approfondimento": "In 2022 NASA's DART probe deliberately crashed into Dimorphos to test whether an asteroid's path can be changed, a possible defence for Earth. Hera's job is to study the result up close: the shape of the crater, the mass of the moonlet and how much the orbit changed. In the new images Dimorphos seems to sit right next to the much larger Didymos.",
+     "approfondimento_it": "Nel 2022 la sonda DART della NASA si schiantò di proposito su Dimorphos per verificare se si può cambiare la traiettoria di un asteroide, una possibile difesa per la Terra. Il compito di Hera è studiare da vicino il risultato: la forma del cratere, la massa della piccola luna e quanto è cambiata l'orbita. Nelle nuove immagini Dimorphos sembra appoggiata accanto al ben più grande Didymos.",
+     "fonti": "Space.com",
      "link": [
       {
-       "nome": "ScienceDaily",
-       "url": "https://www.sciencedaily.com/releases/2026/12/261211205701.htm"
+       "nome": "Space.com",
+       "url": "https://space.com/space-exploration/asteroid-comet-missions/two-asteroids-snuggle-close-together-space-photo-of-the-day-for-dec-15-2026"
       }
      ]
     }
    ],
    "curiosita": {
-    "titolo": "Neptune, the planet found with pen and paper",
-    "titolo_it": "Nettuno, il pianeta scoperto con carta e penna",
-    "testo": "In the 1840s astronomers noticed that Uranus did not move exactly as predicted. The French mathematician Urbain Le Verrier calculated that another planet must be pulling it, and where it should be. On 23 September 1846 Johann Galle at the Berlin Observatory pointed his telescope at the spot Le Verrier had indicated and found Neptune within about one degree. It was the first planet discovered by mathematics before being seen, and the same method is used today in the hunt for planets beyond Neptune.",
-    "testo_it": "Negli anni Quaranta dell'Ottocento gli astronomi notarono che Urano non si muoveva esattamente come previsto. Il matematico francese Urbain Le Verrier calcolò che un altro pianeta doveva attirarlo, e dove avrebbe dovuto trovarsi. Il 23 settembre 1846 Johann Galle all'osservatorio di Berlino puntò il telescopio nel punto indicato da Le Verrier e trovò Nettuno a circa un grado di distanza. Fu il primo pianeta scoperto con la matematica prima di essere visto, e lo stesso metodo si usa oggi nella caccia ai pianeti oltre Nettuno.",
-    "immagine_pagina": "https://en.wikipedia.org/wiki/Discovery_of_Neptune",
-    "immagine_ricerca": "Neptune Voyager 2 image"
+    "titolo": "Didymos and Dimorphos: the first time humans moved a celestial body",
+    "titolo_it": "Didymos e Dimorphos: la prima volta che l'uomo ha spostato un corpo celeste",
+    "testo": "On 26 September 2022 NASA's DART probe, about the size of a small car, hit Dimorphos, a moonlet about 160 metres wide orbiting the asteroid Didymos, at over 6 km per second. Before the impact Dimorphos took 11 hours and 55 minutes to circle Didymos; afterwards it took about 32 minutes less, far more than the minimum 73 seconds NASA had hoped for. The impact threw out a huge plume of rock that acted like an extra push. It was the first time humanity changed the motion of a natural object in the solar system.",
+    "testo_it": "Il 26 settembre 2022 la sonda DART della NASA, grande più o meno come una piccola auto, colpì a oltre 6 km al secondo Dimorphos, una piccola luna di circa 160 metri che orbita attorno all'asteroide Didymos. Prima dell'impatto Dimorphos impiegava 11 ore e 55 minuti per girare attorno a Didymos; dopo, circa 32 minuti in meno, molto più dei 73 secondi minimi sperati dalla NASA. L'impatto sollevò un enorme getto di rocce che fece da spinta in più. Fu la prima volta che l'umanità cambiò il moto di un oggetto naturale del Sistema solare.",
+    "immagine_pagina": "https://en.wikipedia.org/wiki/Double_Asteroid_Redirection_Test",
+    "immagine_ricerca": "DART Dimorphos impact LICIACube image"
    }
   }
  ],
- "incoraggiamento": "Travel day: a quick back and biceps session before the airport, twenty pages on the plane, and rest when you can. Gallura's nautical sector is worth €654 million and is waiting for you.",
- "incoraggiamento_it": "Giorno di viaggio: una sessione veloce di dorso e bicipiti prima dell'aeroporto, venti pagine in aereo e riposo quando puoi. La nautica gallurese vale 654 milioni e ti aspetta."
+ "incoraggiamento": "Last day of the trip: legs and core in the hotel room, twenty pages, and a walk around Madrid. Tomorrow Olbia: shipshape and ready for what comes next.",
+ "incoraggiamento_it": "Ultimo giorno di viaggio: gambe e core in camera, venti pagine e una passeggiata per Madrid. Domani Olbia: tutto in ordine e pronto per quello che viene."
 }

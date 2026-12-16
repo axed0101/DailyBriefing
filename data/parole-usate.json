@@ -255,7 +255,12 @@
   "To unwind",
   "Carry-on",
   "To catch up",
-  "Worn out"
+  "Worn out",
+  "To head home",
+  "To settle in",
+  "Chores",
+  "To tidy up",
+  "To drop by"
  ],
  "nautici": [
   "Leech",
@@ -592,7 +597,17 @@
   "Light buoy",
   "Low water",
   "Long blast",
-  "Locker"
+  "Locker",
+  "Mist",
+  "Mizzen sail",
+  "Mooring post",
+  "Moveable stock",
+  "Motorsailer",
+  "North-west wind",
+  "Neutral",
+  "Oarlock",
+  "Net tonnage",
+  "Spring hook"
  ],
  "grammatica": [
   "Mixed conditionals",
@@ -628,7 +643,8 @@
   "Must, have to, mustn't, don't have to",
   "Preposizioni di tempo: at, on, in",
   "Can, could, be able to: capacità e possibilità",
-  "Make vs do"
+  "Make vs do",
+  "Both, either, neither"
  ],
  "modi_di_dire": [
   "To cut corners",
@@ -664,7 +680,8 @@
   "To go overboard",
   "Three sheets to the wind",
   "To jump ship",
-  "To be left high and dry"
+  "To be left high and dry",
+  "Shipshape and Bristol fashion"
  ],
  "barche_vela": [
   "Outremer 51",
@@ -700,7 +717,8 @@
   "Jeanneau Sun Odyssey 490",
   "Bavaria C38",
   "Beneteau Oceanis 37.1",
-  "Hallberg-Rassy 40C"
+  "Hallberg-Rassy 40C",
+  "Lagoon 38"
  ],
  "barche_motore": [
   "Riva Aquarama",
@@ -736,7 +754,8 @@
   "Sunseeker Manhattan 55",
   "Axopar 29 XC Cross Cabin",
   "Fjord 38 Xpress",
-  "Wally WallyPower58"
+  "Wally WallyPower58",
+  "Pardo GT52"
  ],
  "riflessioni": [
   "Montaigne – Il nostro grande e glorioso capolavoro è vivere a proposito (vita)",
@@ -758,7 +777,8 @@
   "Orazio – Cogli l'attimo, confidando il meno possibile nel domani (tempo)",
   "Seneca – Se non sai verso quale porto navighi, nessun vento è favorevole (scopo e direzione)",
   "Viktor Frankl – All'uomo si può togliere tutto tranne una cosa (libertà interiore e atteggiamento)",
-  "Mark Twain – Viaggiare è fatale per i pregiudizi (viaggio e apertura mentale)"
+  "Mark Twain – Viaggiare è fatale per i pregiudizi (viaggio e apertura mentale)",
+  "Omero – Nulla è più dolce della propria patria e dei propri genitori (casa e ritorno)"
  ],
  "curiosita": {
   "ai": [
@@ -774,7 +794,8 @@
    "Effetto Clever Hans (cavallo di Berlino, Pfungst 1907)",
    "ELIZA ed effetto ELIZA (Weizenbaum, MIT 1966)",
    "Deep Blue contro Kasparov (1997) e la mossa del bug",
-   "Il Turco meccanico di von Kempelen (1770)"
+   "Il Turco meccanico di von Kempelen (1770)",
+   "Logic Theorist di Newell, Simon e Shaw (1956)"
   ],
   "nautica": [
    "Port e starboard: origine dei nomi (steerboard, larboard)",
@@ -789,7 +810,8 @@
    "Rotta di Brouwer e Quaranta ruggenti (1611, VOC)",
    "Chiglia alata di Australia II (America's Cup 1983)",
    "Il Vasa (1628), affondato al varo per instabilità",
-   "Kon-Tiki di Heyerdahl (1947)"
+   "Kon-Tiki di Heyerdahl (1947)",
+   "Goletta America e Coppa delle Cento Ghinee (1851)"
   ],
   "scienza": [
    "DNA: circa due metri in ogni cellula",
@@ -804,7 +826,8 @@
    "Perché la cipolla fa piangere (syn-propanetiale-S-ossido)",
    "Perché il ghiaccio è scivoloso (strato quasi liquido, premelting)",
    "Perché il cielo è blu (diffusione di Rayleigh, 1871)",
-   "Tardigradi, gli orsetti d'acqua (criptobiosi, spazio 2007)"
+   "Tardigradi, gli orsetti d'acqua (criptobiosi, spazio 2007)",
+   "Scala di Mohs (1812)"
   ],
   "spazio": [
    "Su Venere il giorno dura più dell'anno",
@@ -819,7 +842,8 @@
    "3200 Fetonte, «cometa di roccia» madre delle Geminidi",
    "Eta Carinae e la Grande Eruzione del 1843 (Nebulosa Omuncolo)",
    "Chang'e-2 e l'asteroide Toutatis (13 dicembre 2012)",
-   "Scoperta di Nettuno con i calcoli di Le Verrier (1846)"
+   "Scoperta di Nettuno con i calcoli di Le Verrier (1846)",
+   "DART e lo spostamento di Dimorphos (2022)"
   ]
  },
  "fisco": [
@@ -836,6 +860,7 @@
   "Sanlorenzo 52Steel (52 m, acciaio)",
   "Custom Line Navetta 38 (38 m, dislocante)",
   "Sanlorenzo SX112 (34 m, crossover)",
-  "Benetti Motopanfilo 37M (37 m)"
+  "Benetti Motopanfilo 37M (37 m)",
+  "Perini Navi 47M (47 m, sloop)"
  ]
 }
