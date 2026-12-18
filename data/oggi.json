@@ -1,18 +1,18 @@
 {
- "data": "Giovedì 17 dicembre 2026",
+ "data": "Venerdì 18 dicembre 2026",
  "riflessione": {
-  "testo": "I am illuminated by the immense.",
-  "testo_it": "M'illumino d'immenso.",
-  "autore": "Giuseppe Ungaretti, Mattina (1917)",
-  "commento": "Two words written by a soldier at the front in 1917, about the light of a morning over the sea. Today you land in Olbia: look at the Gulf from the plane window and let it surprise you again, as if for the first time.",
-  "commento_it": "Due parole scritte da un soldato al fronte nel 1917, sulla luce di un mattino sul mare. Oggi atterri a Olbia: guarda il golfo dal finestrino e lasciati sorprendere di nuovo, come la prima volta."
+  "testo": "You were not made to live like brutes, but to follow virtue and knowledge.",
+  "testo_it": "Fatti non foste a viver come bruti, ma per seguir virtute e canoscenza.",
+  "autore": "Dante Alighieri, Inferno XXVI",
+  "commento": "Ulysses says it to his crew before sailing beyond the Pillars of Hercules. Now that you are home, the winter is your open sea: the Yachtmaster, the English, the project. Knowledge is the voyage you can make without leaving port.",
+  "commento_it": "Lo dice Ulisse al suo equipaggio prima di passare le Colonne d'Ercole. Ora che sei a casa, l'inverno è il tuo mare aperto: lo Yachtmaster, l'inglese, il progetto. La conoscenza è il viaggio che puoi fare senza lasciare il porto."
  },
  "obiettivi": [
   {
    "nome": "Workout",
    "nome_it": "Allenamento",
-   "testo": "Daily workout: chest and shoulders.",
-   "testo_it": "Allenamento giornaliero: petto e spalle."
+   "testo": "Daily workout: back and biceps.",
+   "testo_it": "Allenamento giornaliero: schiena e bicipiti."
   },
   {
    "nome": "Yachtmaster",
@@ -23,8 +23,8 @@
   {
    "nome": "Reading",
    "nome_it": "Lettura",
-   "testo": "Read a few poems from Ungaretti's 'L'Allegria', starting with 'Mattina' and 'Soldati': very short, they take a few minutes.",
-   "testo_it": "Leggi qualche poesia de «L'Allegria» di Ungaretti, a partire da «Mattina» e «Soldati»: brevissime, bastano pochi minuti."
+   "testo": "Read Canto XXVI of Dante's Inferno, Ulysses' last voyage: about 140 lines, among the most beautiful about the sea in Italian literature.",
+   "testo_it": "Leggi il canto XXVI dell'Inferno di Dante, l'ultimo viaggio di Ulisse: circa 140 versi, tra i più belli sul mare della letteratura italiana."
   },
   {
    "nome": "Project",
@@ -36,122 +36,122 @@
  "inglese": {
   "parole": [
    {
-    "en": "To head home",
-    "it": "Tornare a casa",
-    "spiegazione": "Mettersi in viaggio verso casa, avviarsi. Informale e molto comune. «It's getting late, I think I'll head home.» «To head» + direzione si usa per qualsiasi meta: «We're heading to Olbia tomorrow.»",
-    "ripasso": true
-   },
-   {
-    "en": "To settle in",
-    "it": "Ambientarsi",
-    "spiegazione": "Abituarsi a un posto nuovo o tornare alla normalità dopo un viaggio o un trasloco. «It took me a few days to settle in after the trip.» Simile a «to get used to»; «to settle down» invece è mettere la testa a posto.",
-    "ripasso": true
-   },
-   {
-    "en": "Chores",
-    "it": "Faccende",
-    "spiegazione": "I lavori di casa e le piccole incombenze quotidiane: lavare, fare la spesa, pulire. Si usa quasi sempre al plurale. «I spent Sunday doing chores.» Per la barca si dice spesso «jobs» o «maintenance».",
-    "ripasso": true
-   },
-   {
-    "en": "To tidy up",
-    "it": "Mettere in ordine",
-    "spiegazione": "Rimettere le cose al loro posto in una stanza, una scrivania o una barca. Più britannico; in americano si dice anche «to clean up» o «to straighten up». «Let's tidy up the cockpit before the guests arrive.»",
-    "ripasso": true
-   },
-   {
-    "en": "To drop by",
-    "it": "Fare un salto",
-    "spiegazione": "Passare a trovare qualcuno per poco tempo, spesso senza appuntamento. Informale. «Drop by the marina tomorrow if you have time.» Simili: «to drop in», «to stop by», «to swing by».",
-    "ripasso": true
-   },
-   {
     "en": "To unpack",
     "it": "Disfare le valigie",
-    "spiegazione": "Togliere le cose dalla valigia o da una scatola; il contrario è «to pack». In senso figurato vuol dire anche analizzare un'idea pezzo per pezzo. «I'm too tired to unpack tonight.» / «Let's unpack what he said.»"
+    "spiegazione": "Togliere le cose dalla valigia o da una scatola; il contrario è «to pack». In senso figurato vuol dire anche analizzare un'idea pezzo per pezzo. «I'm too tired to unpack tonight.» / «Let's unpack what he said.»",
+    "ripasso": true
    },
    {
     "en": "Jet-lagged",
     "it": "Sfasato dal fuso",
-    "spiegazione": "Stanco e con il ritmo sonno-veglia sballato dopo un volo che attraversa più fusi orari. Il nome è «jet lag». «I'm still jet-lagged, I woke up at four this morning.»"
+    "spiegazione": "Stanco e con il ritmo sonno-veglia sballato dopo un volo che attraversa più fusi orari. Il nome è «jet lag». «I'm still jet-lagged, I woke up at four this morning.»",
+    "ripasso": true
    },
    {
     "en": "To grab a bite",
     "it": "Mangiare qualcosa",
-    "spiegazione": "Mangiare qualcosa di veloce, uno spuntino o un pasto semplice. Informale e comunissimo. «Let's grab a bite before we go to the marina.» Simile: «to grab a coffee», «to grab a drink»."
+    "spiegazione": "Mangiare qualcosa di veloce, uno spuntino o un pasto semplice. Informale e comunissimo. «Let's grab a bite before we go to the marina.» Simile: «to grab a coffee», «to grab a drink».",
+    "ripasso": true
    },
    {
     "en": "To freshen up",
     "it": "Rinfrescarsi",
-    "spiegazione": "Lavarsi la faccia, fare una doccia veloce o sistemarsi prima di uscire o dopo un viaggio. «Give me ten minutes to freshen up and I'll meet you downstairs.»"
+    "spiegazione": "Lavarsi la faccia, fare una doccia veloce o sistemarsi prima di uscire o dopo un viaggio. «Give me ten minutes to freshen up and I'll meet you downstairs.»",
+    "ripasso": true
    },
    {
     "en": "Back on track",
     "it": "Di nuovo in carreggiata",
-    "spiegazione": "Di nuovo sulla strada giusta dopo una pausa o un problema, con le abitudini o un progetto. «After the holidays I need to get back on track with my training.» «To get something back on track» = rimettere in sesto qualcosa."
+    "spiegazione": "Di nuovo sulla strada giusta dopo una pausa o un problema, con le abitudini o un progetto. «After the holidays I need to get back on track with my training.» «To get something back on track» = rimettere in sesto qualcosa.",
+    "ripasso": true
+   },
+   {
+    "en": "To hit the gym",
+    "it": "Andare in palestra",
+    "spiegazione": "Andare ad allenarsi, in modo informale e un po' energico. «I'm going to hit the gym before work.» Allo stesso modo: «to hit the road» (partire), «to hit the beach» (andare in spiaggia)."
+   },
+   {
+    "en": "Couch potato",
+    "it": "Pantofolaio",
+    "spiegazione": "Una persona pigra che passa molto tempo sul divano a guardare la TV. Informale e scherzoso. «After three weeks of travelling, I'm happy to be a couch potato this weekend.»"
+   },
+   {
+    "en": "Downtime",
+    "it": "Tempo libero",
+    "spiegazione": "Il tempo in cui ci si riposa e non si lavora; in tecnica è anche il periodo in cui una macchina o un sistema è fermo. «Winter is my downtime between charter seasons.» / «The website had two hours of downtime.»"
+   },
+   {
+    "en": "To call it a night",
+    "it": "Andare a dormire",
+    "spiegazione": "Smettere quello che si sta facendo la sera e andare a casa o a letto. Informale. «It's late, let's call it a night.» Simile a «to call it a day» (chiudere la giornata di lavoro)."
+   },
+   {
+    "en": "To hang in there",
+    "it": "Tenere duro",
+    "spiegazione": "Resistere in un momento difficile senza arrendersi; si usa spesso per incoraggiare qualcuno. Informale. «I know the course is hard, but hang in there!»"
    }
   ],
   "grammatica": {
-   "titolo": "Comparazioni di uguaglianza: as ... as, the same as",
-   "testo": "<p><b>📌 A cosa serve</b><br>Per dire che due cose sono uguali o diverse si usano <b>as ... as</b>, <b>not as/so ... as</b>, <b>the same as</b> e <b>different from</b>. Sono comparazioni di uguaglianza, diverse dai comparativi con -er/more.</p><p><b>🧩 Struttura</b></p><ul><li>as + aggettivo/avverbio + as → tanto ... quanto: as fast as, as well as</li><li>not as (o not so) + aggettivo + as → non così ... come</li><li>twice / three times as + aggettivo + as → il doppio, il triplo</li><li>the same + nome + as → lo stesso ... di: the same length as</li><li>as much / as many + nome + as → tanto/tanti ... quanto</li></ul><p><b>💬 Esempi</b></p><ul><li><i>This catamaran is <b>as fast as</b> a monohull of the same length.</i><br>Questo catamarano è veloce quanto un monoscafo della stessa lunghezza.</li><li><i>The winter here is <b>not as cold as</b> in Madrid.</i><br>L'inverno qui non è freddo come a Madrid.</li><li><i>A superyacht can cost <b>ten times as much as</b> a 50-foot boat.</i><br>Un superyacht può costare dieci volte tanto una barca di 50 piedi.</li></ul><p><b>⚠️ Errore tipico</b><br>Usare «than» al posto di «as»: «as big than» è sbagliato, si dice «as big <b>as</b>». E «the same» vuole <b>as</b>, non «than» né «like»: «the same price <b>as</b> last year». Attenzione anche a «different from» (britannico e americano) o «different to» (britannico), non «different than» in inglese formale britannico.</p><p><b>✏️ Esercizio</b> · completa</p><ol><li>Olbia is not ___ busy in winter ___ in August.</li><li>My new boat is the same length ___ my old one.</li><li>Diesel costs twice ___ much ___ it did five years ago.</li></ol><details><summary>Soluzioni</summary><div class=\"deep\">1. as ... as (o so ... as) <br>2. as <br>3. as ... as</div></details>"
+   "titolo": "Say vs tell",
+   "testo": "<p><b>📌 A cosa serve</b><br><b>Say</b> e <b>tell</b> vogliono dire entrambi «dire», ma si costruiscono in modo diverso. La regola base: <b>tell</b> vuole quasi sempre la persona a cui si parla; <b>say</b> no.</p><p><b>🧩 Struttura</b></p><ul><li>say + (that) + frase → He said (that) he was tired.</li><li>say something to someone → She said hello to me.</li><li>tell + persona + (that) + frase → He told me (that) he was tired.</li><li>tell + persona + to + verbo → per ordini e consigli: The skipper told us to reef.</li><li>espressioni fisse con tell: tell the truth, tell a lie, tell a story, tell the time, tell the difference</li></ul><p><b>💬 Esempi</b></p><ul><li><i>The forecast <b>says</b> the wind will drop tonight.</i><br>Le previsioni dicono che il vento calerà stanotte.</li><li><i>The harbour master <b>told</b> us to wait outside.</i><br>Il capitano del porto ci ha detto di aspettare fuori.</li><li><i>Can you <b>tell</b> the difference between a ketch and a yawl?</i><br>Sai distinguere un ketch da uno yawl?</li></ul><p><b>⚠️ Errore tipico</b><br>Dire «He said me»: è sbagliato. Si dice «He <b>told</b> me» oppure «He <b>said to</b> me». E per riferire una domanda non si usa né say né tell, ma <b>ask</b>: «She asked me where the marina was».</p><p><b>✏️ Esercizio</b> · completa con say o tell (nella forma giusta)</p><ol><li>Did he ___ you what time the ferry leaves?</li><li>She ___ that the engine needs a new impeller.</li><li>Always ___ the truth to the surveyor about the boat's problems.</li></ol><details><summary>Soluzioni</summary><div class=\"deep\">1. tell (tell + persona) <br>2. said (say + that) <br>3. tell (tell the truth)</div></details>"
   },
   "modo_di_dire": {
-   "espressione": "To clear the decks",
-   "significato": "Sbrigare o mettere da parte tutto il resto per prepararsi a un compito importante.",
-   "esempio": "«I've cleared the decks this week so I can focus on the new project.»",
-   "nota": "Origine nautica: sulle navi da guerra, prima della battaglia, si sgomberavano i ponti da tutto ciò che non serviva, così i cannoni potevano essere manovrati liberamente. Oggi si usa soprattutto al lavoro, in inglese britannico e americano."
+   "espressione": "To steer clear of",
+   "significato": "Stare alla larga da qualcosa o qualcuno, evitarlo.",
+   "esempio": "«Steer clear of that charter company, they never pay on time.»",
+   "nota": "Origine nautica: «to steer clear» vuol dire governare la barca in modo da passare lontano da uno scoglio o da un pericolo. Molto comune in inglese britannico e americano, nella vita quotidiana come al lavoro."
   }
  },
  "vocab_nautico": [
   {
-   "en": "Oil tanker",
-   "it": "Petroliera",
-   "spiegazione": "Una nave cisterna che trasporta petrolio grezzo o prodotti raffinati; le più grandi si chiamano VLCC o ULCC. Vanno tenute ben al largo: sono lunghe e lente a manovrare. «An oil tanker is crossing ahead, let's alter course to starboard.»"
+   "en": "Plywood",
+   "it": "Compensato",
+   "spiegazione": "Pannelli di legno fatti di sottili fogli incollati a fibre incrociate; per l'uso in barca si usa il «marine plywood», con colle resistenti all'acqua. «The cabin sole is made of marine plywood.»"
   },
   {
-   "en": "One design",
-   "it": "Monotipo",
-   "spiegazione": "Una classe di barche tutte uguali per scafo, armo e vele, così in regata vince l'equipaggio più bravo e non la barca migliore; per esempio J/70, Laser o Star. «One design class» = classe monotipo."
+   "en": "Poop deck",
+   "it": "Cassero di poppa",
+   "spiegazione": "Il ponte rialzato a poppa delle navi a vela antiche, sopra le cabine degli ufficiali. Il PDF dice solo «Poop», che oggi suona strano: si dice «poop deck». Il «quarterdeck» era la zona del comando."
   },
   {
-   "en": "Web frame",
-   "it": "Ordinata rinforzata",
-   "spiegazione": "Un'ordinata più alta e robusta delle altre, messa a intervalli regolari nello scafo per dare rigidità, per esempio vicino all'albero o al motore. Il PDF la riporta al contrario (italiano = inglese)."
+   "en": "Radio beacon",
+   "it": "Radiofaro",
+   "spiegazione": "Un trasmettitore a terra che emette un segnale radio riconoscibile, usato un tempo con il radiogoniometro per fare il punto. Oggi i radiofari marittimi sono quasi tutti spenti, sostituiti dal GPS, ma il termine compare ancora nei manuali e negli esami. «Take a bearing on the radio beacon.»"
   },
   {
-   "en": "Overtaking light",
-   "it": "Fanale di poppa",
-   "spiegazione": "Il fanale bianco a poppa visibile su un arco di 135°, che vede chi ci raggiunge da dietro. Il termine ufficiale nel regolamento COLREG è «sternlight». Il PDF lo chiama «fanale di coronamento», nome tradizionale dello stesso fanale."
+   "en": "Port charges",
+   "it": "Diritti portuali",
+   "spiegazione": "Le tasse e tariffe che si pagano al porto o al marina per ormeggio, servizi e talvolta ancoraggio. «Port charges in Porto Cervo are among the highest in the Mediterranean.»"
   },
   {
-   "en": "Owner's cabin",
-   "it": "Cabina armatoriale",
-   "spiegazione": "La cabina più grande e comoda, riservata all'armatore; sui catamarani spesso occupa un intero scafo. Nel charter è la cabina più richiesta. «The owner's cabin is forward, with its own head.»"
+   "en": "Stuffing box",
+   "it": "Premistoppa",
+   "spiegazione": "La guarnizione dove l'asse dell'elica esce dallo scafo: deve far girare l'asse senza far entrare troppa acqua (un goccio al minuto è normale con la baderna tradizionale). Il PDF lo chiama «pressatrecce». Si dice anche «stern gland»."
   },
   {
-   "en": "Pantry",
-   "it": "Dispensa",
-   "spiegazione": "Il locale o l'armadio dove si tengono le provviste; la cucina di bordo invece è la «galley». Il PDF traduce «cambusa», che in italiano indica proprio la dispensa di bordo. «Check the pantry before we go shopping.»"
+   "en": "Propeller bracket",
+   "it": "Supporto dell'asse dell'elica",
+   "spiegazione": "Il braccio sotto lo scafo che sostiene l'asse vicino all'elica; per la sua forma si chiama spesso «P-bracket» o, se ha due bracci, «A-bracket». «Check the cutless bearing in the propeller bracket at haul-out.»"
   },
   {
-   "en": "Watertight bulkhead",
-   "it": "Paratia stagna",
-   "spiegazione": "Una parete interna dello scafo che non lascia passare l'acqua, così una falla resta chiusa in un solo compartimento. Il «collision bulkhead» è la paratia stagna di prua. Il PDF lo riporta al contrario."
+   "en": "Protest flag",
+   "it": "Bandiera di protesta",
+   "spiegazione": "In regata, la bandiera rossa (la lettera B del codice) che si alza per segnalare l'intenzione di protestare contro un'altra barca per un'infrazione. «Hoist the protest flag, they didn't give us room at the mark.»"
   },
   {
-   "en": "Pitch",
-   "it": "Passo dell'elica",
-   "spiegazione": "La distanza teorica che l'elica percorrerebbe in un giro completo, come una vite nel legno; un passo più lungo dà più velocità ma richiede più potenza. Attenzione: «pitching» è il beccheggio. «We changed the propeller for one with less pitch.»"
+   "en": "Puff",
+   "it": "Raffica",
+   "spiegazione": "Un breve aumento del vento; nel linguaggio delle regate «puff» è comunissimo, mentre in meteorologia si dice «gust». Si riconosce dalla zona d'acqua più scura che arriva. «Puff coming, ease the main!»"
   },
   {
-   "en": "Surveyor",
-   "it": "Perito",
-   "spiegazione": "L'esperto che ispeziona una barca per conto di un acquirente, di un'assicurazione o di un registro di classifica; il suo rapporto è il «survey». «Never buy a used boat without a survey by an independent surveyor.»"
+   "en": "Quickwork",
+   "it": "Opera viva",
+   "spiegazione": "La parte dello scafo che sta sotto la linea di galleggiamento; il contrario è «deadwork» (opera morta). Termine antico: oggi si dice «underwater hull» o «bottom». «The quickwork needs new antifouling this winter.»"
   },
   {
-   "en": "Outer harbour",
-   "it": "Avamporto",
-   "spiegazione": "La parte esterna del porto, tra l'imboccatura e le darsene interne, dove le navi manovrano e spesso c'è più onda. Il contrario è «inner harbour» (darsena). «Wait in the outer harbour until the ferry has left.»"
+   "en": "Rake",
+   "it": "Inclinazione dell'albero",
+   "spiegazione": "L'inclinazione dell'albero verso poppa (o verso prua); regolarla cambia il bilanciamento della barca e la tendenza a orzare. Il PDF dà «inclinazione, pendenza». «Adding more rake will give her more weather helm.»"
   }
  ],
  "sezioni": [
@@ -160,44 +160,55 @@
    "titolo": "🌍 Mondo",
    "notizie": [
     {
-     "titolo": "EU and India sign their free trade agreement.",
-     "titolo_it": "UE e India firmano l'accordo di libero scambio.",
-     "testo": "After almost twenty years of negotiations, the EU and India signed in Brussels a trade deal creating a market of about 2 billion people.",
-     "testo_it": "Dopo quasi vent'anni di trattative, UE e India hanno firmato a Bruxelles un accordo commerciale che crea un mercato di circa 2 miliardi di persone.",
-     "approfondimento": "India will cut or remove duties on 96.6% of EU goods exports, and the EU will open 99.5% of its tariff lines over seven years. Indian tariffs on European cars fall from 110% to as low as 10% within quotas, and on wine and spirits from 150% to about 20-30%, good news for Italian producers. Sensitive farm products such as beef, chicken, rice, sugar and dairy are excluded. It should enter into force in 2027, after approval by the European Parliament and ratification in India.",
-     "approfondimento_it": "L'India taglierà o eliminerà i dazi sul 96,6% delle esportazioni europee, e l'UE aprirà il 99,5% delle sue linee tariffarie in sette anni. I dazi indiani sulle auto europee scendono dal 110% fino al 10% entro certe quote, e su vini e alcolici dal 150% a circa il 20-30%, una buona notizia per i produttori italiani. Restano esclusi i prodotti agricoli sensibili come manzo, pollo, riso, zucchero e latticini. Dovrebbe entrare in vigore nel 2027, dopo il voto del Parlamento europeo e la ratifica indiana.",
-     "fonti": "Euronews, ANSA",
-     "link": [
-      {
-       "nome": "Euronews",
-       "url": "https://www.euronews.com/2026/12/16/eu-and-india-sign-landmark-trade-deal-creating-a-market-of-2-billion-people"
-      },
-      {
-       "nome": "ANSA",
-       "url": "https://ansa.it/sito/notizie/topnews/2026/12/16/ue-e-india-firmano-laccordo-di-libero-scambio_93efdd22-1617-480c-94c6-b02fd57c40da.html"
-      }
-     ]
-    },
-    {
-     "titolo": "Zelensky renews his offer to step down if it helps end the war.",
-     "titolo_it": "Zelensky rinnova l'offerta di dimettersi se aiuta a finire la guerra.",
-     "testo": "Ukraine's president repeated that he would leave office if it helped end the war, while criticising delays in US air-defence missile deliveries.",
-     "testo_it": "Il presidente ucraino ha ripetuto che lascerebbe l'incarico se servisse a porre fine alla guerra, criticando i ritardi nelle consegne americane di missili per la difesa aerea.",
-     "approfondimento": "Trump replied that his 'gut' tells him Zelensky does not want a deal while Putin does; European leaders answered that 'nobody wants peace more than Ukraine', and Macron said Ukraine will not accept capitulation. Zelensky, left out of the G20, joined the EU leaders in Brussels late in the evening. Meanwhile Russian strikes hit Zaporizhzhia and Kharkiv, and Ukrainian drones targeted the Russian city of Ryazan.",
-     "approfondimento_it": "Trump ha risposto che il suo «istinto» gli dice che Zelensky non vuole un accordo mentre Putin sì; i leader europei hanno replicato che «nessuno vuole la pace più dell'Ucraina», e Macron ha detto che l'Ucraina non accetterà una capitolazione. Zelensky, escluso dal G20, ha raggiunto in tarda serata i leader UE a Bruxelles. Intanto attacchi russi hanno colpito Zaporizhzhia e Kharkiv, e droni ucraini hanno preso di mira la città russa di Ryazan.",
+     "titolo": "EU fines TikTok a record €1.91 billion over addictive design.",
+     "titolo_it": "L'UE multa TikTok per un record di 1,91 miliardi per il design che crea dipendenza.",
+     "testo": "The European Commission fined TikTok €1.91 billion under the Digital Services Act and ordered it to change features linked to addictive design.",
+     "testo_it": "La Commissione europea ha multato TikTok per 1,91 miliardi di euro in base al Digital Services Act e le ha ordinato di modificare le funzioni legate al design che crea dipendenza.",
+     "approfondimento": "It is the largest fine ever imposed under the DSA, more than three times any previous one. The DSA requires large platforms to limit risks for users, especially minors, such as endless scrolling and algorithms that keep people glued to the screen. TikTok can appeal. The decision comes as the EU is also under pressure from the US over its digital rules.",
+     "approfondimento_it": "È la multa più alta mai inflitta con il DSA, oltre il triplo di qualsiasi precedente. Il DSA obbliga le grandi piattaforme a limitare i rischi per gli utenti, soprattutto i minori, come lo scorrimento infinito e gli algoritmi che tengono incollati allo schermo. TikTok può fare ricorso. La decisione arriva mentre l'UE è sotto pressione anche dagli Stati Uniti per le sue regole digitali.",
      "fonti": "Euronews",
      "link": [
       {
        "nome": "Euronews",
-       "url": "https://euronews.com/2026/12/16/europe-tonight-eu-seals-landmark-india-trade-deal-as-zelenskyy-offers-to-step-down"
+       "url": "https://www.euronews.com/2026/12/17/europe-tonight-kyiv-clears-crucial-eu-accession-hurdle-as-brussels-hits-tiktok-with-record"
       },
       {
-       "nome": "Euronews (Trump)",
-       "url": "https://www.euronews.com/2026/12/16/trump-says-his-gut-tells-him-zelenskyy-doesnt-want-deal-to-end-war-but-putin-does"
+       "nome": "Euronews (FR)",
+       "url": "https://fr.euronews.com/2026/12/17/ukraine-obtient-une-percee-diplomatique-a-bruxelles-lue-inflige-une-amende-record-a-tiktok"
+      }
+     ]
+    },
+    {
+     "titolo": "Ukraine clears a key hurdle on the road to EU membership.",
+     "titolo_it": "L'Ucraina supera un ostacolo chiave verso l'ingresso nell'UE.",
+     "testo": "Hungary and Slovakia lifted their vetoes on the last two negotiating clusters, on agriculture and the green agenda, opening the way to the first official accession talks on those chapters.",
+     "testo_it": "Ungheria e Slovacchia hanno tolto il veto sugli ultimi due gruppi di capitoli negoziali, agricoltura e transizione verde, aprendo la strada ai primi negoziati ufficiali di adesione su quei temi.",
+     "approfondimento": "Hungary's new prime minister Péter Magyar had signalled the change at the summit; Moldova benefits too. Opening the clusters does not guarantee membership: closing each one still requires unanimity. Zelensky was in Brussels to discuss a €45 billion financing package. Meanwhile the UN Security Council failed for the eleventh time to agree on a successor to António Guterres.",
+     "approfondimento_it": "Il nuovo premier ungherese Péter Magyar aveva annunciato il cambio al vertice; ne beneficia anche la Moldavia. Aprire i capitoli non garantisce l'adesione: chiuderli richiede comunque l'unanimità. Zelensky era a Bruxelles per discutere un pacchetto di finanziamenti da 45 miliardi. Intanto il Consiglio di sicurezza dell'ONU non è riuscito per l'undicesima volta a trovare un accordo sul successore di António Guterres.",
+     "fonti": "Euronews",
+     "link": [
+      {
+       "nome": "Euronews",
+       "url": "https://www.euronews.com/2026/12/17/europe-tonight-kyiv-clears-crucial-eu-accession-hurdle-as-brussels-hits-tiktok-with-record"
       },
       {
-       "nome": "Euronews (Macron)",
-       "url": "https://www.euronews.com/2026/12/16/macron-hits-back-at-trump-ukraine-will-not-accept-capitulation-or-loss-of-sovereignty"
+       "nome": "Euronews (ONU)",
+       "url": "https://euronews.com/2026/12/17/un-security-council-fails-to-agree-on-successor-to-antonio-guterres-after-11th-straw-poll-"
+      }
+     ]
+    },
+    {
+     "titolo": "ICC unseals arrest warrants for two Venezuelan officials.",
+     "titolo_it": "La Corte penale internazionale rende pubblici i mandati d'arresto per due funzionari venezuelani.",
+     "testo": "The International Criminal Court unsealed arrest warrants for two Venezuelan security officials, wanted on six charges of crimes against humanity, including imprisonment, torture and persecution.",
+     "testo_it": "La Corte penale internazionale ha reso pubblici i mandati d'arresto per due funzionari della sicurezza venezuelani, ricercati per sei capi d'accusa di crimini contro l'umanità, tra cui detenzione illegale, tortura e persecuzione.",
+     "approfondimento": "The ICC has been investigating abuses against government opponents in Venezuela for years. It is the first time warrants in this case have been made public. The court has no police of its own: it depends on member states to arrest suspects if they travel to their territory.",
+     "approfondimento_it": "La Corte indaga da anni sugli abusi contro gli oppositori del governo in Venezuela. È la prima volta che in questo caso vengono resi pubblici dei mandati. La Corte non ha una polizia propria: dipende dagli Stati membri per arrestare i sospettati se viaggiano sul loro territorio.",
+     "fonti": "Euronews",
+     "link": [
+      {
+       "nome": "Euronews",
+       "url": "https://www.euronews.com/2026/12/17/icc-unseals-arrest-warrants-for-venezuelan-officials-over-alleged-crimes-against-humanity"
       }
      ]
     }
@@ -208,44 +219,36 @@
    "titolo": "🇮🇹 Italia",
    "notizie": [
     {
-     "titolo": "Budget: final Chamber vote on 22 December.",
-     "titolo_it": "Manovra: voto finale alla Camera il 22 dicembre.",
-     "testo": "The budget will reach the Chamber floor on Sunday 20 December, with the final vote expected on Tuesday 22; then the Senate must approve it by 31 December.",
-     "testo_it": "La manovra arriverà in Aula alla Camera domenica 20 dicembre, con il voto finale previsto martedì 22; poi il Senato dovrà approvarla entro il 31 dicembre.",
-     "approfondimento": "A government amendment halves the extra tax deduction for companies that hire working mothers, from 80% to 40%, in line with the one for young people under 36. On banks, the government replaced the planned tax surcharge with limits on deductions that will be returned in later years; minister Ciriani says banks will still pay more. More than 60 healthcare unions wrote to President Mattarella saying their requests were ignored, and the doctors' union Anaao called the healthcare measures 'a mouse born of a mountain'.",
-     "approfondimento_it": "Un emendamento del governo dimezza la maggiorazione della deduzione per le imprese che assumono lavoratrici madri, dall'80 al 40%, allineandola a quella per i giovani under 36. Sulle banche il governo ha sostituito l'addizionale Ires con limiti alla deducibilità che verranno restituiti negli anni successivi; il ministro Ciriani sostiene che le banche pagheranno comunque di più. Oltre 60 sigle della sanità hanno scritto al presidente Mattarella denunciando richieste inascoltate, e il sindacato dei medici Anaao ha definito le misure sulla sanità «una montagna che partorisce un topolino».",
+     "titolo": "Budget: exit tax, tax break for young workers and more soldiers on the streets.",
+     "titolo_it": "Manovra: exit tax, sgravio per i giovani e più militari in strada.",
+     "testo": "The latest government amendments raise the threshold of the exit tax on unrealised capital gains from €800,000 to €2 million and limit it to people moving to blacklisted tax havens.",
+     "testo_it": "Le ultime riformulazioni del governo alzano da 800mila euro a 2 milioni la soglia dell'exit tax sulle plusvalenze non realizzate e la limitano a chi si trasferisce nei Paesi della black list.",
+     "approfondimento": "Young people under 30 at their first permanent job get a 30% income tax exemption up to €40,000 a year, replacing the 1% flat tax first planned. The 'Strade sicure' operation rises to 10,000 soldiers for all of 2027. Opposition parties say Parliament has been sidelined, as the government keeps rewriting the text. The budget reaches the Chamber floor on Sunday, with the final vote on 22 December.",
+     "approfondimento_it": "I giovani under 30 al primo contratto a tempo indeterminato avranno un'esenzione Irpef del 30% fino a 40mila euro l'anno, al posto della flat tax all'1% pensata all'inizio. L'operazione «Strade sicure» sale a 10mila militari per tutto il 2027. Le opposizioni accusano il governo di svilire il Parlamento riscrivendo continuamente il testo. La manovra arriva in Aula alla Camera domenica, con il voto finale il 22 dicembre.",
      "fonti": "ANSA, Teleborsa",
      "link": [
       {
-       "nome": "ANSA (calendario)",
-       "url": "https://www.ansa.it/sito/notizie/politica/2026/12/16/la-manovra-in-aula-alla-camera-da-domenica-il-voto-finale-a-montecitorio-il-22-dicembre_7aacee87-2724-4fd1-bd03-a1765654d7ed.html"
+       "nome": "ANSA",
+       "url": "https://www.ansa.it/sito/notizie/economia/2026/12/17/manovra-exit-tax-giovani-payback-e-militari-le-novita_ab92c1d2-991f-41f4-9da3-8827c09b320e.html"
       },
       {
-       "nome": "ANSA (lavoratrici madri)",
-       "url": "https://www.ansa.it/sito/notizie/topnews/2026/12/16/emendamento-governo-alla-manovra-si-dimezza-maxi-deduzione-per-le-lavoratrici-madri_534d6a66-8503-40b0-ab20-a050e91b089f.html"
-      },
-      {
-       "nome": "Teleborsa (banche)",
-       "url": "https://teleborsa.ansa.it/notiziario/finanza/manovra-salta-laumento-ires-ma-le-banche-pagano-di-piu-analisti-impatto-anticipato-poi-recuperato/"
+       "nome": "Teleborsa",
+       "url": "https://teleborsa.ansa.it/notiziario/economia/manovra-ultimi-ritocchi-dallidroelettrico-allesenzione-irpef-per-gli-under-30/"
       }
      ]
     },
     {
-     "titolo": "Stellantis delays payments to suppliers; shares at a record low.",
-     "titolo_it": "Stellantis rinvia i pagamenti ai fornitori; titolo al minimo storico.",
-     "testo": "Stellantis lost about 9% in Milan after a Bloomberg report that year-end payments to at least four suppliers will be pushed into 2027, one of them worth more than €50 million.",
-     "testo_it": "Stellantis ha perso circa il 9% a Piazza Affari dopo che Bloomberg ha riferito che i pagamenti di fine anno ad almeno quattro fornitori slitteranno al 2027, uno dei quali da oltre 50 milioni.",
-     "approfondimento": "The shares closed around €2.58, the lowest since the group was created in 2021, and are down more than 70% this year. The company says production cuts are needed to align output with the market and that it keeps an open dialogue with suppliers. It recently announced stops at all nine North American plants in early 2027, and Moody's cut its outlook to negative. Italian unions and opposition parties are asking the government for job guarantees.",
-     "approfondimento_it": "Le azioni hanno chiuso intorno a 2,58 euro, il minimo da quando il gruppo è nato nel 2021, e perdono oltre il 70% da inizio anno. L'azienda dice che i tagli alla produzione servono ad allineare l'offerta al mercato e che il dialogo con i fornitori resta aperto. Di recente ha annunciato fermi in tutti e nove gli stabilimenti nordamericani a inizio 2027, e Moody's ha portato l'outlook a negativo. In Italia sindacati e opposizioni chiedono al governo garanzie sull'occupazione.",
-     "fonti": "Euronews, ANSA",
+     "titolo": "Piazza Affari up 1.8% after the ECB decision.",
+     "titolo_it": "Piazza Affari sale dell'1,8% dopo la decisione della BCE.",
+     "testo": "European stock markets rallied after the ECB raised rates as expected, with Milan gaining about 1.8%.",
+     "testo_it": "Le Borse europee sono salite dopo il rialzo dei tassi della BCE, atteso dal mercato, con Milano in rialzo di circa l'1,8%.",
+     "approfondimento": "Markets were reassured because the decision matched expectations and the ECB did not commit to further hikes. Higher rates usually help bank profits, which weigh heavily in the Milan index. The rally partly recovers the losses of recent weeks, when fears about AI spending and Stellantis weighed on the market.",
+     "approfondimento_it": "I mercati si sono rassicurati perché la decisione era in linea con le attese e la BCE non si è impegnata su nuovi rialzi. Tassi più alti di solito aiutano gli utili delle banche, che pesano molto nell'indice di Milano. Il rialzo recupera in parte le perdite delle ultime settimane, quando i timori sulle spese per l'AI e su Stellantis avevano pesato sul mercato.",
+     "fonti": "ANSA",
      "link": [
       {
-       "nome": "Euronews",
-       "url": "https://www.euronews.com/2026/12/16/stellantis-shares-down-9-as-payments-to-suppliers-postponed-after-production-stops"
-      },
-      {
        "nome": "ANSA",
-       "url": "https://www.ansa.it/sito/notizie/economia/2026/12/16/slittano-i-pagamenti-ai-fornitori-stellantis-giu-in-borsa_eebe2a06-a7e1-448d-97a0-1594c234fdd4.html"
+       "url": "https://www.ansa.it/sito/notizie/topnews/2026/12/17/borsa-leuropa-prosegue-brillante-dopo-la-bce-sui-tassi-milano-18_44ba8084-b30a-4f6b-81c6-26b0cfcc1d04.html"
       }
      ]
     }
@@ -256,40 +259,44 @@
    "titolo": "🏝️ Sardegna e Olbia",
    "notizie": [
     {
-     "titolo": "Olbia thanks the airport and border police for a record summer.",
-     "titolo_it": "Olbia premia aeroporto e polizia di frontiera per il lavoro dell'estate.",
-     "testo": "The Municipality of Olbia gave an award to Geasar, the company that runs Olbia Costa Smeralda airport, and to the border police for their work during the summer season just ended.",
-     "testo_it": "Il Comune di Olbia ha premiato la Geasar, la società che gestisce l'aeroporto Olbia Costa Smeralda, e le forze di polizia di frontiera per il lavoro svolto durante la stagione estiva appena conclusa.",
-     "approfondimento": "Olbia's airport is the main gateway for tourists and yacht crews arriving in Gallura, and in summer it handles huge numbers of passengers and private jets in a few months. Meanwhile the Chamber of Commerce of northern Sardinia has set aside €1 million for events in 2027: the call is published today and applications open on 4 January.",
-     "approfondimento_it": "L'aeroporto di Olbia è la porta d'ingresso principale per turisti ed equipaggi degli yacht che arrivano in Gallura, e d'estate gestisce in pochi mesi un numero enorme di passeggeri e jet privati. Intanto la Camera di commercio del Nord Sardegna ha stanziato un milione di euro per gli eventi del 2027: il bando esce oggi e le domande si possono inviare dal 4 gennaio.",
+     "titolo": "Sardinia's 2027 budget slips to January.",
+     "titolo_it": "La Finanziaria sarda 2027 slitta a gennaio.",
+     "testo": "Work in the Regional Council has stalled again: the 'Uniti per Todde' group also stayed away from the energy committee, and the 2027 budget law has slipped to January, with at least a month of provisional budget.",
+     "testo_it": "I lavori del Consiglio regionale si sono di nuovo fermati: il gruppo «Uniti per Todde» ha disertato anche la commissione Energia, e la Finanziaria 2027 slitta a gennaio, con almeno un mese di esercizio provvisorio.",
+     "approfondimento": "The rift began when Giuseppe Frau was not reconfirmed as vice president of the Council. Under provisional budget the Region can only spend a fraction of its funds each month, which slows payments to towns and businesses. Meanwhile, during a visit by minister Salvini, Anas presented a €6.6 billion investment plan for Sardinian roads, including work on the SS 130 and the Nuova Sulcitana.",
+     "approfondimento_it": "La frattura è nata dalla mancata riconferma di Giuseppe Frau alla vicepresidenza del Consiglio. In esercizio provvisorio la Regione può spendere ogni mese solo una parte dei fondi, rallentando i pagamenti a Comuni e imprese. Intanto, durante una visita del ministro Salvini, l'Anas ha presentato un piano da 6,6 miliardi per le strade sarde, con lavori sulla SS 130 e sulla Nuova Sulcitana.",
      "fonti": "ANSA",
      "link": [
       {
-       "nome": "ANSA (Geasar)",
-       "url": "https://www.ansa.it/sardegna/notizie/2026/12/16/geasar-premiata-dal-comune-di-olbia-per-il-lavoro-svolto-in-estate_c8bf9ccd-9521-4aa4-9842-0b4e95711cd8.html"
+       "nome": "ANSA (Consiglio)",
+       "url": "https://www.ansa.it/sardegna/notizie/2026/12/17/uniti-diserta-anche-commissione-energia-ma-dialogo-aperto-con-todde_e1388f3c-58d8-4ec0-b866-571255b70eac.html"
       },
       {
-       "nome": "ANSA (eventi 2027)",
-       "url": "https://www.ansa.it/sardegna/notizie/2026/12/16/nord-sardegna-un-milione-di-euro-per-gli-eventi-del-2027_6b73ffcf-4a8c-49ec-aee7-421cf31390d5.html"
+       "nome": "ANSA (Anas)",
+       "url": "https://www.ansa.it/sardegna/notizie/2026/12/17/anas-programma-nuovi-lavori-sulle-statali-195-130-e-sullorientale-sarda_0a6a3b7d-0783-4d46-953c-3404de0a31da.html"
       }
      ]
     },
     {
-     "titolo": "Olbia: two shops in the Corso closed after health checks.",
-     "titolo_it": "Olbia: chiuse due attività nel Corso dopo i controlli sanitari.",
-     "testo": "Joint inspections by ASL Gallura and the local police led to the closure of two businesses in Corso Vittorio Veneto because of hygiene problems.",
-     "testo_it": "Controlli congiunti di Asl Gallura e Polizia locale hanno portato alla chiusura di due esercizi commerciali in corso Vittorio Veneto per carenze igienico-sanitarie.",
-     "approfondimento": "The checks will continue in the coming weeks, ahead of the Christmas period when the centre is busiest. Also from today to 24 December via Umbria will have lane restrictions for work on medium-voltage power lines. Weather for your arrival: cloudy, southerly winds, temperatures up to 17 degrees and very rough sea in the north-east in the evening, with waves up to about 1.3 metres.",
-     "approfondimento_it": "I controlli proseguiranno nelle prossime settimane, in vista del periodo natalizio quando il centro è più affollato. Sempre da oggi al 24 dicembre via Umbria avrà restringimenti di carreggiata per lavori sulle linee di media tensione. Il tempo per il tuo arrivo: nuvoloso, venti meridionali, massime fino a 17 gradi e mare molto mosso a nord-est in serata, con onde fino a circa 1,3 metri.",
-     "fonti": "Gallura Oggi",
+     "titolo": "Gallura: the province votes its 2027-2029 budget today.",
+     "titolo_it": "Gallura: la Provincia vota oggi il bilancio 2027-2029.",
+     "testo": "The Provincial Council of Gallura Nord-Est Sardegna meets today at 11 in via Nanni in Olbia to approve the 2027-2029 budget and the plan for selling property.",
+     "testo_it": "Il Consiglio provinciale della Gallura Nord-Est Sardegna si riunisce oggi alle 11 in via Nanni a Olbia per approvare il bilancio di previsione 2027-2029 e il piano delle alienazioni del patrimonio.",
+     "approfondimento": "The province manages roads and secondary schools across Gallura. For the weekend there are Christmas concerts in several towns: tonight at 19:30 a piano concert in the church of San Giuseppe in Golfo Aranci, and the exhibition 'Trame al Vento' at the Archaeological Museum of Olbia runs until 31 December. Weather today: cloudy to very cloudy with scattered showers, 9-16 degrees.",
+     "approfondimento_it": "La Provincia gestisce strade e scuole superiori di tutta la Gallura. Per il fine settimana ci sono concerti di Natale in diversi paesi: stasera alle 19:30 un concerto pianistico nella chiesa di San Giuseppe a Golfo Aranci, e al Museo archeologico di Olbia la mostra «Trame al Vento» resta aperta fino al 31 dicembre. Il tempo oggi: da nuvoloso a molto nuvoloso con piogge sparse, 9-16 gradi.",
+     "fonti": "Olbia.it, Gallura Oggi",
      "link": [
       {
-       "nome": "Gallura Oggi",
-       "url": "https://www.galluraoggi.it/cronaca/blitz-polizia-locale-asl-chiuse-due-attivita-corso-olbia-17-dicembre-2026/"
+       "nome": "Olbia.it",
+       "url": "https://www.olbia.it/gallura-consiglio-provinciale-convocato-in-aula-il-bilancio-2027-2029"
       },
       {
-       "nome": "Gallura Oggi (meteo)",
-       "url": "https://www.galluraoggi.it/meteo/meteo-olbia-17-dicembre-2026/"
+       "nome": "Gallura Oggi (eventi)",
+       "url": "https://www.galluraoggi.it/gallura/weekend-olbia-gallura-eventi-16-dicembre-2026/"
+      },
+      {
+       "nome": "Olbia.it (meteo)",
+       "url": "https://www.olbia.it/meteo-gallura-venerdi-18-dicembre-2026-nuvole-e-precipitazioni"
       }
      ]
     }
@@ -300,36 +307,32 @@
    "titolo": "💻 Tech",
    "notizie": [
     {
-     "titolo": "Google launches Titanium, an AI model for cyber defence.",
-     "titolo_it": "Google lancia Titanium, un modello di AI per la difesa informatica.",
-     "testo": "Google released Titanium, its first frontier AI model dedicated to cybersecurity, to a restricted group of partners such as CrowdStrike, Palo Alto Networks and SentinelOne.",
-     "testo_it": "Google ha rilasciato Titanium, il suo primo modello di AI di frontiera dedicato alla sicurezza informatica, a un gruppo ristretto di partner come CrowdStrike, Palo Alto Networks e SentinelOne.",
-     "approfondimento": "Access is through a new tier for critical infrastructure operators, allied governments and security researchers. According to Google, five outside research groups given 48 hours with the model found more than 100 previously unknown flaws in critical systems, and the Chrome team found 140 new bugs. Google claims it beats rival cyber models from OpenAI and Anthropic on several benchmarks. The same capabilities that help defenders can help attackers, which is why access is limited.",
-     "approfondimento_it": "L'accesso passa da un nuovo livello riservato a gestori di infrastrutture critiche, governi alleati e ricercatori di sicurezza. Secondo Google, cinque gruppi di ricerca esterni con 48 ore a disposizione hanno trovato oltre 100 falle sconosciute in sistemi critici, e il team di Chrome 140 nuovi bug. Google sostiene che superi i modelli rivali di OpenAI e Anthropic in diversi test. Le stesse capacità che aiutano chi difende possono aiutare chi attacca, ed è per questo che l'accesso è limitato.",
-     "fonti": "TechCrunch, The Next Web",
+     "titolo": "Spotify now lets you upload and stream your own audio.",
+     "titolo_it": "Spotify ora permette di caricare e ascoltare i propri file audio.",
+     "testo": "Spotify users can now upload their own audio files and stream them across devices: 10 hours for free users and 100 hours for Premium subscribers.",
+     "testo_it": "Gli utenti di Spotify possono ora caricare i propri file audio e ascoltarli su tutti i dispositivi: 10 ore per gli utenti gratuiti e 100 ore per gli abbonati Premium.",
+     "approfondimento": "It is useful for recordings, rare music not on the platform, or audiobooks and lessons you already own; for example, audio courses for the Yachtmaster could be listened to on the phone and in the car. Similar functions existed years ago on Google Play Music and still exist on Apple Music.",
+     "approfondimento_it": "È utile per registrazioni, musica rara non presente sulla piattaforma o audiolibri e lezioni che si possiedono già; per esempio i corsi audio per lo Yachtmaster si potrebbero ascoltare sul telefono e in macchina. Funzioni simili esistevano anni fa su Google Play Music ed esistono ancora su Apple Music.",
+     "fonti": "TechCrunch",
      "link": [
       {
        "nome": "TechCrunch",
-       "url": "https://techcrunch.com/2026/12/16/google-launches-titanium-its-first-dedicated-frontier-cyber-model/"
-      },
-      {
-       "nome": "The Next Web",
-       "url": "https://thenextweb.com/news/google-gemini-titanium-cyber-model-fairwind-beacon"
+       "url": "https://techcrunch.com/2026/12/17/spotify-now-lets-users-upload-and-stream-their-own-audio-across-devices/"
       }
      ]
     },
     {
-     "titolo": "AI hunger for storage: Backblaze now buys almost only 20 TB drives.",
-     "titolo_it": "La fame di memoria dell'AI: Backblaze ora compra quasi solo dischi da 20 TB.",
-     "testo": "The cloud backup company Backblaze says 96% of the 17,320 hard drives it bought in the third quarter were 20 TB or larger, because AI-driven shortages have made smaller drives hard to find.",
-     "testo_it": "La società di backup cloud Backblaze dice che il 96% dei 17.320 dischi rigidi comprati nel terzo trimestre era da 20 TB o più, perché la carenza causata dall'AI rende difficili da trovare i dischi più piccoli.",
-     "approfondimento": "Manufacturers are focusing production on large drives for AI data centres, which buy them in huge volumes; Seagate has already sold all of next year's production. Meanwhile Toronto has approved a one-year moratorium on large new data centres, a sign of growing local resistance to their energy and land use.",
-     "approfondimento_it": "I produttori concentrano la produzione sui dischi grandi per i data center dell'AI, che li comprano in volumi enormi; Seagate ha già venduto tutta la produzione del prossimo anno. Intanto Toronto ha approvato una moratoria di un anno sui nuovi grandi data center, segno di una crescente resistenza locale al loro consumo di energia e di suolo.",
-     "fonti": "Tom's Hardware",
+     "titolo": "A Tesla Cybercab crashes in Texas as robotaxis expand.",
+     "titolo_it": "Un Cybercab Tesla si schianta in Texas mentre i robotaxi si espandono.",
+     "testo": "A driverless Tesla Cybercab hit a barrier north of Austin on 15 December; no one was injured.",
+     "testo_it": "Un Cybercab Tesla senza conducente ha urtato una barriera a nord di Austin il 15 dicembre; nessuno si è fatto male.",
+     "approfondimento": "The US road safety agency said it has not opened a formal investigation. The Cybercab is Tesla's two-seat vehicle without steering wheel or pedals, designed only to work as an autonomous taxi. Every incident is watched closely because Tesla is expanding its robotaxi service while competitors like Waymo already operate in several cities.",
+     "approfondimento_it": "L'agenzia americana per la sicurezza stradale ha detto di non aver aperto un'indagine formale. Il Cybercab è il veicolo Tesla a due posti senza volante né pedali, pensato solo come taxi autonomo. Ogni incidente è seguito da vicino perché Tesla sta allargando il suo servizio di robotaxi mentre concorrenti come Waymo operano già in diverse città.",
+     "fonti": "TechCrunch",
      "link": [
       {
-       "nome": "Tom's Hardware",
-       "url": "https://www.tomshardware.com/pc-components/storage/cloud-backup-firm-backblaze-forced-into-buying-hefty-20tb-hdds-by-ai-fuelled-hardware-shortages-96-percent-of-its-17-320-were-20tb-or-larger-in-q3"
+       "nome": "TechCrunch",
+       "url": "https://techcrunch.com/2026/12/17/tesla-cybercab-crash-in-texas-comes-amid-robotaxi-expansion/"
       }
      ]
     }
@@ -340,47 +343,47 @@
    "titolo": "🤖 AI",
    "notizie": [
     {
-     "titolo": "Four US states sue the big AI labs to halt risky new models.",
-     "titolo_it": "Quattro Stati americani fanno causa ai grandi laboratori di AI per fermare i nuovi modelli rischiosi.",
-     "testo": "The attorneys general of Rhode Island, Kentucky, New Mexico and New Hampshire sued Alphabet, Google, OpenAI, Anthropic, Meta and SpaceX, plus several Chinese AI companies, asking a federal judge to halt new high-risk AI systems until their safety is independently verified.",
-     "testo_it": "I procuratori generali di Rhode Island, Kentucky, New Mexico e New Hampshire hanno fatto causa ad Alphabet, Google, OpenAI, Anthropic, Meta e SpaceX, oltre a diverse aziende cinesi di AI, chiedendo a un giudice federale di fermare i nuovi sistemi ad alto rischio finché la loro sicurezza non sarà verificata in modo indipendente.",
-     "approfondimento": "The bipartisan group argues that existing laws on public nuisance, negligence and dangerous activities already apply, without new legislation. They also ask for safety incidents to be disclosed to independent auditors and for at least 10% of computing power to go to safety research. Anthropic said it agrees that AI needs strong government oversight and that independent evaluation of the most advanced models should be required by law, but disagrees with the lawsuit's claims.",
-     "approfondimento_it": "Il gruppo, di entrambi i partiti, sostiene che le leggi già esistenti su danno pubblico, negligenza e attività pericolose bastano, senza nuove norme. Chiede anche che gli incidenti di sicurezza siano comunicati a revisori indipendenti e che almeno il 10% della potenza di calcolo vada alla ricerca sulla sicurezza. Anthropic ha detto di condividere la necessità di una forte supervisione pubblica e di valutazioni indipendenti obbligatorie per i modelli più avanzati, ma di non essere d'accordo con le accuse della causa.",
-     "fonti": "TechCrunch",
+     "titolo": "Mistral releases two open AI models to challenge China.",
+     "titolo_it": "Mistral lancia due modelli AI aperti per sfidare la Cina.",
+     "testo": "The French start-up Mistral released previews of Mistral 5 Nano and Flash, two open-weight models built with Nvidia, which it says match the best Chinese open models.",
+     "testo_it": "La start-up francese Mistral ha rilasciato in anteprima Mistral 5 Nano e Flash, due modelli a pesi aperti costruiti con Nvidia, che secondo l'azienda sono alla pari dei migliori modelli aperti cinesi.",
+     "approfondimento": "Nano has 95 billion parameters, of which only 7 billion are active for each request, and runs on a single Nvidia H100; Flash is larger and, according to Mistral, scores almost the same as DeepSeek's newest model on an independent index. Both read text and images. Open-weight models can be downloaded and run on your own servers, which matters for European companies that do not want to depend on American or Chinese providers.",
+     "approfondimento_it": "Nano ha 95 miliardi di parametri, di cui solo 7 miliardi attivi per ogni richiesta, e gira su una sola Nvidia H100; Flash è più grande e, secondo Mistral, ottiene quasi lo stesso punteggio dell'ultimo modello di DeepSeek in un indice indipendente. Entrambi leggono testo e immagini. I modelli a pesi aperti si possono scaricare e far girare sui propri server, cosa importante per le aziende europee che non vogliono dipendere da fornitori americani o cinesi.",
+     "fonti": "TechCrunch, The Next Web",
      "link": [
       {
        "nome": "TechCrunch",
-       "url": "https://techcrunch.com/2026/12/16/state-ags-say-they-dont-need-new-laws-to-rein-in-frontier-ai/"
+       "url": "https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/"
+      },
+      {
+       "nome": "The Next Web",
+       "url": "https://thenextweb.com/news/mistral-5-nano-flash-open-weight-nvidia"
       }
      ]
     },
     {
-     "titolo": "Meta's Muse can now create images and videos.",
-     "titolo_it": "Muse di Meta ora crea immagini e video.",
-     "testo": "Meta added image and video generation to its Muse AI agent with two new models, Muse Image 2 and Muse Video 2, announced by Mark Zuckerberg.",
-     "testo_it": "Meta ha aggiunto la generazione di immagini e video al suo agente AI Muse con due nuovi modelli, Muse Image 2 e Muse Video 2, annunciati da Mark Zuckerberg.",
-     "approfondimento": "Muse is now the only general AI agent on WhatsApp outside Europe, after Meta removed rival assistants, and has just launched in India. TechCrunch warns of a wave of AI-generated content over the holidays. Separately, a viral video claimed OpenAI's GPT-6.3 Astra can guess a phone PIN by watching thumb movements; there is no paper or method behind it, so it should be taken with caution.",
-     "approfondimento_it": "Muse è ora l'unico agente AI generico su WhatsApp fuori dall'Europa, dopo che Meta ha tolto gli assistenti rivali, ed è appena arrivato in India. TechCrunch avverte di un'ondata di contenuti generati dall'AI durante le feste. A parte, un video virale sostiene che GPT-6.3 Astra di OpenAI sappia indovinare il PIN di un telefono guardando i movimenti del pollice; non c'è nessuno studio o metodo dietro, quindi va preso con cautela.",
-     "fonti": "TechCrunch, Tom's Hardware",
+     "titolo": "An open-source clone of OpenAI's Skydive built in 30 minutes.",
+     "titolo_it": "Un clone open source di Skydive di OpenAI costruito in 30 minuti.",
+     "testo": "A developer built Freefall, an open-source alternative to OpenAI's voice-controlled computer agent Skydive, in about half an hour.",
+     "testo_it": "Uno sviluppatore ha costruito Freefall, un'alternativa open source a Skydive, l'agente di OpenAI che controlla il computer con la voce, in circa mezz'ora.",
+     "approfondimento": "It shows how quickly new AI features can be copied when the underlying models are available to everyone. Freefall is a proof of concept, not a finished product, but it suggests that the advantage of big companies lies more in the quality and safety of their models than in the features built on top of them.",
+     "approfondimento_it": "Dimostra quanto velocemente le nuove funzioni dell'AI possano essere copiate quando i modelli di base sono accessibili a tutti. Freefall è una prova di concetto, non un prodotto finito, ma suggerisce che il vantaggio delle grandi aziende stia più nella qualità e nella sicurezza dei modelli che nelle funzioni costruite sopra.",
+     "fonti": "Notebookcheck",
      "link": [
       {
-       "nome": "TechCrunch",
-       "url": "https://techcrunch.com/2026/12/16/metas-muse-can-now-make-images-and-videos-so-brace-for-holiday-ai-slop/"
-      },
-      {
-       "nome": "Tom's Hardware",
-       "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/openais-gpt-6-3-astra-model-can-guess-a-smartphone-password-by-watching-secret-video-input-successful-guess-achieved-in-four-out-of-five-tests-filmed-from-a-macbook-webcam"
+       "nome": "Notebookcheck",
+       "url": "https://www.notebookcheck.net/OpenAI-s-Skydive-gets-an-open-source-rival-built-in-just-30-minutes.1481751.0.html"
       }
      ]
     }
    ],
    "curiosita": {
-    "titolo": "SHRDLU, the program that moved blocks by talking",
-    "titolo_it": "SHRDLU, il programma che spostava blocchi parlando",
-    "testo": "Between 1968 and 1970 at MIT, Terry Winograd created SHRDLU, a program that lived in a simulated world of coloured blocks, pyramids and boxes. You could type in English 'Pick up a big red block' or ask 'Why did you do that?', and it would act and explain its reasons. It seemed to understand language, but it only worked in its tiny world: outside it, it understood nothing. Its strange name comes from 'ETAOIN SHRDLU', the order of letters on old Linotype typesetting machines. Winograd later became a critic of the hopes of early AI.",
-    "testo_it": "Tra il 1968 e il 1970 al MIT Terry Winograd creò SHRDLU, un programma che viveva in un mondo simulato di blocchi colorati, piramidi e scatole. Si poteva scrivere in inglese «Prendi un grande blocco rosso» o chiedere «Perché l'hai fatto?», e lui agiva e spiegava le sue ragioni. Sembrava capire il linguaggio, ma funzionava solo nel suo minuscolo mondo: fuori di lì non capiva nulla. Il suo strano nome viene da «ETAOIN SHRDLU», l'ordine delle lettere sulle vecchie macchine tipografiche Linotype. Winograd divenne poi un critico delle speranze della prima AI.",
-    "immagine_pagina": "https://en.wikipedia.org/wiki/SHRDLU",
-    "immagine_ricerca": "SHRDLU blocks world Winograd"
+    "titolo": "Ada Lovelace and the 'Lovelace objection'",
+    "titolo_it": "Ada Lovelace e l'«obiezione di Lovelace»",
+    "testo": "In 1843 Ada Lovelace, daughter of the poet Byron, translated an article on Charles Babbage's Analytical Engine, a mechanical computer never completed, and added notes three times longer than the original. In Note G she described a method to calculate Bernoulli numbers, often called the first computer program. She also imagined that the machine could one day compose music. But she wrote that it 'has no pretensions to originate anything': it can only do what we order it to do. A century later Alan Turing called this the 'Lovelace objection' and tried to answer it.",
+    "testo_it": "Nel 1843 Ada Lovelace, figlia del poeta Byron, tradusse un articolo sulla Macchina analitica di Charles Babbage, un calcolatore meccanico mai completato, e aggiunse note tre volte più lunghe dell'originale. Nella Nota G descrisse un metodo per calcolare i numeri di Bernoulli, spesso considerato il primo programma per computer. Immaginò anche che la macchina potesse un giorno comporre musica. Ma scrisse che essa «non ha la pretesa di creare nulla»: può fare solo ciò che le ordiniamo. Un secolo dopo Alan Turing chiamò questa idea «obiezione di Lovelace» e provò a rispondere.",
+    "immagine_pagina": "https://en.wikipedia.org/wiki/Ada_Lovelace",
+    "immagine_ricerca": "Ada Lovelace portrait Note G"
    }
   },
   {
@@ -388,36 +391,40 @@
    "titolo": "📈 Finanza",
    "notizie": [
     {
-     "titolo": "Wall Street rebounds as chipmakers rally on US-China hopes.",
-     "titolo_it": "Wall Street rimbalza grazie al rally dei chip sulle speranze USA-Cina.",
-     "testo": "On Wednesday the Nasdaq rose about 1.5%, the S&P 500 about 1.2% and the Dow about 0.4%, after a multi-day slide.",
-     "testo_it": "Mercoledì il Nasdaq è salito di circa l'1,5%, l'S&P 500 dell'1,2% e il Dow dello 0,4%, dopo più giorni di cali.",
-     "approfondimento": "AMD jumped over 9% and Micron almost 8%, and Nvidia gained about 3.4% after a Chinese government readout raised hopes of wider chip exports. Oracle rose another 3.8%. The rebound follows a heavy fall: the Dow had lost about 6% in four sessions and the S&P 500 is almost 12% below its October record, with the Nasdaq in correction. Bitcoin kept falling. Today the ECB and the Bank of England decide on rates, and Micron reports results after the close.",
-     "approfondimento_it": "AMD è balzata di oltre il 9% e Micron di quasi l'8%, e Nvidia ha guadagnato circa il 3,4% dopo una nota del governo cinese che ha fatto sperare in un aumento delle esportazioni di chip. Oracle è salita di un altro 3,8%. Il rimbalzo arriva dopo un forte calo: il Dow aveva perso circa il 6% in quattro sedute e l'S&P 500 è quasi del 12% sotto il record di ottobre, con il Nasdaq in correzione. Il Bitcoin ha continuato a scendere. Oggi BCE e Banca d'Inghilterra decidono sui tassi, e Micron presenta i conti a mercati chiusi.",
-     "fonti": "The Motley Fool",
+     "titolo": "The ECB raises rates to 2.75% and does not commit on what comes next.",
+     "titolo_it": "La BCE alza i tassi al 2,75% e non si sbilancia sul futuro.",
+     "testo": "The ECB raised its three key rates by a quarter point: the deposit rate to 2.75%, the main refinancing rate to 2.90% and the marginal lending rate to 3.15%, from 23 December.",
+     "testo_it": "La BCE ha alzato di un quarto di punto i tre tassi di riferimento: depositi al 2,75%, rifinanziamenti principali al 2,90% e prestiti marginali al 3,15%, dal 23 dicembre.",
+     "approfondimento": "It is the third hike of 2026, after June and September. The ECB raised its inflation forecast to 3.1% for 2026 and 2027, with euro area growth at 1.1% in 2026, and said it will decide meeting by meeting. Traders now see a 58% chance of rates reaching 3% in March. It was Christine Lagarde's second-to-last press conference: she leaves on 7 February and will be succeeded by Pablo Hernández de Cos. Variable-rate mortgages will rise again.",
+     "approfondimento_it": "È il terzo rialzo del 2026, dopo giugno e settembre. La BCE ha alzato le stime d'inflazione al 3,1% per il 2026 e il 2027, con una crescita dell'area euro all'1,1% nel 2026, e ha detto che deciderà riunione per riunione. Gli operatori vedono ora al 58% la probabilità che i tassi arrivino al 3% a marzo. È stata la penultima conferenza stampa di Christine Lagarde: lascerà il 7 febbraio e le succederà Pablo Hernández de Cos. I mutui a tasso variabile saliranno ancora.",
+     "fonti": "ANSA, Teleborsa",
      "link": [
       {
-       "nome": "The Motley Fool",
-       "url": "https://www.fool.com/coverage/stock-market-today/2026/12/16/stock-market-today-dec-16-stocks-rebound-as-chipmakers-rally-on-us-china-trade-hopes/"
+       "nome": "ANSA",
+       "url": "https://www.ansa.it/sito/notizie/economia/2026/12/17/la-bce-alza-ancora-i-tassi-e-non-si-impegna-sul-futuro_524ab908-9b2e-42d2-abe3-474f757968fb.html"
       },
       {
-       "nome": "The Motley Fool (Nvidia)",
-       "url": "https://www.fool.com/coverage/stock-market-today/2026/12/16/stock-market-today-dec-16-nvidia-rises-after-beijing-readout-on-expanded-chip-exports/"
+       "nome": "Teleborsa",
+       "url": "https://teleborsa.ansa.it/notiziario/finanza/bce-alza-tassi-di-interesse-di-25-punti-base-tasso-depositi-al-275/"
       }
      ]
     },
     {
-     "titolo": "Rocket Lab falls despite US approval of its Iridium takeover.",
-     "titolo_it": "Rocket Lab scende nonostante il via libera USA all'acquisto di Iridium.",
-     "testo": "The US communications regulator cleared Rocket Lab's acquisition of Iridium, the satellite phone operator, but the shares fell about 5.7% on worries about financing and dilution.",
-     "testo_it": "L'autorità americana delle comunicazioni ha approvato l'acquisizione di Iridium, l'operatore di telefoni satellitari, da parte di Rocket Lab, ma le azioni sono scese di circa il 5,7% per i timori su finanziamento e diluizione.",
-     "approfondimento": "Iridium's network of satellites covers the whole planet, including the oceans and the poles, and it is widely used at sea for satellite phones, emergency beacons and weather data. Investors fear Rocket Lab will need to issue many new shares to pay for the deal, reducing the value of existing ones.",
-     "approfondimento_it": "La rete di satelliti Iridium copre tutto il pianeta, oceani e poli compresi, ed è molto usata in mare per telefoni satellitari, localizzatori di emergenza e dati meteo. Gli investitori temono che Rocket Lab debba emettere molte nuove azioni per pagare l'operazione, riducendo il valore di quelle esistenti.",
+     "titolo": "Micron beats estimates but falls after hours.",
+     "titolo_it": "Micron batte le stime ma scende dopo la chiusura.",
+     "testo": "The memory chipmaker reported quarterly revenue of $63.6 billion, above the roughly $62.1 billion expected, and approved a $36 billion increase in its share buyback.",
+     "testo_it": "Il produttore di memorie ha comunicato ricavi trimestrali di 63,6 miliardi di dollari, sopra i circa 62,1 attesi, e ha approvato un aumento di 36 miliardi del riacquisto di azioni proprie.",
+     "approfondimento": "Despite the strong results, the shares fell about 7-8% after hours: they had risen almost 18% in the previous five days, and some investors fear memory prices have peaked, as gross margin did not improve. Micron is one of the main beneficiaries of AI, supplying high-bandwidth memory for data centres; it also announced a $25 billion packaging plant in New York state.",
+     "approfondimento_it": "Nonostante i buoni risultati, le azioni sono scese di circa il 7-8% dopo la chiusura: erano salite di quasi il 18% nei cinque giorni precedenti, e alcuni investitori temono che i prezzi delle memorie abbiano toccato il massimo, visto che il margine lordo non è migliorato. Micron è tra i principali beneficiari dell'AI, perché fornisce memorie ad alta velocità per i data center; ha anche annunciato un impianto da 25 miliardi nello Stato di New York.",
      "fonti": "The Motley Fool",
      "link": [
       {
        "nome": "The Motley Fool",
-       "url": "https://www.fool.com/coverage/stock-market-today/2026/12/16/stock-market-today-dec-16-rocket-lab-falls-after-fcc-clears-iridium-acquisition-amid-financing-questions/"
+       "url": "https://www.fool.com/investing/2026/12/17/micron-ceo-sanjay-mehrotra-just-delivered-fantastic-news-to-shareholders-but-the-stock-is-down-anyway/"
+      },
+      {
+       "nome": "The Motley Fool (analisi)",
+       "url": "https://www.fool.com/investing/2026/12/17/micron-is-down-on-earnings-should-you-buy-the-dip/"
       }
      ]
     }
@@ -428,36 +435,25 @@
    "titolo": "⛵ Nautica",
    "notizie": [
     {
-     "titolo": "A 130 cm robot sailboat crosses the Atlantic alone.",
-     "titolo_it": "Una barca a vela robot di 130 cm attraversa l'Atlantico da sola.",
-     "testo": "PC13, a tiny autonomous sailboat built by the Plymouth company Oshen, sailed 2,926 miles from the Canary Islands to the Caribbean in 127 days, completing the Microtransat Challenge.",
-     "testo_it": "PC13, una minuscola barca a vela autonoma costruita dalla società Oshen di Plymouth, ha percorso 2.926 miglia dalle Canarie ai Caraibi in 127 giorni, completando la Microtransat Challenge.",
-     "approfondimento": "The boat is 130 cm long, 38 cm wide and weighs 56 kg. Its sail is a single rigid wing turned by a small electric motor, another motor moves the rudder, and everything runs on a 52.5 W solar panel. In the fully autonomous category no help from shore is allowed after the start. After many failed attempts by other teams, it is a milestone for ocean drones that could collect weather and sea data for months.",
-     "approfondimento_it": "La barca è lunga 130 cm, larga 38 e pesa 56 kg. La vela è un'unica ala rigida girata da un piccolo motore elettrico, un altro motore muove il timone, e tutto funziona con un pannello solare da 52,5 W. Nella categoria completamente autonoma non è permesso alcun aiuto da terra dopo la partenza. Dopo molti tentativi falliti di altri team, è una tappa importante per i droni marini che potrebbero raccogliere per mesi dati su meteo e mare.",
-     "fonti": "SoloVela",
+     "titolo": "The Ocean Race 2027 will stop in Imperia in June.",
+     "titolo_it": "The Ocean Race 2027 farà tappa a Imperia a giugno.",
+     "testo": "Imperia will host a stopover of The Ocean Race 2027: the IMOCA fleet arrives from Cascais, Portugal, after a start on 6 June, and leaves again on 18 June for the finish off the coast of Egypt.",
+     "testo_it": "Imperia ospiterà una tappa di The Ocean Race 2027: la flotta degli IMOCA arriva da Cascais, in Portogallo, dopo la partenza del 6 giugno, e riparte il 18 giugno verso l'arrivo al largo dell'Egitto.",
+     "approfondimento": "The boats will moor in the harbour of Porto Maurizio, with an Ocean Live Park open to the public, meetings with the sailors and in-port races. Four teams are confirmed so far, including Boris Herrmann's Malizia, Paul Meilhat's United by the Ocean with the Italian Ambrogio Beccaria for the first leg, and Oliver Heer's Swiss team. The race starts from Alicante on 17 January 2027.",
+     "approfondimento_it": "Le barche ormeggeranno nel porto di Porto Maurizio, con un Ocean Live Park aperto al pubblico, incontri con i velisti e regate in porto. Finora sono confermati quattro team, tra cui Malizia di Boris Herrmann, United by the Ocean di Paul Meilhat con l'italiano Ambrogio Beccaria per la prima tappa, e il team svizzero di Oliver Heer. La regata parte da Alicante il 17 gennaio 2027.",
+     "fonti": "ANSA, Pressmare",
      "link": [
       {
-       "nome": "SoloVela",
-       "url": "https://www.solovela.net/notizie/3/barca-a-vela-autonoma-attraversa-atlantico/1355462/"
-      }
-     ]
-    },
-    {
-     "titolo": "Golden Globe Race: Guillou leads at Hobart, Nyman reaches Durban without a mast.",
-     "titolo_it": "Golden Globe Race: Guillou in testa a Hobart, Nyman arriva a Durban senza albero.",
-     "testo": "In the solo round-the-world race without modern electronics, Frenchman Damien Guillou passed Hobart, Tasmania, about 2,000 miles ahead of his nearest rival.",
-     "testo_it": "Nel giro del mondo in solitario senza elettronica moderna, il francese Damien Guillou è passato da Hobart, in Tasmania, con circa 2.000 miglia di vantaggio sul primo inseguitore.",
-     "approfondimento": "The Golden Globe Race repeats the 1968 race: small boats under 36 feet, paper charts and sextant, no GPS. Swede Pär Nyman, who lost his mast on 22 November about 1,000 miles south-east of Cape Town, reached Durban after 18 days under a jury rig, helped with fuel by a merchant ship. American Matt Woodside is assessing whether he can continue with a suspected broken collarbone. Only six skippers are still racing.",
-     "approfondimento_it": "La Golden Globe Race ripete la regata del 1968: barche piccole sotto i 36 piedi, carte di carta e sestante, niente GPS. Lo svedese Pär Nyman, che aveva perso l'albero il 22 novembre a circa 1.000 miglia a sud-est di Città del Capo, è arrivato a Durban dopo 18 giorni con un armo di fortuna, aiutato con il carburante da una nave mercantile. L'americano Matt Woodside sta valutando se continuare con una sospetta frattura della clavicola. Restano in regata solo sei skipper.",
-     "fonti": "SoloVela, Pressmare",
-     "link": [
-      {
-       "nome": "SoloVela",
-       "url": "https://www.solovela.net/notizie/3/golden-globe-race-guillou-hobart-nyman-senza-albero/1355461/"
+       "nome": "ANSA",
+       "url": "https://www.ansa.it/sito/notizie/sport/altrisport/2026/12/17/the-ocean-race-2027-imperia-sara-la-sesta-tappa_1572b00d-1d73-458b-a1b2-1c764105d3b8.html"
       },
       {
        "nome": "Pressmare",
-       "url": "https://pressmare.it/en/regattas/golden-globe-race/2026-12-16/mcintyre-code-orange-100-days-sea-3-more-down-6-left-racing-94692"
+       "url": "https://pressmare.it/it/comunicazione/press-mare/2026-12-17/the-ocean-race-2027-tappa-a-imperia-a-giugno-94746"
+      },
+      {
+       "nome": "Farevela (team)",
+       "url": "https://www.farevela.net/la-svizzera-torna-a-the-ocean-race-oliver-heer-annuncia-il-suo-team-embrace-the-challenge/"
       }
      ]
     }
@@ -465,51 +461,51 @@
    "barche": [
     {
      "tipo": "Vela",
-     "nome": "Jeanneau Sun Odyssey 410",
+     "nome": "Hanse 348",
      "sagoma": "monoscafo",
-     "testo": "A 12-metre cruising monohull from the French yard Jeanneau, designed by Marc Lombard and launched in 2019. Like the larger Sun Odyssey 490, it has the 'walk-around' deck with gently sloping side decks, which makes moving forward easy and safe. It has two or three cabins, a wide cockpit with twin wheels and a hull with a chine that gives stability. It is very popular with owners and charter fleets.",
-     "testo_it": "Monoscafo da crociera di 12 metri del cantiere francese Jeanneau, disegnato da Marc Lombard e lanciato nel 2019. Come il più grande Sun Odyssey 490, ha la coperta «walk-around» con passavanti in leggera pendenza, che rende facile e sicuro andare a prua. Ha due o tre cabine, un pozzetto largo con doppia ruota e uno scafo con lo spigolo che dà stabilità. È molto amato da armatori e flotte charter.",
-     "prezzo": "From €245,500 excl. VAT (Jeanneau)",
-     "prezzo_it": "Da 245.500 € IVA esclusa (Jeanneau)",
-     "prezzo_nota": "Base recommended public price in a Jeanneau price sheet, with a 45 hp Yanmar shaft drive, excluding VAT; a fully equipped boat on the same sheet reaches about €308,000 excluding VAT.",
-     "prezzo_nota_it": "Prezzo base consigliato al pubblico in un listino Jeanneau, con Yanmar da 45 cv in linea d'asse, IVA esclusa; una barca completamente accessoriata nello stesso listino arriva a circa 308.000 € IVA esclusa.",
-     "prezzo_url": "https://app.jeanneau.com/uploads/media/image/interior/2f6a94bd24e7a053033ab5804918c9cf.pdf",
-     "foto_pagina": "https://www.devalk.nl/en/yachtbrokerage/813623/JEANNEAU-SUN-ODYSSEY-410.html"
+     "testo": "A 10-metre cruising monohull from Hanse, the German yard in Greifswald, designed by Judel/Vrolijk. It has a self-tacking jib as standard and all lines led to the cockpit, so it can easily be sailed single-handed. Inside it offers two or three cabins and a lot of light for its size. It is a typical first boat for couples moving up from smaller yachts.",
+     "testo_it": "Monoscafo da crociera di 10 metri di Hanse, il cantiere tedesco di Greifswald, disegnato da Judel/Vrolijk. Ha il fiocco autovirante di serie e tutte le manovre rinviate in pozzetto, quindi si porta facilmente anche da soli. Dentro offre due o tre cabine e molta luce per la sua taglia. È una tipica prima barca per le coppie che passano da imbarcazioni più piccole.",
+     "prezzo": "About €145,000 excl. VAT (2027 dealer listing)",
+     "prezzo_it": "Circa 145.000 € IVA esclusa (annuncio 2027)",
+     "prezzo_nota": "Asking price excluding VAT of a 2027 boat from a Spanish dealer; Hanse's own page showed a 2024 list price of €164,101 including German VAT, and equipped new boats reach about €257,000 with VAT.",
+     "prezzo_nota_it": "Prezzo richiesto IVA esclusa per una barca del 2027 da un concessionario spagnolo; la pagina Hanse indicava nel 2024 un listino di 164.101 € con IVA tedesca, e le barche nuove accessoriate arrivano a circa 257.000 € con IVA.",
+     "prezzo_url": "https://www.yachtall.com/en/boats/for-sale/hanse-348",
+     "foto_pagina": "https://hanseyachts.com/gb/sailing-yachts/hanse-348/"
     },
     {
      "tipo": "Motore",
-     "nome": "Fairline Squadron 50",
-     "sagoma": "yacht",
-     "testo": "A 15-metre flybridge motor yacht from Fairline, the British yard in Oundle founded in 1963. The Squadron line is designed for comfortable cruising with a large flybridge, a bright saloon with big windows and three cabins. The current generation, launched in 2019, has interiors by Alberto Mancini. It is a classic British alternative to Italian flybridge yachts of the same size.",
-     "testo_it": "Motoryacht con flybridge di 15 metri di Fairline, il cantiere britannico di Oundle fondato nel 1963. La linea Squadron è pensata per crociere comode, con un grande flybridge, un salone luminoso con ampie vetrate e tre cabine. La generazione attuale, lanciata nel 2019, ha interni di Alberto Mancini. È una classica alternativa britannica ai flybridge italiani della stessa taglia.",
-     "prezzo": "About €570,000-1.39 million (used)",
-     "prezzo_it": "Circa 570.000-1,39 mln € (usato)",
-     "prezzo_nota": "Range of asking prices for used boats according to the broker TWW Yachts, from older hulls to a 2025 boat at €1.39 million with VAT unpaid; new boats are price on application.",
-     "prezzo_nota_it": "Forbice dei prezzi richiesti per le barche usate secondo il broker TWW Yachts, dagli scafi più vecchi fino a una barca del 2025 a 1,39 milioni IVA non pagata; il nuovo è su richiesta.",
-     "prezzo_url": "https://www.twwyachts.com/yachts-for-sale/fairline/squadron50/",
-     "foto_pagina": "https://fairline.com/pre-owned/2024-fairline-squadron-50/"
+     "nome": "Axopar 45 XC Cross Cabin",
+     "sagoma": "motoscafo",
+     "testo": "The largest Cross Cabin of the Finnish brand Axopar, about 14 metres long, with a fully enclosed cabin, a walk-around deck and twin outboard engines. It is designed as a fast, practical boat for long days at sea in all weather, with a large aft cockpit and a cabin for overnight stays. A natural big brother of the Axopar 29 seen in a previous briefing.",
+     "testo_it": "Il più grande Cross Cabin del marchio finlandese Axopar, lungo circa 14 metri, con cabina completamente chiusa, coperta walk-around e due motori fuoribordo. È pensato come barca veloce e pratica per lunghe giornate in mare con qualsiasi tempo, con un ampio pozzetto a poppa e una cabina per dormire a bordo. È il fratello maggiore naturale dell'Axopar 29 visto in un briefing precedente.",
+     "prezzo": "From €514,900 (Axopar, excl. VAT and engines)",
+     "prezzo_it": "Da 514.900 € (Axopar, IVA e motori esclusi)",
+     "prezzo_nota": "Starting price in Axopar's configurator, excluding VAT, engines, shipping and launching; fully equipped boats with engines are listed at about €650,000-820,000.",
+     "prezzo_nota_it": "Prezzo di partenza nel configuratore Axopar, esclusi IVA, motori, trasporto e varo; le barche complete di motori sono proposte a circa 650.000-820.000 €.",
+     "prezzo_url": "https://axopar.com/product-configurator/axopar-45-xc-cross-cabin?step=2",
+     "foto_pagina": "https://axopar.com/product-configurator/axopar-45-xc-cross-cabin?step=2"
     },
     {
      "tipo": "Superyacht",
-     "nome": "Riva 82' Diva",
+     "nome": "Azimut Grande 27 Metri",
      "sagoma": "yacht",
-     "testo": "A 25-metre flybridge motor yacht from Riva, the historic Sarnico brand famous for the mahogany Aquarama, now part of the Ferretti Group. The 82' Diva, launched in 2023, combines Riva's elegant style with a sporty hull and a large flybridge, designed for fast cruising with plenty of outdoor space.",
-     "testo_it": "Motoryacht con flybridge di 25 metri della Riva, lo storico marchio di Sarnico famoso per l'Aquarama in mogano, oggi parte del Gruppo Ferretti. Il 82' Diva, lanciato nel 2023, unisce lo stile elegante della Riva a uno scafo sportivo e a un grande flybridge, pensato per crociere veloci con molto spazio all'aperto.",
-     "prezzo": "About €6.7-7.9 million (2024-2026)",
-     "prezzo_it": "Circa 6,7-7,9 mln € (2024-2026)",
-     "prezzo_nota": "Range of asking prices for boats built between 2024 and 2026 according to YachtBuyer; a 2026 boat in La Spezia is listed at €7.9 million with VAT unpaid, and new ones are price on request.",
-     "prezzo_nota_it": "Forbice dei prezzi richiesti per barche costruite tra il 2024 e il 2026 secondo YachtBuyer; una barca del 2026 a La Spezia è proposta a 7,9 milioni IVA non pagata, e il nuovo è su richiesta.",
-     "prezzo_url": "https://www.yachtbuyer.com/en/riva/for-sale/82-diva",
-     "foto_pagina": "https://www.yachtbuyer.com/en/riva/for-sale/82-diva"
+     "testo": "A 27-metre motor yacht from the Grande line of Azimut, the Italian yard based in Avigliana near Turin with production in Viareggio. It is built with a lot of carbon fibre to save weight, which allows good speed with moderate fuel consumption, and has large windows and four guest cabins. It has been one of the most successful yachts of its size since its launch in 2018.",
+     "testo_it": "Motoryacht di 27 metri della linea Grande di Azimut, il cantiere italiano con sede ad Avigliana, vicino a Torino, e produzione a Viareggio. È costruito con molta fibra di carbonio per risparmiare peso, il che permette una buona velocità con consumi contenuti, e ha grandi vetrate e quattro cabine ospiti. È uno degli yacht di maggior successo della sua taglia dal lancio nel 2018.",
+     "prezzo": "About €3.9-7.2 million (2018-2024, used)",
+     "prezzo_it": "Circa 3,9-7,2 mln € (2018-2024, usato)",
+     "prezzo_nota": "Range of asking prices for used boats built between 2018 and 2024; a 2024 boat is listed at about €5.8-5.95 million, and a new 2027 boat is price on request.",
+     "prezzo_nota_it": "Forbice dei prezzi richiesti per barche usate costruite tra il 2018 e il 2024; una barca del 2024 è proposta a circa 5,8-5,95 milioni, e una nuova del 2027 è su richiesta.",
+     "prezzo_url": "https://yachtbuyer.com/en/azimut/for-sale/grande-27-metri",
+     "foto_pagina": "https://yachtbuyer.com/en/azimut/for-sale/grande-27-metri"
     }
    ],
    "curiosita": {
-    "titolo": "Joshua Slocum, the first man to sail alone around the world",
-    "titolo_it": "Joshua Slocum, il primo a fare il giro del mondo in solitario",
-    "testo": "On 24 April 1895 the Canadian-American captain Joshua Slocum, then 51, left Boston on Spray, an old 11-metre oyster sloop he had rebuilt himself. He sailed alone for more than three years and about 46,000 miles, crossing the Strait of Magellan, before returning to Newport on 27 June 1898. He had no engine and no radio, and navigated mostly by dead reckoning, using a cheap tin clock. His book 'Sailing Alone Around the World' is still one of the most loved sea books, and the Golden Globe Race keeps his spirit alive.",
-    "testo_it": "Il 24 aprile 1895 il capitano canadese-americano Joshua Slocum, allora cinquantunenne, partì da Boston sullo Spray, un vecchio sloop da ostriche di 11 metri che aveva ricostruito da solo. Navigò in solitario per oltre tre anni e circa 46.000 miglia, attraversando lo Stretto di Magellano, prima di tornare a Newport il 27 giugno 1898. Non aveva motore né radio, e navigava soprattutto a stima, con un economico orologio di latta. Il suo libro «Solo, intorno al mondo» è ancora uno dei libri di mare più amati, e la Golden Globe Race ne tiene vivo lo spirito.",
-    "immagine_pagina": "https://en.wikipedia.org/wiki/Joshua_Slocum",
-    "immagine_ricerca": "Joshua Slocum Spray sloop"
+    "titolo": "John Harrison's watch that solved the longitude problem",
+    "titolo_it": "L'orologio di John Harrison che risolse il problema della longitudine",
+    "testo": "For centuries sailors could measure latitude from the Sun and the stars, but not longitude: to know it you needed to know the exact time at your home port, and pendulum clocks did not work on a rolling ship. After the 1707 disaster in which four British warships were wrecked on the Scilly Isles, Parliament offered a huge prize in 1714. John Harrison, a self-taught carpenter, spent decades building marine clocks, and in 1761 his H4, as small as a large pocket watch, lost only about five seconds on the voyage to Jamaica.",
+    "testo_it": "Per secoli i marinai riuscivano a misurare la latitudine dal Sole e dalle stelle, ma non la longitudine: per conoscerla serviva sapere l'ora esatta del porto di partenza, e gli orologi a pendolo non funzionavano su una nave che rolla. Dopo il disastro del 1707, quando quattro navi da guerra britanniche naufragarono alle isole Scilly, nel 1714 il Parlamento offrì un premio enorme. John Harrison, falegname autodidatta, passò decenni a costruire orologi marini, e nel 1761 il suo H4, grande come un grosso orologio da tasca, perse solo circa cinque secondi nel viaggio verso la Giamaica.",
+    "immagine_pagina": "https://en.wikipedia.org/wiki/John_Harrison",
+    "immagine_ricerca": "Harrison H4 marine chronometer"
    }
   },
   {
@@ -517,42 +513,42 @@
    "titolo": "🔬 Scienza",
    "gruppi": [
     {
-     "campo": "🧬 Biology",
-     "campo_it": "🧬 Biologia",
+     "campo": "🌊 Ocean",
+     "campo_it": "🌊 Oceano",
      "notizie": [
       {
-       "titolo": "The key to living longer may be less protein, not fewer calories.",
-       "titolo_it": "Il segreto per vivere più a lungo potrebbe essere meno proteine, non meno calorie.",
-       "testo": "Researchers at Pennington Biomedical argue in Cell Metabolism that the many effects of eating less protein are a single coordinated response, directed by a hormone called FGF21 acting on the brain.",
-       "testo_it": "Ricercatori del Pennington Biomedical sostengono su Cell Metabolism che i tanti effetti del mangiare meno proteine siano un'unica risposta coordinata, guidata da un ormone chiamato FGF21 che agisce sul cervello.",
-       "approfondimento": "In mice, low-protein diets improve metabolic health, reduce frailty and extend lifespan, and these benefits disappear in animals without FGF21. Eating less protein also raises FGF21 in humans, but it is not known whether it brings the same benefits. A large review of more than 350 studies warns that there is no proof that protein restriction extends human life, so it is not a reason to cut protein without medical advice, especially if you train.",
-       "approfondimento_it": "Nei topi le diete povere di proteine migliorano la salute metabolica, riducono la fragilità e allungano la vita, e questi benefici spariscono negli animali senza FGF21. Anche negli esseri umani mangiare meno proteine fa salire l'FGF21, ma non si sa se porti gli stessi benefici. Una grande revisione di oltre 350 studi avverte che non c'è prova che ridurre le proteine allunghi la vita umana, quindi non è un motivo per tagliarle senza consiglio medico, soprattutto se ti alleni.",
+       "titolo": "Offshore wind farms are moving mud on the North Sea floor.",
+       "titolo_it": "I parchi eolici in mare stanno spostando il fango sul fondo del Mare del Nord.",
+       "testo": "Simulations by the Helmholtz-Zentrum Hereon estimate that existing North Sea wind farms redistribute about 1.5 million tonnes of mud a year, together with the carbon it contains.",
+       "testo_it": "Simulazioni dell'Helmholtz-Zentrum Hereon stimano che i parchi eolici esistenti nel Mare del Nord ridistribuiscano circa 1,5 milioni di tonnellate di fango l'anno, insieme al carbonio che contiene.",
+       "approfondimento": "Turbines slow the wind and change waves and currents behind them, which alters where sediment settles; about half of the effect is in the German Bight. The study is the first to combine atmosphere, waves, currents and sediment for the whole North Sea, and the effect is expected to grow as more wind farms are built. It could affect seabed life and how much carbon the sea floor stores. Similar questions will arise for future floating wind farms in the Mediterranean.",
+       "approfondimento_it": "Le turbine rallentano il vento e cambiano onde e correnti dietro di loro, modificando dove si deposita il sedimento; circa metà dell'effetto riguarda la Baia tedesca. Lo studio è il primo a combinare atmosfera, onde, correnti e sedimenti per tutto il Mare del Nord, e l'effetto dovrebbe crescere con la costruzione di nuovi parchi. Potrebbe influire sulla vita dei fondali e su quanto carbonio immagazzinano. Domande simili si porranno anche per i futuri parchi eolici galleggianti nel Mediterraneo.",
        "fonti": "ScienceDaily",
        "link": [
         {
          "nome": "ScienceDaily",
-         "url": "https://www.sciencedaily.com/releases/2026/12/261214215244.htm"
+         "url": "https://www.sciencedaily.com/releases/2026/12/261213004712.htm"
         }
        ]
       }
      ]
     },
     {
-     "campo": "🍞 Food science",
-     "campo_it": "🍞 Scienza dell'alimentazione",
+     "campo": "🧠 Psychology",
+     "campo_it": "🧠 Psicologia",
      "notizie": [
       {
-       "titolo": "Healthier bread made with dragon fruit peel.",
-       "titolo_it": "Pane più sano fatto con la buccia del frutto del drago.",
-       "testo": "National University of Singapore researchers added compounds from red dragon fruit peel, usually thrown away, to bread, increasing its antioxidant activity and slowing the digestion of starch.",
-       "testo_it": "Ricercatori dell'Università Nazionale di Singapore hanno aggiunto al pane composti della buccia del frutto del drago rosso, di solito buttata via, aumentandone l'attività antiossidante e rallentando la digestione dell'amido.",
-       "approfondimento": "Slower starch digestion means a smaller blood sugar spike after eating, which is useful for people watching their glucose. The peel contains betacyanins, the red pigments of the fruit. Using food waste to improve everyday products is a growing field of research, although these results come from laboratory tests and not from long-term studies on people.",
-       "approfondimento_it": "Una digestione più lenta dell'amido significa un picco di glicemia più basso dopo il pasto, utile per chi deve tenere sotto controllo lo zucchero nel sangue. La buccia contiene betacianine, i pigmenti rossi del frutto. Usare gli scarti alimentari per migliorare prodotti di tutti i giorni è un campo di ricerca in crescita, anche se questi risultati vengono da test di laboratorio e non da studi a lungo termine sulle persone.",
+       "titolo": "Pets may not ease stress as much as we think.",
+       "titolo_it": "Gli animali domestici potrebbero non ridurre lo stress quanto pensiamo.",
+       "testo": "A study in Frontiers found that interacting with a cat or dog during stressful moments did not reduce the effect of stress on people's mood.",
+       "testo_it": "Uno studio pubblicato su Frontiers ha rilevato che interagire con un gatto o un cane durante momenti stressanti non riduce l'effetto dello stress sull'umore delle persone.",
+       "approfondimento": "Pets can still bring company, routine and exercise, which are good for health over time; the study suggests only that they are not an instant cure for a bad moment. It is one study, and other research has found benefits, so the debate remains open.",
+       "approfondimento_it": "Gli animali possono comunque dare compagnia, abitudini regolari e movimento, che fanno bene alla salute nel tempo; lo studio suggerisce solo che non sono una cura immediata per un brutto momento. È un singolo studio, e altre ricerche hanno trovato benefici, quindi il dibattito resta aperto.",
        "fonti": "ScienceDaily",
        "link": [
         {
          "nome": "ScienceDaily",
-         "url": "https://www.sciencedaily.com/releases/2026/12/261214013837.htm"
+         "url": "https://www.sciencedaily.com/releases/2026/12/261215225742.htm"
         }
        ]
       }
@@ -560,12 +556,12 @@
     }
    ],
    "curiosita": {
-    "titolo": "Why bread goes stale (and why it is not drying out)",
-    "titolo_it": "Perché il pane diventa raffermo (e non è perché si secca)",
-    "testo": "Stale bread feels dry, but the main cause is not losing water. When bread is baked, the starch absorbs water and its molecules become disordered and soft. As it cools and rests, the starch slowly re-forms ordered, crystal-like structures, a process called retrogradation, and the crumb becomes hard. That is why bread goes stale faster in the fridge, where retrogradation is quickest, than at room temperature or in the freezer. Warming stale bread in the oven briefly reverses the process and makes it soft again.",
-    "testo_it": "Il pane raffermo sembra secco, ma la causa principale non è la perdita d'acqua. Durante la cottura l'amido assorbe acqua e le sue molecole diventano disordinate e morbide. Raffreddandosi e riposando, l'amido torna lentamente a formare strutture ordinate, simili a cristalli, un processo chiamato retrogradazione, e la mollica si indurisce. Per questo il pane diventa raffermo più in fretta in frigorifero, dove la retrogradazione è più rapida, che a temperatura ambiente o in freezer. Scaldare in forno il pane raffermo inverte per un po' il processo e lo rende di nuovo morbido.",
-    "immagine_pagina": "https://en.wikipedia.org/wiki/Staling",
-    "immagine_ricerca": "stale bread starch retrogradation"
+    "titolo": "The Coriolis effect and the myth of the sink",
+    "titolo_it": "L'effetto Coriolis e il mito del lavandino",
+    "testo": "Because the Earth rotates, anything moving over long distances is deflected: to the right in the Northern Hemisphere and to the left in the Southern. This is the Coriolis effect, described by the French scientist Gaspard-Gustave de Coriolis in 1835. It is why hurricanes spin anticlockwise in the north and clockwise in the south, and why winds and ocean currents curve. But the famous claim that water drains from sinks in opposite directions in the two hemispheres is a myth: in a basin the effect is far too weak, and the shape of the sink and the way it was filled matter much more.",
+    "testo_it": "Poiché la Terra ruota, tutto ciò che si muove su grandi distanze viene deviato: verso destra nell'emisfero nord e verso sinistra in quello sud. È l'effetto Coriolis, descritto dallo scienziato francese Gaspard-Gustave de Coriolis nel 1835. Per questo gli uragani girano in senso antiorario al nord e orario al sud, e venti e correnti oceaniche curvano. Ma la famosa idea che l'acqua del lavandino scenda girando in senso opposto nei due emisferi è un mito: in un lavandino l'effetto è troppo debole, e contano molto di più la forma del lavabo e il modo in cui è stato riempito.",
+    "immagine_pagina": "https://en.wikipedia.org/wiki/Coriolis_force",
+    "immagine_ricerca": "Coriolis effect hurricane rotation diagram"
    }
   },
   {
@@ -573,50 +569,31 @@
    "titolo": "🔭 Spazio",
    "notizie": [
     {
-     "titolo": "Bennu samples contain phosphorus molecules linked to life's chemistry.",
-     "titolo_it": "I campioni di Bennu contengono molecole di fosforo legate alla chimica della vita.",
-     "testo": "Two studies in Nature, announced by NASA on 11 December, found phosphoesters and polyphosphates in dust from asteroid Bennu brought back by OSIRIS-REx.",
-     "testo_it": "Due studi su Nature, annunciati dalla NASA l'11 dicembre, hanno trovato fosfoesteri e polifosfati nella polvere dell'asteroide Bennu riportata da OSIRIS-REx.",
-     "approfondimento": "A Japanese team identified methyl and ethyl phosphate, never found before in meteorites; another found polyphosphates including triphosphate, the chain at the heart of ATP, the molecule cells use to store energy. Together the results suggest that the basic ingredients of life's genetic and energy systems existed in the early solar system. NASA's Danny Glavin noted, however, that on Bennu the chemistry did not have time to go anywhere near life.",
-     "approfondimento_it": "Un gruppo giapponese ha identificato metil e etil fosfato, mai trovati prima nei meteoriti; un altro ha trovato polifosfati tra cui il trifosfato, la catena al centro dell'ATP, la molecola con cui le cellule immagazzinano energia. Insieme i risultati suggeriscono che gli ingredienti di base dei sistemi genetici ed energetici della vita esistessero già nel Sistema solare primordiale. Danny Glavin della NASA ha però sottolineato che su Bennu la chimica non ha avuto il tempo di avvicinarsi alla vita.",
-     "fonti": "Space.com",
+     "titolo": "Astronomers find the most chemically pristine galaxy ever seen.",
+     "titolo_it": "Gli astronomi trovano la galassia chimicamente più «pura» mai osservata.",
+     "testo": "Using the Gemini South telescope in Chile, an international team found UMP-DLA-1, a galaxy made almost entirely of hydrogen and helium, seen when the universe was 1.1 billion years old.",
+     "testo_it": "Con il telescopio Gemini South in Cile, un gruppo internazionale ha scoperto UMP-DLA-1, una galassia fatta quasi solo di idrogeno ed elio, osservata quando l'universo aveva 1,1 miliardi di anni.",
+     "approfondimento": "It has the lowest amount of heavy elements ever measured in a galaxy: carbon is about 11,000 times rarer than in the Solar System, and it probably contains fewer than 10,000 stars. It was found by chance, from the way it absorbs the light of a distant quasar behind it. The study, in Nature, shows that almost untouched primordial gas survived much longer than expected, a window on the chemistry of the first stars.",
+     "approfondimento_it": "Ha la quantità di elementi pesanti più bassa mai misurata in una galassia: il carbonio è circa 11.000 volte più raro che nel Sistema solare, e probabilmente contiene meno di 10.000 stelle. È stata trovata per caso, dal modo in cui assorbe la luce di un quasar lontano alle sue spalle. Lo studio, su Nature, mostra che gas primordiale quasi intatto è sopravvissuto molto più a lungo del previsto, una finestra sulla chimica delle prime stelle.",
+     "fonti": "ScienceDaily",
      "link": [
       {
-       "nome": "Space.com",
-       "url": "https://www.space.com/astronomy/asteroids/building-blocks-of-life-found-in-asteroid-samples-nasa-returned-to-earth-this-may-be-the-biggest-discovery-of-the-mission"
-      }
-     ]
-    },
-    {
-     "titolo": "An astronaut photographs a Geminid and a red sprite from the ISS.",
-     "titolo_it": "Un astronauta fotografa una Geminide e uno sprite rosso dalla ISS.",
-     "testo": "NASA astronaut Luke Delaney captured from the International Space Station a Geminid meteor and a rare red sprite in the same image.",
-     "testo_it": "L'astronauta della NASA Luke Delaney ha immortalato dalla Stazione spaziale internazionale una meteora delle Geminidi e un raro sprite rosso nella stessa immagine.",
-     "approfondimento": "Sprites are brief flashes of red light that appear high above powerful thunderstorms, up to 90 km altitude, and last only a few milliseconds. From the ground they are hard to see because the storm clouds hide them, while from orbit astronauts can look at storms from above. Also on Wednesday a Falcon 9 launched another classified Space Force mission, the 131st Falcon 9 launch of the year.",
-     "approfondimento_it": "Gli sprite sono brevi lampi di luce rossa che compaiono molto in alto sopra i temporali più violenti, fino a 90 km di quota, e durano pochi millisecondi. Da terra sono difficili da vedere perché le nuvole del temporale li nascondono, mentre dall'orbita gli astronauti possono guardare i temporali dall'alto. Sempre mercoledì un Falcon 9 ha lanciato un'altra missione segreta della Space Force, il 131° lancio di un Falcon 9 dell'anno.",
-     "fonti": "Space.com",
-     "link": [
-      {
-       "nome": "Space.com",
-       "url": "https://www.space.com/stargazing/meteor-showers/astronaut-captures-rare-red-sprite-from-iss-space-photo-of-the-day-for-dec-16-2026"
-      },
-      {
-       "nome": "Space.com (lancio)",
-       "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-falcon-9-launch-space-force-classified-ussf-491-mission"
+       "nome": "ScienceDaily",
+       "url": "http://www.sciencedaily.com/releases/2026/12/261217005624.htm"
       }
      ]
     }
    ],
    "curiosita": {
-    "titolo": "Sprites, elves and blue jets: lightning that goes up",
-    "titolo_it": "Sprite, elfi e getti blu: i fulmini che vanno verso l'alto",
-    "testo": "For a long time pilots reported strange flashes above thunderstorms, but scientists did not believe them. Then, in 1989, researchers at the University of Minnesota recorded one by chance on camera. Today we know there are several 'transient luminous events': red sprites, shaped like jellyfish or carrots, up to 90 km high; 'elves', expanding rings of light even higher; and blue jets, which shoot up from the top of clouds. They link thunderstorms to the upper atmosphere and are studied from the ISS by ESA's ASIM instrument.",
-    "testo_it": "Per molto tempo i piloti hanno raccontato di strani lampi sopra i temporali, ma gli scienziati non ci credevano. Poi, nel 1989, ricercatori dell'Università del Minnesota ne registrarono uno per caso con una telecamera. Oggi sappiamo che esistono diversi «eventi luminosi transitori»: gli sprite rossi, a forma di medusa o di carota, fino a 90 km di quota; gli «elfi», anelli di luce che si allargano ancora più in alto; e i getti blu, che partono verso l'alto dalla cima delle nubi. Collegano i temporali all'alta atmosfera e vengono studiati dalla ISS con lo strumento ASIM dell'ESA.",
-    "immagine_pagina": "https://en.wikipedia.org/wiki/Sprite_(lightning)",
-    "immagine_ricerca": "red sprite lightning above thunderstorm"
+    "titolo": "Why the universe is three quarters hydrogen",
+    "titolo_it": "Perché l'universo è per tre quarti idrogeno",
+    "testo": "In the first three minutes after the Big Bang the universe was so hot and dense that protons and neutrons could fuse, like in the core of a star. But it expanded and cooled very quickly, so only the lightest elements had time to form: about 75% hydrogen and 25% helium by mass, with tiny traces of lithium. This is called Big Bang nucleosynthesis, and its predictions match observations very well. All the heavier elements, the carbon in our cells and the oxygen we breathe, were made later inside stars. That is why a galaxy with almost no heavy elements is a glimpse of the universe's beginnings.",
+    "testo_it": "Nei primi tre minuti dopo il Big Bang l'universo era così caldo e denso che protoni e neutroni potevano fondersi, come nel cuore di una stella. Ma si espanse e si raffreddò in fretta, così fecero in tempo a formarsi solo gli elementi più leggeri: circa il 75% di idrogeno e il 25% di elio in massa, con minime tracce di litio. Si chiama nucleosintesi primordiale, e le sue previsioni corrispondono molto bene alle osservazioni. Tutti gli elementi più pesanti, il carbonio delle nostre cellule e l'ossigeno che respiriamo, sono stati prodotti dopo, dentro le stelle. Per questo una galassia quasi senza elementi pesanti è uno sguardo sugli inizi dell'universo.",
+    "immagine_pagina": "https://en.wikipedia.org/wiki/Big_Bang_nucleosynthesis",
+    "immagine_ricerca": "Big Bang nucleosynthesis timeline"
    }
   }
  ],
- "incoraggiamento": "Welcome home. Unpack, grab a bite, and if you still have energy, chest and shoulders and twenty pages. From tomorrow you are back on track.",
- "incoraggiamento_it": "Bentornato a casa. Disfa le valigie, mangia qualcosa e, se hai ancora energie, petto e spalle e venti pagine. Da domani sei di nuovo in carreggiata."
+ "incoraggiamento": "First morning at home: back and biceps, twenty pages, and a bit of downtime without guilt. Winter is long, so start steady and keep going.",
+ "incoraggiamento_it": "Primo mattino a casa: schiena e bicipiti, venti pagine e un po' di riposo senza sensi di colpa. L'inverno è lungo, quindi parti con calma e non mollare."
 }

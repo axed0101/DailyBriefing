@@ -265,7 +265,12 @@
   "Jet-lagged",
   "To grab a bite",
   "To freshen up",
-  "Back on track"
+  "Back on track",
+  "To hit the gym",
+  "Couch potato",
+  "Downtime",
+  "To call it a night",
+  "To hang in there"
  ],
  "nautici": [
   "Leech",
@@ -622,7 +627,17 @@
   "Watertight bulkhead",
   "Pitch",
   "Surveyor",
-  "Outer harbour"
+  "Outer harbour",
+  "Plywood",
+  "Poop deck",
+  "Radio beacon",
+  "Port charges",
+  "Stuffing box",
+  "Propeller bracket",
+  "Protest flag",
+  "Puff",
+  "Quickwork",
+  "Rake"
  ],
  "grammatica": [
   "Mixed conditionals",
@@ -660,7 +675,8 @@
   "Can, could, be able to: capacità e possibilità",
   "Make vs do",
   "Both, either, neither",
-  "Comparazioni di uguaglianza: as ... as, the same as"
+  "Comparazioni di uguaglianza: as ... as, the same as",
+  "Say vs tell"
  ],
  "modi_di_dire": [
   "To cut corners",
@@ -698,7 +714,8 @@
   "To jump ship",
   "To be left high and dry",
   "Shipshape and Bristol fashion",
-  "To clear the decks"
+  "To clear the decks",
+  "To steer clear of"
  ],
  "barche_vela": [
   "Outremer 51",
@@ -736,7 +753,8 @@
   "Beneteau Oceanis 37.1",
   "Hallberg-Rassy 40C",
   "Lagoon 38",
-  "Jeanneau Sun Odyssey 410"
+  "Jeanneau Sun Odyssey 410",
+  "Hanse 348"
  ],
  "barche_motore": [
   "Riva Aquarama",
@@ -774,7 +792,8 @@
   "Fjord 38 Xpress",
   "Wally WallyPower58",
   "Pardo GT52",
-  "Fairline Squadron 50"
+  "Fairline Squadron 50",
+  "Axopar 45 XC Cross Cabin"
  ],
  "riflessioni": [
   "Montaigne – Il nostro grande e glorioso capolavoro è vivere a proposito (vita)",
@@ -798,7 +817,8 @@
   "Viktor Frankl – All'uomo si può togliere tutto tranne una cosa (libertà interiore e atteggiamento)",
   "Mark Twain – Viaggiare è fatale per i pregiudizi (viaggio e apertura mentale)",
   "Omero – Nulla è più dolce della propria patria e dei propri genitori (casa e ritorno)",
-  "Giuseppe Ungaretti – M'illumino d'immenso (meraviglia e natura)"
+  "Giuseppe Ungaretti – M'illumino d'immenso (meraviglia e natura)",
+  "Dante Alighieri – Fatti non foste a viver come bruti (conoscenza e curiosità)"
  ],
  "curiosita": {
   "ai": [
@@ -816,7 +836,8 @@
    "Deep Blue contro Kasparov (1997) e la mossa del bug",
    "Il Turco meccanico di von Kempelen (1770)",
    "Logic Theorist di Newell, Simon e Shaw (1956)",
-   "SHRDLU di Winograd e il mondo dei blocchi (MIT 1970)"
+   "SHRDLU di Winograd e il mondo dei blocchi (MIT 1970)",
+   "Ada Lovelace, la Nota G e l'«obiezione di Lovelace» (1843)"
   ],
   "nautica": [
    "Port e starboard: origine dei nomi (steerboard, larboard)",
@@ -833,7 +854,8 @@
    "Il Vasa (1628), affondato al varo per instabilità",
    "Kon-Tiki di Heyerdahl (1947)",
    "Goletta America e Coppa delle Cento Ghinee (1851)",
-   "Joshua Slocum e lo Spray, primo giro del mondo in solitario (1895-98)"
+   "Joshua Slocum e lo Spray, primo giro del mondo in solitario (1895-98)",
+   "Il cronometro H4 di John Harrison e la longitudine (1761)"
   ],
   "scienza": [
    "DNA: circa due metri in ogni cellula",
@@ -850,7 +872,8 @@
    "Perché il cielo è blu (diffusione di Rayleigh, 1871)",
    "Tardigradi, gli orsetti d'acqua (criptobiosi, spazio 2007)",
    "Scala di Mohs (1812)",
-   "Perché il pane diventa raffermo (retrogradazione dell'amido)"
+   "Perché il pane diventa raffermo (retrogradazione dell'amido)",
+   "Effetto Coriolis e il mito del lavandino (1835)"
   ],
   "spazio": [
    "Su Venere il giorno dura più dell'anno",
@@ -867,7 +890,8 @@
    "Chang'e-2 e l'asteroide Toutatis (13 dicembre 2012)",
    "Scoperta di Nettuno con i calcoli di Le Verrier (1846)",
    "DART e lo spostamento di Dimorphos (2022)",
-   "Sprite, elfi e getti blu: fulmini verso l'alto (1989)"
+   "Sprite, elfi e getti blu: fulmini verso l'alto (1989)",
+   "Nucleosintesi primordiale: 75% idrogeno, 25% elio"
   ]
  },
  "fisco": [
@@ -886,6 +910,7 @@
   "Sanlorenzo SX112 (34 m, crossover)",
   "Benetti Motopanfilo 37M (37 m)",
   "Perini Navi 47M (47 m, sloop)",
-  "Riva 82' Diva (25 m)"
+  "Riva 82' Diva (25 m)",
+  "Azimut Grande 27 Metri (27 m)"
  ]
 }
