@@ -270,7 +270,12 @@
   "Couch potato",
   "Downtime",
   "To call it a night",
-  "To hang in there"
+  "To hang in there",
+  "To kick back",
+  "Me time",
+  "To splash out",
+  "To sleep on it",
+  "To tag along"
  ],
  "nautici": [
   "Leech",
@@ -637,7 +642,17 @@
   "Protest flag",
   "Puff",
   "Quickwork",
-  "Rake"
+  "Rake",
+  "Right of way",
+  "Rough sea",
+  "Running bowsprit",
+  "Sail plan",
+  "Sailmaker",
+  "Rocket signal",
+  "Rudder wheel",
+  "Safe port",
+  "Sail number",
+  "Rowing boat"
  ],
  "grammatica": [
   "Mixed conditionals",
@@ -676,7 +691,8 @@
   "Make vs do",
   "Both, either, neither",
   "Comparazioni di uguaglianza: as ... as, the same as",
-  "Say vs tell"
+  "Say vs tell",
+  "Some, any, no e i composti"
  ],
  "modi_di_dire": [
   "To cut corners",
@@ -715,7 +731,8 @@
   "To be left high and dry",
   "Shipshape and Bristol fashion",
   "To clear the decks",
-  "To steer clear of"
+  "To steer clear of",
+  "Dead in the water"
  ],
  "barche_vela": [
   "Outremer 51",
@@ -754,7 +771,8 @@
   "Hallberg-Rassy 40C",
   "Lagoon 38",
   "Jeanneau Sun Odyssey 410",
-  "Hanse 348"
+  "Hanse 348",
+  "Beneteau Oceanis 30.1"
  ],
  "barche_motore": [
   "Riva Aquarama",
@@ -793,7 +811,8 @@
   "Wally WallyPower58",
   "Pardo GT52",
   "Fairline Squadron 50",
-  "Axopar 45 XC Cross Cabin"
+  "Axopar 45 XC Cross Cabin",
+  "Jeanneau DB/43"
  ],
  "riflessioni": [
   "Montaigne – Il nostro grande e glorioso capolavoro è vivere a proposito (vita)",
@@ -818,7 +837,8 @@
   "Mark Twain – Viaggiare è fatale per i pregiudizi (viaggio e apertura mentale)",
   "Omero – Nulla è più dolce della propria patria e dei propri genitori (casa e ritorno)",
   "Giuseppe Ungaretti – M'illumino d'immenso (meraviglia e natura)",
-  "Dante Alighieri – Fatti non foste a viver come bruti (conoscenza e curiosità)"
+  "Dante Alighieri – Fatti non foste a viver come bruti (conoscenza e curiosità)",
+  "Emily Dickinson – La speranza è quella cosa piumata (speranza)"
  ],
  "curiosita": {
   "ai": [
@@ -837,7 +857,8 @@
    "Il Turco meccanico di von Kempelen (1770)",
    "Logic Theorist di Newell, Simon e Shaw (1956)",
    "SHRDLU di Winograd e il mondo dei blocchi (MIT 1970)",
-   "Ada Lovelace, la Nota G e l'«obiezione di Lovelace» (1843)"
+   "Ada Lovelace, la Nota G e l'«obiezione di Lovelace» (1843)",
+   "AlphaGo contro Lee Sedol e la mossa 37 (2016)"
   ],
   "nautica": [
    "Port e starboard: origine dei nomi (steerboard, larboard)",
@@ -855,7 +876,8 @@
    "Kon-Tiki di Heyerdahl (1947)",
    "Goletta America e Coppa delle Cento Ghinee (1851)",
    "Joshua Slocum e lo Spray, primo giro del mondo in solitario (1895-98)",
-   "Il cronometro H4 di John Harrison e la longitudine (1761)"
+   "Il cronometro H4 di John Harrison e la longitudine (1761)",
+   "Alinghi, prima squadra europea a vincere l'America's Cup (2003)"
   ],
   "scienza": [
    "DNA: circa due metri in ogni cellula",
@@ -873,7 +895,8 @@
    "Tardigradi, gli orsetti d'acqua (criptobiosi, spazio 2007)",
    "Scala di Mohs (1812)",
    "Perché il pane diventa raffermo (retrogradazione dell'amido)",
-   "Effetto Coriolis e il mito del lavandino (1835)"
+   "Effetto Coriolis e il mito del lavandino (1835)",
+   "Perché le api costruiscono esagoni (congettura del nido d'ape, Hales 1999)"
   ],
   "spazio": [
    "Su Venere il giorno dura più dell'anno",
@@ -891,7 +914,8 @@
    "Scoperta di Nettuno con i calcoli di Le Verrier (1846)",
    "DART e lo spostamento di Dimorphos (2022)",
    "Sprite, elfi e getti blu: fulmini verso l'alto (1989)",
-   "Nucleosintesi primordiale: 75% idrogeno, 25% elio"
+   "Nucleosintesi primordiale: 75% idrogeno, 25% elio",
+   "Primo atterraggio di un razzo orbitale (Falcon 9, 21 dicembre 2015)"
   ]
  },
  "fisco": [
@@ -911,6 +935,7 @@
   "Benetti Motopanfilo 37M (37 m)",
   "Perini Navi 47M (47 m, sloop)",
   "Riva 82' Diva (25 m)",
-  "Azimut Grande 27 Metri (27 m)"
+  "Azimut Grande 27 Metri (27 m)",
+  "Custom Line 106 (33 m)"
  ]
 }
