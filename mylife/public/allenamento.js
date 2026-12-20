@@ -390,8 +390,8 @@ function animOf(scheda,nome){
 .gx-rb .m{height:5px;border-radius:99px;background:var(--line);margin-top:8px;overflow:hidden}
 .gx-rb .m i{display:block;height:100%;background:var(--sun);border-radius:99px}
 body.gx-resting .wrap{padding-bottom:130px}
-.gx-top{display:flex;justify-content:flex-end;margin:-8px 0 12px}
-.gx-top a{min-height:40px;padding:8px 14px;font-size:14px}
+.gx-calbtn{width:44px;height:44px;flex:none;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:21px;text-decoration:none}
+.gx-calbtn:active{background:var(--card2)}
 .gx-wu summary{list-style:none;display:flex;align-items:center;gap:10px;cursor:pointer}
 .gx-wu summary::-webkit-details-marker{display:none}
 .gx-wu summary .tx{flex:1}
@@ -556,7 +556,7 @@ async function vAllenamento(){
   else if(log.inizio)head='<div class="gx-sess"><div class="tx"><div class="gx-clock" id="gx-clock" data-t="'+new Date(log.inizio).getTime()+'">0:00</div><div class="small muted">'+okSets+' di '+totSets+' serie fatte</div></div><button type="button" class="btn gx-go" id="gx-end">Termina</button></div>';
   else head='<button type="button" class="btn full" id="gx-start">▶ Inizia allenamento</button><div class="small muted" style="margin-top:8px">Il cronometro parte anche da solo quando spunti la prima serie.</div>';
   const s=GSET();
-  app.innerHTML=bar('Allenamento')+'<div class="gx-top"><a class="btn sec" href="#/allenamento/calendario">📅 Calendario e storico</a></div>'+
+  app.innerHTML=bar('Allenamento').replace('</h1></div>','</h1><a class="gx-calbtn" href="#/allenamento/calendario" aria-label="Calendario e storico" title="Calendario e storico">📅</a></div>')+
     (avviso?'<div class="card small" style="border-color:#6b5520">'+avviso+'</div>':'')+
     '<div class="card"><div class="calh"><button type="button" id="wp" aria-label="Settimana precedente"'+(w===0?' disabled':'')+'>‹</button><div style="text-align:center"><b>Settimana '+S.n+' di '+PIANO.settimane.length+'</b><div class="small muted">Fase '+esc(S.fase)+' · '+fmtShort(gymDate(w,0))+'</div></div><button type="button" id="wn" aria-label="Settimana successiva"'+(w>=PIANO.settimane.length-1?' disabled':'')+'>›</button></div>'+
       '<div class="gchips">'+chips+'</div>'+
