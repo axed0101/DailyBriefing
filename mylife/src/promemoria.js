@@ -90,10 +90,12 @@ async function daRicordare(env, url, iso) {
   const spenti = (imp && imp.spenti) || {};
   const g = giorno || {}, ab = g.abitudini || {}, mis = g.misure || {};
   const out = [];
-  // "quando" nel formato italiano (20/12/2026 21:30), che Comandi Rapidi riconosce come data; "quando_iso" per altri usi
+  // "quando" in italiano naturale ("20 dicembre 2026 alle 21:30"): Comandi Rapidi lo legge come un'unica data con l'ora;
+  // con "20/12/2026 21:30" riconosceva la data senza l'ora. "quando_iso" per altri usi.
+  const MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
   const voce = (id, titolo, data, ora, nota) => {
     const [y, m, d] = data.split('-');
-    out.push({ id, titolo, data, ora, quando: `${d}/${m}/${y} ${ora}`, quando_iso: `${data}T${ora}:00`, note: `${nota ? nota + '\n' : ''}mylife:${id}` });
+    out.push({ id, titolo, data, ora, quando: `${+d} ${MESI[+m - 1]} ${y} alle ${ora}`, quando_iso: `${data}T${ora}:00`, note: `${nota ? nota + '\n' : ''}mylife:${id}` });
   };
 
   for (const h of ABITUDINI) {
