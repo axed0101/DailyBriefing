@@ -132,6 +132,17 @@ textarea.t{min-height:70px;resize:vertical}
 .pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .pills .pill{margin:0}
 details.more.card summary{color:var(--ink)}
+.bell{flex:none;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);font-size:16px;cursor:pointer;margin-left:4px}
+.sheet{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:.2s}
+.sheet.on{opacity:1}
+.sheetin{width:100%;max-width:640px;background:var(--card);border:1px solid var(--line);border-radius:22px 22px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom));transform:translateY(30px);transition:.2s}
+.sheet.on .sheetin{transform:none}
+.sheetin h2{font-size:19px}
+.copy{display:flex;gap:8px;align-items:center}
+.copy code{flex:1;font-size:12px;background:var(--page);border:1px solid var(--line);border-radius:10px;padding:9px;word-break:break-all;color:var(--muted)}
+.copy .btn{min-height:40px;padding:8px 12px}
+ol.guide{margin:6px 0 4px;padding-left:20px;font-size:14px;line-height:1.5}
+ol.guide li{margin:6px 0}
 details.more summary{cursor:pointer;color:var(--sea);font-weight:600;font-size:14px;padding:6px 0}
 </style>
 </head>
@@ -166,7 +177,7 @@ const weekStart=iso=>{const g=dow(iso);return addDays(iso,-((g+6)%7));}; // lune
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 
 /* ---------------- archivio ---------------- */
-const COLS=['giorni','diario','traguardi','fatture','scadenze','revisioni','impostazioni','allenamenti'];
+const COLS=['giorni','diario','traguardi','fatture','scadenze','revisioni','impostazioni','allenamenti','promemoria'];
 const DB={data:{},queue:[],online:true,
   load(){
     try{const j=JSON.parse(localStorage.getItem('mylife.cache')||'{}');this.data=j.data||{};this.queue=j.queue||[];}catch(e){}
@@ -329,7 +340,9 @@ function vHome(){
 /* ---- 🎯 Obiettivi ---- */
 let calMonth=null;
 function goalRow(o){
-  return '<div class="goal'+(o.done?' done':'')+'" data-k="'+o.k+'" role="checkbox" tabindex="0" aria-checked="'+(o.done?'true':'false')+'"><span class="tick">✓</span><span class="e">'+o.e+'</span><span class="tx"><b>'+esc(o.n)+'</b>'+(o.s?'<span>'+o.s+'</span>':'')+'</span>'+(o.extra||'')+'</div>';
+  const hid=o.k.startsWith('hab:')?o.k.slice(4):null;
+  const bell=hid&&!o.done&&!o.noBell?bellBtn(o.e+' '+o.n,TODAY()+'.'+hid,TODAY()):'';
+  return '<div class="goal'+(o.done?' done':'')+'" data-k="'+o.k+'" role="checkbox" tabindex="0" aria-checked="'+(o.done?'true':'false')+'"><span class="tick">✓</span><span class="e">'+o.e+'</span><span class="tx"><b>'+esc(o.n)+'</b>'+(o.s?'<span>'+o.s+'</span>':'')+'</span>'+(o.extra||'')+bell+'</div>';
 }
 function measureUI(iso,h){
   const v=(dayDoc(iso).misure||{})[h.id]||0;
@@ -357,7 +370,7 @@ function vObiettivi(){
     '<div class="ghd">🏁 Obiettivi a lungo termine</div><div class="card" id="trag"></div>';
   app.querySelectorAll('.goal').forEach(el=>{
     el.addEventListener('click',e=>{
-      if(e.target.closest('.step'))return;e.preventDefault();
+      if(e.target.closest('.step,.bell'))return;e.preventDefault();
       const k=el.dataset.k,[t,id]=k.split(':'),done=!el.classList.contains('done');
       if(t==='cap'){BR.setCap(iso,id,done);const g=Object.assign({},dayDoc(iso));g.capitoli=Object.assign({},BR.caps(iso));DB.put('giorni',iso,g);}
       else{const h=HABITS.find(x=>x.id===id);
@@ -412,6 +425,7 @@ function vAltro(){
     row('#/lavoro','💼','Lavoro','Logbook nautico · Partita IVA e scadenze')+
     row('#/diario','📓','Diario','Umore, energia, tre righe e gratitudine')+
     row('#/revisione','📅','Revisione settimanale','Com\'è andata la settimana')+
+    row('#/promemoria','🔔','Promemoria','Promemoria Apple con Comandi Rapidi')+
     row('#/impostazioni','⚙️','Impostazioni','Limite forfettario, esportazione dati, uscita')+
   '</div>';
 }
@@ -447,7 +461,7 @@ function vLavoro(){
       '<div class="lst" style="margin-top:10px">'+(fat.length?fat.map(([id,f])=>'<div class="it"><div class="tx"><b>'+eur(f.importo)+'</b><div class="small muted">'+fmtShort(f.data)+(f.nota?' · '+esc(f.nota):'')+'</div></div><button class="x" data-df="'+id+'" aria-label="Elimina">×</button></div>').join(''):'<div class="empty">Nessuna fattura registrata quest\'anno.</div>')+'</div>'+
       '<details class="more"><summary>+ Aggiungi fattura</summary><div class="two"><div><label class="f">Data</label><input class="t" id="f_d" type="date" value="'+t+'"></div><div><label class="f">Importo (€)</label><input class="t" id="f_i" type="number" inputmode="decimal"></div></div><label class="f">Nota (facoltativa)</label><input class="t" id="f_n" placeholder="Es. charter luglio"><div style="margin-top:12px"><button class="btn full" id="f_add" type="button">Aggiungi</button></div></details></div>'+
     '<div class="ghd">📆 Scadenze</div><div class="card"><div class="lst">'+(sc.length?sc.map(([id,s])=>{const late=!s.fatto&&s.data<t,soon=!s.fatto&&s.data>=t&&s.data<=addDays(t,30);
-        return '<div class="it"><div class="goal'+(s.fatto?' done':'')+'" data-s="'+id+'" role="checkbox" tabindex="0" aria-checked="'+(s.fatto?'true':'false')+'" style="flex:1;border:0;padding:0"><span class="tick">✓</span><span class="tx"><b>'+esc(s.titolo)+'</b><span>'+fmtLong(s.data)+(late?' · <span style="color:var(--red)">scaduta</span>':soon?' · <span style="color:var(--sun)">entro 30 giorni</span>':'')+'</span></span></div><button class="x" data-ds="'+id+'" aria-label="Elimina">×</button></div>';}).join(''):'<div class="empty">Nessuna scadenza. Puoi aggiungere quelle tipiche del forfettario qui sotto.</div>')+'</div>'+
+        return '<div class="it"><div class="goal'+(s.fatto?' done':'')+'" data-s="'+id+'" role="checkbox" tabindex="0" aria-checked="'+(s.fatto?'true':'false')+'" style="flex:1;border:0;padding:0"><span class="tick">✓</span><span class="tx"><b>'+esc(s.titolo)+'</b><span>'+fmtLong(s.data)+(late?' · <span style="color:var(--red)">scaduta</span>':soon?' · <span style="color:var(--sun)">entro 30 giorni</span>':'')+'</span></span></div>'+(s.fatto?'':bellBtn('🧾 '+s.titolo,'scad.'+id,s.data>=t?s.data:t))+'<button class="x" data-ds="'+id+'" aria-label="Elimina">×</button></div>';}).join(''):'<div class="empty">Nessuna scadenza. Puoi aggiungere quelle tipiche del forfettario qui sotto.</div>')+'</div>'+
       '<details class="more"><summary>+ Aggiungi scadenza</summary><label class="f">Descrizione</label><input class="t" id="s_t" placeholder="Es. Contributi INPS"><label class="f">Data</label><input class="t" id="s_d" type="date"><div style="margin-top:12px"><button class="btn full" id="s_add" type="button">Aggiungi</button></div>'+
       '<div style="margin-top:10px"><button class="btn sec full" id="s_std" type="button">Aggiungi le scadenze tipiche del forfettario</button><div class="small muted" style="margin-top:6px">Imposta sostitutiva: saldo e primo acconto a fine giugno, secondo acconto a fine novembre. Le date dei contributi INPS dipendono dalla tua gestione: verificale con il commercialista.</div></div></details></div>';
   app.querySelectorAll('[data-df]').forEach(b=>b.onclick=()=>{const id=b.dataset.df,old=DB.get('fatture',id);DB.del('fatture',id);vLavoro();toast('Fattura eliminata',()=>{DB.put('fatture',id,old);vLavoro();});});
@@ -510,20 +524,103 @@ function vRevisione(){
   $('#r_save').onclick=()=>{DB.put('revisioni',ws,{bene:$('#r_1').value.trim(),migliorare:$('#r_2').value.trim(),focus:$('#r_3').value.trim()});toast('✓ Revisione salvata');};
 }
 
+/* ---- 🔔 Promemoria Apple (Comandi Rapidi) ---- */
+const PM_COMANDO='MyLife Promemoria';
+const PM_ORARI={yachtmaster:'10:00',allenamento:'18:00',lettura:'21:00',diario:'21:30',scadenze:'09:00'};
+const PM_VOCI=[['yachtmaster','⛵ Yachtmaster'],['allenamento','🏋️ Allenamento'],['lettura','📖 Lettura'],['diario','📓 Diario serale'],['scadenze','🧾 Scadenze P.IVA']];
+const PSET=()=>{const x=DB.get('impostazioni','promemoria')||{};return {orari:Object.assign({},PM_ORARI,x.orari||{}),spenti:x.spenti||{}};};
+const bellBtn=(t,c,d)=>'<button type="button" class="bell" data-bt="'+esc(t)+'" data-bc="'+esc(c)+'" data-bd="'+esc(d)+'" aria-label="Crea un promemoria">🔔</button>';
+const runShortcut=()=>{location.href='shortcuts://run-shortcut?name='+encodeURIComponent(PM_COMANDO);};
+async function flushNow(){DB.flush();for(let i=0;i<30&&DB.queue.length;i++){await new Promise(r=>setTimeout(r,150));if(!DB.flushing)DB.flush();}return !DB.queue.length;}
+/* foglio "nuovo promemoria": titolo, giorno e ora; poi apre il comando rapido che lo crea in Promemoria */
+function reminderSheet(o){
+  const d=new Date(),h=new Date(d.getTime()+60*60*1000),ora=o.ora||(pad(h.getHours())+':'+pad(h.getMinutes()>=30?30:0));
+  const el=document.createElement('div');el.className='sheet';
+  el.innerHTML='<div class="sheetin" role="dialog" aria-label="Nuovo promemoria"><h2>🔔 Nuovo promemoria</h2>'+
+    '<label class="f">Titolo</label><input class="t" id="pm_t" value="'+esc(o.titolo||'')+'" placeholder="Es. Chiamare il commercialista">'+
+    '<div class="two"><div><label class="f">Giorno</label><input class="t" type="date" id="pm_d" value="'+esc(o.data||TODAY())+'"></div><div><label class="f">Ora</label><input class="t" type="time" id="pm_o" value="'+esc(ora)+'"></div></div>'+
+    '<div class="small muted" style="margin-top:8px">Viene creato nell\'elenco «MyLife» di Promemoria. Quando lo completi lì, risulta fatto anche qui.</div>'+
+    '<div class="two" style="margin-top:14px"><button class="btn sec" type="button" id="pm_no">Annulla</button><button class="btn" type="button" id="pm_ok">Crea</button></div></div>';
+  document.body.appendChild(el);requestAnimationFrame(()=>el.classList.add('on'));
+  const close=()=>{el.classList.remove('on');setTimeout(()=>el.remove(),200);};
+  el.onclick=e=>{if(e.target===el)close();};$('#pm_no').onclick=close;
+  $('#pm_ok').onclick=async()=>{const t=$('#pm_t').value.trim(),dd=$('#pm_d').value,oo=$('#pm_o').value;
+    if(!t||!dd||!oo){toast('Scrivi titolo, giorno e ora');return;}
+    DB.put('promemoria',uid(),{titolo:t,data:dd,ora:oo,collega:o.collega||'',fatto:false,creato:Date.now()});
+    close();const ok=await flushNow();
+    if(!ok){toast('Salvato: arriverà in Promemoria al prossimo giro del comando');return;}
+    if(DB.get('impostazioni','promemoria_attivo'))runShortcut();else toast('Salvato. Prima completa la configurazione in Altro › Promemoria');
+    if(lastView==='promemoria')vPromemoria();};
+}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.bell');if(!b)return;e.preventDefault();e.stopPropagation();
+  reminderSheet({titolo:b.dataset.bt,collega:b.dataset.bc,data:b.dataset.bd});},true);
+
+let pmKey=null;
+function vPromemoria(){
+  const ps=PSET(),t=TODAY(),attivo=!!DB.get('impostazioni','promemoria_attivo');
+  const man=Object.entries(DB.all('promemoria')).filter(([,p])=>!p.fatto&&p.data>=addDays(t,-7)).sort((a,b)=>(a[1].data+a[1].ora).localeCompare(b[1].data+b[1].ora));
+  const base=location.origin+'/api/promemoria/';
+  const k=pmKey||'LA-TUA-CHIAVE';
+  const copia=(id,txt)=>'<div class="copy"><code id="'+id+'">'+esc(txt)+'</code><button type="button" class="btn sec" data-copy="'+id+'">Copia</button></div>';
+  app.innerHTML=bar('Promemoria','altro')+
+    '<div class="card"><b>Come funziona</b><div class="small muted" style="margin-top:4px">Ogni mattina un comando rapido crea nell\'elenco «MyLife» di Promemoria le cose da fare oggi: le abitudini non ancora fatte, le scadenze dei prossimi 3 giorni e i promemoria che aggiungi con 🔔. La sera un secondo comando rimanda a MyLife quelli che hai completato, e qui risultano fatti.</div></div>'+
+    '<div class="ghd">Prossimi promemoria</div><div class="card"><div class="lst">'+(man.length?man.map(([id,p])=>'<div class="it"><div class="tx"><b>'+esc(p.titolo)+'</b><div class="small muted">'+fmtShort(p.data)+' alle '+esc(p.ora)+'</div></div><button class="x" data-dp="'+id+'" aria-label="Elimina">×</button></div>').join(''):'<div class="empty">Nessun promemoria aggiunto a mano.</div>')+'</div>'+
+      '<button type="button" class="btn full" id="pm_new" style="margin-top:10px">🔔 Nuovo promemoria</button></div>'+
+    '<div class="ghd">Orari dei promemoria automatici</div><div class="card">'+PM_VOCI.map(([id,n])=>'<div class="hrow" style="align-items:center"><label style="display:flex;align-items:center;gap:10px;flex:1"><input type="checkbox" data-on="'+id+'"'+(ps.spenti[id]?'':' checked')+' style="width:20px;height:20px"><b>'+n+'</b></label><input class="t" type="time" data-or="'+id+'" value="'+esc(ps.orari[id])+'" style="width:110px"></div>').join('')+
+      '<div style="margin-top:12px"><button class="btn full" id="pm_save" type="button">Salva orari</button></div></div>'+
+    '<div class="ghd">Collegamento con Comandi Rapidi</div><div class="card">'+
+      (pmKey?'<div class="small" style="color:var(--sun);margin-bottom:8px">Ecco la tua chiave: copiala ora negli indirizzi qui sotto, poi non verrà più mostrata. Se la perdi, ne generi una nuova (la vecchia smette di funzionare).</div>':
+        '<div class="small muted" style="margin-bottom:8px">I Comandi Rapidi non usano la tua password ma una chiave dedicata. Generala qui: negli indirizzi sotto comparirà al posto di LA-TUA-CHIAVE.</div>')+
+      '<button type="button" class="btn '+(pmKey?'sec':'')+' full" id="pm_key">'+(pmKey?'Genera un\'altra chiave':'🔑 Genera la chiave')+'</button>'+
+      '<label class="f">Indirizzo 1 · nuovi promemoria</label>'+copia('u1',base+'nuovi?chiave='+k)+
+      '<label class="f">Indirizzo 2 · promemoria completati</label>'+copia('u2',base+'fatti?chiave='+k)+
+      '<details class="more"><summary>📱 Comando 1 · «'+PM_COMANDO+'» (crea i promemoria)</summary><ol class="guide">'+
+        '<li>In <b>Promemoria</b> crea un elenco chiamato <b>MyLife</b>.</li>'+
+        '<li>In <b>Comandi</b> tocca <b>+</b> e chiama il comando esattamente <b>'+PM_COMANDO+'</b> (il pulsante 🔔 di MyLife lo apre con questo nome).</li>'+
+        '<li>Aggiungi <b>Ottieni contenuti dell\'URL</b> e incolla l\'<b>indirizzo 1</b> (metodo GET).</li>'+
+        '<li>Aggiungi <b>Ottieni valore dizionario</b>: valore per la chiave <b>promemoria</b> nei contenuti dell\'URL.</li>'+
+        '<li>Aggiungi <b>Ripeti con ogni elemento</b> sul valore appena ottenuto.</li>'+
+        '<li>Dentro il Ripeti aggiungi tre volte <b>Ottieni valore dizionario</b> su «Elemento ripetizione», con le chiavi <b>titolo</b>, <b>quando</b> e <b>note</b>.</li>'+
+        '<li>Sempre dentro il Ripeti aggiungi <b>Aggiungi nuovo promemoria</b>: titolo = il valore «titolo», elenco = <b>MyLife</b>, attiva l\'avviso con data = il valore «quando», note = il valore «note». Le note devono restare intere: contengono il codice <i>mylife:…</i> che serve per il ritorno.</li>'+
+        '<li>In <b>Automazione</b> crea una nuova automazione personale: <b>Ora del giorno</b>, alle 7:30, ogni giorno, <b>Esegui immediatamente</b>, azione <b>Esegui comando</b> → '+PM_COMANDO+'. Se vuoi, aggiungine una seconda alle 13:00 per i promemoria aggiunti in giornata.</li></ol></details>'+
+      '<details class="more"><summary>📱 Comando 2 · «MyLife Completati» (rimanda i fatti)</summary><ol class="guide">'+
+        '<li>Nuovo comando chiamato <b>MyLife Completati</b>.</li>'+
+        '<li>Aggiungi <b>Trova promemoria</b> con i filtri: elenco è <b>MyLife</b>, è completato, data di completamento è <b>oggi</b>.</li>'+
+        '<li>Aggiungi <b>Ottieni dettagli dei promemoria</b> → <b>Note</b>.</li>'+
+        '<li>Aggiungi <b>Combina testo</b> (con «Nuova riga»).</li>'+
+        '<li>Aggiungi <b>Ottieni contenuti dell\'URL</b> con l\'<b>indirizzo 2</b>, metodo <b>POST</b>, corpo della richiesta: <b>File</b> → il testo combinato (va bene anche JSON con un campo che contiene il testo).</li>'+
+        '<li>In <b>Automazione</b>: <b>Ora del giorno</b> alle 22:00, ogni giorno, <b>Esegui immediatamente</b> → MyLife Completati. Puoi anche eseguirlo a mano quando vuoi.</li></ol></details>'+
+      '<div class="hrow" style="margin-top:10px;border-top:1px solid var(--line);padding-top:12px;align-items:center"><span><b>Comandi pronti</b><div class="small muted">Spunta quando li hai creati: da allora il pulsante 🔔 apre subito il comando.</div></span><input type="checkbox" id="pm_on"'+(attivo?' checked':'')+' style="width:22px;height:22px"></div>'+
+      '<div class="two" style="margin-top:10px"><button type="button" class="btn sec" id="pm_run">▶︎ Prova comando 1</button><button type="button" class="btn sec" id="pm_again">↺ Rimanda oggi</button></div>'+
+      '<div class="small muted" style="margin-top:6px">«Rimanda oggi» fa riconsegnare i promemoria di oggi al prossimo giro: utile mentre prepari il comando.</div></div>';
+  app.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{const txt=$('#'+b.dataset.copy).textContent;
+    if(!pmKey){toast('Prima genera la chiave');return;}
+    try{await navigator.clipboard.writeText(txt);toast('✓ Copiato');}catch(e){const r=document.createRange();r.selectNodeContents($('#'+b.dataset.copy));const sl=getSelection();sl.removeAllRanges();sl.addRange(r);toast('Seleziona e copia il testo evidenziato');}});
+  app.querySelectorAll('[data-dp]').forEach(b=>b.onclick=()=>{const id=b.dataset.dp,old=DB.get('promemoria',id);DB.del('promemoria',id);vPromemoria();toast('Promemoria eliminato da MyLife (in Promemoria resta)',()=>{DB.put('promemoria',id,old);vPromemoria();});});
+  $('#pm_new').onclick=()=>reminderSheet({});
+  $('#pm_save').onclick=()=>{const orari={},spenti={};app.querySelectorAll('[data-or]').forEach(i=>{if(i.value)orari[i.dataset.or]=i.value;});app.querySelectorAll('[data-on]').forEach(i=>{if(!i.checked)spenti[i.dataset.on]=true;});
+    DB.put('impostazioni','promemoria',{orari,spenti});toast('✓ Orari salvati');};
+  $('#pm_key').onclick=async()=>{if(pmKey&&!confirm('La chiave attuale smetterà di funzionare nei comandi rapidi. Continuare?'))return;
+    try{const r=await fetch('/api/promemoria/chiave',{method:'POST'});if(!r.ok)throw 0;pmKey=(await r.json()).chiave;vPromemoria();}catch(e){toast('Non riesco a generare la chiave: serve la rete');}};
+  $('#pm_on').onchange=e=>{if(e.target.checked)DB.put('impostazioni','promemoria_attivo',{t:Date.now()});else DB.del('impostazioni','promemoria_attivo');};
+  $('#pm_run').onclick=runShortcut;
+  $('#pm_again').onclick=async()=>{try{const r=await fetch('/api/promemoria/rimanda?data='+t,{method:'POST'});if(!r.ok)throw 0;toast('✓ I promemoria di oggi verranno riconsegnati');}catch(e){toast('Serve la rete');}};
+}
+
 /* ---- ⚙️ Impostazioni ---- */
 function vImpostazioni(){
   const s=SETT();
   app.innerHTML=bar('Impostazioni','altro')+
     '<div class="card"><label class="f" style="margin-top:0">Limite di fatturato del forfettario (€)</label><input class="t" id="i_lim" type="number" inputmode="numeric" value="'+esc(s.limite)+'"><div style="margin-top:12px"><button class="btn full" id="i_save" type="button">Salva</button></div></div>'+
     '<div class="card"><b>I tuoi dati</b><div class="small muted" style="margin:4px 0 12px">Stanno nel database del tuo Worker Cloudflare, con una copia sul telefono per l\'uso offline.</div><button class="btn sec full" id="i_exp" type="button">Scarica una copia (JSON)</button></div>'+
-    '<div class="card lock"><span class="ic">🔔</span><div><b>Promemoria Apple: in arrivo</b><div class="small muted">Il collegamento con Comandi Rapidi e la chiave dedicata si attiveranno qui.</div></div></div>'+
+    '<a class="row" href="#/promemoria" style="margin-bottom:12px"><span class="ic">🔔</span><span class="tx"><b>Promemoria Apple</b><span>Chiave, orari e Comandi Rapidi</span></span><span class="go">›</span></a>'+
     '<a class="btn danger full" href="/logout">Esci da MyLife</a>';
   $('#i_save').onclick=()=>{const v=Number($('#i_lim').value);if(!v){toast('Inserisci un numero');return;}DB.put('impostazioni','generali',Object.assign({},DB.get('impostazioni','generali'),{limite:v}));toast('✓ Salvato');};
   $('#i_exp').onclick=()=>{const b=new Blob([JSON.stringify({esportato:new Date().toISOString(),dati:DB.data,briefing:BR.read()},null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='mylife-'+TODAY()+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);};
 }
 
 /* ---------------- navigazione ---------------- */
-const VIEWS={'':vHome,obiettivi:vObiettivi,allenamento:vAllenamento,esercizio:vEsercizio,altro:vAltro,studio:vStudio,lavoro:vLavoro,diario:vDiario,revisione:vRevisione,impostazioni:vImpostazioni};
+const VIEWS={'':vHome,obiettivi:vObiettivi,allenamento:vAllenamento,esercizio:vEsercizio,altro:vAltro,studio:vStudio,lavoro:vLavoro,diario:vDiario,revisione:vRevisione,impostazioni:vImpostazioni,promemoria:vPromemoria};
 let lastView='';
 function render(keepScroll){
   const v=(location.hash.replace(/^#\/?/,'').split('/')[0])||'';

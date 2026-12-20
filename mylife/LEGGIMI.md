@@ -28,3 +28,9 @@ Il programma viene dal repository `axed0101/GymApp` (`data.json`, il foglio Exce
 Lo script scrive `mylife/public/piano-allenamento.json` (13 settimane, 4 sessioni a settimana, 43 schede tecniche). In MyLife le sessioni cadono di lunedì, martedì, giovedì e venerdì, contando dalla data di inizio scelta in Allenamento → Impostazioni del programma. I carichi usati e le note finiscono nella raccolta `allenamenti` del database.
 
 Il codice della sezione sta in `mylife/public/allenamento.js`, separato da `index.html`: la sezione Allenamento si sviluppa in una chat dedicata, che modifica solo `allenamento.js`, `piano-allenamento.json` e `strumenti/converti_gymapp.py`.
+
+## Promemoria Apple (Comandi Rapidi)
+Codice del server in `src/promemoria.js`, pagina in Altro → Promemoria (con la guida passo passo per i due comandi).
+- `GET /api/promemoria/nuovi?chiave=…` restituisce i promemoria da creare e non ancora consegnati: abitudini del giorno non fatte (allenamento secondo il programma, spostamenti compresi), scadenze dei prossimi 3 giorni e promemoria aggiunti con 🔔.
+- `POST /api/promemoria/fatti?chiave=…` riceve il testo con i codici `mylife:<id>` dei promemoria completati e li segna come fatti in MyLife.
+- La chiave si genera dall'app; nel database ne resta solo l'impronta (raccolta `segreti`, non leggibile dall'API generica). Gli orari stanno in `impostazioni/promemoria`.

@@ -1,0 +1,191 @@
+// MyLife · Promemoria Apple (Comandi Rapidi).
+//
+// Due indirizzi usati dai Comandi Rapidi dell'iPhone, protetti da una chiave dedicata
+// (non dalla password del sito). La chiave si genera in MyLife → Altro → Promemoria;
+// nel database ne resta solo l'impronta SHA-256 (raccolta "segreti", documento "promemoria").
+//
+//   GET  /api/promemoria/nuovi?chiave=…[&data=AAAA-MM-GG]
+//        i promemoria da creare che non sono ancora stati consegnati (poi li segna come consegnati)
+//   POST /api/promemoria/fatti?chiave=…   (corpo: testo con dentro uno o più "mylife:<id>")
+//        segna in MyLife come fatto ciò che hai completato in Promemoria
+//
+// Id dei promemoria (finiscono nelle note come "mylife:<id>"):
+//   <data>.allenamento | <data>.yachtmaster | <data>.lettura | <data>.diario   abitudini del giorno
+//   scad.<id>   una scadenza della partita IVA
+//   p.<id>      un promemoria aggiunto con il pulsante 🔔 (può essere collegato a un'abitudine)
+
+const enc = new TextEncoder();
+const FUSO = 'Europe/Rome';
+const GYM_OFF = [0, 1, 3, 4]; // sessioni del programma: lunedì, martedì, giovedì, venerdì
+
+export const ORARI_PREDEFINITI = { yachtmaster: '10:00', allenamento: '18:00', lettura: '21:00', diario: '21:30', scadenze: '09:00' };
+const ABITUDINI = [
+  { id: 'yachtmaster', titolo: '⛵ Yachtmaster: 1 ora e 30 di studio', giorni: [1, 2, 3, 4, 5], obj: 90 },
+  { id: 'allenamento', titolo: '🏋️ Allenamento', giorni: [1, 2, 4, 5] },
+  { id: 'lettura', titolo: '📖 Lettura: 50 pagine', giorni: [1, 2, 3, 4, 5], obj: 50 },
+  { id: 'diario', titolo: '📓 Diario serale', giorni: [0, 1, 2, 3, 4, 5, 6] },
+];
+
+async function sha256(t) {
+  const h = await crypto.subtle.digest('SHA-256', enc.encode(t));
+  return [...new Uint8Array(h)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+// ---- date in formato AAAA-MM-GG, calcolate in UTC per non avere sorprese con l'ora legale
+const oggiRoma = () => new Intl.DateTimeFormat('en-CA', { timeZone: FUSO, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+const utc = iso => { const [y, m, d] = iso.split('-').map(Number); return Date.UTC(y, m - 1, d); };
+const isoDi = ms => new Date(ms).toISOString().slice(0, 10);
+const addGiorni = (iso, n) => isoDi(utc(iso) + n * 864e5);
+const dow = iso => new Date(utc(iso)).getUTCDay();
+const lunedi = iso => addGiorni(iso, -((dow(iso) + 6) % 7));
+const diff = (a, b) => Math.round((utc(b) - utc(a)) / 864e5);
+
+// ---- archivio
+async function leggi(db, col, id) {
+  const r = await db.prepare('SELECT data FROM docs WHERE col = ? AND id = ?').bind(col, id).first();
+  return r ? JSON.parse(r.data) : null;
+}
+async function scrivi(db, col, id, dati) {
+  await db.prepare('INSERT INTO docs (col, id, data, updated) VALUES (?, ?, ?, ?) ON CONFLICT(col, id) DO UPDATE SET data = excluded.data, updated = excluded.updated')
+    .bind(col, id, JSON.stringify(dati), Date.now()).run();
+}
+async function tutti(db, col) {
+  const r = await db.prepare('SELECT id, data FROM docs WHERE col = ?').bind(col).all();
+  return r.results.map(x => [x.id, JSON.parse(x.data)]);
+}
+
+// ---- sessione di allenamento di un giorno (stessa regola di allenamento.js, spostamenti compresi)
+function sessioneDi(iso, piano, imp) {
+  if (!piano) return null;
+  const inizio = imp.inizio || '2026-12-21', mv = imp.spostamenti || {};
+  let w, gi;
+  const k = Object.keys(mv).find(x => mv[x] === iso);
+  if (k) { const m = k.match(/^s(\d+)-g(\d+)$/); if (!m) return null; w = +m[1] - 1; gi = +m[2] - 1; }
+  else {
+    w = Math.floor(diff(lunedi(inizio), iso) / 7);
+    gi = GYM_OFF.indexOf(diff(lunedi(iso), iso));
+    if (gi < 0 || mv['s' + (w + 1) + '-g' + (gi + 1)]) return null;
+  }
+  if (w < 0) return undefined; // programma non ancora iniziato: si usano i giorni fissi
+  const s = piano.settimane[w];
+  return s && s.giorni[gi] ? s.giorni[gi] : null;
+}
+const titoloSess = s => s.titolo.replace(/^(Day\s*\d+|Session\s*\w+)\s*[–-]\s*/i, '').replace(/^Session\s*(\w+)\s*\((.*)\)$/i, '$2');
+
+async function caricaPiano(env, url) {
+  try {
+    const r = await env.ASSETS.fetch(new Request(new URL('/piano-allenamento.json', url)));
+    return r.ok ? await r.json() : null;
+  } catch { return null; }
+}
+
+// ---- che cosa va ricordato in un giorno
+async function daRicordare(env, url, iso) {
+  const db = env.DB;
+  const [imp, impAll, giorno, diario, scadenze, manuali, piano] = await Promise.all([
+    leggi(db, 'impostazioni', 'promemoria'), leggi(db, 'impostazioni', 'allenamento'), leggi(db, 'giorni', iso),
+    leggi(db, 'diario', iso), tutti(db, 'scadenze'), tutti(db, 'promemoria'), caricaPiano(env, url),
+  ]);
+  const orari = Object.assign({}, ORARI_PREDEFINITI, (imp && imp.orari) || {});
+  const spenti = (imp && imp.spenti) || {};
+  const g = giorno || {}, ab = g.abitudini || {}, mis = g.misure || {};
+  const out = [];
+  const voce = (id, titolo, data, ora, nota) => out.push({ id, titolo, data, ora, quando: `${data} ${ora}`, note: `${nota ? nota + '\n' : ''}mylife:${id}` });
+
+  for (const h of ABITUDINI) {
+    if (spenti[h.id]) continue;
+    let titolo = h.titolo, oggi = h.giorni.includes(dow(iso));
+    if (h.id === 'allenamento') {
+      const s = sessioneDi(iso, piano, impAll || {});
+      if (s !== undefined) oggi = !!s;
+      if (s) titolo = '🏋️ Allenamento: ' + titoloSess(s);
+    }
+    if (!oggi) continue;
+    const fatto = ab[h.id] || (h.obj && (mis[h.id] || 0) >= h.obj) || (h.id === 'diario' && diario);
+    if (!fatto) voce(`${iso}.${h.id}`, titolo, iso, orari[h.id], 'MyLife · obiettivo di oggi');
+  }
+  if (!spenti.scadenze) {
+    for (const [id, s] of scadenze) {
+      if (!s.fatto && s.data && s.data >= iso && s.data <= addGiorni(iso, 3)) voce(`scad.${id}`, '🧾 ' + s.titolo, s.data, orari.scadenze, 'MyLife · scadenza partita IVA');
+    }
+  }
+  for (const [id, p] of manuali) {
+    if (!p.fatto && p.data) voce(`p.${id}`, p.titolo, p.data, p.ora || '09:00', 'MyLife');
+  }
+  return out;
+}
+
+async function chiaveValida(req, env, url) {
+  const k = url.searchParams.get('chiave') || req.headers.get('X-MyLife-Chiave') || '';
+  if (k.length < 20) return false;
+  const s = await leggi(env.DB, 'segreti', 'promemoria');
+  return !!(s && s.hash && s.hash === await sha256(k));
+}
+
+// segna come fatto in MyLife l'elemento di un promemoria completato
+async function segnaFatto(db, id) {
+  let m = id.match(/^(\d{4}-\d{2}-\d{2})\.(allenamento|yachtmaster|lettura|diario)$/);
+  if (m) {
+    const [, iso, h] = m, g = (await leggi(db, 'giorni', iso)) || {};
+    g.abitudini = Object.assign({}, g.abitudini, { [h]: true });
+    const obj = { yachtmaster: 90, lettura: 50 }[h];
+    if (obj) g.misure = Object.assign({}, g.misure, { [h]: Math.max((g.misure || {})[h] || 0, obj) });
+    await scrivi(db, 'giorni', iso, g);
+    return true;
+  }
+  if ((m = id.match(/^scad\.(.+)$/))) {
+    const s = await leggi(db, 'scadenze', m[1]);
+    if (!s) return false;
+    s.fatto = true; await scrivi(db, 'scadenze', m[1], s); return true;
+  }
+  if ((m = id.match(/^p\.(.+)$/))) {
+    const p = await leggi(db, 'promemoria', m[1]);
+    if (!p) return false;
+    p.fatto = true; await scrivi(db, 'promemoria', m[1], p);
+    if (p.collega) await segnaFatto(db, p.collega);
+    return true;
+  }
+  return false;
+}
+
+const risposta = (dati, stato = 200) => new Response(JSON.stringify(dati), { status: stato, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } });
+
+// indirizzi dei Comandi Rapidi (autenticati con la chiave, non con il cookie)
+export async function promemoriaPubblico(req, env, url) {
+  if (!(await chiaveValida(req, env, url))) {
+    await new Promise(r => setTimeout(r, 500));
+    return risposta({ errore: 'chiave non valida' }, 401);
+  }
+  const azione = url.pathname.split('/')[3];
+  if (azione === 'nuovi' && req.method === 'GET') {
+    const iso = /^\d{4}-\d{2}-\d{2}$/.test(url.searchParams.get('data') || '') ? url.searchParams.get('data') : oggiRoma();
+    const tuttiOggi = await daRicordare(env, url, iso);
+    const gia = new Set((await tutti(env.DB, 'consegnati')).map(([id]) => id));
+    const nuovi = tuttiOggi.filter(p => !gia.has(p.id));
+    const ora = Date.now();
+    for (const p of nuovi) await scrivi(env.DB, 'consegnati', p.id, { t: ora, data: iso });
+    return risposta({ data: iso, quanti: nuovi.length, promemoria: nuovi });
+  }
+  if (azione === 'fatti' && req.method === 'POST') {
+    const testo = (await req.text()).slice(0, 100000);
+    const ids = [...new Set([...testo.matchAll(/mylife:([A-Za-z0-9_.:-]{1,80})/g)].map(m => m[1]))];
+    let n = 0;
+    for (const id of ids) if (await segnaFatto(env.DB, id)) n++;
+    return risposta({ ricevuti: ids.length, segnati: n });
+  }
+  return risposta({ errore: 'percorso sconosciuto' }, 404);
+}
+
+// dall'app (con il cookie): genera una chiave nuova, mostrata una volta sola
+export async function nuovaChiave(env) {
+  const b = crypto.getRandomValues(new Uint8Array(24));
+  const k = btoa(String.fromCharCode(...b)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  await scrivi(env.DB, 'segreti', 'promemoria', { hash: await sha256(k), creata: Date.now() });
+  return risposta({ chiave: k });
+}
+
+// dall'app: rimanda i promemoria di un giorno (per riprovare il comando rapido)
+export async function rimanda(env, iso) {
+  const r = await env.DB.prepare("DELETE FROM docs WHERE col = 'consegnati' AND json_extract(data, '$.data') = ?").bind(iso).run();
+  return risposta({ ok: true, tolti: r.meta ? r.meta.changes : null });
+}

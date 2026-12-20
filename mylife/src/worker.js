@@ -4,6 +4,8 @@
 // Segreti (impostati da GitHub Actions, mai nel repository):
 //   PASSWORD  la password di accesso (dal secret GitHub SITE_PASSWORD)
 
+import { promemoriaPubblico, nuovaChiave, rimanda } from './promemoria.js';
+
 const COOKIE = 'mylife';
 const ANNO = 400 * 24 * 3600; // il massimo che i browser accettano per un cookie
 const COL_OK = /^[a-z_]{1,32}$/;
@@ -113,10 +115,19 @@ async function login(req, env) {
 async function api(req, env, url) {
   const parti = url.pathname.split('/').filter(Boolean); // ['api', 'docs', col, id?]
   if (parti[1] === 'stato') return json({ ok: true, ora: Date.now() });
+  if (parti[1] === 'promemoria' && req.method === 'POST') {
+    if (parti[2] === 'chiave') return nuovaChiave(env);
+    if (parti[2] === 'rimanda') {
+      const iso = url.searchParams.get('data') || '';
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return json({ errore: 'data non valida' }, 400);
+      return rimanda(env, iso);
+    }
+  }
   if (parti[1] !== 'docs' || parti.length < 3 || parti.length > 4) return json({ errore: 'percorso sconosciuto' }, 404);
   const col = parti[2];
   const id = parti[3] ? decodeURIComponent(parti[3]) : null;
   if (!COL_OK.test(col) || (id !== null && !ID_OK.test(id))) return json({ errore: 'nome non valido' }, 400);
+  if (col === 'segreti') return json({ errore: 'non accessibile' }, 403);
   const db = env.DB;
 
   if (id === null) {
@@ -152,6 +163,10 @@ export default {
     if (!env.PASSWORD) return new Response('MyLife: password non ancora configurata.', { status: 503 });
 
     if (url.pathname === '/login') return login(req, env);
+    // Comandi Rapidi: hanno la loro chiave, non il cookie
+    if (url.pathname === '/api/promemoria/nuovi' || url.pathname === '/api/promemoria/fatti') {
+      try { return await promemoriaPubblico(req, env, url); } catch (e) { return json({ errore: 'errore del server' }, 500); }
+    }
     if (url.pathname === '/logout') {
       return new Response(null, { status: 303, headers: { Location: '/login', 'Set-Cookie': `${COOKIE}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax` } });
     }
