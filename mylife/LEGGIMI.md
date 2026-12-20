@@ -26,3 +26,5 @@ Il programma viene dal repository `axed0101/GymApp` (`data.json`, il foglio Exce
     python3 mylife/strumenti/converti_gymapp.py /tmp/gymapp/data.json
 
 Lo script scrive `mylife/public/piano-allenamento.json` (13 settimane, 4 sessioni a settimana, 43 schede tecniche). In MyLife le sessioni cadono di lunedì, martedì, giovedì e venerdì, contando dalla data di inizio scelta in Allenamento → Impostazioni del programma. I carichi usati e le note finiscono nella raccolta `allenamenti` del database.
+
+Il codice della sezione sta in `mylife/public/allenamento.js`, separato da `index.html`: la sezione Allenamento si sviluppa in una chat dedicata, che modifica solo `allenamento.js`, `piano-allenamento.json` e `strumenti/converti_gymapp.py`.
