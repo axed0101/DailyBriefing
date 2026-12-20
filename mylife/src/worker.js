@@ -1,0 +1,182 @@
+// MyLife: Worker Cloudflare che protegge con una password tutto il sito
+// (app MyLife + briefing) e salva i dati dell'app nel database D1.
+//
+// Segreti (impostati da GitHub Actions, mai nel repository):
+//   PASSWORD  la password di accesso (dal secret GitHub SITE_PASSWORD)
+
+const COOKIE = 'mylife';
+const ANNO = 400 * 24 * 3600; // il massimo che i browser accettano per un cookie
+const COL_OK = /^[a-z_]{1,32}$/;
+const ID_OK = /^[A-Za-z0-9_.:-]{1,64}$/;
+const MAX_BODY = 256 * 1024;
+
+const enc = new TextEncoder();
+
+async function hmac(chiave, testo) {
+  const k = await crypto.subtle.importKey('raw', enc.encode(chiave), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const firma = await crypto.subtle.sign('HMAC', k, enc.encode(testo));
+  return btoa(String.fromCharCode(...new Uint8Array(firma))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+// confronto a tempo costante tra due stringhe (passando per un HMAC, così hanno la stessa lunghezza)
+async function uguali(a, b) {
+  const [x, y] = await Promise.all([hmac('cmp', a), hmac('cmp', b)]);
+  let d = 0;
+  for (let i = 0; i < x.length; i++) d |= x.charCodeAt(i) ^ y.charCodeAt(i);
+  return d === 0 && x.length === y.length;
+}
+
+const gettone = env => hmac(env.PASSWORD, 'mylife-sessione-v1');
+
+function leggiCookie(req, nome) {
+  const c = req.headers.get('Cookie') || '';
+  for (const p of c.split(';')) {
+    const i = p.indexOf('=');
+    if (i > 0 && p.slice(0, i).trim() === nome) return p.slice(i + 1).trim();
+  }
+  return '';
+}
+
+async function autenticato(req, env) {
+  const c = leggiCookie(req, COOKIE);
+  return !!c && uguali(c, await gettone(env));
+}
+
+const SICUREZZA = {
+  'X-Content-Type-Options': 'nosniff',
+  'Referrer-Policy': 'same-origin',
+  'X-Frame-Options': 'SAMEORIGIN',
+};
+
+function json(dati, stato = 200) {
+  return new Response(JSON.stringify(dati), {
+    status: stato,
+    headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...SICUREZZA },
+  });
+}
+
+function paginaLogin(errore, dopo) {
+  const html = `<!DOCTYPE html><html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d151d"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MyLife">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<title>MyLife</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;display:flex;align-items:center;justify-content:center;background:#0d151d;color:#e8eef3;font:16px/1.5 system-ui,-apple-system,sans-serif;padding:24px 16px}
+form{width:100%;max-width:340px;background:#1b2835;border:1px solid #253442;border-radius:20px;padding:28px 22px;text-align:center}
+h1{margin:0 0 4px;font-size:26px}
+p{margin:0 0 20px;color:#93a3b1;font-size:14px}
+input{width:100%;font:inherit;font-size:17px;padding:13px 14px;border-radius:12px;border:1.5px solid #253442;background:#0d151d;color:inherit;margin-bottom:12px}
+input:focus{outline:none;border-color:#4fb3d9}
+button{width:100%;font:inherit;font-weight:700;padding:13px;border:0;border-radius:12px;background:#f3b52f;color:#2b1d00;cursor:pointer}
+.err{color:#ff7b6c;margin:-4px 0 12px;font-size:14px}
+</style></head><body>
+<form method="post" action="/login">
+<h1>MyLife</h1><p>Inserisci la password per entrare.</p>
+${errore ? '<div class="err">Password non corretta.</div>' : ''}
+<input type="password" name="password" autocomplete="current-password" placeholder="Password" required autofocus>
+<input type="hidden" name="dopo" value="${String(dopo || '/').replace(/[^A-Za-z0-9_\-./?=&%#]/g, '')}">
+<button type="submit">Entra</button>
+</form></body></html>`;
+  return new Response(html, {
+    status: errore ? 401 : 200,
+    headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', ...SICUREZZA },
+  });
+}
+
+async function login(req, env) {
+  if (req.method !== 'POST') {
+    const dopo = new URL(req.url).searchParams.get('dopo') || '/';
+    return paginaLogin(false, dopo);
+  }
+  const form = await req.formData();
+  const pw = String(form.get('password') || '');
+  let dopo = String(form.get('dopo') || '/');
+  if (!dopo.startsWith('/') || dopo.startsWith('//')) dopo = '/';
+  if (!(await uguali(pw, env.PASSWORD))) {
+    await new Promise(r => setTimeout(r, 800)); // rallenta i tentativi
+    return paginaLogin(true, dopo);
+  }
+  return new Response(null, {
+    status: 303,
+    headers: {
+      Location: dopo,
+      'Set-Cookie': `${COOKIE}=${await gettone(env)}; Path=/; Max-Age=${ANNO}; HttpOnly; Secure; SameSite=Lax`,
+      'Cache-Control': 'no-store',
+    },
+  });
+}
+
+async function api(req, env, url) {
+  const parti = url.pathname.split('/').filter(Boolean); // ['api', 'docs', col, id?]
+  if (parti[1] === 'stato') return json({ ok: true, ora: Date.now() });
+  if (parti[1] !== 'docs' || parti.length < 3 || parti.length > 4) return json({ errore: 'percorso sconosciuto' }, 404);
+  const col = parti[2];
+  const id = parti[3] ? decodeURIComponent(parti[3]) : null;
+  if (!COL_OK.test(col) || (id !== null && !ID_OK.test(id))) return json({ errore: 'nome non valido' }, 400);
+  const db = env.DB;
+
+  if (id === null) {
+    if (req.method !== 'GET') return json({ errore: 'metodo non ammesso' }, 405);
+    const r = await db.prepare('SELECT id, data, updated FROM docs WHERE col = ? ORDER BY id').bind(col).all();
+    return json({ items: r.results.map(x => ({ id: x.id, data: JSON.parse(x.data), updated: x.updated })) });
+  }
+
+  if (req.method === 'GET') {
+    const x = await db.prepare('SELECT data, updated FROM docs WHERE col = ? AND id = ?').bind(col, id).first();
+    return x ? json({ id, data: JSON.parse(x.data), updated: x.updated }) : json({ errore: 'non trovato' }, 404);
+  }
+  if (req.method === 'PUT') {
+    const testo = await req.text();
+    if (testo.length > MAX_BODY) return json({ errore: 'troppo grande' }, 413);
+    let dati;
+    try { dati = JSON.parse(testo); } catch { return json({ errore: 'JSON non valido' }, 400); }
+    const ora = Date.now();
+    await db.prepare('INSERT INTO docs (col, id, data, updated) VALUES (?, ?, ?, ?) ON CONFLICT(col, id) DO UPDATE SET data = excluded.data, updated = excluded.updated')
+      .bind(col, id, JSON.stringify(dati), ora).run();
+    return json({ ok: true, updated: ora });
+  }
+  if (req.method === 'DELETE') {
+    await db.prepare('DELETE FROM docs WHERE col = ? AND id = ?').bind(col, id).run();
+    return json({ ok: true });
+  }
+  return json({ errore: 'metodo non ammesso' }, 405);
+}
+
+export default {
+  async fetch(req, env) {
+    const url = new URL(req.url);
+    if (!env.PASSWORD) return new Response('MyLife: password non ancora configurata.', { status: 503 });
+
+    if (url.pathname === '/login') return login(req, env);
+    if (url.pathname === '/logout') {
+      return new Response(null, { status: 303, headers: { Location: '/login', 'Set-Cookie': `${COOKIE}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax` } });
+    }
+    // icone e manifest restano pubblici: servono a iOS per l'icona della schermata Home
+    const pubblico = url.pathname.startsWith('/icons/') || url.pathname === '/manifest.webmanifest';
+
+    if (!pubblico && !(await autenticato(req, env))) {
+      if (url.pathname.startsWith('/api/')) return json({ errore: 'accesso richiesto' }, 401);
+      const accetta = req.headers.get('Accept') || '';
+      if (req.method === 'GET' && (accetta.includes('text/html') || url.pathname.endsWith('/'))) {
+        return Response.redirect(`${url.origin}/login?dopo=${encodeURIComponent(url.pathname + url.search)}`, 302);
+      }
+      return new Response('Accesso richiesto', { status: 401 });
+    }
+
+    if (url.pathname.startsWith('/api/')) {
+      try { return await api(req, env, url); } catch (e) { return json({ errore: 'errore del server' }, 500); }
+    }
+
+    const r = await env.ASSETS.fetch(req);
+    const h = new Headers(r.headers);
+    for (const [k, v] of Object.entries(SICUREZZA)) h.set(k, v);
+    const tipo = h.get('Content-Type') || '';
+    // pagine e dati del giorno: sempre la versione nuova
+    if (tipo.includes('text/html') || url.pathname.endsWith('.json') || url.pathname.endsWith('sw.js')) h.set('Cache-Control', 'no-cache');
+    return new Response(r.body, { status: r.status, statusText: r.statusText, headers: h });
+  },
+};

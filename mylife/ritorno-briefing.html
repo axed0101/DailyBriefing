@@ -1,0 +1,9 @@
+<style>/* MyLife: pulsanti per tornare all'app (aggiunti solo nella versione pubblicata su MyLife) */
+.ml-back{flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid #253442;background:#0d151d;color:#e8eef3;display:inline-flex;align-items:center;justify-content:center;font:600 22px/1 system-ui,sans-serif;text-decoration:none;margin-right:2px}
+#ml-cov{position:fixed;top:calc(10px + env(safe-area-inset-top));left:12px;z-index:30;display:none;background:rgba(13,21,29,.7)}
+#cover:not(.off):not([hidden]) ~ #ml-cov{display:inline-flex}
+</style>
+<a class="ml-back" id="ml-cov" href="/" aria-label="Torna a MyLife">&#8249;</a>
+<script>
+(function(){var t=document.querySelector('.toprow');if(!t)return;var a=document.createElement('a');a.className='ml-back';a.href='/';a.textContent='\u2039';a.setAttribute('aria-label','Torna a MyLife');t.insertBefore(a,t.firstChild);})();
+</script>

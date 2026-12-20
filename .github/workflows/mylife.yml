@@ -1,0 +1,70 @@
+name: Pubblica MyLife
+
+# A ogni push su main (compreso il briefing quotidiano) ricostruisce MyLife con il briefing
+# e le sue foto, e lo pubblica sul Worker Cloudflare "mylife" (https://mylife.<account>.workers.dev).
+# Secret del repository usati: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, SITE_PASSWORD.
+# Sui branch claude/** fa solo la prova di costruzione, senza pubblicare.
+
+on:
+  push:
+    branches: [main, "claude/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mylife-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  pubblica:
+    runs-on: ubuntu-latest
+    env:
+      WRANGLER_VERSION: "4.170.0"
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      WRANGLER_SEND_METRICS: "false"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet "pillow>=11.3"
+      - name: Prepara MyLife e il briefing con le foto
+        run: bash mylife/costruisci.sh
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm install --global "wrangler@${WRANGLER_VERSION}"
+
+      - name: Prova di costruzione (branch)
+        if: github.ref != 'refs/heads/main'
+        working-directory: mylife
+        run: wrangler deploy --dry-run
+
+      - name: Database D1 (lo crea la prima volta)
+        if: github.ref == 'refs/heads/main'
+        working-directory: mylife
+        run: |
+          trova() { wrangler d1 list --json | python3 -c "import json,sys; print(next((d.get('uuid','') for d in json.load(sys.stdin) if d.get('name')=='mylife'), ''))"; }
+          ID="$(trova)"
+          if [ -z "$ID" ]; then
+            wrangler d1 create mylife
+            ID="$(trova)"
+          fi
+          if [ -z "$ID" ]; then echo "Database D1 non trovato né creato"; exit 1; fi
+          sed -i "s/00000000-0000-0000-0000-000000000000/${ID}/" wrangler.toml
+          wrangler d1 execute mylife --remote --yes --file=schema.sql
+
+      - name: Pubblica il Worker con la password
+        if: github.ref == 'refs/heads/main'
+        working-directory: mylife
+        env:
+          SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
+        run: |
+          if [ -z "${SITE_PASSWORD}" ]; then echo "Manca il secret SITE_PASSWORD"; exit 1; fi
+          umask 077
+          python3 -c "import json,os; json.dump({'PASSWORD': os.environ['SITE_PASSWORD']}, open(os.environ['RUNNER_TEMP'] + '/segreti.json', 'w'))"
+          wrangler deploy --secrets-file "${RUNNER_TEMP}/segreti.json"
+          rm -f "${RUNNER_TEMP}/segreti.json"

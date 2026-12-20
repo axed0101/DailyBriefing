@@ -1,0 +1,19 @@
+# Worker di MyLife: file statici (app + briefing) protetti da password, più l'archivio D1.
+# Il database_id viene inserito da GitHub Actions al momento della pubblicazione
+# (vedi .github/workflows/mylife.yml): qui resta un segnaposto, usato anche per le prove in locale.
+name = "mylife"
+main = "src/worker.js"
+compatibility_date = "2025-09-01"
+workers_dev = true
+preview_urls = false
+
+[assets]
+directory = "../dist"
+binding = "ASSETS"
+run_worker_first = true
+not_found_handling = "none"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "mylife"
+database_id = "00000000-0000-0000-0000-000000000000"
