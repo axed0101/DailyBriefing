@@ -90,7 +90,11 @@ async function daRicordare(env, url, iso) {
   const spenti = (imp && imp.spenti) || {};
   const g = giorno || {}, ab = g.abitudini || {}, mis = g.misure || {};
   const out = [];
-  const voce = (id, titolo, data, ora, nota) => out.push({ id, titolo, data, ora, quando: `${data} ${ora}`, note: `${nota ? nota + '\n' : ''}mylife:${id}` });
+  // "quando" nel formato italiano (20/12/2026 21:30), che Comandi Rapidi riconosce come data; "quando_iso" per altri usi
+  const voce = (id, titolo, data, ora, nota) => {
+    const [y, m, d] = data.split('-');
+    out.push({ id, titolo, data, ora, quando: `${d}/${m}/${y} ${ora}`, quando_iso: `${data}T${ora}:00`, note: `${nota ? nota + '\n' : ''}mylife:${id}` });
+  };
 
   for (const h of ABITUDINI) {
     if (spenti[h.id]) continue;
