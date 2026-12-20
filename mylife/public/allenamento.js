@@ -22,12 +22,21 @@ async function loadPiano(){
   return PIANO;
 }
 const GYM_OFF=[0,1,3,4]; // sessione -> giorni dopo il lunedì
-const GYM_NOMI=['Lun','Mar','Gio','Ven'];
 const GSET=()=>Object.assign({inizio:'2026-12-21',carichi:{}},DB.get('impostazioni','allenamento')||{});
 const dayDiff=(a,b)=>Math.round((dateOf(b)-dateOf(a))/864e5);
-const gymDate=(w,gi)=>addDays(weekStart(GSET().inizio),w*7+GYM_OFF[gi]);
+/* le sessioni spostate a mano dal calendario: {"s1-g3":"2026-12-23"} in impostazioni/allenamento.spostamenti */
+const gymMoves=()=>GSET().spostamenti||{};
+const gymDateStd=(w,gi)=>addDays(weekStart(GSET().inizio),w*7+GYM_OFF[gi]);
+const gymDate=(w,gi)=>gymMoves()['s'+(w+1)+'-g'+(gi+1)]||gymDateStd(w,gi);
 const gymWeekOf=iso=>Math.floor(dayDiff(weekStart(GSET().inizio),iso)/7);
-const gymSessOf=iso=>{const gi=GYM_OFF.indexOf(dayDiff(weekStart(iso),iso));return {w:gymWeekOf(iso),gi};};
+const gymSessOf=iso=>{const mv=gymMoves();
+  for(const k in mv)if(mv[k]===iso){const m=k.match(/^s(\d+)-g(\d+)$/);if(m)return {w:+m[1]-1,gi:+m[2]-1};}
+  const w=gymWeekOf(iso),gi=GYM_OFF.indexOf(dayDiff(weekStart(iso),iso));
+  if(gi>=0&&mv['s'+(w+1)+'-g'+(gi+1)])return {w,gi:-1}; // la sessione di questo giorno è stata spostata
+  return {w,gi};};
+/* c'è una sessione del programma in questo giorno? (anche per gli Obiettivi) */
+const gymIsDay=iso=>{const g=gymSessOf(iso);return g.gi>=0&&!!sessione(g.w,g.gi);};
+const gNome=iso=>{const x=dateOf(iso).toLocaleDateString('it-IT',{weekday:'short'}).replace('.','');return x.charAt(0).toUpperCase()+x.slice(1);};
 const sessione=(w,gi)=>PIANO&&PIANO.settimane[w]?PIANO.settimane[w].giorni[gi]||null:null;
 const titoloSess=s=>s?s.titolo.replace(/^(Day\s*\d+|Session\s*\w+)\s*[–-]\s*/i,'').replace(/^Session\s*(\w+)\s*\((.*)\)$/i,'$2'):'';
 /* la sessione di oggi, o se oggi è riposo la prossima */
@@ -440,6 +449,15 @@ body.gx-resting .wrap{padding-bottom:130px}
 .gx-lg{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted);margin-top:10px}
 .gx-lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1.5px solid var(--line)}
 .gx-acts{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.gx-mvl{border:0;background:var(--sea2);color:var(--sea);font-weight:700;font-size:12px;letter-spacing:0;text-transform:none;border-radius:999px;padding:5px 10px;cursor:pointer;flex:none}
+.gx-mvp{margin-top:12px;padding:12px;border-radius:14px;background:var(--page);border:1.5px solid var(--sea)}
+.gx-mvd{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:10px}
+.gx-mvd button{min-height:62px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:2px;font-size:12px}
+.gx-mvd button b{font-size:15px}
+.gx-mvd button i{font-style:normal;font-size:10px;font-weight:700;color:var(--sea);min-height:12px}
+.gx-mvd button.cur{border-color:var(--sun);background:var(--sun2);color:var(--sun);cursor:default}
+.gx-mvd button.cur i{color:var(--sun)}
+.gx-mvd button.std{border-style:dashed}
 .gx-stage{position:relative;padding:0;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#1d3340,var(--card))}
 .gx-stage svg{display:block;width:100%;height:auto;max-height:360px;margin:0 auto}
 .gx-ph{position:absolute;left:10px;top:10px;font-size:12px;font-weight:700;background:rgba(13,21,29,.8);border:1px solid var(--line);border-radius:8px;padding:3px 8px}
@@ -525,8 +543,8 @@ async function vAllenamento(){
   if(def.stato==='prima')avviso='Il programma inizia '+fmtLong(GSET().inizio).toLowerCase()+'. Intanto puoi guardare le sessioni.';
   else if(def.stato==='finito')avviso='Hai finito le 13 settimane del programma. Puoi ripartire cambiando la data di inizio qui sotto.';
   else if(def.stato==='riposo'&&gymSel.w===def.w&&gymSel.gi===def.gi)avviso='🧘 Oggi riposo. Ecco la prossima sessione.';
-  const chips=S.giorni.map((g,i)=>{const d=gymDate(w,i),dn=habitDone(d,h);
-    return '<button type="button" class="gchip'+(i===gi?' on':'')+(d===t?' today':'')+'" data-gi="'+i+'"><b>'+GYM_NOMI[i]+' '+dateOf(d).getDate()+'</b><span>'+esc(titoloSess(g))+'</span>'+(dn?'<i>✓</i>':'')+'</button>';}).join('');
+  const chips=S.giorni.map((g,i)=>[g,i,gymDate(w,i)]).sort((a,b)=>a[2].localeCompare(b[2])).map(([g,i,d])=>{const dn=habitDone(d,h);
+    return '<button type="button" class="gchip'+(i===gi?' on':'')+(d===t?' today':'')+'" data-gi="'+i+'"><b>'+gNome(d)+' '+dateOf(d).getDate()+'</b><span>'+esc(titoloSess(g))+'</span>'+(dn?'<i>✓</i>':'')+'</button>';}).join('');
   /* righe delle serie di ogni esercizio */
   const info=sess.esercizi.map(e=>{const p=parseSerie(e.serie),L=log.esercizi[e.nome]||{},prev=prevSets(e.nome,iso);
     const serie=setsOf(L).map(x=>Object.assign({kg:'',rip:'',ok:false},x));while(serie.length<p.n)serie.push({kg:'',rip:'',ok:false});
@@ -561,7 +579,7 @@ async function vAllenamento(){
     '<div class="card"><div class="calh"><button type="button" id="wp" aria-label="Settimana precedente"'+(w===0?' disabled':'')+'>‹</button><div style="text-align:center"><b>Settimana '+S.n+' di '+PIANO.settimane.length+'</b><div class="small muted">Fase '+esc(S.fase)+' · '+fmtShort(gymDate(w,0))+'</div></div><button type="button" id="wn" aria-label="Settimana successiva"'+(w>=PIANO.settimane.length-1?' disabled':'')+'>›</button></div>'+
       '<div class="gchips">'+chips+'</div>'+
       (w!==def.w||gi!==def.gi?'<button type="button" class="btn sec full" id="goToday" style="margin-top:10px">↩︎ Torna '+(def.stato==='oggi'?'a oggi':'alla prossima sessione')+'</button>':'')+'</div>'+
-    '<div class="ghd">'+esc(fmtLong(iso))+'</div><h2 style="margin:0 0 10px">'+esc(sess.titolo)+'</h2>'+
+    '<div class="ghd" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span>'+esc(fmtLong(iso))+(gymMoves()[id]?' · spostato':'')+'</span><button type="button" class="gx-mvl" id="gx-mv">↔︎ Cambia giorno</button></div><h2 style="margin:0 0 10px">'+esc(sess.titolo)+'</h2>'+
     '<div class="card">'+head+(gymHasData(log)||done?'<button type="button" class="gx-del" id="gx-del">🗑 Elimina questo allenamento</button>':'')+'</div>'+
     wuHtml(sess,log,id)+
     (isToday?'<div class="card">'+goalRow({k:'hab:allenamento',e:'🏋️',n:'Allenamento fatto',s:'Lo ritrovi anche negli Obiettivi',done})+'</div>':'')+
@@ -598,6 +616,7 @@ async function vAllenamento(){
     log.fine=new Date().toISOString();salva();setHabit(iso,'allenamento',true);if(REST)stopRest();toast('💪 Allenamento salvato');vAllenamento();window.scrollTo(0,0);};
   const ro=$('#gx-reopen');if(ro)ro.onclick=()=>{delete log.fine;salva();vAllenamento();};
   const dl=$('#gx-del');if(dl)dl.onclick=()=>gymElimina(w,gi);
+  $('#gx-mv').onclick=()=>{gymCalSel=iso;gymCalM=iso.slice(0,7);gymMoveOpen=true;location.hash='#/allenamento/calendario';};
   wuBind(sess,log,id,salva);
   app.querySelectorAll('.gx-set').forEach(r=>{const i=+r.dataset.x,j=+r.dataset.j,x=info[i],sv=x.serie[j];
     r.querySelectorAll('.gx-in').forEach(inp=>inp.addEventListener('input',()=>{sv[inp.dataset.f]=inp.value.trim();salvaPresto();
@@ -620,7 +639,9 @@ async function vAllenamento(){
   app.querySelectorAll('[data-note]').forEach(tx=>tx.addEventListener('input',()=>{info[+tx.dataset.note].L.note=tx.value.trim();salvaPresto();}));
   $('#g_save').onclick=()=>{const ini=$('#g_ini').value;if(!ini){toast('Scegli la data di inizio');return;}
     const car={};app.querySelectorAll('[data-al]').forEach(i=>{const v=i.value.trim().replace(',','.');if(v!==''&&!isNaN(+v))car[i.dataset.al]=+v;});
-    DB.put('impostazioni','allenamento',{inizio:ini,carichi:car});gymSel=null;toast('✓ Programma aggiornato');vAllenamento();};
+    const old=GSET(),mvs=Object.keys(old.spostamenti||{}).length;
+    if(ini!==old.inizio&&mvs&&!confirm('Cambiando la data di inizio, le '+mvs+' sessioni spostate a mano tornano ai loro giorni normali. Continuare?'))return;
+    DB.put('impostazioni','allenamento',{inizio:ini,carichi:car,spostamenti:ini===old.inizio?(old.spostamenti||{}):{}});gymSel=null;toast('✓ Programma aggiornato');vAllenamento();};
   tick();
 }
 
@@ -677,7 +698,26 @@ function wuBind(sess,log,id,salva){
 }
 
 /* ---------- 📅 calendario e storico degli allenamenti ---------- */
-let gymCalM=null,gymCalSel=null;
+let gymCalM=null,gymCalSel=null,gymMoveOpen=false;
+/* sposta la sessione (w,gi) al giorno "to" della stessa settimana; se è occupato, le due sessioni si scambiano */
+function gymSposta(w,gi,to){
+  const s=GSET(),from=gymDate(w,gi);if(from===to)return;
+  const mv=Object.assign({},s.spostamenti||{}),o=gymSessOf(to),swap=o.gi>=0&&!!sessione(o.w,o.gi)&&!(o.w===w&&o.gi===gi);
+  const put=(w2,gi2,d)=>{const k=logId(w2,gi2);if(d===gymDateStd(w2,gi2))delete mv[k];else mv[k]=d;};
+  put(w,gi,to);if(swap)put(o.w,o.gi,from);
+  const h=HABITS.find(x=>x.id==='allenamento'),dF=habitDone(from,h),dT=habitDone(to,h);
+  const logs=[[w,gi,to]].concat(swap?[[o.w,o.gi,from]]:[]).map(([a,b,d])=>[logId(a,b),DB.get('allenamenti',logId(a,b)),d]);
+  DB.put('impostazioni','allenamento',Object.assign({},s,{spostamenti:mv}));
+  /* la spunta "fatto" segue la sessione */
+  if(swap){if(dF!==dT){setHabit(from,'allenamento',dT);setHabit(to,'allenamento',dF);}}
+  else{if(dF){setHabit(to,'allenamento',true);setHabit(from,'allenamento',false);}}
+  logs.forEach(([id,l,d])=>{if(l)DB.put('allenamenti',id,Object.assign({},l,{data:d}));});
+  gymCalSel=to;gymMoveOpen=false;if(gymSel&&gymSel.w===w&&gymSel.gi===gi)gymSel={w,gi};
+  toast((swap?'↔︎ Scambiato con '+titoloSess(sessione(o.w,o.gi)):'✓ Spostato')+': '+fmtShort(to),()=>{
+    DB.put('impostazioni','allenamento',s);setHabit(from,'allenamento',dF);setHabit(to,'allenamento',dT);
+    logs.forEach(([id,l])=>{if(l)DB.put('allenamenti',id,l);});gymCalSel=from;vGymCal();});
+  vGymCal();
+}
 function gymInfo(iso){
   const h=HABITS.find(x=>x.id==='allenamento'),{w,gi}=gymSessOf(iso),sess=gi>=0&&w>=0?sessione(w,gi):null,id=sess?logId(w,gi):null,log=id?DB.get('allenamenti',id):null,done=habitDone(iso,h);
   const ok=log?Object.values(log.esercizi||{}).reduce((a,v)=>a+setsOf(v).filter(x=>x.ok).length,0):0;
@@ -700,7 +740,15 @@ function vGymCal(){
     const vol=es.reduce((a,[,ss])=>a+volume(ss),0),dur=L.inizio&&L.fine?mmss((new Date(L.fine)-new Date(L.inizio))/1000):'';
     det+='<div class="small muted" style="margin-top:8px">'+[I.ok+' serie fatte',vol?Math.round(vol).toLocaleString('it-IT')+' kg di volume':'',dur?'durata '+dur:'',L.riscaldamento&&L.riscaldamento.fatto?'🔥 riscaldamento fatto':''].filter(Boolean).join(' · ')+'</div>';
     if(es.length)det+='<div class="lst" style="margin-top:6px">'+es.map(([n,ss])=>'<div class="it"><div class="tx"><b style="font-weight:600">'+esc(n)+'</b><div class="small muted">'+esc(ss.map(x=>(x.kg!==''?x.kg+' kg':'')+(x.rip!==''?' × '+x.rip:'')).join(' · '))+'</div></div></div>').join('')+'</div>';}
-  det+='<div class="gx-acts">'+(I.sess?'<button type="button" class="btn" id="gc-open">▶ Apri la sessione</button>':'')+
+  if(I.sess){const ws=addDays(weekStart(GSET().inizio),I.w*7),std=gymDateStd(I.w,I.gi),moved=std!==iso;
+    det+=(moved?'<div class="small muted" style="margin-top:6px">↔︎ Spostato da '+esc(fmtLong(std).toLowerCase())+'</div>':'');
+    if(gymMoveOpen){det+='<div class="gx-mvp"><b>In che giorno la fai?</b><div class="small muted">Settimana '+(I.w+1)+'. Se scegli un giorno con un’altra sessione, le due si scambiano.</div><div class="gx-mvd">'+
+      [0,1,2,3,4,5,6].map(k=>{const d=addDays(ws,k),o=gymSessOf(d),occ=o.gi>=0&&sessione(o.w,o.gi);
+        return '<button type="button" data-mv="'+d+'" class="'+(d===iso?'cur':'')+(d===std&&d!==iso?' std':'')+'"'+(d===iso?' disabled':'')+' aria-label="'+esc(fmtLong(d))+'"><span>'+gNome(d)+'</span><b>'+dateOf(d).getDate()+'</b><i>'+(occ?'D'+(o.gi+1):'')+'</i></button>';}).join('')+
+      '</div>'+(moved?'<button type="button" class="btn sec full" data-mv="'+std+'" style="margin-top:10px">↩︎ Torna al giorno previsto ('+esc(fmtShort(std))+')</button>':'')+
+      '<button type="button" class="btn sec full" id="gc-mvx" style="margin-top:8px">Annulla</button></div>';}
+  }
+  det+='<div class="gx-acts">'+(I.sess?'<button type="button" class="btn" id="gc-open">▶ Apri la sessione</button>'+(gymMoveOpen?'':'<button type="button" class="btn sec" id="gc-mv">↔︎ Sposta in un altro giorno</button>'):'')+
     '<button type="button" class="btn sec" id="gc-tog">'+(I.done?'↩︎ Segna come da fare':'✓ Segna come fatto')+'</button>'+
     (I.sess&&(gymHasData(L)||I.done)?'<button type="button" class="btn danger" id="gc-del">🗑 Elimina questo allenamento</button>':'')+'</div></div>';
   const dw=['L','M','M','G','V','S','D'].map(x=>'<span class="dw">'+x+'</span>').join('');
@@ -711,7 +759,10 @@ function vGymCal(){
     '<div class="small muted" style="margin-top:8px">Questo mese: '+fatti+' allenament'+(fatti===1?'o':'i')+' fatt'+(fatti===1?'o':'i')+(prog?' su '+prog+' in programma fino a oggi':'')+'.</div></div>'+det;
   const mv=d=>{const dt=new Date(y,m-1+d,1);gymCalM=dt.getFullYear()+'-'+pad(dt.getMonth()+1);vGymCal();};
   $('#gc-p').onclick=()=>mv(-1);$('#gc-n').onclick=()=>mv(1);
-  app.querySelectorAll('.gx-cal button[data-d]').forEach(b=>b.onclick=()=>{gymCalSel=b.dataset.d;vGymCal();});
+  app.querySelectorAll('.gx-cal button[data-d]').forEach(b=>b.onclick=()=>{gymCalSel=b.dataset.d;gymMoveOpen=false;vGymCal();});
+  const mo=$('#gc-mv');if(mo)mo.onclick=()=>{gymMoveOpen=true;vGymCal();};
+  const mx=$('#gc-mvx');if(mx)mx.onclick=()=>{gymMoveOpen=false;vGymCal();};
+  app.querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>gymSposta(I.w,I.gi,b.dataset.mv));
   const op=$('#gc-open');if(op)op.onclick=()=>{gymSel={w:I.w,gi:I.gi};location.hash='#/allenamento';};
   $('#gc-tog').onclick=()=>{setHabit(iso,'allenamento',!I.done);
     if(!I.done&&L&&!L.fine&&I.id)DB.put('allenamenti',I.id,Object.assign({},L,{fine:new Date().toISOString()}));
