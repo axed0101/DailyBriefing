@@ -38,13 +38,20 @@ a{color:var(--sea)}
 .lang{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;padding:2px;background:var(--page);cursor:pointer;font:700 12px Inter,sans-serif}
 .lang span{padding:4px 9px;border-radius:999px;color:var(--muted)}
 .lang span.on{background:var(--sea);color:#06202c}
-.groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:760px;margin:8px auto 0}
-.grp{border:1.5px solid var(--line);background:var(--page);border-radius:12px;padding:6px 8px;cursor:pointer;text-align:left;font:600 13px/1.2 Inter,sans-serif;color:var(--muted)}
-.grp b{display:block;font:700 14px/1.2 Sora,Inter,sans-serif;color:var(--ink)}
-.grp small{font-size:11px}
+.groups{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;max-width:760px;margin:8px auto 0}
+.grp{position:relative;border:1.5px solid var(--line);background:var(--page);border-radius:12px;padding:5px 3px 6px;cursor:pointer;text-align:center;color:var(--muted)}
+.grp .e{display:block;font-size:17px;line-height:1.25}
+.grp b{display:block;font:700 11px/1.2 Inter,sans-serif;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .grp.on{border-color:var(--sea);background:var(--sea2)}
 .grp.on b{color:var(--sea)}
-.grp.done small{color:var(--sun)}
+.grp.done{border-color:#6b5520}
+.grp .ck{position:absolute;top:-6px;right:-4px;width:18px;height:18px;border-radius:50%;background:var(--sun);color:#3d2a00;font:800 11px/18px Inter,sans-serif;text-align:center}
+.ghd{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--sea);margin:20px 0 0}
+.ghd+.panel{margin-top:8px}
+.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));z-index:15;transform:translate(-50%,16px);background:var(--okbg);border:1px solid var(--ok);color:var(--ink);border-radius:999px;padding:6px 6px 6px 16px;display:flex;align-items:center;gap:12px;font-weight:700;font-size:14px;white-space:nowrap;box-shadow:0 6px 18px var(--shadow);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:calc(100% - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast span{overflow:hidden;text-overflow:ellipsis}
+.toast button{flex:none;border:0;background:var(--sea);color:#06202c;border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer;min-height:36px}
 #hdate{cursor:pointer}
 .toprow span{font-size:13px;color:var(--muted);white-space:nowrap}
 .route{position:relative;height:42px;max-width:760px;margin:2px auto 0}
@@ -198,7 +205,7 @@ summary{cursor:pointer;font-weight:600;color:var(--sea);min-height:40px;display:
 .cover .go .btn{width:100%;min-height:54px;font-size:17px}
 .cover .badge{display:inline-flex;align-items:center;gap:6px;background:var(--okbg);color:var(--ok);font-weight:700;font-size:13px;border-radius:999px;padding:4px 12px;margin-bottom:12px;align-self:flex-start}
 @media (prefers-reduced-motion:reduce){.cover{transition:none}}
-@media (prefers-reduced-motion:reduce){.flash .in,.bar i{transition:none}}
+@media (prefers-reduced-motion:reduce){.flash .in,.bar i,.toast{transition:none}}
 </style>
 </head>
 <body>
@@ -211,6 +218,7 @@ summary{cursor:pointer;font-weight:600;color:var(--sea);min-height:40px;display:
     <div class="stepname"><span id="sname"></span><span id="scount"></span></div>
   </header>
   <main id="main"><div class="page" id="page"></div></main>
+  <div class="toast" id="toast" role="status" aria-live="polite"><span id="toastt"></span><button type="button" id="toastu"></button></div>
   <nav class="nav"><div class="navin"><button class="arrow" id="prev" type="button" aria-label="Indietro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19"/></svg></button><div class="navmid" id="navmid"></div><button class="arrow pri" id="next" type="button" aria-label="Avanti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 L16 12 L9 19"/></svg></button></div></nav>
 </div>
 <script>
@@ -234,8 +242,13 @@ const UI={
 en:{hello:'Good morning Alessio',loading:'Preparing your briefing…',g_goals:'Goals',g_english:'English',g_news:'News',
  s_intro:'Good morning',s_goals:'Goals',s_words:'English words',s_gram:'Grammar',s_idiom:'Idiom',s_naut:'Nautical terms',s_end:'Finish',
  next_step:'next step',last_step:'last step',of:'of',go_to:'Go to',back:'Back',next:'Next',finish:'Finish',
- thought:'Thought of the day',intro_lead:'{n} steps, one at a time. Jump between Goals, English and News at the top.',
- goals_h:'Your goals',goals_lead:'Tick them off as you go: they stay ticked for today.',
+ thought:'Thought of the day',intro_lead:'{n} steps in 5 chapters. Jump between chapters at the top.',enc:'For today',
+ goals_h:'Your goals',goals_lead:'Each chapter ticks itself when you reach its end, or tick it here. Habits you tick yourself.',
+ goals_ch:'Briefing chapters',goals_hab:'Today\'s habits',goals_rest:'No habits today: just the briefing.',
+ ch_rifl:'Reflection',ch_english:'English',ch_news:'News',ch_nautica:'Yachting',ch_curiosita:'Curiosity',
+ chd_rifl:'Thought of the day and encouragement.',chd_english:'Words, grammar and idiom: done when you finish the word quiz.',chd_news:'World, Italy, Sardinia, finance, tech and AI.',chd_nautica:'News, boats of the day and nautical terms.',chd_curiosita:'Science and space.',
+ toast_done:'✓ {c} completed',undo:'Undo',s_techai:'💻 Tech & AI',
+ m_rifl:'thought + {n} goals',m_english:'{n} words · grammar',m_news:'{n} stories',m_nautica:'{b} boats · {n} terms',m_curiosita:'science · space',
  gram_lead:'English grammar',idiom_lead:'English idiom',
  c_thought:'Thought of the day',c_goals:'Goals',c_today:'{n} for today',c_words:'English words',c_words_n:'{n} words',c_gram:'Grammar and idiom',c_naut:'Nautical English',c_naut_n:'{n} terms',c_news:'News',c_news_n:'{n} in {s} sections',c_boats:'Boats of the day',c_boats_n:'{n} boats',
  c_done:'✓ Today\'s briefing completed',c_start:'Start the briefing ›',c_resume:'Resume from «{s}» ›',c_restart:'Start over',
@@ -258,8 +271,13 @@ en:{hello:'Good morning Alessio',loading:'Preparing your briefing…',g_goals:'G
 it:{hello:'Buongiorno Alessio',loading:'Sto preparando il briefing…',g_goals:'Obiettivi',g_english:'Inglese',g_news:'Notizie',
  s_intro:'Buongiorno',s_goals:'Obiettivi',s_words:'Parole inglesi',s_gram:'Grammatica',s_idiom:'Modo di dire',s_naut:'Termini nautici',s_end:'Fine',
  next_step:'prossima tappa',last_step:'ultima tappa',of:'di',go_to:'Vai a',back:'Indietro',next:'Avanti',finish:'Concludi',
- thought:'Riflessione del giorno',intro_lead:'{n} tappe, una alla volta. In alto passi tra Obiettivi, Inglese e Notizie.',
- goals_h:'I tuoi obiettivi',goals_lead:'Spuntali quando li completi: restano segnati per oggi.',
+ thought:'Riflessione del giorno',intro_lead:'{n} tappe in 5 capitoli. In alto passi da un capitolo all\'altro.',enc:'Per oggi',
+ goals_h:'I tuoi obiettivi',goals_lead:'Ogni capitolo si spunta da solo quando arrivi alla fine, oppure spuntalo qui. Le abitudini le spunti tu.',
+ goals_ch:'Capitoli del briefing',goals_hab:'Abitudini di oggi',goals_rest:'Oggi niente abitudini: solo il briefing.',
+ ch_rifl:'Riflessione',ch_english:'Inglese',ch_news:'Notizie',ch_nautica:'Nautica',ch_curiosita:'Curiosità',
+ chd_rifl:'Riflessione del giorno e incoraggiamento.',chd_english:'Parole, grammatica e modo di dire: fatto quando finisci il quiz delle parole.',chd_news:'Mondo, Italia, Sardegna, finanza, tech e AI.',chd_nautica:'Notizie, barche del giorno e termini nautici.',chd_curiosita:'Scienza e spazio.',
+ toast_done:'✓ {c} completato',undo:'Annulla',s_techai:'💻 Tech e AI',
+ m_rifl:'riflessione + {n} obiettivi',m_english:'{n} parole · grammatica',m_news:'{n} notizie',m_nautica:'{b} barche · {n} termini',m_curiosita:'scienza · spazio',
  gram_lead:'Grammatica inglese',idiom_lead:'Modo di dire inglese',
  c_thought:'Riflessione del giorno',c_goals:'Obiettivi',c_today:'{n} per oggi',c_words:'Parole inglesi',c_words_n:'{n} parole',c_gram:'Grammatica e modo di dire',c_naut:'Inglese nautico',c_naut_n:'{n} termini',c_news:'Notizie',c_news_n:'{n} in {s} sezioni',c_boats:'Barche del giorno',c_boats_n:'{n} modelli',
  c_done:'✓ Briefing di oggi completato',c_start:'Inizia il briefing ›',c_resume:'Riprendi da «{s}» ›',c_restart:'Ricomincia dall\'inizio',
@@ -337,12 +355,42 @@ function drawRoute(){
   route.querySelectorAll('.hit').forEach(g=>{const go_=()=>go(+g.dataset.i);g.addEventListener('click',go_);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go_();}});});
 }
 const ro=new ResizeObserver(drawRoute);ro.observe(route);
-const GROUPS=[['goals','g_goals'],['english','g_english'],['news','g_news']];
+/* ---------- i 5 capitoli: uno stato solo, segnato da solo a fine capitolo o a mano dagli Obiettivi ---------- */
+const CAPS=[{g:'rifl',e:'☀️'},{g:'english',e:'🇬🇧'},{g:'news',e:'📰'},{g:'nautica',e:'⛵'},{g:'curiosita',e:'🔭'}];
+const hasCap=g=>steps.some(st=>st.group===g);
+const isCap=g=>CAPS.some(c=>c.g===g);
+const capDone=g=>!!(day&&day.capitoli&&day.capitoli[g]);
+const lastOf=g=>{let k=-1;steps.forEach((st,i)=>{if(st.group===g)k=i;});return k;};
+let hasQuiz=false,toastT=null;
+function setCap(g,v,auto){
+  if(!day)return;day.capitoli=Object.assign({},day.capitoli,{[g]:!!v});
+  if(auto)day.capAuto=Object.assign({},day.capAuto,{[g]:true});
+  const all=CAPS.every(c=>!hasCap(c.g)||capDone(c.g));
+  if(all&&!day.completato){day.completato=true;day.ora=new Date().toISOString();day.compAuto=true;}
+  else if(!all&&day.completato&&day.compAuto){day.completato=false;day.compAuto=false;delete day.ora;}
+  saveDay();drawGroups();
+  document.querySelectorAll('#page input[data-c]').forEach(c=>{c.checked=capDone(c.dataset.c);c.closest('.goal').classList.toggle('done',c.checked);});
+}
+/* arrivo alla fine di un capitolo: si segna una volta sola (se poi lo togli, non si rimette da solo) */
+function autoCap(g){
+  if(!day||!isCap(g)||capDone(g)||(day.capAuto&&day.capAuto[g]))return;
+  setCap(g,true,true);
+  $('#toastt').textContent=t('toast_done',{c:t('ch_'+g)});const u=$('#toastu');u.textContent=t('undo');
+  u.onclick=()=>{setCap(g,false);hideToast();};
+  $('#toast').classList.add('on');clearTimeout(toastT);toastT=setTimeout(hideToast,6000);
+}
+function hideToast(){$('#toast').classList.remove('on');}
+/* fine capitolo = fondo dell'ultima tappa del capitolo (l'Inglese invece solo finendo il quiz) */
+function atEnd(){
+  const st=steps[cur];if(!st||st.trainer||!isCap(st.group)||cur!==lastOf(st.group))return;
+  if(st.group==='english'&&hasQuiz)return;
+  const m=$('#main');if(m.scrollTop+m.clientHeight>=m.scrollHeight-40)autoCap(st.group);
+}
+$('#main').addEventListener('scroll',atEnd,{passive:true});
 function drawGroups(){
   const el=$('#groups');if(!el||!steps.length)return;const gc=steps[cur].group;
-  el.innerHTML=GROUPS.filter(([g])=>steps.some(st=>st.group===g)).map(([g,k])=>{
-    const ss=steps.filter(st=>st.group===g),seen=ss.filter(st=>day&&day.visti&&day.visti.includes(st.key)).length;
-    return '<button type="button" class="grp'+(g===gc?' on':'')+(seen===ss.length?' done':'')+'" data-g="'+g+'"><b>'+t(k)+'</b><small>'+seen+'/'+ss.length+'</small></button>';}).join('');
+  el.innerHTML=CAPS.filter(c=>hasCap(c.g)).map(c=>{const dn=capDone(c.g);
+    return '<button type="button" class="grp'+(c.g===gc?' on':'')+(dn?' done':'')+'" data-g="'+c.g+'" aria-label="'+esc(t('ch_'+c.g))+(dn?' ✓':'')+'"><span class="e">'+c.e+'</span><b>'+esc(t('ch_'+c.g))+'</b>'+(dn?'<span class="ck">✓</span>':'')+'</button>';}).join('');
   el.querySelectorAll('.grp').forEach(b=>b.onclick=()=>{const i=steps.findIndex(st=>st.group===b.dataset.g);if(i>=0)go(i);});
 }
 
@@ -358,11 +406,13 @@ function go(i){
   const nx=$('#next');nx.hidden=cur===steps.length-1;nx.setAttribute('aria-label',cur===steps.length-2?t('finish'):t('next'));$('#prev').setAttribute('aria-label',t('back'));
   const nm=$('#navmid');if(nm)nm.innerHTML=cur<steps.length-1?'<b>'+esc(steps[cur+1].title)+'</b>'+t('next_step'):'<b>'+t('s_end')+'</b>'+t('last_step');
   const page=$('#page');page.innerHTML='';st.render(page);$('#main').scrollTop=0;
-  drawRoute();
+  drawRoute();setTimeout(atEnd,700);
 }
+/* Avanti dall'ultima tappa di un capitolo = capitolo finito (tranne l'Inglese, che vuole il quiz) */
+function fwd(){const st=steps[cur];if(st&&cur===lastOf(st.group)&&!(st.group==='english'&&hasQuiz))autoCap(st.group);go(cur+1);}
 $('#prev').onclick=()=>go(cur-1);
-$('#next').onclick=()=>go(cur+1);
-document.addEventListener('keydown',e=>{if(/input|textarea/i.test(e.target.tagName))return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1);});
+$('#next').onclick=fwd;
+document.addEventListener('keydown',e=>{if(/input|textarea/i.test(e.target.tagName))return;if(e.key==='ArrowRight')fwd();if(e.key==='ArrowLeft')go(cur-1);});
 
 /* ---------- allenamento parole (ripetizione dilazionata) ---------- */
 const norm=s=>String(s||'').toLowerCase().replace(/[’‘`]/g,"'").replace(/^to\s+/,'').replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim();
@@ -431,6 +481,8 @@ async function trainer(el,list,tipo,label,dayKey){
         Store.putWord(w.k,Object.assign({},prev,{en:w.en,it:w.it,sp:w.sp||prev.sp||'',tipo,box,due:addDays(ISO,INT[box]),ultimo:ISO,errori:(prev.errori||0)+m}));
       }
       day[dayKey]={ok,tot:words.length};saveDay();
+      if(dayKey==='parole')autoCap('english');
+      if(dayKey==='nautici'&&steps[cur]&&steps[cur].key==='nautici'&&cur===lastOf(steps[cur].group))autoCap(steps[cur].group);
     } else words.forEach(w=>{if(!miss[w.k])ok++;});
     const wrong=words.filter(w=>miss[w.k]);
     const when=w=>{const b=(Store.words[w.k]||{}).box||1;return b<=1?t('tomorrow'):t('in_days',{n:INT[b]});};
@@ -615,23 +667,45 @@ function renderEnd(page){
 }
 
 /* ---------- costruzione delle tappe ---------- */
+function secBody(s,top){
+  let h=(top?(SEC[s.id]||'')+'<h1>':'<h2>')+esc(secTitle(s))+(top?'</h1>':'</h2>')+(s.vuota?'<p class="lead">'+esc(L(s,'vuota'))+'</p>':'')+(s.notizie||[]).map((n,i)=>newsHtml(n,i)).join('');
+  (s.gruppi||[]).forEach(g=>{h+='<h2>'+esc(L(g,'campo'))+'</h2>'+(g.notizie||[]).map((n,i)=>newsHtml(n,i)).join('');});
+  (s.barche||[]).forEach(b=>{h+=boatHtml(b);});return h+curHtml(s.curiosita);
+}
+const NAUT_IDS=['nautica'],CUR_IDS=['scienza','spazio'],NEWS_ORDER=['mondo','italia','sardegna','finanza','fisco','tech','ai','juve'];
 function build(){
-  const ing=D.inglese||{},parole=ing.parole||D.vocab_generale||[];
-  steps=[{key:'intro',group:'goals',title:t('s_intro'),render:p=>{const r=D.riflessione||{};
-    p.innerHTML='<h1>'+esc(fmtDate(ISO))+'</h1><p class="lead">'+t('intro_lead',{n:steps.length})+'</p><div class="panel"><div class="small" style="color:var(--muted)">'+t('thought')+'</div><div class="quote">«'+esc(L(r,'testo'))+'»</div>'+(r.autore?'<div class="who">'+esc(r.autore)+'</div>':'')+'</div>'+(r.commento?'<div class="note">'+esc(L(r,'commento'))+'</div>':'');}},
-   {key:'obiettivi',group:'goals',title:t('s_goals'),render:p=>{
-    p.innerHTML='<h1>'+t('goals_h')+'</h1><p class="lead">'+t('goals_lead')+'</p><div class="panel">'+(D.obiettivi||[]).map((o,i)=>'<label class="goal'+(day.obiettivi[i]?' done':'')+'"><input type="checkbox" data-i="'+i+'"'+(day.obiettivi[i]?' checked':'')+'><span><b>'+esc(L(o,'nome'))+'</b>'+esc(L(o,'testo'))+'</span></label>').join('')+'</div>';
-    p.querySelectorAll('input').forEach(c=>c.onchange=()=>{day.obiettivi[c.dataset.i]=c.checked;c.closest('.goal').classList.toggle('done',c.checked);saveDay();});}}];
-  if(parole.length)steps.push({key:'parole',group:'english',title:t('s_words'),render:p=>{p.innerHTML='';const b=document.createElement('div');p.appendChild(b);trainer(b,parole,'en','','parole');}});
+  const ing=D.inglese||{},parole=ing.parole||D.vocab_generale||[],secs=D.sezioni||[];
+  hasQuiz=parole.length>0;
+  const secStep=(s,g)=>({key:'s-'+s.id,group:g,title:plain(secTitle(s)),render:p=>{p.innerHTML=secBody(s,true);}});
+  /* ☀️ Riflessione: riflessione + incoraggiamento, poi gli obiettivi */
+  steps=[{key:'intro',group:'rifl',title:t('s_intro'),render:p=>{const r=D.riflessione||{};
+    p.innerHTML='<h1>'+esc(fmtDate(ISO))+'</h1><p class="lead">'+t('intro_lead',{n:steps.length})+'</p><div class="panel"><div class="small" style="color:var(--muted)">'+t('thought')+'</div><div class="quote">«'+esc(L(r,'testo'))+'»</div>'+(r.autore?'<div class="who">'+esc(r.autore)+'</div>':'')+'</div>'+(r.commento?'<div class="note">'+esc(L(r,'commento'))+'</div>':'')+
+      (D.incoraggiamento?'<div class="ghd">'+t('enc')+'</div><div class="note quote" style="font-size:19px;margin-top:8px">'+esc(L(D,'incoraggiamento'))+'</div>':'');}},
+   {key:'obiettivi',group:'rifl',title:t('s_goals'),render:p=>{const ob=D.obiettivi||[];
+    p.innerHTML='<h1>'+t('goals_h')+'</h1><p class="lead">'+t('goals_lead')+'</p>'+
+      '<div class="ghd">'+t('goals_ch')+'</div><div class="panel">'+CAPS.filter(c=>hasCap(c.g)).map(c=>'<label class="goal'+(capDone(c.g)?' done':'')+'"><input type="checkbox" data-c="'+c.g+'"'+(capDone(c.g)?' checked':'')+'><span><b>'+c.e+' '+esc(t('ch_'+c.g))+'</b>'+esc(t('chd_'+c.g))+'</span></label>').join('')+'</div>'+
+      '<div class="ghd">'+t('goals_hab')+'</div><div class="panel">'+(ob.length?ob.map((o,i)=>'<label class="goal'+(day.obiettivi[i]?' done':'')+'"><input type="checkbox" data-i="'+i+'"'+(day.obiettivi[i]?' checked':'')+'><span><b>'+esc(L(o,'nome'))+'</b>'+esc(L(o,'testo'))+'</span></label>').join(''):'<p class="lead" style="margin:0">'+t('goals_rest')+'</p>')+'</div>';
+    p.querySelectorAll('input[data-c]').forEach(c=>c.onchange=()=>setCap(c.dataset.c,c.checked));
+    p.querySelectorAll('input[data-i]').forEach(c=>c.onchange=()=>{day.obiettivi[c.dataset.i]=c.checked;c.closest('.goal').classList.toggle('done',c.checked);saveDay();});}}];
+  /* 🇬🇧 Inglese */
+  if(parole.length)steps.push({key:'parole',group:'english',title:t('s_words'),trainer:true,render:p=>{p.innerHTML='';const b=document.createElement('div');p.appendChild(b);trainer(b,parole,'en','','parole');}});
   if(ing.grammatica)steps.push({key:'grammatica',group:'english',title:t('s_gram'),render:p=>{p.innerHTML='<h1>'+esc(ing.grammatica.titolo)+'</h1><p class="lead">'+t('gram_lead')+'</p><div class="gram">'+cleanHtml(ing.grammatica.testo)+'</div>';}});
   if(ing.modo_di_dire)steps.push({key:'idiom',group:'english',title:t('s_idiom'),render:p=>{const m=ing.modo_di_dire;
     p.innerHTML='<p class="lead" style="margin:0 0 6px">'+t('idiom_lead')+'</p><h1>'+esc(m.espressione)+'</h1><div class="panel"><b>'+esc(m.significato)+'</b>'+(m.esempio?'<p style="font-style:italic;margin:10px 0 0">'+esc(m.esempio)+'</p>':'')+'</div>'+(m.nota?'<div class="note">'+esc(m.nota)+'</div>':'');}});
-  if((D.vocab_nautico||[]).length)steps.push({key:'nautici',group:'english',title:t('s_naut'),render:p=>{p.innerHTML='';const b=document.createElement('div');p.appendChild(b);trainer(b,D.vocab_nautico,'naut','','nautici');}});
-  (D.sezioni||[]).forEach(s=>steps.push({key:'s-'+s.id,group:'news',title:plain(secTitle(s)),render:p=>{
-    let h=(SEC[s.id]||'')+'<h1>'+esc(secTitle(s))+'</h1>'+(s.vuota?'<p class="lead">'+esc(L(s,'vuota'))+'</p>':'')+(s.notizie||[]).map((n,i)=>newsHtml(n,i)).join('');
-    (s.gruppi||[]).forEach(g=>{h+='<h2>'+esc(L(g,'campo'))+'</h2>'+(g.notizie||[]).map((n,i)=>newsHtml(n,i)).join('');});
-    (s.barche||[]).forEach(b=>{h+=boatHtml(b);});h+=curHtml(s.curiosita);p.innerHTML=h;}}));
-  steps.push({key:'fine',group:'news',title:t('s_end'),render:renderEnd});
+  /* 📰 Notizie: ordine fisso; Tech e AI in una tappa sola */
+  const news=secs.filter(s=>!NAUT_IDS.includes(s.id)&&!CUR_IDS.includes(s.id));
+  const rank=s=>{const k=NEWS_ORDER.indexOf(s.id);return k<0?NEWS_ORDER.indexOf('juve')-.5:k;};
+  const tech=news.find(s=>s.id==='tech'),ai=news.find(s=>s.id==='ai');
+  news.slice().sort((a,b)=>rank(a)-rank(b)).forEach(s=>{
+    if(tech&&ai&&s.id==='ai')return;
+    if(tech&&ai&&s.id==='tech'){steps.push({key:'s-techai',group:'news',title:plain(t('s_techai')),render:p=>{p.innerHTML=secBody(tech,true).replace(/<h1>[\s\S]*?<\/h1>/,'<h1>'+esc(t('s_techai'))+'</h1>')+secBody(ai,false);}});return;}
+    steps.push(secStep(s,'news'));});
+  /* ⛵ Nautica: notizie, barche e curiosità, poi i termini nautici */
+  secs.filter(s=>NAUT_IDS.includes(s.id)).forEach(s=>steps.push(secStep(s,'nautica')));
+  if((D.vocab_nautico||[]).length)steps.push({key:'nautici',group:'nautica',title:t('s_naut'),trainer:true,render:p=>{p.innerHTML='';const b=document.createElement('div');p.appendChild(b);trainer(b,D.vocab_nautico,'naut','','nautici');}});
+  /* 🔭 Curiosità: scienza e spazio */
+  CUR_IDS.forEach(id=>secs.filter(s=>s.id===id).forEach(s=>steps.push(secStep(s,'curiosita'))));
+  steps.push({key:'fine',group:'end',title:t('s_end'),render:renderEnd});
 }
 
 /* ---------- cambio lingua ---------- */
@@ -673,18 +747,13 @@ function preloadImages(from){
 const COVER_ART='<svg class="art" viewBox="0 0 400 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="cvs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b3550"/><stop offset=".7" stop-color="#5b4a6e"/><stop offset="1" stop-color="#c77a5c"/></linearGradient><linearGradient id="cvw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f5f80"/><stop offset="1" stop-color="#123c55"/></linearGradient></defs><rect width="400" height="170" fill="url(#cvs)"/><circle cx="300" cy="104" r="36" fill="#f6c453"/><circle cx="300" cy="104" r="52" fill="#f6c453" opacity=".2"/><path d="M0 112 Q60 104 120 112 T240 112 T360 112 T480 112 V170 H0Z" fill="url(#cvw)"/><path d="M0 132 Q50 126 100 132 T200 132 T300 132 T400 132 V170 H0Z" fill="#1f6f8f" opacity=".55"/><g transform="translate(150,64)"><path d="M-30 46 L34 46 L26 56 L-22 56Z" fill="#ffffff"/><line x1="2" y1="0" x2="2" y2="46" stroke="#14212e" stroke-width="2"/><path d="M4 2 L4 42 L30 42Z" fill="#ffffff"/><path d="M0 6 L0 42 L-22 42Z" fill="#f4f7fa"/></g><g stroke="#ffffff" stroke-width="2" fill="none" opacity=".7"><path d="M40 150 q10 -5 20 0"/><path d="M250 145 q10 -5 20 0"/><path d="M330 156 q10 -5 20 0"/></g></svg>';
 function coverHtml(start){
   const ing=D.inglese||{},secs=D.sezioni||[];
-  let nn=0,nb=0;secs.forEach(s=>{nn+=(s.notizie||[]).length;(s.gruppi||[]).forEach(g=>nn+=(g.notizie||[]).length);nb+=(s.barche||[]).length;});
+  let nn=0,nb=0;secs.forEach(s=>{if(!NAUT_IDS.includes(s.id)&&!CUR_IDS.includes(s.id)){nn+=(s.notizie||[]).length;(s.gruppi||[]).forEach(g=>nn+=(g.notizie||[]).length);}nb+=(s.barche||[]).length;});
   const li=(ic,t,m)=>'<div class="li"><span class="ic">'+ic+'</span><b>'+t+'</b>'+(m?'<span class="m">'+m+'</span>':'')+'</div>';
   const r=D.riflessione||{};
   const done=Store.days[ISO]&&Store.days[ISO].completato;
   const gh=k=>'<div class="gh">'+t(k)+'</div>';
-  const rows=gh('g_goals')+li('☀️',t('c_thought'),'')+
-    li('🎯',t('c_goals'),t('c_today',{n:(D.obiettivi||[]).length}))+
-    gh('g_english')+((ing.parole||[]).length?li('🇬🇧',t('c_words'),t('c_words_n',{n:(ing.parole||[]).length})):'')+
-    (ing.grammatica||ing.modo_di_dire?li('📘',t('c_gram'),''):'')+
-    ((D.vocab_nautico||[]).length?li('⚓',t('c_naut'),t('c_naut_n',{n:D.vocab_nautico.length})):'')+
-    gh('g_news')+li('📰',t('c_news'),t('c_news_n',{n:nn,s:secs.length}))+
-    (nb?li('⛵',t('c_boats'),t('c_boats_n',{n:nb})):'');
+  const meta={rifl:t('m_rifl',{n:CAPS.filter(c=>hasCap(c.g)).length+(D.obiettivi||[]).length}),english:t('m_english',{n:(ing.parole||D.vocab_generale||[]).length}),news:t('m_news',{n:nn}),nautica:t('m_nautica',{b:nb,n:(D.vocab_nautico||[]).length}),curiosita:t('m_curiosita')};
+  const rows=CAPS.filter(c=>hasCap(c.g)).map(c=>li(c.e,esc(t('ch_'+c.g)),(capDone(c.g)?'✓ ':'')+meta[c.g])).join('');
   const resume=start>0&&start<steps.length-1;
   return COVER_ART+'<div class="in">'+(done?'<span class="badge">'+t('c_done')+'</span>':'')+'<div class="cvtop"><h1 class="hi">'+t('hello')+'</h1><button class="lang" type="button" id="lang2"><span data-l="en"'+(LANG==='en'?' class="on"':'')+'>EN</span><span data-l="it"'+(LANG==='it'?' class="on"':'')+'>IT</span></button></div><div class="dt">'+esc(fmtDate(ISO))+'</div><div class="list">'+rows+'</div><div class="go">'+
     (resume?'<button class="btn pri" type="button" data-go="'+start+'">'+t('c_resume',{s:esc(steps[start].title)})+'</button><button class="btn" type="button" data-go="0">'+t('c_restart')+'</button>'
@@ -703,7 +772,7 @@ async function main(){
   try{const r=await fetch('data/oggi.json',{cache:'no-store'});D=await r.json();}
   catch(e){$('#cover').hidden=true;$('#page').innerHTML='<h1>'+t('err_h')+'</h1><p class="lead">'+t('err_p')+'</p>';$('.nav').hidden=true;return;}
   ISO=parseIso(D.data);applyLang();
-  day={data:D.data,visti:[],obiettivi:{}};
+  day={data:D.data,visti:[],obiettivi:{},capitoli:{},capAuto:{}};
   build();
   let start=0;try{start=+(localStorage.getItem('briefing.pos.'+ISO)||0);}catch(e){}
   start=Math.min(start,steps.length-1);
@@ -711,7 +780,8 @@ async function main(){
   go(0);
   await ready;
   showCover(start);
-  if(Store.days[ISO])day=Object.assign({visti:[],obiettivi:{}},Store.days[ISO],{visti:Array.from(new Set([...(Store.days[ISO].visti||[]),...day.visti])),obiettivi:Object.assign({},Store.days[ISO].obiettivi||{},day.obiettivi)});
+  if(Store.days[ISO]){const sd=Store.days[ISO];day=Object.assign({visti:[],obiettivi:{}},sd,{visti:Array.from(new Set([...(sd.visti||[]),...day.visti])),obiettivi:Object.assign({},sd.obiettivi||{},day.obiettivi),capitoli:Object.assign({},sd.capitoli||{},day.capitoli||{}),capAuto:Object.assign({},sd.capAuto||{},day.capAuto||{})});}
+  drawGroups();
   dayLoaded();
   drawRoute();
 }

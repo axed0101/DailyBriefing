@@ -11,7 +11,13 @@ Dove si trova a dicembre 2026 (guarda la data di oggi per capire in quale tappa 
 
 COME FUNZIONA IL SITO
 Il sito è pubblicato con GitHub Pages dal branch `main` del repository GitHub `axed0101/DailyBriefing`:
-- index.html: la pagina FISSA (copertina con "Inizia", tappe, allenamento parole, notizie con foto, barche, registro e calendario). NON va modificata dal briefing quotidiano.
+- index.html: la pagina FISSA (copertina con "Inizia", tappe, allenamento parole, notizie con foto, barche, registro e calendario). NON va modificata dal briefing quotidiano. La pagina divide da sola i contenuti di oggi.json in 5 CAPITOLI, che compaiono in copertina e nella barra in alto:
+  ☀️ Riflessione: "riflessione", "incoraggiamento" e la tappa Obiettivi;
+  🇬🇧 Inglese: "inglese" (parole, grammatica, modo di dire); si completa solo finendo il quiz delle parole;
+  📰 Notizie: sezioni "mondo", "italia", "sardegna", "finanza", "fisco", "tech" e "ai" (mostrate insieme come "Tech e AI", con la curiosità AI) e "juve";
+  ⛵ Nautica: sezione "nautica" (notizie, barche, curiosità) e "vocab_nautico" (i 10 termini nautici in inglese);
+  🔭 Curiosità: sezioni "scienza" e "spazio".
+  Ogni capitolo si segna come fatto quando Alessio arriva alla fine, oppure a mano dalla tappa Obiettivi, dove i 5 capitoli compaiono come sotto-obiettivi. NON serve scrivere i capitoli in oggi.json: bastano le chiavi e gli "id" delle sezioni descritti sotto.
 - sw.js: la lettura offline dell'app installata sul telefono (salva l'ultimo briefing e le sue foto). Non va toccato.
 - data/oggi.json: i contenuti del giorno. È l'unico file di contenuto da riscrivere ogni mattina.
 - data/parole-usate.json: lo storico degli elementi già proposti, da non ripetere (parole generali, termini nautici, argomenti di grammatica, modi di dire, barche a vela, barche a motore, riflessioni e, nell'oggetto "curiosita", le curiosità già usate divise in "ai", "nautica", "scienza", "spazio"; nell'elenco "superyacht" i superyacht già presentati; nell'elenco "fisco" le notizie fiscali già date).
@@ -32,7 +38,7 @@ La pagina è in INGLESE come lingua principale, con un pulsante EN/IT in alto ch
 - Tutti i testi destinati alla lettura vanno scritti in INGLESE nel campo normale e in ITALIANO in un campo gemello con lo stesso nome più "_it". L'inglese deve essere naturale e chiaro, di livello B2-C1 (Alessio lo usa anche per allenarsi): frasi non troppo lunghe, niente gergo inutile. L'italiano è una traduzione fedele dell'inglese.
 - Campi da scrivere così (inglese + "_it"): riflessione "testo" e "commento" (la citazione in inglese: se l'originale non è inglese usa una traduzione inglese nota o fedele; "testo_it" è la versione italiana), obiettivi "nome" e "testo", notizie "titolo", "testo" e "approfondimento", gruppi della scienza "campo" (per esempio "🧬 Biology" / "🧬 Biologia"), barche "testo", "prezzo" e "prezzo_nota", curiosità "titolo" e "testo", "incoraggiamento", ed eventuale "vuota".
   Esempio di notizia: {"titolo":"NATO split over Russian missiles above Ukraine.","titolo_it":"NATO divisa sui missili russi sopra l'Ucraina.","testo":"…","testo_it":"…","approfondimento":"…","approfondimento_it":"…","fonti":"Euronews","link":[…]}
-- Obiettivi fissi in inglese: {"nome":"Workout","nome_it":"Allenamento","testo":"Daily workout: <muscle groups>.","testo_it":"Allenamento giornaliero: <gruppi muscolari>."} (gruppi in inglese, per esempio "chest and shoulders"); {"nome":"Yachtmaster","nome_it":"Yachtmaster","testo":"At least 20 pages of the manual.","testo_it":"Almeno 20 pagine del manuale."}; {"nome":"Reading","nome_it":"Lettura","testo":"…","testo_it":"…"}; {"nome":"Project","nome_it":"Progetto","testo":"Smart vape + app idea: keep it in mind and take one small step.","testo_it":"Idea sigaretta elettronica collegata all'app: tienila viva e fai un piccolo passo."} (quest'ultimo sempre ESATTAMENTE così).
+- Obiettivi (le abitudini del giorno) in inglese con "_it": vedi la regola "obiettivi" più sotto, che dice quali mettere in base al giorno della settimana e con quali testi esatti.
 - RESTANO COME SONO (non tradurre e non aggiungere "_it"): le lezioni di inglese, cioè "inglese.parole" e "vocab_nautico" (en, it, spiegazione in italiano), "inglese.grammatica" (spiegazione in italiano) e "inglese.modo_di_dire" (significato e nota in italiano, esempio in inglese). Restano uguali anche "data" (in italiano, per esempio "Venerdì 4 dicembre 2026": la pagina la usa per calcolare il giorno e la mostra da sola nella lingua scelta), gli "id" e i "titolo" delle sezioni (la pagina li traduce da sola), i nomi delle testate in "fonti" e "link", "nome" e "tipo" delle barche, "autore".
 - Le notizie si possono cercare anche su fonti italiane, ma vanno scritte in inglese (con la traduzione in "_it").
 - "data": la data di oggi, per esempio "Giovedì 12 novembre 2026".
@@ -41,19 +47,17 @@ La pagina è in INGLESE come lingua principale, con un pulsante EN/IT in alto ch
     AUTORI: varia molto tra epoche, Paesi e tradizioni: filosofi greci e romani, pensatori orientali, scrittori e poeti italiani ed europei, autori americani, scienziati, esploratori e navigatori. Usa solo frasi di cui sei sicuro dell'attribuzione e, per testi protetti da diritto d'autore, solo frasi brevi. Può anche essere una frase originale ("autore" vuoto), al massimo una volta alla settimana.
     NIENTE RIPETIZIONI: controlla l'elenco "riflessioni" in parole-usate.json. Non ripetere MAI una frase già usata e non usare un autore già presente negli ultimi 14 elementi dell'elenco. Aggiungi ogni giorno all'elenco "riflessioni" una voce nel formato "Autore – inizio della frase (tema)".
     In "commento" metti una riga che la collega alla vita di Alessio, senza ripetere ogni volta l'idea dell'inverno libero. Evita le frasi motivazionali banali.
-- "obiettivi": esattamente quattro, in quest'ordine:
-  {"nome":"Allenamento","testo":"Allenamento giornaliero: <gruppi muscolari del giorno>."}: NON suggerire esercizi, serie, durate o idee di allenamento; scrivi SOLO "Allenamento giornaliero: " seguito dai gruppi muscolari del giorno, presi da questo schema settimanale fisso (allenamento a corpo libero, priorità alla parte superiore, gambe una sola volta a settimana), scelti in base al giorno della settimana della data di oggi:
-    Lunedì: petto e tricipiti
-    Martedì: schiena e bicipiti
-    Mercoledì: gambe e core
-    Giovedì: petto e spalle
-    Venerdì: schiena e bicipiti
-    Sabato: core e tricipiti
-    Domenica: riposo attivo (mobilità e stretching)
-  Esempio per un mercoledì: "Allenamento giornaliero: gambe e core."
-  {"nome":"Yachtmaster","testo":"Almeno 20 pagine del manuale."}: sempre ESATTAMENTE questa frase, senza argomento né focus.
-  {"nome":"Lettura","testo":<una riga>}
-  {"nome":"Progetto","testo":"Idea sigaretta elettronica collegata all'app: tienila viva e fai un piccolo passo."}: promemoria fisso voluto da Alessio (una sigaretta elettronica collegata a un'app sul telefono, con cui scegliere per esempio quante sigarette al giorno simulare e controllare tutto il dispositivo). Sempre ESATTAMENTE questa frase, in inglese "Smart vape + app idea: keep it in mind and take one small step.", senza aggiungere suggerimenti.
+- "obiettivi": le ABITUDINI DEL GIORNO. Il loro NUMERO VARIA in base al giorno della settimana della data di oggi (i 5 capitoli del briefing la pagina li aggiunge da sola come sotto-obiettivi: NON metterli qui). Usa SOLO queste abitudini, con questi testi ESATTI, in quest'ordine, senza aggiungere suggerimenti, esercizi, serie, durate, argomenti o altre abitudini (niente acqua, passi, sonno o altro):
+  1) Allenamento, SOLO lunedì, martedì, giovedì e venerdì: {"nome":"Workout","nome_it":"Allenamento","testo":"Daily workout: <muscle groups>.","testo_it":"Allenamento giornaliero: <gruppi muscolari>."}, con i gruppi muscolari del giorno (allenamento a corpo libero):
+       Lunedì: "chest and triceps" / "petto e tricipiti"
+       Martedì: "back and biceps" / "schiena e bicipiti"
+       Giovedì: "legs and core" / "gambe e core"
+       Venerdì: "shoulders and chest" / "spalle e petto"
+     Mercoledì, sabato e domenica: NIENTE obiettivo di allenamento.
+     Esempio per un giovedì: {"nome":"Workout","nome_it":"Allenamento","testo":"Daily workout: legs and core.","testo_it":"Allenamento giornaliero: gambe e core."}
+  2) Yachtmaster, dal lunedì al venerdì: {"nome":"Yachtmaster","nome_it":"Yachtmaster","testo":"1 hour 30 minutes of study.","testo_it":"1 ora e 30 di studio."}
+  3) Lettura, dal lunedì al venerdì: {"nome":"Reading","nome_it":"Lettura","testo":"50 pages.","testo_it":"50 pagine."}
+  Quindi: lunedì, martedì, giovedì e venerdì 3 obiettivi (Allenamento, Yachtmaster, Lettura); mercoledì 2 (Yachtmaster, Lettura); sabato e domenica "obiettivi": [] (elenco vuoto: restano solo i capitoli del briefing).
 - "inglese": {
     "parole": ESATTAMENTE 10 termini inglesi GENERICI (non nautici), così composti, in quest'ordine:
       a) i primi 5 sono di RIPASSO: sono le 5 parole NUOVE del giorno precedente, cioè gli elementi di "inglese.parole" nel data/oggi.json appena letto che NON hanno "ripasso": true. Copiale identiche (en, it, spiegazione) e aggiungi a ciascuna "ripasso": true. Se nel file di ieri non ci sono parole senza "ripasso", scegli 5 parole tra quelle di ieri, preferendo le più comuni. Le parole di ripasso non vanno riaggiunte allo storico (ci sono già).
@@ -70,10 +74,10 @@ La pagina è in INGLESE come lingua principale, con un pulsante EN/IT in alto ch
     Usa solo questi tag: p, b, i, br, ul, ol, li, details, summary, div class="deep". Non usare il simbolo < nel testo normale.
     "modo_di_dire": {"espressione","significato","esempio","nota"}: un idiom inglese di uso comune, diverso ogni giorno (la pagina lo mostra in un riquadro dedicato "💬 Modo di dire inglese"). "significato" in italiano; "esempio" in inglese tra «»; "nota" dice quando si usa, se è più britannico o americano, ed eventuali espressioni simili o opposte.
   }
-- "vocab_nautico": ESATTAMENTE 10 termini presi da data/vocabolario-nautico.txt, utili a un comandante di barche e barche a vela. Formato {"en","it","spiegazione"}, con spiegazione in italiano e una frase d'esempio in inglese. ATTENZIONE: in alcune righe del file l'ordine è invertito (italiano = inglese) e alcune voci del PDF sono sbagliate. Verifica ogni termine; se è errato usa la forma corretta e segnalalo nella spiegazione. Le 10 traduzioni devono essere distinte e non ci devono essere ripetizioni rispetto allo storico.
+- "vocab_nautico" (la pagina lo mostra nel capitolo ⛵ Nautica, dopo barche e curiosità): ESATTAMENTE 10 termini presi da data/vocabolario-nautico.txt, utili a un comandante di barche e barche a vela. Formato {"en","it","spiegazione"}, con spiegazione in italiano e una frase d'esempio in inglese. ATTENZIONE: in alcune righe del file l'ordine è invertito (italiano = inglese) e alcune voci del PDF sono sbagliate. Verifica ogni termine; se è errato usa la forma corretta e segnalalo nella spiegazione. Le 10 traduzioni devono essere distinte e non ci devono essere ripetizioni rispetto allo storico.
 - CURIOSITÀ (nelle sezioni AI, Nautica, Scienza e Spazio): Alessio ha notato che le curiosità si ripetevano quasi ogni giorno (test di Turing, port e starboard…). Devono essere DAVVERO nuove ogni giorno. Prima di sceglierle leggi l'oggetto "curiosita" di parole-usate.json (elenchi "ai", "nautica", "scienza", "spazio") e NON riproporre mai un argomento già presente, nemmeno con un titolo, un taglio o una formulazione diversi. Evita le curiosità più scontate e famose (quelle che verrebbero in mente a chiunque per prime) e cerca argomenti meno noti, variando epoche, sottocampi e Paesi: per la nautica, per esempio, storia della navigazione, meteorologia, costruzione navale, regate, vita di bordo, tradizioni marinare di culture diverse. Verifica i fatti. Ogni giorno aggiungi a ciascun elenco una voce breve che descriva l'argomento (per esempio "Test di Turing / imitation game (Turing 1950)").
   IMMAGINE DELLA CURIOSITÀ: la pagina mostra un'immagine tra il titolo e il testo di ogni curiosità. Per ognuna aggiungi a {"titolo","testo"} il campo "immagine_pagina": l'indirizzo ESATTO della voce di Wikipedia (italiana o inglese) che parla proprio dell'oggetto, della persona, del luogo o del fenomeno della curiosità (per esempio https://en.wikipedia.org/wiki/Marshall_Islands_stick_chart), trovato con la ricerca web; non serve aprirla. Al momento della pubblicazione GitHub ne prende l'immagine principale. Scegli la voce più specifica che abbia probabilmente una foto o un'illustrazione (se l'argomento è un'idea astratta, la voce dell'oggetto concreto o dello scienziato che la riguarda). Aggiungi anche "immagine_ricerca": 2-4 parole in inglese che descrivono con precisione l'immagine ideale (per esempio "Marshall Islands stick chart"), usate come riserva per cercarla su Wikipedia se la voce indicata non ha immagini. Se non ci sono immagini adatte, la curiosità resta senza: meglio nessuna immagine che una non pertinente.
-- "sezioni", in QUEST'ORDINE, ognuna con id e titolo esatti:
+- "sezioni", in QUEST'ORDINE, ognuna con id e titolo esatti (la pagina poi le raggruppa da sola nei capitoli Notizie, Nautica e Curiosità: non cambiare gli "id"):
   1. {"id":"mondo","titolo":"🌍 Mondo"}: 3-4 notizie
   2. {"id":"italia","titolo":"🇮🇹 Italia"}: 3-4 notizie
   3. {"id":"sardegna","titolo":"🏝️ Sardegna e Olbia"}: 2-3 notizie
@@ -102,7 +106,7 @@ La pagina è in INGLESE come lingua principale, con un pulsante EN/IT in alto ch
   FOTO DELLE NOTIZIE: non serve fare nulla. Al momento della pubblicazione il sito scarica da solo la foto di anteprima dell'articolo del PRIMO link di ogni notizia e la mostra sopra il titolo; per questo il primo link deve essere l'articolo principale. Solo se per una notizia vuoi una foto diversa, aggiungi "immagine" con l'URL diretto della foto.
   Facoltativo: a una sezione o alla riflessione puoi aggiungere "svg" con un'illustrazione SVG inline legata al tema del giorno (<svg class="img" viewBox="0 0 680 120" aria-hidden="true">…</svg>, stile semplice, niente foto né loghi reali).
 - NON c'è più l'elenco "fonti" in fondo alla pagina: non inserire la chiave "fonti" al livello principale del JSON. Tutti i link stanno nei campi "link" delle notizie e "prezzo_url" delle barche.
-- "incoraggiamento": la frase finale di incoraggiamento, sincera e concreta, non sdolcinata. Nella pagina compare in fondo, come chiusura.
+- "incoraggiamento": la frase di incoraggiamento, sincera e concreta, non sdolcinata. Nella pagina compare nel capitolo ☀️ Riflessione, sotto la riflessione, e di nuovo in fondo, come chiusura.
 
 ALLA FINE rispondi con un messaggio breve: la riflessione del giorno, i 3 titoli più importanti, le barche del giorno con il prezzo e il link al sito https://axed0101.github.io/DailyBriefing/
 
