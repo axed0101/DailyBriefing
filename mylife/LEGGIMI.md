@@ -18,3 +18,11 @@ Il briefing è servito dallo stesso indirizzo (`/briefing/`), quindi MyLife legg
     cd mylife && printf 'PASSWORD=prova\n' > .dev.vars
     npx wrangler d1 execute mylife --local --file=schema.sql
     npx wrangler dev
+
+## Allenamento (da GymApp)
+Il programma viene dal repository `axed0101/GymApp` (`data.json`, il foglio Excel convertito). Per aggiornarlo:
+
+    git clone https://github.com/axed0101/GymApp /tmp/gymapp
+    python3 mylife/strumenti/converti_gymapp.py /tmp/gymapp/data.json
+
+Lo script scrive `mylife/public/piano-allenamento.json` (13 settimane, 4 sessioni a settimana, 43 schede tecniche). In MyLife le sessioni cadono di lunedì, martedì, giovedì e venerdì, contando dalla data di inizio scelta in Allenamento → Impostazioni del programma. I carichi usati e le note finiscono nella raccolta `allenamenti` del database.
