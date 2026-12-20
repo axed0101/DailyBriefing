@@ -578,10 +578,11 @@ function vPromemoria(){
         '<li>In <b>Promemoria</b> crea un elenco chiamato <b>MyLife</b>.</li>'+
         '<li>In <b>Comandi</b> tocca <b>+</b> e chiama il comando esattamente <b>'+PM_COMANDO+'</b> (il pulsante 🔔 di MyLife lo apre con questo nome).</li>'+
         '<li>Aggiungi <b>Ottieni contenuti dell\'URL</b> e incolla l\'<b>indirizzo 1</b> (metodo GET).</li>'+
-        '<li>Aggiungi <b>Ottieni valore dizionario</b>: valore per la chiave <b>promemoria</b> nei contenuti dell\'URL.</li>'+
-        '<li>Aggiungi <b>Ripeti con ogni elemento</b> sul valore appena ottenuto.</li>'+
-        '<li>Dentro il Ripeti aggiungi tre volte <b>Ottieni valore dizionario</b> su «Elemento ripetizione», con le chiavi <b>titolo</b>, <b>quando</b> e <b>note</b>.</li>'+
-        '<li>Sempre dentro il Ripeti aggiungi <b>Aggiungi nuovo promemoria</b>: titolo = il valore «titolo», elenco = <b>MyLife</b>, attiva l\'avviso con data = il valore «quando», note = il valore «note». Le note devono restare intere: contengono il codice <i>mylife:…</i> che serve per il ritorno.</li>'+
+        '<li>Aggiungi <b>Ottieni valore dizionario</b>: valore per <b>promemoria</b> in <b>Contenuti URL</b>.</li>'+
+        '<li>Aggiungi <b>Ripeti per ciascun elemento</b> in <b>Valore dizionario</b>. Le azioni seguenti vanno tutte dentro, prima di «Interrompi ripetizione».</li>'+
+        '<li>Per <b>titolo</b>, <b>quando</b> e <b>note</b>: aggiungi <b>Ottieni valore dizionario</b> (chiave = quella parola, in <b>Elemento ripetizione</b>) e subito sotto <b>Imposta la variabile</b> con nome <b>Titolo</b>, <b>Quando</b> e <b>Note</b>, su <b>Valore dizionario</b>.</li>'+
+        '<li>Aggiungi <b>Ottieni date dall\'input</b> e scegli la variabile <b>Quando</b>.</li>'+
+        '<li>Aggiungi <b>Aggiungi nuovo promemoria</b>: testo = variabile <b>Titolo</b>, elenco = <b>MyLife</b>, «con» = <b>Avviso</b>, poi <b>Data/Ora</b> e la variabile <b>Date</b> (il risultato di «Ottieni date»). Apri le opzioni con ⌄ e nel campo in fondo (le note) metti la variabile <b>Note</b>: contiene il codice <i>mylife:…</i> che serve per il ritorno.</li>'+
         '<li>In <b>Automazione</b> crea una nuova automazione personale: <b>Ora del giorno</b>, alle 7:30, ogni giorno, <b>Esegui immediatamente</b>, azione <b>Esegui comando</b> → '+PM_COMANDO+'. Se vuoi, aggiungine una seconda alle 13:00 per i promemoria aggiunti in giornata.</li></ol></details>'+
       '<details class="more"><summary>📱 Comando 2 · «MyLife Completati» (rimanda i fatti)</summary><ol class="guide">'+
         '<li>Nuovo comando chiamato <b>MyLife Completati</b>.</li>'+

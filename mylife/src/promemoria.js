@@ -104,7 +104,7 @@ async function daRicordare(env, url, iso) {
   const voce = (id, titolo, data, ora, nota) => {
     if (data < ora0.iso || (data === ora0.iso && ora <= ora0.hm)) { data = fra5.iso; ora = fra5.hm; }
     const [y, m, d] = data.split('-');
-    out.push({ id, titolo, data, ora, quando: `${+d} ${MESI[+m - 1]} ${y} alle ${ora}`, quando_iso: `${data}T${ora}:00`, note: `${nota ? nota + '\n' : ''}mylife:${id}` });
+    out.push({ id, titolo, data, ora, quando: `${+d} ${MESI[+m - 1]} ${y} alle ${ora}`, quando_iso: `${data}T${ora}:00`, note: `mylife:${id}` }); // solo il codice: serve al comando «MyLife Completati»
   };
 
   for (const h of ABITUDINI) {
