@@ -275,7 +275,12 @@
   "Me time",
   "To splash out",
   "To sleep on it",
-  "To tag along"
+  "To tag along",
+  "Lie-in",
+  "To potter around",
+  "To recharge",
+  "To take it easy",
+  "To snuggle up"
  ],
  "nautici": [
   "Leech",
@@ -652,7 +657,17 @@
   "Rudder wheel",
   "Safe port",
   "Sail number",
-  "Rowing boat"
+  "Rowing boat",
+  "To heel over",
+  "Stepped hull",
+  "Seaworthy",
+  "Shelf",
+  "Short sea",
+  "Skylight",
+  "Building slip",
+  "Searchlight",
+  "Sextant",
+  "Silencer"
  ],
  "grammatica": [
   "Mixed conditionals",
@@ -692,7 +707,8 @@
   "Both, either, neither",
   "Comparazioni di uguaglianza: as ... as, the same as",
   "Say vs tell",
-  "Some, any, no e i composti"
+  "Some, any, no e i composti",
+  "Preposizioni di luogo: in, on, at"
  ],
  "modi_di_dire": [
   "To cut corners",
@@ -732,7 +748,8 @@
   "Shipshape and Bristol fashion",
   "To clear the decks",
   "To steer clear of",
-  "Dead in the water"
+  "Dead in the water",
+  "To rest on your oars"
  ],
  "barche_vela": [
   "Outremer 51",
@@ -772,7 +789,8 @@
   "Lagoon 38",
   "Jeanneau Sun Odyssey 410",
   "Hanse 348",
-  "Beneteau Oceanis 30.1"
+  "Beneteau Oceanis 30.1",
+  "Dufour 44"
  ],
  "barche_motore": [
   "Riva Aquarama",
@@ -812,7 +830,8 @@
   "Pardo GT52",
   "Fairline Squadron 50",
   "Axopar 45 XC Cross Cabin",
-  "Jeanneau DB/43"
+  "Jeanneau DB/43",
+  "Prestige 520 Flybridge"
  ],
  "riflessioni": [
   "Montaigne – Il nostro grande e glorioso capolavoro è vivere a proposito (vita)",
@@ -838,7 +857,8 @@
   "Omero – Nulla è più dolce della propria patria e dei propri genitori (casa e ritorno)",
   "Giuseppe Ungaretti – M'illumino d'immenso (meraviglia e natura)",
   "Dante Alighieri – Fatti non foste a viver come bruti (conoscenza e curiosità)",
-  "Emily Dickinson – La speranza è quella cosa piumata (speranza)"
+  "Emily Dickinson – La speranza è quella cosa piumata (speranza)",
+  "Rabindranath Tagore – Il riposo appartiene al lavoro come le palpebre agli occhi (riposo e lavoro)"
  ],
  "curiosita": {
   "ai": [
@@ -858,7 +878,8 @@
    "Logic Theorist di Newell, Simon e Shaw (1956)",
    "SHRDLU di Winograd e il mondo dei blocchi (MIT 1970)",
    "Ada Lovelace, la Nota G e l'«obiezione di Lovelace» (1843)",
-   "AlphaGo contro Lee Sedol e la mossa 37 (2016)"
+   "AlphaGo contro Lee Sedol e la mossa 37 (2016)",
+   "Esperimento Georgetown-IBM, prima traduzione automatica (1954)"
   ],
   "nautica": [
    "Port e starboard: origine dei nomi (steerboard, larboard)",
@@ -877,7 +898,8 @@
    "Goletta America e Coppa delle Cento Ghinee (1851)",
    "Joshua Slocum e lo Spray, primo giro del mondo in solitario (1895-98)",
    "Il cronometro H4 di John Harrison e la longitudine (1761)",
-   "Alinghi, prima squadra europea a vincere l'America's Cup (2003)"
+   "Alinghi, prima squadra europea a vincere l'America's Cup (2003)",
+   "Amerigo Vespucci, «la nave più bella del mondo» (1962)"
   ],
   "scienza": [
    "DNA: circa due metri in ogni cellula",
@@ -896,7 +918,8 @@
    "Scala di Mohs (1812)",
    "Perché il pane diventa raffermo (retrogradazione dell'amido)",
    "Effetto Coriolis e il mito del lavandino (1835)",
-   "Perché le api costruiscono esagoni (congettura del nido d'ape, Hales 1999)"
+   "Perché le api costruiscono esagoni (congettura del nido d'ape, Hales 1999)",
+   "Allicina: perché l'aglio tagliato profuma"
   ],
   "spazio": [
    "Su Venere il giorno dura più dell'anno",
@@ -915,7 +938,8 @@
    "DART e lo spostamento di Dimorphos (2022)",
    "Sprite, elfi e getti blu: fulmini verso l'alto (1989)",
    "Nucleosintesi primordiale: 75% idrogeno, 25% elio",
-   "Primo atterraggio di un razzo orbitale (Falcon 9, 21 dicembre 2015)"
+   "Primo atterraggio di un razzo orbitale (Falcon 9, 21 dicembre 2015)",
+   "Fondo cosmico a microonde scoperto per caso (Penzias e Wilson, 1964)"
   ]
  },
  "fisco": [
@@ -936,6 +960,7 @@
   "Perini Navi 47M (47 m, sloop)",
   "Riva 82' Diva (25 m)",
   "Azimut Grande 27 Metri (27 m)",
-  "Custom Line 106 (33 m)"
+  "Custom Line 106 (33 m)",
+  "Benetti Oasis 34M (34 m, Oasis Deck)"
  ]
 }
