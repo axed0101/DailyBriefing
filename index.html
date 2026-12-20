@@ -34,7 +34,7 @@ a{color:var(--sea)}
 .top{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line);padding:max(8px,env(safe-area-inset-top)) max(4vw,16px,env(safe-area-inset-right,0px)) 6px max(4vw,16px,env(safe-area-inset-left,0px))}
 .toprow{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:760px;margin:0 auto}
 .toprow b{font:700 17px/1.2 Sora,Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.toprow .tr2{display:flex;align-items:center;gap:10px}
+.toprow .tr2{display:flex;align-items:center;gap:8px;flex:none}
 .lang{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;padding:2px;background:var(--page);cursor:pointer;font:700 12px Inter,sans-serif}
 .lang span{padding:4px 9px;border-radius:999px;color:var(--muted)}
 .lang span.on{background:var(--sea);color:#06202c}
@@ -48,6 +48,28 @@ a{color:var(--sea)}
 .grp .ck{position:absolute;top:-6px;right:-4px;width:18px;height:18px;border-radius:50%;background:var(--sun);color:#3d2a00;font:800 11px/18px Inter,sans-serif;text-align:center}
 .ghd{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--sea);margin:20px 0 0}
 .ghd+.panel{margin-top:8px}
+.rcb{width:34px;height:34px;flex:none;border-radius:50%;border:1.5px solid var(--line);background:var(--page);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;color:var(--ink)}
+.rcb svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.rcb:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.cover .cvtop .tr2{display:flex;align-items:center;gap:10px;flex:none}
+.lang{flex:none}
+.rc{position:fixed;inset:0;z-index:30;background:var(--page);overflow-y:auto;transition:opacity .25s,transform .25s}
+.rc.off{opacity:0;transform:translateY(12px);pointer-events:none}
+.rc .in{max-width:640px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) max(4vw,16px) max(24px,env(safe-area-inset-bottom))}
+.rc .hd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:4px}
+.rc .hd h1{margin:0}
+.rc .cl{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);font-size:22px;line-height:1;cursor:pointer;flex:none}
+.rc .cap{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:4px 16px 8px;margin-top:12px}
+.rc .cap.done{border-color:#6b5520}
+.rc .ct{display:flex;align-items:center;gap:12px;padding:10px 0;cursor:pointer}
+.rc .ct input{width:26px;height:26px;accent-color:var(--ok);flex:none}
+.rc .ct b{font:700 17px/1.25 Sora,Inter,sans-serif}
+.rc .ct small{margin-left:auto;color:var(--muted);font-size:13px;white-space:nowrap}
+.rc .st{display:flex;align-items:center;gap:10px;width:100%;border:0;border-top:1px solid var(--line);background:none;padding:9px 2px;text-align:left;cursor:pointer;font-size:15px;color:var(--ink)}
+.rc .st .dot{width:12px;height:12px;flex:none;border-radius:50%;border:1.5px solid #4a6273}
+.rc .st.seen .dot{background:var(--sun);border-color:#d99b17}
+.rc .st:not(.seen){color:var(--muted)}
+.rc .st span.go{margin-left:auto;color:var(--sea);font-size:13px;font-weight:600;white-space:nowrap}
 .prio{padding:6px 18px}
 .pr{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
 .pr:first-child{border-top:0}
@@ -209,19 +231,20 @@ summary{cursor:pointer;font-weight:600;color:var(--sea);min-height:40px;display:
 .cover .go .btn{width:100%;min-height:54px;font-size:17px}
 .cover .badge{display:inline-flex;align-items:center;gap:6px;background:var(--okbg);color:var(--ok);font-weight:700;font-size:13px;border-radius:999px;padding:4px 12px;margin-bottom:12px;align-self:flex-start}
 @media (prefers-reduced-motion:reduce){.cover{transition:none}}
-@media (prefers-reduced-motion:reduce){.flash .in,.bar i,.toast{transition:none}}
+@media (prefers-reduced-motion:reduce){.flash .in,.bar i,.toast,.rc{transition:none}}
 </style>
 </head>
 <body>
 <div class="cover" id="cover" role="dialog" aria-label="Inizio del briefing"><div class="in" style="justify-content:center;align-items:center"><p class="lead">Preparing your briefing… / Sto preparando il briefing…</p></div></div>
 <div class="app">
   <header class="top">
-    <div class="toprow"><b id="hello">Good morning Alessio</b><div class="tr2"><span id="hdate">…</span><button class="lang" id="lang" type="button" aria-label="Language / Lingua"><span data-l="en">EN</span><span data-l="it">IT</span></button></div></div>
+    <div class="toprow"><b id="hello">Good morning Alessio</b><div class="tr2"><span id="hdate">…</span><button class="rcb" id="recapb" type="button" aria-label="Recap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5 L5.8 8.3 L9 5"/><path d="M4 12.5 L5.8 14.3 L9 11"/><path d="M12 7 H20 M12 13 H20 M4 18.5 H20"/></svg></button><button class="lang" id="lang" type="button" aria-label="Language / Lingua"><span data-l="en">EN</span><span data-l="it">IT</span></button></div></div>
     <div class="groups" id="groups"></div>
     <div class="route" id="route" aria-label="Steps"></div>
     <div class="stepname"><span id="sname"></span><span id="scount"></span></div>
   </header>
   <main id="main"><div class="page" id="page"></div></main>
+  <div class="rc off" id="rc" hidden role="dialog" aria-modal="true" aria-labelledby="rch"></div>
   <div class="toast" id="toast" role="status" aria-live="polite"><span id="toastt"></span><button type="button" id="toastu"></button></div>
   <nav class="nav"><div class="navin"><button class="arrow" id="prev" type="button" aria-label="Indietro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19"/></svg></button><div class="navmid" id="navmid"></div><button class="arrow pri" id="next" type="button" aria-label="Avanti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 L16 12 L9 19"/></svg></button></div></nav>
 </div>
@@ -251,7 +274,7 @@ en:{hello:'Good morning Alessio',loading:'Preparing your briefing…',g_goals:'G
  goals_ch:'Briefing chapters',goals_hab:'Today\'s habits',goals_rest:'No habits today: just the briefing.',
  ch_rifl:'Reflection',ch_english:'English',ch_news:'News',ch_nautica:'Yachting',ch_curiosita:'Curiosity',
  chd_rifl:'Thought of the day and encouragement.',chd_english:'Words, grammar and idiom: done when you finish the word quiz.',chd_news:'World, Italy, Sardinia, finance, tech and AI.',chd_nautica:'News, boats of the day and nautical terms.',chd_curiosita:'Science and space.',
- prio_h:'Priorities right now',p_ym:'Yachtmaster study',p_read:'Reading',p_work:'Training',toast_done:'✓ {c} completed',undo:'Undo',s_techai:'💻 Tech & AI',
+ prio_h:'Priorities right now',rc_h:'Briefing recap',rc_lead:'Chapters done: {d} of {n}. Chapters still tick themselves when you finish them; here you can tick or untick them by hand.',rc_seen:'{a}/{b} seen',rc_open:'Open',rc_notseen:'not seen yet',rc_close:'Close',p_ym:'Yachtmaster study',p_read:'Reading',p_work:'Training',toast_done:'✓ {c} completed',undo:'Undo',s_techai:'💻 Tech & AI',
  m_rifl:'thought · priorities',m_english:'{n} words · grammar',m_news:'{n} stories',m_nautica:'{b} boats · {n} terms',m_curiosita:'science · space',
  gram_lead:'English grammar',idiom_lead:'English idiom',
  c_thought:'Thought of the day',c_goals:'Goals',c_today:'{n} for today',c_words:'English words',c_words_n:'{n} words',c_gram:'Grammar and idiom',c_naut:'Nautical English',c_naut_n:'{n} terms',c_news:'News',c_news_n:'{n} in {s} sections',c_boats:'Boats of the day',c_boats_n:'{n} boats',
@@ -280,7 +303,7 @@ it:{hello:'Buongiorno Alessio',loading:'Sto preparando il briefing…',g_goals:'
  goals_ch:'Capitoli del briefing',goals_hab:'Abitudini di oggi',goals_rest:'Oggi niente abitudini: solo il briefing.',
  ch_rifl:'Riflessione',ch_english:'Inglese',ch_news:'Notizie',ch_nautica:'Nautica',ch_curiosita:'Curiosità',
  chd_rifl:'Riflessione del giorno e incoraggiamento.',chd_english:'Parole, grammatica e modo di dire: fatto quando finisci il quiz delle parole.',chd_news:'Mondo, Italia, Sardegna, finanza, tech e AI.',chd_nautica:'Notizie, barche del giorno e termini nautici.',chd_curiosita:'Scienza e spazio.',
- prio_h:'Le priorità di questo periodo',p_ym:'Studio Yachtmaster',p_read:'Lettura',p_work:'Allenamento',toast_done:'✓ {c} completato',undo:'Annulla',s_techai:'💻 Tech e AI',
+ prio_h:'Le priorità di questo periodo',rc_h:'Recap del briefing',rc_lead:'Capitoli fatti: {d} su {n}. I capitoli continuano a spuntarsi da soli quando li finisci; qui puoi spuntarli o togliere la spunta a mano.',rc_seen:'{a}/{b} viste',rc_open:'Apri',rc_notseen:'non ancora vista',rc_close:'Chiudi',p_ym:'Studio Yachtmaster',p_read:'Lettura',p_work:'Allenamento',toast_done:'✓ {c} completato',undo:'Annulla',s_techai:'💻 Tech e AI',
  m_rifl:'riflessione · priorità',m_english:'{n} parole · grammatica',m_news:'{n} notizie',m_nautica:'{b} barche · {n} termini',m_curiosita:'scienza · spazio',
  gram_lead:'Grammatica inglese',idiom_lead:'Modo di dire inglese',
  c_thought:'Riflessione del giorno',c_goals:'Obiettivi',c_today:'{n} per oggi',c_words:'Parole inglesi',c_words_n:'{n} parole',c_gram:'Grammatica e modo di dire',c_naut:'Inglese nautico',c_naut_n:'{n} termini',c_news:'Notizie',c_news_n:'{n} in {s} sezioni',c_boats:'Barche del giorno',c_boats_n:'{n} modelli',
@@ -372,12 +395,14 @@ function setCap(g,v,auto){
   const all=CAPS.every(c=>!hasCap(c.g)||capDone(c.g));
   if(all&&!day.completato){day.completato=true;day.ora=new Date().toISOString();day.compAuto=true;}
   else if(!all&&day.completato&&day.compAuto){day.completato=false;day.compAuto=false;delete day.ora;}
-  saveDay();drawGroups();
-  document.querySelectorAll('#page input[data-c]').forEach(c=>{c.checked=capDone(c.dataset.c);c.closest('.goal').classList.toggle('done',c.checked);});
+  if(!v)blockAuto[g]=true;
+  saveDay();drawGroups();if(!$('#rc').hidden)renderRecap();
 }
-/* arrivo alla fine di un capitolo: si segna una volta sola (se poi lo togli, non si rimette da solo) */
+/* arrivo alla fine di un capitolo: la spunta automatica resta sempre attiva; se togli la spunta a mano,
+   si rimette da sola solo quando ci arrivi di nuovo (cioè dopo aver cambiato tappa) */
+const blockAuto={};
 function autoCap(g){
-  if(!day||!isCap(g)||capDone(g)||(day.capAuto&&day.capAuto[g]))return;
+  if(!day||!isCap(g)||capDone(g)||blockAuto[g])return;
   setCap(g,true,true);
   $('#toastt').textContent=t('toast_done',{c:t('ch_'+g)});const u=$('#toastu');u.textContent=t('undo');
   u.onclick=()=>{setCap(g,false);hideToast();};
@@ -399,10 +424,11 @@ function drawGroups(){
 }
 
 /* ---------- navigazione ---------- */
-function go(i){
-  cur=Math.max(0,Math.min(steps.length-1,i));
+function go(i,silent){
+  const prevCur=cur;cur=Math.max(0,Math.min(steps.length-1,i));
   const st=steps[cur];
-  if(day&&!day.visti.includes(st.key)){day.visti.push(st.key);saveDay();}
+  if(!silent&&cur!==prevCur)Object.keys(blockAuto).forEach(k=>delete blockAuto[k]);
+  if(!silent&&day&&!day.visti.includes(st.key)){day.visti.push(st.key);saveDay();}
   try{localStorage.setItem('briefing.pos.'+ISO,String(cur));}catch(e){}
   const gi=steps.filter(x=>x.group===st.group);
   $('#sname').textContent=st.title;$('#scount').textContent=(gi.indexOf(st)+1)+' '+t('of')+' '+gi.length;
@@ -416,7 +442,7 @@ function go(i){
 function fwd(){const st=steps[cur];if(st&&cur===lastOf(st.group)&&!(st.group==='english'&&hasQuiz))autoCap(st.group);go(cur+1);}
 $('#prev').onclick=()=>go(cur-1);
 $('#next').onclick=fwd;
-document.addEventListener('keydown',e=>{if(/input|textarea/i.test(e.target.tagName))return;if(e.key==='ArrowRight')fwd();if(e.key==='ArrowLeft')go(cur-1);});
+document.addEventListener('keydown',e=>{if(/input|textarea/i.test(e.target.tagName)||!$('#rc').hidden)return;if(e.key==='ArrowRight')fwd();if(e.key==='ArrowLeft')go(cur-1);});
 
 /* ---------- allenamento parole (ripetizione dilazionata) ---------- */
 const norm=s=>String(s||'').toLowerCase().replace(/[’‘`]/g,"'").replace(/^to\s+/,'').replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim();
@@ -756,7 +782,7 @@ function coverHtml(start){
   const meta={rifl:t('m_rifl'),english:t('m_english',{n:(ing.parole||D.vocab_generale||[]).length}),news:t('m_news',{n:nn}),nautica:t('m_nautica',{b:nb,n:(D.vocab_nautico||[]).length}),curiosita:t('m_curiosita')};
   const rows=CAPS.filter(c=>hasCap(c.g)).map(c=>li(c.e,esc(t('ch_'+c.g)),(capDone(c.g)?'✓ ':'')+meta[c.g])).join('');
   const resume=start>0&&start<steps.length-1;
-  return COVER_ART+'<div class="in">'+(done?'<span class="badge">'+t('c_done')+'</span>':'')+'<div class="cvtop"><h1 class="hi">'+t('hello')+'</h1><button class="lang" type="button" id="lang2"><span data-l="en"'+(LANG==='en'?' class="on"':'')+'>EN</span><span data-l="it"'+(LANG==='it'?' class="on"':'')+'>IT</span></button></div><div class="dt">'+esc(fmtDate(ISO))+'</div><div class="list">'+rows+'</div><div class="go">'+
+  return COVER_ART+'<div class="in">'+(done?'<span class="badge">'+t('c_done')+'</span>':'')+'<div class="cvtop"><h1 class="hi">'+t('hello')+'</h1><div class="tr2"><button class="rcb" type="button" id="recapb2" aria-label="Recap">'+RC_ICON+'</button><button class="lang" type="button" id="lang2"><span data-l="en"'+(LANG==='en'?' class="on"':'')+'>EN</span><span data-l="it"'+(LANG==='it'?' class="on"':'')+'>IT</span></button></div></div><div class="dt">'+esc(fmtDate(ISO))+'</div><div class="list">'+rows+'</div><div class="go">'+
     (resume?'<button class="btn pri" type="button" data-go="'+start+'">'+t('c_resume',{s:esc(steps[start].title)})+'</button><button class="btn" type="button" data-go="0">'+t('c_restart')+'</button>'
       :'<button class="btn pri" type="button" data-go="0">'+t('c_start')+'</button>')+'</div></div>';
 }
@@ -766,8 +792,27 @@ function showCover(start){
 function bindCover(c){
   c.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{go(+b.dataset.go);c.classList.add('off');setTimeout(()=>{c.hidden=true;},400);});
   const l2=c.querySelector('#lang2');if(l2)l2.onclick=()=>setLang(LANG==='en'?'it':'en');
+  const r2=c.querySelector('#recapb2');if(r2)r2.onclick=openRecap;
 }
 $('#hdate').addEventListener('click',()=>showCover(cur));
+
+/* ---------- recap: capitoli con spunta a mano e tappe viste / non viste ---------- */
+const RC_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5 L5.8 8.3 L9 5"/><path d="M4 12.5 L5.8 14.3 L9 11"/><path d="M12 7 H20 M12 13 H20 M4 18.5 H20"/></svg>';
+function renderRecap(){
+  const rc=$('#rc'),caps=CAPS.filter(c=>hasCap(c.g)),dn=caps.filter(c=>capDone(c.g)).length,vis=(day&&day.visti)||[];
+  rc.innerHTML='<div class="in"><div class="hd"><h1 id="rch">'+t('rc_h')+'</h1><button class="cl" type="button" id="rcx" aria-label="'+t('rc_close')+'">×</button></div><p class="lead" style="margin:6px 0 4px">'+t('rc_lead',{d:dn,n:caps.length})+'</p>'+
+    caps.map(c=>{const ss=steps.map((st,i)=>[st,i]).filter(([st])=>st.group===c.g),seen=ss.filter(([st])=>vis.includes(st.key)).length,d=capDone(c.g);
+      return '<div class="cap'+(d?' done':'')+'"><label class="ct"><input type="checkbox" data-c="'+c.g+'"'+(d?' checked':'')+'><b>'+c.e+' '+esc(t('ch_'+c.g))+'</b><small>'+t('rc_seen',{a:seen,b:ss.length})+'</small></label>'+
+        ss.map(([st,i])=>{const sn=vis.includes(st.key);return '<button type="button" class="st'+(sn?' seen':'')+'" data-i="'+i+'"><span class="dot"></span>'+esc(st.title)+'<span class="go">'+(sn?t('rc_open'):t('rc_notseen'))+' ›</span></button>';}).join('')+'</div>';}).join('')+'</div>';
+  rc.querySelector('#rcx').onclick=closeRecap;
+  rc.querySelectorAll('input[data-c]').forEach(x=>x.onchange=()=>setCap(x.dataset.c,x.checked));
+  rc.querySelectorAll('.st').forEach(b=>b.onclick=()=>{const c=$('#cover');if(!c.hidden){c.classList.add('off');setTimeout(()=>{c.hidden=true;},400);}closeRecap();go(+b.dataset.i);});
+}
+function openRecap(){if(!D)return;const rc=$('#rc');renderRecap();rc.hidden=false;requestAnimationFrame(()=>rc.classList.remove('off'));hideToast();rc.scrollTop=0;setTimeout(()=>{const x=$('#rcx');if(x)x.focus();},50);}
+function closeRecap(){const rc=$('#rc');rc.classList.add('off');setTimeout(()=>{rc.hidden=true;},260);
+  const c=$('#cover');if(!c.hidden&&!c.classList.contains('off')){c.innerHTML=coverHtml(+(c.dataset.start||0));bindCover(c);}}
+$('#recapb').onclick=openRecap;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#rc').hidden)closeRecap();});
 
 async function main(){
   try{const r=await fetch('data/oggi.json',{cache:'no-store'});D=await r.json();}
@@ -778,7 +823,7 @@ async function main(){
   let start=0;try{start=+(localStorage.getItem('briefing.pos.'+ISO)||0);}catch(e){}
   start=Math.min(start,steps.length-1);
   preloadImages();
-  go(0);
+  go(0,true);
   await ready;
   showCover(start);
   if(Store.days[ISO]){const sd=Store.days[ISO];day=Object.assign({visti:[],obiettivi:{}},sd,{visti:Array.from(new Set([...(sd.visti||[]),...day.visti])),obiettivi:Object.assign({},sd.obiettivi||{},day.obiettivi),capitoli:Object.assign({},sd.capitoli||{},day.capitoli||{}),capAuto:Object.assign({},sd.capAuto||{},day.capAuto||{})});}
