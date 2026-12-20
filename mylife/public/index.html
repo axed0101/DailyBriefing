@@ -252,7 +252,9 @@ const HABITS=[
   {id:'lettura',e:'📖',n:'Lettura',giorni:[1,2,3,4,5],d:'50 pagine',misura:{u:'pagine',obj:50,passo:10}},
   {id:'diario',e:'📓',n:'Diario serale',giorni:[0,1,2,3,4,5,6],d:'Umore, tre righe, gratitudine',auto:'diario'}
 ];
-const habitsOf=iso=>HABITS.filter(h=>h.giorni.includes(dow(iso)));
+/* l'allenamento segue il programma (sessioni spostate comprese); prima dell'inizio o senza piano, i giorni fissi */
+const habitOn=(h,iso)=>h.id==='allenamento'&&PIANO&&typeof gymIsDay==='function'&&gymWeekOf(iso)>=0?gymIsDay(iso):h.giorni.includes(dow(iso));
+const habitsOf=iso=>HABITS.filter(h=>habitOn(h,iso));
 const dayDoc=iso=>DB.get('giorni',iso)||{};
 const capsOf=iso=>{const loc=BR.caps(iso);return loc||dayDoc(iso).capitoli||{};};
 function habitDone(iso,h){
@@ -323,7 +325,7 @@ function vObiettivi(){
   const habs=habitsOf(iso).map(h=>{const v=h.misura?((dayDoc(iso).misure||{})[h.id]||0):0;
     if(h.id==='allenamento'&&PIANO){const gs=gymSessOf(iso),ss=gs.gi>=0?sessione(gs.w,gs.gi):null;if(ss)return {k:'hab:'+h.id,e:h.e,n:h.n,s:esc(ss.titolo)+' · <a href="#/allenamento">apri la scheda</a>',done:habitDone(iso,h)};}
     return {k:'hab:'+h.id,e:h.e,n:h.n,s:h.misura?h.d+'<div class="meter"><i style="width:'+Math.min(100,v*100/h.misura.obj)+'%"></i></div>':h.d,done:habitDone(iso,h),extra:h.misura?measureUI(iso,h):''};});
-  const off=HABITS.filter(h=>!h.giorni.includes(dow(iso)));
+  const off=HABITS.filter(h=>!habitOn(h,iso));
   const st=streak(),wk=weekStart(iso);
   app.innerHTML=bar('Obiettivi')+
     '<div class="ghd">📰 Briefing di oggi</div><div class="card" id="gcap">'+caps.map(goalRow).join('')+'</div>'+
@@ -407,7 +409,7 @@ function vStudio(){
   const sum=id=>{let t=0;for(let k=wk;k<=iso;k=addDays(k,1))t+=((dayDoc(k).misure||{})[id]||0);return t;};
   const ym=HABITS[1],le=HABITS[2];
   const words=Object.keys(BR.read().words||{}).length;
-  const card=(h,tot,objW,fmt)=>{const prev=h.giorni.includes(dow(iso));
+  const card=(h,tot,objW,fmt)=>{const prev=habitOn(h,iso);
     return '<div class="card"><div class="goal'+(habitDone(iso,h)?' done':'')+'" style="cursor:default"><span class="e">'+h.e+'</span><span class="tx"><b>'+h.n+'</b><span>'+(prev?'Oggi: '+h.d:'Oggi non previsto')+'</span></span>'+measureUI(iso,h)+'</div>'+
       '<div class="hrow"><span class="muted small">Questa settimana</span><b>'+fmt(tot)+' / '+fmt(objW)+'</b></div><div class="meter blue"><i style="width:'+Math.min(100,tot*100/objW)+'%"></i></div></div>';};
   const hm=m=>Math.floor(m/60)+' h'+(m%60?' '+m%60:'');
