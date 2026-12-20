@@ -57,7 +57,6 @@ h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.2;margin:0}
 /* obiettivi */
 .goal{display:flex;align-items:center;gap:12px;padding:12px 2px;border-top:1px solid var(--line);cursor:pointer}
 .goal:first-child{border-top:0}
-.goal input{position:absolute;opacity:0;pointer-events:none}
 .tick{width:28px;height:28px;flex:none;border-radius:9px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:800;color:transparent;transition:.15s}
 .goal.done .tick{background:var(--sun);border-color:var(--sun);color:#3d2a00}
 .goal .tx{flex:1}
@@ -68,7 +67,11 @@ h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.2;margin:0}
 .goal.na{cursor:default;opacity:.6}
 .step{display:flex;align-items:center;gap:6px;flex:none}
 .step button{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);font-weight:700;cursor:pointer}
-.step span{min-width:58px;text-align:center;font-weight:700;font-size:14px}
+.step .mv{display:flex;flex-direction:column;align-items:center;min-width:58px}
+.step .mv input{width:58px;text-align:center;font-weight:700;font-size:16px;background:var(--page);border:1.5px solid var(--line);border-radius:10px;padding:4px 2px;-moz-appearance:textfield}
+.step .mv input::-webkit-outer-spin-button,.step .mv input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.step .mv input:focus{outline:none;border-color:var(--sea)}
+.step .mv small{font-size:11px;color:var(--muted);line-height:1.2}
 .meter{height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:6px}
 .meter i{display:block;height:100%;background:var(--sun);border-radius:99px}
 .meter.blue i{background:var(--sea)}
@@ -249,7 +252,7 @@ function syncCaps(){
 const HABITS=[
   {id:'allenamento',e:'🏋️',n:'Allenamento',giorni:[1,2,4,5],d:'Lunedì, martedì, giovedì e venerdì'},
   {id:'yachtmaster',e:'⛵',n:'Yachtmaster',giorni:[1,2,3,4,5],d:'1 ora e 30 di studio',misura:{u:'min',obj:90,passo:15}},
-  {id:'lettura',e:'📖',n:'Lettura',giorni:[1,2,3,4,5],d:'50 pagine',misura:{u:'pagine',obj:50,passo:10}},
+  {id:'lettura',e:'📖',n:'Lettura',giorni:[1,2,3,4,5],d:'50 pagine',misura:{u:'pagine',obj:50,passo:1}},
   {id:'diario',e:'📓',n:'Diario serale',giorni:[0,1,2,3,4,5,6],d:'Umore, tre righe, gratitudine',auto:'diario'}
 ];
 /* l'allenamento segue il programma (sessioni spostate comprese); prima dell'inizio o senza piano, i giorni fissi */
@@ -264,7 +267,20 @@ function habitDone(iso,h){
   return !!(g.abitudini&&g.abitudini[h.id]);
 }
 function setHabit(iso,id,v){const g=Object.assign({},dayDoc(iso));g.abitudini=Object.assign({},g.abitudini,{[id]:!!v});DB.put('giorni',iso,g);}
-function setMeasure(iso,id,n){const g=Object.assign({},dayDoc(iso));g.misure=Object.assign({},g.misure,{[id]:Math.max(0,n)});DB.put('giorni',iso,g);}
+function setMeasure(iso,id,n){const h=HABITS.find(x=>x.id===id),g=Object.assign({},dayDoc(iso)),v=Math.max(0,Math.round(Number(n)||0));
+  g.misure=Object.assign({},g.misure,{[id]:v});if(h&&h.misura)g.abitudini=Object.assign({},g.abitudini,{[id]:v>=h.misura.obj});DB.put('giorni',iso,g);}
+/* − / + e numero scrivibile: stessi comandi in Obiettivi e in Studio */
+function bindMeasures(iso,again){
+  app.querySelectorAll('.step[data-m]').forEach(box=>{
+    const id=box.dataset.m,h=HABITS.find(x=>x.id===id),cur=()=>(dayDoc(iso).misure||{})[id]||0;
+    const set=nv=>{const v=cur();nv=Math.max(0,nv);setMeasure(iso,id,nv);if(v<h.misura.obj&&nv>=h.misura.obj)toast('✓ '+h.n+' completato');again();};
+    box.querySelectorAll('button').forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();set(cur()+(+b.dataset.d)*h.misura.passo);});
+    const inp=box.querySelector('input');
+    inp.onclick=e=>e.stopPropagation();
+    inp.onchange=()=>set(Math.round(Number(inp.value)||0));
+    inp.onkeydown=e=>{if(e.key==='Enter')inp.blur();};
+  });
+}
 /* obiettivi di un giorno: 5 capitoli + abitudini previste */
 function goalsOf(iso){
   const c=capsOf(iso);
@@ -317,7 +333,7 @@ function goalRow(o){
 }
 function measureUI(iso,h){
   const v=(dayDoc(iso).misure||{})[h.id]||0;
-  return '<span class="step" data-m="'+h.id+'"><button type="button" data-d="-1" aria-label="Meno">−</button><span>'+v+' '+h.misura.u+'</span><button type="button" data-d="1" aria-label="Più">+</button></span>';
+  return '<span class="step" data-m="'+h.id+'"><button type="button" data-d="-1" aria-label="Meno">−</button><label class="mv"><input type="number" inputmode="numeric" min="0" value="'+v+'" aria-label="'+h.n+' in '+h.misura.u+'"><small>'+h.misura.u+'</small></label><button type="button" data-d="1" aria-label="Più">+</button></span>';
 }
 function vObiettivi(){
   const iso=TODAY(),c=capsOf(iso);
@@ -347,16 +363,13 @@ function vObiettivi(){
       else{const h=HABITS.find(x=>x.id===id);
         if(h.auto==='diario'&&!done&&DB.get('diario',iso)){toast('Il diario di oggi è già scritto');return;}
         if(h.auto==='diario'&&done&&!DB.get('diario',iso)){location.hash='#/diario';return;}
-        setHabit(iso,id,done);
-        if(!done&&h.misura)setMeasure(iso,id,0);}
+        // spuntare uno studio misurato = obiettivo raggiunto (lo vedi anche in Studio); togliere la spunta = 0
+        if(h.misura)setMeasure(iso,id,done?Math.max((dayDoc(iso).misure||{})[id]||0,h.misura.obj):0);
+        else setHabit(iso,id,done);}
       vObiettivi();
     });
   });
-  app.querySelectorAll('.step button').forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();
-    const id=b.parentNode.dataset.m,h=HABITS.find(x=>x.id===id),v=(dayDoc(iso).misure||{})[id]||0;
-    const nv=Math.max(0,v+(+b.dataset.d)*h.misura.passo);setMeasure(iso,id,nv);
-    if(v<h.misura.obj&&nv>=h.misura.obj)toast('✓ '+h.n+' completato');
-    vObiettivi();});
+  bindMeasures(iso,vObiettivi);
   drawCal();drawTrag();
 }
 function drawCal(){
@@ -417,8 +430,7 @@ function vStudio(){
     '<div class="ghd">⛵ Yachtmaster</div>'+card(ym,sum('yachtmaster'),450,hm)+
     '<div class="ghd">📖 Lettura</div>'+card(le,sum('lettura'),250,n=>n+' pag.')+
     '<div class="ghd">🇬🇧 Parole inglesi</div><div class="card lock"><span class="ic">🃏</span><div><b>'+words+' parole nel tuo mazzo</b><div class="small muted">Sono le parole del briefing che stai ripassando. Le flashcard dedicate arrivano qui più avanti; per ora il ripasso è dentro il capitolo Inglese del briefing.</div></div></div>';
-  app.querySelectorAll('.step button').forEach(b=>b.onclick=()=>{const id=b.parentNode.dataset.m,h=HABITS.find(x=>x.id===id),v=(dayDoc(iso).misure||{})[id]||0;
-    const nv=Math.max(0,v+(+b.dataset.d)*h.misura.passo);setMeasure(iso,id,nv);if(v<h.misura.obj&&nv>=h.misura.obj)toast('✓ '+h.n+' completato');vStudio();});
+  bindMeasures(iso,vStudio);
 }
 
 /* ---- 💼 Lavoro ---- */
