@@ -12,12 +12,12 @@ Dove si trova a dicembre 2026 (guarda la data di oggi per capire in quale tappa 
 COME FUNZIONA IL SITO
 Il sito è pubblicato con GitHub Pages dal branch `main` del repository GitHub `axed0101/DailyBriefing`:
 - index.html: la pagina FISSA (copertina con "Inizia", tappe, allenamento parole, notizie con foto, barche, registro e calendario). NON va modificata dal briefing quotidiano. La pagina divide da sola i contenuti di oggi.json in 5 CAPITOLI, che compaiono in copertina e nella barra in alto:
-  ☀️ Riflessione: "riflessione", "incoraggiamento" e la tappa Obiettivi;
+  ☀️ Riflessione: "riflessione" e "incoraggiamento", più le priorità di questo periodo (Studio Yachtmaster, Lettura, Allenamento), che la pagina mostra da sola, sempre uguali;
   🇬🇧 Inglese: "inglese" (parole, grammatica, modo di dire); si completa solo finendo il quiz delle parole;
   📰 Notizie: sezioni "mondo", "italia", "sardegna", "finanza", "fisco", "tech" e "ai" (mostrate insieme come "Tech e AI", con la curiosità AI) e "juve";
   ⛵ Nautica: sezione "nautica" (notizie, barche, curiosità) e "vocab_nautico" (i 10 termini nautici in inglese);
   🔭 Curiosità: sezioni "scienza" e "spazio".
-  Ogni capitolo si segna come fatto quando Alessio arriva alla fine, oppure a mano dalla tappa Obiettivi, dove i 5 capitoli compaiono come sotto-obiettivi. NON serve scrivere i capitoli in oggi.json: bastano le chiavi e gli "id" delle sezioni descritti sotto.
+  Ogni capitolo si segna come fatto da solo quando Alessio arriva alla fine (con un pulsante Annulla). NON serve scrivere i capitoli in oggi.json: bastano le chiavi e gli "id" delle sezioni descritti sotto.
 - sw.js: la lettura offline dell'app installata sul telefono (salva l'ultimo briefing e le sue foto). Non va toccato.
 - data/oggi.json: i contenuti del giorno. È l'unico file di contenuto da riscrivere ogni mattina.
 - data/parole-usate.json: lo storico degli elementi già proposti, da non ripetere (parole generali, termini nautici, argomenti di grammatica, modi di dire, barche a vela, barche a motore, riflessioni e, nell'oggetto "curiosita", le curiosità già usate divise in "ai", "nautica", "scienza", "spazio"; nell'elenco "superyacht" i superyacht già presentati; nell'elenco "fisco" le notizie fiscali già date).
@@ -36,9 +36,8 @@ CONTENUTO DI oggi.json (segui la struttura del file di ieri)
 LINGUA DEI CONTENUTI (IMPORTANTE)
 La pagina è in INGLESE come lingua principale, con un pulsante EN/IT in alto che mostra la traduzione italiana. Quindi:
 - Tutti i testi destinati alla lettura vanno scritti in INGLESE nel campo normale e in ITALIANO in un campo gemello con lo stesso nome più "_it". L'inglese deve essere naturale e chiaro, di livello B2-C1 (Alessio lo usa anche per allenarsi): frasi non troppo lunghe, niente gergo inutile. L'italiano è una traduzione fedele dell'inglese.
-- Campi da scrivere così (inglese + "_it"): riflessione "testo" e "commento" (la citazione in inglese: se l'originale non è inglese usa una traduzione inglese nota o fedele; "testo_it" è la versione italiana), obiettivi "nome" e "testo", notizie "titolo", "testo" e "approfondimento", gruppi della scienza "campo" (per esempio "🧬 Biology" / "🧬 Biologia"), barche "testo", "prezzo" e "prezzo_nota", curiosità "titolo" e "testo", "incoraggiamento", ed eventuale "vuota".
+- Campi da scrivere così (inglese + "_it"): riflessione "testo" e "commento" (la citazione in inglese: se l'originale non è inglese usa una traduzione inglese nota o fedele; "testo_it" è la versione italiana), notizie "titolo", "testo" e "approfondimento", gruppi della scienza "campo" (per esempio "🧬 Biology" / "🧬 Biologia"), barche "testo", "prezzo" e "prezzo_nota", curiosità "titolo" e "testo", "incoraggiamento", ed eventuale "vuota".
   Esempio di notizia: {"titolo":"NATO split over Russian missiles above Ukraine.","titolo_it":"NATO divisa sui missili russi sopra l'Ucraina.","testo":"…","testo_it":"…","approfondimento":"…","approfondimento_it":"…","fonti":"Euronews","link":[…]}
-- Obiettivi (le abitudini del giorno) in inglese con "_it": vedi la regola "obiettivi" più sotto, che dice quali mettere in base al giorno della settimana e con quali testi esatti.
 - RESTANO COME SONO (non tradurre e non aggiungere "_it"): le lezioni di inglese, cioè "inglese.parole" e "vocab_nautico" (en, it, spiegazione in italiano), "inglese.grammatica" (spiegazione in italiano) e "inglese.modo_di_dire" (significato e nota in italiano, esempio in inglese). Restano uguali anche "data" (in italiano, per esempio "Venerdì 4 dicembre 2026": la pagina la usa per calcolare il giorno e la mostra da sola nella lingua scelta), gli "id" e i "titolo" delle sezioni (la pagina li traduce da sola), i nomi delle testate in "fonti" e "link", "nome" e "tipo" delle barche, "autore".
 - Le notizie si possono cercare anche su fonti italiane, ma vanno scritte in inglese (con la traduzione in "_it").
 - "data": la data di oggi, per esempio "Giovedì 12 novembre 2026".
@@ -47,17 +46,7 @@ La pagina è in INGLESE come lingua principale, con un pulsante EN/IT in alto ch
     AUTORI: varia molto tra epoche, Paesi e tradizioni: filosofi greci e romani, pensatori orientali, scrittori e poeti italiani ed europei, autori americani, scienziati, esploratori e navigatori. Usa solo frasi di cui sei sicuro dell'attribuzione e, per testi protetti da diritto d'autore, solo frasi brevi. Può anche essere una frase originale ("autore" vuoto), al massimo una volta alla settimana.
     NIENTE RIPETIZIONI: controlla l'elenco "riflessioni" in parole-usate.json. Non ripetere MAI una frase già usata e non usare un autore già presente negli ultimi 14 elementi dell'elenco. Aggiungi ogni giorno all'elenco "riflessioni" una voce nel formato "Autore – inizio della frase (tema)".
     In "commento" metti una riga che la collega alla vita di Alessio, senza ripetere ogni volta l'idea dell'inverno libero. Evita le frasi motivazionali banali.
-- "obiettivi": le ABITUDINI DEL GIORNO. Il loro NUMERO VARIA in base al giorno della settimana della data di oggi (i 5 capitoli del briefing la pagina li aggiunge da sola come sotto-obiettivi: NON metterli qui). Usa SOLO queste abitudini, con questi testi ESATTI, in quest'ordine, senza aggiungere suggerimenti, esercizi, serie, durate, argomenti o altre abitudini (niente acqua, passi, sonno o altro):
-  1) Allenamento, SOLO lunedì, martedì, giovedì e venerdì: {"nome":"Workout","nome_it":"Allenamento","testo":"Daily workout: <muscle groups>.","testo_it":"Allenamento giornaliero: <gruppi muscolari>."}, con i gruppi muscolari del giorno (allenamento a corpo libero):
-       Lunedì: "chest and triceps" / "petto e tricipiti"
-       Martedì: "back and biceps" / "schiena e bicipiti"
-       Giovedì: "legs and core" / "gambe e core"
-       Venerdì: "shoulders and chest" / "spalle e petto"
-     Mercoledì, sabato e domenica: NIENTE obiettivo di allenamento.
-     Esempio per un giovedì: {"nome":"Workout","nome_it":"Allenamento","testo":"Daily workout: legs and core.","testo_it":"Allenamento giornaliero: gambe e core."}
-  2) Yachtmaster, dal lunedì al venerdì: {"nome":"Yachtmaster","nome_it":"Yachtmaster","testo":"1 hour 30 minutes of study.","testo_it":"1 ora e 30 di studio."}
-  3) Lettura, dal lunedì al venerdì: {"nome":"Reading","nome_it":"Lettura","testo":"50 pages.","testo_it":"50 pagine."}
-  Quindi: lunedì, martedì, giovedì e venerdì 3 obiettivi (Allenamento, Yachtmaster, Lettura); mercoledì 2 (Yachtmaster, Lettura); sabato e domenica "obiettivi": [] (elenco vuoto: restano solo i capitoli del briefing).
+- NON c'è più la chiave "obiettivi": non inserirla in oggi.json (niente allenamento, Yachtmaster, lettura o altri obiettivi del giorno; le priorità le mostra la pagina da sola).
 - "inglese": {
     "parole": ESATTAMENTE 10 termini inglesi GENERICI (non nautici), così composti, in quest'ordine:
       a) i primi 5 sono di RIPASSO: sono le 5 parole NUOVE del giorno precedente, cioè gli elementi di "inglese.parole" nel data/oggi.json appena letto che NON hanno "ripasso": true. Copiale identiche (en, it, spiegazione) e aggiungi a ciascuna "ripasso": true. Se nel file di ieri non ci sono parole senza "ripasso", scegli 5 parole tra quelle di ieri, preferendo le più comuni. Le parole di ripasso non vanno riaggiunte allo storico (ci sono già).

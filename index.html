@@ -48,6 +48,10 @@ a{color:var(--sea)}
 .grp .ck{position:absolute;top:-6px;right:-4px;width:18px;height:18px;border-radius:50%;background:var(--sun);color:#3d2a00;font:800 11px/18px Inter,sans-serif;text-align:center}
 .ghd{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--sea);margin:20px 0 0}
 .ghd+.panel{margin-top:8px}
+.prio{padding:6px 18px}
+.pr{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.pr:first-child{border-top:0}
+.pr .ic{width:36px;height:36px;flex:none;border-radius:10px;background:var(--sea2);display:flex;align-items:center;justify-content:center;font-size:18px}
 .toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));z-index:15;transform:translate(-50%,16px);background:var(--okbg);border:1px solid var(--ok);color:var(--ink);border-radius:999px;padding:6px 6px 6px 16px;display:flex;align-items:center;gap:12px;font-weight:700;font-size:14px;white-space:nowrap;box-shadow:0 6px 18px var(--shadow);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:calc(100% - 32px)}
 .toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 .toast span{overflow:hidden;text-overflow:ellipsis}
@@ -242,13 +246,13 @@ const UI={
 en:{hello:'Good morning Alessio',loading:'Preparing your briefing…',g_goals:'Goals',g_english:'English',g_news:'News',
  s_intro:'Good morning',s_goals:'Goals',s_words:'English words',s_gram:'Grammar',s_idiom:'Idiom',s_naut:'Nautical terms',s_end:'Finish',
  next_step:'next step',last_step:'last step',of:'of',go_to:'Go to',back:'Back',next:'Next',finish:'Finish',
- thought:'Thought of the day',intro_lead:'{n} steps in 5 chapters. Jump between chapters at the top.',enc:'For today',
+ thought:'Thought of the day',intro_lead:'{n} steps in 5 chapters. Each chapter ticks itself when you reach its end.',enc:'For today',
  goals_h:'Your goals',goals_lead:'Each chapter ticks itself when you reach its end, or tick it here. Habits you tick yourself.',
  goals_ch:'Briefing chapters',goals_hab:'Today\'s habits',goals_rest:'No habits today: just the briefing.',
  ch_rifl:'Reflection',ch_english:'English',ch_news:'News',ch_nautica:'Yachting',ch_curiosita:'Curiosity',
  chd_rifl:'Thought of the day and encouragement.',chd_english:'Words, grammar and idiom: done when you finish the word quiz.',chd_news:'World, Italy, Sardinia, finance, tech and AI.',chd_nautica:'News, boats of the day and nautical terms.',chd_curiosita:'Science and space.',
- toast_done:'✓ {c} completed',undo:'Undo',s_techai:'💻 Tech & AI',
- m_rifl:'thought + {n} goals',m_english:'{n} words · grammar',m_news:'{n} stories',m_nautica:'{b} boats · {n} terms',m_curiosita:'science · space',
+ prio_h:'Priorities right now',p_ym:'Yachtmaster study',p_read:'Reading',p_work:'Training',toast_done:'✓ {c} completed',undo:'Undo',s_techai:'💻 Tech & AI',
+ m_rifl:'thought · priorities',m_english:'{n} words · grammar',m_news:'{n} stories',m_nautica:'{b} boats · {n} terms',m_curiosita:'science · space',
  gram_lead:'English grammar',idiom_lead:'English idiom',
  c_thought:'Thought of the day',c_goals:'Goals',c_today:'{n} for today',c_words:'English words',c_words_n:'{n} words',c_gram:'Grammar and idiom',c_naut:'Nautical English',c_naut_n:'{n} terms',c_news:'News',c_news_n:'{n} in {s} sections',c_boats:'Boats of the day',c_boats_n:'{n} boats',
  c_done:'✓ Today\'s briefing completed',c_start:'Start the briefing ›',c_resume:'Resume from «{s}» ›',c_restart:'Start over',
@@ -271,13 +275,13 @@ en:{hello:'Good morning Alessio',loading:'Preparing your briefing…',g_goals:'G
 it:{hello:'Buongiorno Alessio',loading:'Sto preparando il briefing…',g_goals:'Obiettivi',g_english:'Inglese',g_news:'Notizie',
  s_intro:'Buongiorno',s_goals:'Obiettivi',s_words:'Parole inglesi',s_gram:'Grammatica',s_idiom:'Modo di dire',s_naut:'Termini nautici',s_end:'Fine',
  next_step:'prossima tappa',last_step:'ultima tappa',of:'di',go_to:'Vai a',back:'Indietro',next:'Avanti',finish:'Concludi',
- thought:'Riflessione del giorno',intro_lead:'{n} tappe in 5 capitoli. In alto passi da un capitolo all\'altro.',enc:'Per oggi',
+ thought:'Riflessione del giorno',intro_lead:'{n} tappe in 5 capitoli. Ogni capitolo si spunta da solo quando arrivi alla fine.',enc:'Per oggi',
  goals_h:'I tuoi obiettivi',goals_lead:'Ogni capitolo si spunta da solo quando arrivi alla fine, oppure spuntalo qui. Le abitudini le spunti tu.',
  goals_ch:'Capitoli del briefing',goals_hab:'Abitudini di oggi',goals_rest:'Oggi niente abitudini: solo il briefing.',
  ch_rifl:'Riflessione',ch_english:'Inglese',ch_news:'Notizie',ch_nautica:'Nautica',ch_curiosita:'Curiosità',
  chd_rifl:'Riflessione del giorno e incoraggiamento.',chd_english:'Parole, grammatica e modo di dire: fatto quando finisci il quiz delle parole.',chd_news:'Mondo, Italia, Sardegna, finanza, tech e AI.',chd_nautica:'Notizie, barche del giorno e termini nautici.',chd_curiosita:'Scienza e spazio.',
- toast_done:'✓ {c} completato',undo:'Annulla',s_techai:'💻 Tech e AI',
- m_rifl:'riflessione + {n} obiettivi',m_english:'{n} parole · grammatica',m_news:'{n} notizie',m_nautica:'{b} barche · {n} termini',m_curiosita:'scienza · spazio',
+ prio_h:'Le priorità di questo periodo',p_ym:'Studio Yachtmaster',p_read:'Lettura',p_work:'Allenamento',toast_done:'✓ {c} completato',undo:'Annulla',s_techai:'💻 Tech e AI',
+ m_rifl:'riflessione · priorità',m_english:'{n} parole · grammatica',m_news:'{n} notizie',m_nautica:'{b} barche · {n} termini',m_curiosita:'scienza · spazio',
  gram_lead:'Grammatica inglese',idiom_lead:'Modo di dire inglese',
  c_thought:'Riflessione del giorno',c_goals:'Obiettivi',c_today:'{n} per oggi',c_words:'Parole inglesi',c_words_n:'{n} parole',c_gram:'Grammatica e modo di dire',c_naut:'Inglese nautico',c_naut_n:'{n} termini',c_news:'Notizie',c_news_n:'{n} in {s} sezioni',c_boats:'Barche del giorno',c_boats_n:'{n} modelli',
  c_done:'✓ Briefing di oggi completato',c_start:'Inizia il briefing ›',c_resume:'Riprendi da «{s}» ›',c_restart:'Ricomincia dall\'inizio',
@@ -355,7 +359,7 @@ function drawRoute(){
   route.querySelectorAll('.hit').forEach(g=>{const go_=()=>go(+g.dataset.i);g.addEventListener('click',go_);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go_();}});});
 }
 const ro=new ResizeObserver(drawRoute);ro.observe(route);
-/* ---------- i 5 capitoli: uno stato solo, segnato da solo a fine capitolo o a mano dagli Obiettivi ---------- */
+/* ---------- i 5 capitoli: si segnano da soli a fine capitolo, con Annulla ---------- */
 const CAPS=[{g:'rifl',e:'☀️'},{g:'english',e:'🇬🇧'},{g:'news',e:'📰'},{g:'nautica',e:'⛵'},{g:'curiosita',e:'🔭'}];
 const hasCap=g=>steps.some(st=>st.group===g);
 const isCap=g=>CAPS.some(c=>c.g===g);
@@ -672,21 +676,18 @@ function secBody(s,top){
   (s.gruppi||[]).forEach(g=>{h+='<h2>'+esc(L(g,'campo'))+'</h2>'+(g.notizie||[]).map((n,i)=>newsHtml(n,i)).join('');});
   (s.barche||[]).forEach(b=>{h+=boatHtml(b);});return h+curHtml(s.curiosita);
 }
+/* priorità di vita di questo periodo: fisse, uguali ogni giorno */
+const PRIO=[{e:'⚓',k:'p_ym'},{e:'📖',k:'p_read'},{e:'💪',k:'p_work'}];
 const NAUT_IDS=['nautica'],CUR_IDS=['scienza','spazio'],NEWS_ORDER=['mondo','italia','sardegna','finanza','fisco','tech','ai','juve'];
 function build(){
   const ing=D.inglese||{},parole=ing.parole||D.vocab_generale||[],secs=D.sezioni||[];
   hasQuiz=parole.length>0;
   const secStep=(s,g)=>({key:'s-'+s.id,group:g,title:plain(secTitle(s)),render:p=>{p.innerHTML=secBody(s,true);}});
-  /* ☀️ Riflessione: riflessione + incoraggiamento, poi gli obiettivi */
+  /* ☀️ Riflessione: riflessione, incoraggiamento e priorità del periodo */
   steps=[{key:'intro',group:'rifl',title:t('s_intro'),render:p=>{const r=D.riflessione||{};
     p.innerHTML='<h1>'+esc(fmtDate(ISO))+'</h1><p class="lead">'+t('intro_lead',{n:steps.length})+'</p><div class="panel"><div class="small" style="color:var(--muted)">'+t('thought')+'</div><div class="quote">«'+esc(L(r,'testo'))+'»</div>'+(r.autore?'<div class="who">'+esc(r.autore)+'</div>':'')+'</div>'+(r.commento?'<div class="note">'+esc(L(r,'commento'))+'</div>':'')+
-      (D.incoraggiamento?'<div class="ghd">'+t('enc')+'</div><div class="note quote" style="font-size:19px;margin-top:8px">'+esc(L(D,'incoraggiamento'))+'</div>':'');}},
-   {key:'obiettivi',group:'rifl',title:t('s_goals'),render:p=>{const ob=D.obiettivi||[];
-    p.innerHTML='<h1>'+t('goals_h')+'</h1><p class="lead">'+t('goals_lead')+'</p>'+
-      '<div class="ghd">'+t('goals_ch')+'</div><div class="panel">'+CAPS.filter(c=>hasCap(c.g)).map(c=>'<label class="goal'+(capDone(c.g)?' done':'')+'"><input type="checkbox" data-c="'+c.g+'"'+(capDone(c.g)?' checked':'')+'><span><b>'+c.e+' '+esc(t('ch_'+c.g))+'</b>'+esc(t('chd_'+c.g))+'</span></label>').join('')+'</div>'+
-      '<div class="ghd">'+t('goals_hab')+'</div><div class="panel">'+(ob.length?ob.map((o,i)=>'<label class="goal'+(day.obiettivi[i]?' done':'')+'"><input type="checkbox" data-i="'+i+'"'+(day.obiettivi[i]?' checked':'')+'><span><b>'+esc(L(o,'nome'))+'</b>'+esc(L(o,'testo'))+'</span></label>').join(''):'<p class="lead" style="margin:0">'+t('goals_rest')+'</p>')+'</div>';
-    p.querySelectorAll('input[data-c]').forEach(c=>c.onchange=()=>setCap(c.dataset.c,c.checked));
-    p.querySelectorAll('input[data-i]').forEach(c=>c.onchange=()=>{day.obiettivi[c.dataset.i]=c.checked;c.closest('.goal').classList.toggle('done',c.checked);saveDay();});}}];
+      (D.incoraggiamento?'<div class="ghd">'+t('enc')+'</div><div class="note quote" style="font-size:19px;margin-top:8px">'+esc(L(D,'incoraggiamento'))+'</div>':'')+
+      '<div class="ghd">'+t('prio_h')+'</div><div class="panel prio">'+PRIO.map(x=>'<div class="pr"><span class="ic">'+x.e+'</span><b>'+esc(t(x.k))+'</b></div>').join('')+'</div>';}}];
   /* 🇬🇧 Inglese */
   if(parole.length)steps.push({key:'parole',group:'english',title:t('s_words'),trainer:true,render:p=>{p.innerHTML='';const b=document.createElement('div');p.appendChild(b);trainer(b,parole,'en','','parole');}});
   if(ing.grammatica)steps.push({key:'grammatica',group:'english',title:t('s_gram'),render:p=>{p.innerHTML='<h1>'+esc(ing.grammatica.titolo)+'</h1><p class="lead">'+t('gram_lead')+'</p><div class="gram">'+cleanHtml(ing.grammatica.testo)+'</div>';}});
@@ -752,7 +753,7 @@ function coverHtml(start){
   const r=D.riflessione||{};
   const done=Store.days[ISO]&&Store.days[ISO].completato;
   const gh=k=>'<div class="gh">'+t(k)+'</div>';
-  const meta={rifl:t('m_rifl',{n:CAPS.filter(c=>hasCap(c.g)).length+(D.obiettivi||[]).length}),english:t('m_english',{n:(ing.parole||D.vocab_generale||[]).length}),news:t('m_news',{n:nn}),nautica:t('m_nautica',{b:nb,n:(D.vocab_nautico||[]).length}),curiosita:t('m_curiosita')};
+  const meta={rifl:t('m_rifl'),english:t('m_english',{n:(ing.parole||D.vocab_generale||[]).length}),news:t('m_news',{n:nn}),nautica:t('m_nautica',{b:nb,n:(D.vocab_nautico||[]).length}),curiosita:t('m_curiosita')};
   const rows=CAPS.filter(c=>hasCap(c.g)).map(c=>li(c.e,esc(t('ch_'+c.g)),(capDone(c.g)?'✓ ':'')+meta[c.g])).join('');
   const resume=start>0&&start<steps.length-1;
   return COVER_ART+'<div class="in">'+(done?'<span class="badge">'+t('c_done')+'</span>':'')+'<div class="cvtop"><h1 class="hi">'+t('hello')+'</h1><button class="lang" type="button" id="lang2"><span data-l="en"'+(LANG==='en'?' class="on"':'')+'>EN</span><span data-l="it"'+(LANG==='it'?' class="on"':'')+'>IT</span></button></div><div class="dt">'+esc(fmtDate(ISO))+'</div><div class="list">'+rows+'</div><div class="go">'+
