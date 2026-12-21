@@ -620,8 +620,8 @@ async function vAllenamento(){
       (w!==def.w||gi!==def.gi?'<button type="button" class="btn sec full" id="goToday" style="margin-top:10px">↩︎ Torna '+(def.stato==='oggi'?'a oggi':'alla prossima sessione')+'</button>':'')+'</div>'+
     '<div class="ghd" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span>'+esc(fmtLong(iso))+(gymMoves()[id]?' · spostato':'')+'</span><button type="button" class="gx-mvl" id="gx-mv">↔︎ Cambia giorno</button></div><h2 style="margin:0 0 10px">'+esc(sess.titolo)+'</h2>'+
     '<div class="card">'+head+(gymHasData(log)||done?'<button type="button" class="gx-del" id="gx-del">🗑 Elimina questo allenamento</button>':'')+'</div>'+
-    wuHtml(sess,log,id)+
     (isToday?'<div class="card">'+goalRow({k:'hab:allenamento',e:'🏋️',n:'Allenamento fatto',s:'Lo ritrovi anche negli Obiettivi',done})+'</div>':'')+
+    wuHtml(sess,log,id)+
     ex+
     '<details class="more card"><summary>⚙️ Impostazioni del programma</summary>'+
       '<label class="f">Data di inizio (settimana 1)</label><input class="t" type="date" id="g_ini" value="'+esc(s.inizio)+'">'+
