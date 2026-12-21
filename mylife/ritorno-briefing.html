@@ -48,6 +48,14 @@
       if(attivo)mostra(iso);
     }
   }
+  /* dalla home di MyLife: /briefing/#cap=<capitolo> apre direttamente quel capitolo */
+  var cap=(location.hash.match(/cap=([a-z]+)/)||[])[1];
+  if(cap){var prove=0,t2=setInterval(function(){
+    var g=document.querySelector('.grp[data-g="'+cap+'"]'),c=document.getElementById('cover'),b=c&&c.querySelector('[data-go]');
+    if(g&&(!c||c.hidden||c.classList.contains('off')||b)){clearInterval(t2);
+      if(b&&!c.hidden&&!c.classList.contains('off'))b.click();
+      setTimeout(function(){g.click();try{history.replaceState(null,'',location.pathname);}catch(e){}},60);}
+    else if(++prove>100)clearInterval(t2);},80);}
   setInterval(sync,4000);
   document.addEventListener('visibilitychange',sync);
   window.addEventListener('pagehide',sync);

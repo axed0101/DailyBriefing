@@ -7,6 +7,9 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 rm -rf dist && mkdir -p dist/briefing/data
 cp -r mylife/public/. dist/
+# versione dell'app: quando cambia, MyLife si ricarica da sola
+printf '{"v":"%s"}
+' "$(find mylife/public mylife/src mylife/ritorno-briefing.html -type f | sort | xargs cat | sha1sum | cut -c1-12)" > dist/versione.json
 # il briefing: tutti i file della pagina, senza toccare i sorgenti
 cp index.html manifest.webmanifest dist/briefing/
 [ -f sw.js ] && cp sw.js dist/briefing/

@@ -92,8 +92,8 @@ async function caricaPiano(env, url) {
 // ---- che cosa va ricordato in un giorno
 async function daRicordare(env, url, iso) {
   const db = env.DB;
-  const [imp, impAll, giorno, diario, scadenze, manuali, piano] = await Promise.all([
-    leggi(db, 'impostazioni', 'promemoria'), leggi(db, 'impostazioni', 'allenamento'), leggi(db, 'giorni', iso),
+  const [imp, impAll, giorno, obiettivi, diario, scadenze, manuali, piano] = await Promise.all([
+    leggi(db, 'impostazioni', 'promemoria'), leggi(db, 'impostazioni', 'allenamento'), leggi(db, 'giorni', iso), leggi(db, 'impostazioni', 'obiettivi'),
     leggi(db, 'diario', iso), tutti(db, 'scadenze'), tutti(db, 'promemoria'), caricaPiano(env, url),
   ]);
   const orari = Object.assign({}, ORARI_PREDEFINITI, (imp && imp.orari) || {});
@@ -114,14 +114,15 @@ async function daRicordare(env, url, iso) {
   if (!spenti.briefing && !capitoliFatti(g.capitoli)) voce(`${iso}.briefing`, '📰 Briefing mattutino', iso, orari.briefing);
   for (const h of ABITUDINI) {
     if (spenti[h.id]) continue;
-    let titolo = h.titolo, oggi = h.giorni.includes(dow(iso));
+    const o = obiettiviDi(obiettivi, h);
+    let titolo = o.titolo, oggi = o.giorni.includes(dow(iso));
     if (h.id === 'allenamento') {
       const s = sessioneDi(iso, piano, impAll || {});
       if (s !== undefined) oggi = !!s;
       if (s) titolo = '🏋️ Allenamento: ' + titoloSess(s);
     }
     if (!oggi) continue;
-    const fatto = ab[h.id] || (h.obj && (mis[h.id] || 0) >= h.obj) || (h.id === 'diario' && diario);
+    const fatto = ab[h.id] || (o.obj && (mis[h.id] || 0) >= o.obj) || (h.id === 'diario' && diario);
     if (!fatto) voce(`${iso}.${h.id}`, titolo, iso, orari[h.id], 'MyLife · obiettivo di oggi');
   }
   if (!spenti.scadenze) {
@@ -143,6 +144,16 @@ async function chiaveValida(req, env, url) {
 }
 
 // segna come fatto in MyLife l'elemento di un promemoria completato
+// obiettivi modificabili dall'app (impostazioni/obiettivi): minuti, pagine e giorni
+async function leggiObiettivi(db) { return leggi(db, 'impostazioni', 'obiettivi'); }
+function obiettiviDi(doc, h) {
+  const base = ABITUDINI.find(x => x.id === h.id) || {};
+  const o = Object.assign({ giorni: base.giorni, obj: base.obj }, (doc || {})[h.id] || {});
+  const min = m => { const H = Math.floor(m / 60), r = m % 60; return (H ? H + (H === 1 ? ' ora' : ' ore') : '') + (H && r ? ' e ' : '') + (r ? r + ' min' : ''); };
+  o.titolo = h.id === 'yachtmaster' ? `⛵ Yachtmaster: ${min(o.obj)} di studio` : h.id === 'lettura' ? `📖 Lettura: ${o.obj} pagine` : base.titolo;
+  return o;
+}
+
 const CAPITOLI = ['rifl', 'english', 'news', 'nautica', 'curiosita'];
 const capitoliFatti = c => !!c && CAPITOLI.every(k => c[k]);
 
@@ -154,7 +165,7 @@ async function giaFatto(db, id, cache) {
     const [, iso, h] = m, g = (await leggiC('giorni', iso)) || {};
     if (h === 'briefing') return capitoliFatti(g.capitoli);
     if ((g.abitudini || {})[h]) return true;
-    const obj = { yachtmaster: 90, lettura: 50 }[h];
+    const obj = obiettiviDi(await leggiObiettivi(db), { id: h }).obj;
     if (obj && ((g.misure || {})[h] || 0) >= obj) return true;
     return h === 'diario' && !!(await leggiC('diario', iso));
   }
@@ -171,7 +182,7 @@ async function segnaFatto(db, id) {
   if (m) {
     const [, iso, h] = m, g = (await leggi(db, 'giorni', iso)) || {};
     g.abitudini = Object.assign({}, g.abitudini, { [h]: true });
-    const obj = { yachtmaster: 90, lettura: 50 }[h];
+    const obj = obiettiviDi(await leggiObiettivi(db), { id: h }).obj;
     if (obj) g.misure = Object.assign({}, g.misure, { [h]: Math.max((g.misure || {})[h] || 0, obj) });
     await scrivi(db, 'giorni', iso, g);
     return true;
