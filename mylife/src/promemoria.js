@@ -125,6 +125,11 @@ async function daRicordare(env, url, iso) {
     const fatto = ab[h.id] || (o.obj && (mis[h.id] || 0) >= o.obj) || (h.id === 'diario' && diario);
     if (!fatto) voce(`${iso}.${h.id}`, titolo, iso, orari[h.id], 'MyLife · obiettivo di oggi');
   }
+  // obiettivi aggiunti dall'app (impostazioni/obiettivi.custom): promemoria alle 9:00
+  for (const c of ((obiettivi || {}).custom || [])) {
+    if (!c || !c.id || !(c.giorni || []).includes(dow(iso)) || (g.saltati || {})[c.id] || ab[c.id]) continue;
+    voce(`${iso}.${c.id}`, `${c.e || '✅'} ${c.n}`, iso, orari[c.id] || '09:00');
+  }
   if (!spenti.scadenze) {
     for (const [id, s] of scadenze) {
       if (!s.fatto && s.data && s.data >= iso && s.data <= addGiorni(iso, 3)) voce(`scad.${id}`, '🧾 ' + s.titolo, s.data, orari.scadenze, 'MyLife · scadenza partita IVA');
@@ -170,6 +175,10 @@ async function giaFatto(db, id, cache) {
     if (obj && ((g.misure || {})[h] || 0) >= obj) return true;
     return h === 'diario' && !!(await leggiC('diario', iso));
   }
+  if ((m = id.match(/^(\d{4}-\d{2}-\d{2})\.(c_[A-Za-z0-9]+)$/))) {
+    const g = (await leggiC('giorni', m[1])) || {};
+    return !!((g.abitudini || {})[m[2]] || (g.saltati || {})[m[2]]);
+  }
   if ((m = id.match(/^scad\.(.+)$/))) { const x = await leggiC('scadenze', m[1]); return !!(x && x.fatto); }
   if ((m = id.match(/^p\.(.+)$/))) {
     const x = await leggiC('promemoria', m[1]);
@@ -186,6 +195,12 @@ async function segnaFatto(db, id) {
     const obj = obiettiviDi(await leggiObiettivi(db), { id: h }).obj;
     if (obj) g.misure = Object.assign({}, g.misure, { [h]: Math.max((g.misure || {})[h] || 0, obj) });
     await scrivi(db, 'giorni', iso, g);
+    return true;
+  }
+  if ((m = id.match(/^(\d{4}-\d{2}-\d{2})\.(c_[A-Za-z0-9]+)$/))) {
+    const g = (await leggi(db, 'giorni', m[1])) || {};
+    g.abitudini = Object.assign({}, g.abitudini, { [m[2]]: true });
+    await scrivi(db, 'giorni', m[1], g);
     return true;
   }
   if ((m = id.match(/^scad\.(.+)$/))) {

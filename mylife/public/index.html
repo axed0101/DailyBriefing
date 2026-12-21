@@ -157,7 +157,9 @@ html,body{overflow-x:hidden;max-width:100%}
 .wrap{overflow-x:clip}
 .glow{position:absolute;left:-16px;right:-16px;top:-140px;height:380px;background:radial-gradient(60% 60% at 30% 40%,rgba(79,179,217,.20),transparent 70%),radial-gradient(45% 50% at 85% 25%,rgba(243,181,47,.12),transparent 70%);pointer-events:none;z-index:0}
 .htop{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-top:10px}
-.htop .hello{font-size:30px;letter-spacing:-.02em;margin:0}
+.htop .hello{font-size:26px;letter-spacing:-.02em;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.htop{margin-top:4px}
+.htop>div:first-child{min-width:0}
 .htop .sub{margin:6px 0 0}
 .hstat{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);flex:none}
 .fire{display:flex;align-items:center;gap:3px;font-size:20px;background:none;padding:0;margin:0}
@@ -165,7 +167,7 @@ html,body{overflow-x:hidden;max-width:100%}
 .pring{position:relative;width:52px;height:52px;display:block}
 .pring svg{display:block}
 .pring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:700}
-.bento{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.bento{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
 .bento .c{border-radius:24px;padding:16px;background:var(--card);border:1px solid var(--line);position:relative;overflow:hidden;text-decoration:none;color:var(--ink);display:block;text-align:left;font:inherit}
 .bento .c:active{transform:scale(.985)}
 .bento .wide{grid-column:1/3}
@@ -213,9 +215,10 @@ html,body{overflow-x:hidden;max-width:100%}
 
 .hab .lab2{font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hrow2{display:flex;align-items:center;gap:10px;margin-top:6px}
-.ringic.big{width:84px;height:84px;flex:none}
+.ringic.big{width:76px;height:76px;flex:none}
+.bento .hab{padding:14px}
 .ringic.big>span{font-size:36px}
-.ringic.big.cover img{left:9px;top:9px;width:66px;height:66px}
+.ringic.big.cover img{left:8px;top:8px;width:60px;height:60px}
 .hab .hnum{display:flex;flex-direction:column;line-height:1.1;min-width:0}
 .hab .hnum b{font-size:26px}
 .hab .hnum small{font-size:12px;color:var(--muted);margin-top:2px;white-space:nowrap}
@@ -226,6 +229,19 @@ html,body{overflow-x:hidden;max-width:100%}
 .btn.skipb{width:100%;height:auto;border-radius:12px;font-size:15px;margin-left:0;color:var(--ink)}
 .skiprow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding:8px 10px;border-radius:14px;background:rgba(255,255,255,.04);font-size:13px;color:var(--muted)}
 .skiprow .btn{min-height:36px;padding:6px 12px}
+.brh{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.br.done h2{margin-bottom:0}
+details.fold summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px}
+details.fold summary::-webkit-details-marker{display:none}
+details.fold summary::after{content:'▾';margin-left:auto;color:var(--muted);transition:transform .2s;font-size:14px}
+details.fold:not([open]) summary::after{transform:rotate(-90deg)}
+#gcap details.fold>summary{margin-top:6px;padding:8px 2px;border-top:1px solid var(--line);font-size:13px;font-weight:600;color:var(--sea)}
+details.fold.sec>summary.ghd{margin:22px 0 8px}
+.cust .custh{display:flex;gap:8px;align-items:center}
+.cust .ce{width:54px;flex:none;text-align:center;font-size:20px;padding:8px}
+.cusl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.cusb{border:1.5px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);border-radius:999px;padding:8px 14px;font:600 14px Inter,system-ui,sans-serif;cursor:pointer}
+.cusb.d{background:rgba(76,197,140,.16);border-color:rgba(76,197,140,.5);color:var(--ok)}
 /* barra in basso */
 .tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:12;display:flex;gap:2px;padding:6px;border-radius:26px;background:rgba(22,32,45,.78);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.45)}
 .tabbar a{width:64px;height:52px;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:19px;color:var(--muted);text-decoration:none}
@@ -442,10 +458,13 @@ function goalsOf(iso){
   habitsOf(iso).forEach(h=>list.push({key:'hab:'+h.id,done:habitDone(iso,h)}));
   return list;
 }
-const scoreOf=iso=>{const l=goalsOf(iso);return {done:l.filter(x=>x.done).length,tot:l.length};};
+/* MyLife conta dal 21 dicembre 2026: i giorni prima non entrano in serie, percentuali e calendario */
+const INIZIO='2026-12-21';
+const scoreOf=iso=>{if(iso<INIZIO)return {done:0,tot:0};const l=goalsOf(iso);return {done:l.filter(x=>x.done).length,tot:l.length};};
 const fullDay=iso=>{const s=scoreOf(iso);return s.tot>0&&s.done===s.tot;};
 function streak(){let n=0,d=TODAY();if(!fullDay(d))d=addDays(d,-1);while(fullDay(d)&&n<3650){n++;d=addDays(d,-1);}return n;}
-function firstDay(){const ks=Object.keys(DB.all('giorni')).concat(Object.keys(DB.all('diario'))).concat(Object.keys(BR.read().days||{}));return ks.sort()[0]||TODAY();}
+function firstDay(){return firstDay0()<INIZIO?INIZIO:firstDay0();}
+function firstDay0(){const ks=Object.keys(DB.all('giorni')).concat(Object.keys(DB.all('diario'))).concat(Object.keys(BR.read().days||{}));return ks.sort()[0]||TODAY();}
 function pctRange(from,to,filter){const f0=firstDay();if(from<f0)from=f0;let d=0,t=0;for(let k=from;k<=to;k=addDays(k,1)){goalsOf(k).filter(filter||(()=>true)).forEach(x=>{t++;if(x.done)d++;});}return t?Math.round(d*100/t):0;}
 
 /* ---------------- interfaccia ---------------- */
@@ -497,9 +516,9 @@ function vHome(){
   const ymSub=ymSk?'⏭ saltato oggi':P&&!P.pausa?(P.fase==='studio'?'🍅 '+mmssP(P)+' in corso':'☕ pausa '+mmssP(P)):ymOn?'oggi':'non previsto oggi';
   const lib=libroAttuale();
   const cover=lib&&lib.b.copertina?'<img src="'+esc(lib.b.copertina)+'" alt="" loading="lazy">':'<span>📖</span>';
-  const ymCard='<a class="c hab'+(ymOn&&!ymSk?'':' off')+(ymOk?' ok':'')+'" href="#/studio"><div class="lab2">⛵ Yachtmaster</div><div class="hrow2"><div class="ringic big">'+ringSvg(ym/hYm.misura.obj,84,6,ymOk?'#4cc58c':'#4fb3d9')+'<span>⛵</span></div>'+
+  const ymCard='<a class="c hab'+(ymOn&&!ymSk?'':' off')+(ymOk?' ok':'')+'" href="#/studio"><div class="lab2">⛵ Yachtmaster</div><div class="hrow2"><div class="ringic big">'+ringSvg(ym/hYm.misura.obj,76,6,ymOk?'#4cc58c':'#4fb3d9')+'<span>⛵</span></div>'+
     '<div class="hnum"><b>'+ym+'</b><small>/ '+hYm.misura.obj+' min</small><em>'+ymSub+'</em></div></div></a>';
-  const leCard='<a class="c hab'+(leOn&&!leSk?'':' off')+(leOk?' ok':'')+'" href="#/lettura"><div class="lab2">📖 '+(lib?esc(lib.b.titolo):'Lettura')+'</div><div class="hrow2"><div class="ringic big cover">'+ringSvg(le/hLe.misura.obj,84,6,leOk?'#4cc58c':'#f3b52f')+cover+'</div>'+
+  const leCard='<a class="c hab'+(leOn&&!leSk?'':' off')+(leOk?' ok':'')+'" href="#/lettura"><div class="lab2">📖 '+(lib?esc(lib.b.titolo):'Lettura')+'</div><div class="hrow2"><div class="ringic big cover">'+ringSvg(le/hLe.misura.obj,76,6,leOk?'#4cc58c':'#f3b52f')+cover+'</div>'+
     '<div class="hnum"><b>'+le+'</b><small>/ '+hLe.misura.obj+' pag.</small><em>'+(leSk?'⏭ saltato oggi':leOn?'oggi':'non previsto oggi')+'</em></div></div></a>';
   /* diario */
   const di=DB.get('diario',iso),faces=['😞','😕','😐','🙂','😄'],sera=hr>=18;
@@ -508,13 +527,18 @@ function vHome(){
   app.innerHTML='<div class="glow"></div><div class="htop"><div><h1 class="hello">'+hello+' Alessio</h1><p class="sub">'+fmtLong(iso)+' · '+s.done+' di '+s.tot+' fatti</p></div>'+
       '<a class="hstat" href="#/obiettivi" aria-label="Obiettivi di oggi"><span class="fire" title="Giorni di fila">🔥<b>'+st+'</b></span>'+'<span class="pring">'+ringSvg(pct/100,52,5,'#f3b52f')+'<b>'+pct+'%</b></span></a></div>'+
     '<div class="bento">'+
-      '<div class="c wide br"><div class="lab">📰 Briefing di oggi</div><h2>'+brTit+'</h2><div class="chaps">'+chaps+'</div>'+(brOut&&nc<5?'<a class="btnp" href="/briefing/">Riprendi ›</a>':nc===5?'<a class="btnp sec" href="/briefing/">Rileggi ›</a>':'<span class="small muted">Esce ogni mattina: lo trovi qui appena pronto.</span>')+'</div>'+
-      gym+ymCard+leCard+diCard+
+      '<div class="c wide br'+(nc===5?' done':'')+'"><div class="brh"><div><div class="lab">📰 Briefing di oggi</div><h2>'+brTit+'</h2></div>'+(nc===5?'<a class="btnp sec" href="/briefing/">Rileggi ›</a>':'')+'</div>'+
+        (nc===5?'':'<div class="chaps">'+chaps+'</div>'+(brOut?'<a class="btnp" href="/briefing/">Riprendi ›</a>':'<span class="small muted">Esce ogni mattina: lo trovi qui appena pronto.</span>'))+'</div>'+
+      gym+ymCard+leCard+diCard+custCardHome(iso)+
       (sun?'<a class="c wide rev" href="#/revisione"><span class="ic">📅</span><span class="tx"><b>Revisione settimanale</b><span>È domenica: guarda com\'è andata la settimana</span></span><span class="go2">›</span></a>':'')+
     '</div>';
   $('#h_dia').onclick=()=>diarioSheet(iso);
 }
 
+/* obiettivi personalizzati di oggi, da spuntare direttamente in home */
+function custCardHome(iso){const l=habitsOf(iso).filter(h=>h.custom);if(!l.length)return '';
+  return '<div class="c wide cus"><div class="lab">✅ Altri obiettivi</div><div class="cusl">'+l.map(h=>{const d=habitDone(iso,h);return '<button type="button" class="cusb'+(d?' d':'')+'" data-cus="'+esc(h.id)+'">'+(d?'✓ ':'')+esc(h.e)+' '+esc(h.n)+'</button>';}).join('')+'</div></div>';}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-cus]');if(!b)return;const iso=TODAY(),h=HABITS.find(x=>x.id===b.dataset.cus);if(!h)return;setHabit(iso,h.id,!habitDone(iso,h));render(true);});
 /* foglio rapido del diario (dalla home) */
 function diarioSheet(iso){
   const e=DB.get('diario',iso)||{},faces=['😞','😕','😐','🙂','😄'],en=['🪫','😴','⚖️','⚡','🚀'],st={umore:e.umore,energia:e.energia};
@@ -541,7 +565,7 @@ function goalRow(o){
   const hid=o.k.startsWith('hab:')?o.k.slice(4):null;
   /* azioni rapide sotto il testo: 🔔 promemoria e ⏭ salta oggi */
   const acts=hid&&!o.done?'<span class="gacts">'+(!o.noBell?'<button type="button" class="bell gact" data-bt="'+esc(o.e+' '+o.n)+'" data-bc="'+esc(TODAY()+'.'+hid)+'" data-bd="'+TODAY()+'">🔔 Ricorda</button>':'')+
-    (SALTABILI.includes(hid)?'<button type="button" class="skipb gact" data-skip="'+hid+'" data-iso="'+TODAY()+'">⏭ Salta</button>':'')+'</span>':'';
+    (canSkip(hid)?'<button type="button" class="skipb gact" data-skip="'+hid+'" data-iso="'+TODAY()+'">⏭ Salta</button>':'')+'</span>':'';
   return '<div class="goal'+(o.done?' done':'')+'" data-k="'+o.k+'" role="checkbox" tabindex="0" aria-checked="'+(o.done?'true':'false')+'"><span class="tick">✓</span><span class="e">'+o.e+'</span><span class="tx"><b>'+esc(o.n)+'</b>'+(o.s?'<span>'+o.s+'</span>':'')+acts+'</span>'+(o.extra||'')+'</div>';
 }
 function measureUI(iso,h){
@@ -558,10 +582,11 @@ function vObiettivi(){
   setTimeout(()=>app.querySelectorAll('[data-unskip]').forEach(b=>b.onclick=()=>{setSkip(iso,b.dataset.unskip,false);vObiettivi();}),0);
   const st=streak(),wk=weekStart(iso);
   app.innerHTML=bar('Obiettivi')+
-    '<div class="ghd">📰 Briefing di oggi</div><div class="card" id="gcap">'+caps.map(goalRow).join('')+'</div>'+
-    '<div class="ghd">✅ Abitudini di oggi</div><div class="card" id="ghab">'+(habs.length?habs.map(goalRow).join(''):'<div class="empty">Oggi nessuna abitudine prevista.</div>')+
+    '<div class="ghd">📰 Briefing di oggi</div><div class="card" id="gcap">'+goalRow({k:'brall',e:'📰',n:'Briefing di oggi',s:caps.filter(x=>x.done).length+' di 5 capitoli',done:caps.every(x=>x.done)})+
+      '<details class="fold"><summary>Capitoli</summary>'+caps.map(goalRow).join('')+'</details></div>'+
+    '<details class="fold sec" open><summary class="ghd">✅ Abitudini di oggi · '+habs.filter(x=>x.done).length+' di '+habs.length+'</summary><div class="card" id="ghab">'+(habs.length?habs.map(goalRow).join(''):'<div class="empty">Oggi nessuna abitudine prevista.</div>')+
       (off.length?'<div class="small muted" style="margin-top:8px">Non previsto oggi: '+off.map(h=>h.e+' '+h.n).join(' · ')+'</div>':'')+
-      saltatiOf(iso).map(h=>'<div class="skiprow"><span>⏭ '+h.e+' '+h.n+' · saltato oggi</span><button type="button" class="btn sec" data-unskip="'+h.id+'">Annulla</button></div>').join('')+'</div>'+
+      saltatiOf(iso).map(h=>'<div class="skiprow"><span>⏭ '+h.e+' '+h.n+' · saltato oggi</span><button type="button" class="btn sec" data-unskip="'+h.id+'">Annulla</button></div>').join('')+'</div></details>'+
     '<a class="btn sec full" href="#/modifica" style="margin-top:12px">✏️ Modifica obiettivi</a>'+
     '<div class="ghd">📈 Andamento</div><div class="card"><div class="stats">'+
       '<div class="stat"><b>'+st+'</b><span>🔥 giorni di fila</span></div>'+
@@ -575,7 +600,8 @@ function vObiettivi(){
     el.addEventListener('click',e=>{
       if(e.target.closest('.step,.bell,.skipb'))return;e.preventDefault();
       const k=el.dataset.k,[t,id]=k.split(':'),done=!el.classList.contains('done');
-      if(t==='cap'){BR.setCap(iso,id,done);const g=Object.assign({},dayDoc(iso));g.capitoli=Object.assign({},BR.caps(iso));DB.put('giorni',iso,g);}
+      if(k==='brall'){CAPS.forEach(c=>BR.setCap(iso,c.g,done));const g=Object.assign({},dayDoc(iso));g.capitoli=Object.assign({},BR.caps(iso));DB.put('giorni',iso,g);}
+      else if(t==='cap'){BR.setCap(iso,id,done);const g=Object.assign({},dayDoc(iso));g.capitoli=Object.assign({},BR.caps(iso));DB.put('giorni',iso,g);}
       else{const h=HABITS.find(x=>x.id===id);
         if(h.auto==='diario'&&!done&&DB.get('diario',iso)){toast('Il diario di oggi è già scritto');return;}
         if(h.auto==='diario'&&done&&!DB.get('diario',iso)){location.hash='#/diario';return;}
@@ -634,13 +660,17 @@ function vAltro(){
 }
 
 /* ---------------- obiettivi modificabili dall'app ---------------- */
-const OBJ_DEF={yachtmaster:{obj:90,giorni:[1,2,3,4,5]},lettura:{obj:50,giorni:[1,2,3,4,5]},allenamento:{giorni:[1,2,4,5]},diario:{giorni:[0,1,2,3,4,5,6]},pomodoro:{studio:25,pausa:5}};
-const OSET=()=>{const x=DB.get('impostazioni','obiettivi')||{},o={};for(const k in OBJ_DEF)o[k]=Object.assign({},OBJ_DEF[k],x[k]||{});return o;};
+const OBJ_DEF={custom:[],yachtmaster:{obj:90,giorni:[1,2,3,4,5]},lettura:{obj:50,giorni:[1,2,3,4,5]},allenamento:{giorni:[1,2,4,5]},diario:{giorni:[0,1,2,3,4,5,6]},pomodoro:{studio:25,pausa:5}};
+const OSET=()=>{const x=DB.get('impostazioni','obiettivi')||{},o={};for(const k in OBJ_DEF)o[k]=Array.isArray(OBJ_DEF[k])?(x[k]||[]).slice():Object.assign({},OBJ_DEF[k],x[k]||{});return o;};
 const GNOMI=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'];
 const minTxt=m=>{const h=Math.floor(m/60),r=m%60;return (h?h+(h===1?' ora':' ore'):'')+(h&&r?' e ':'')+(r?r+' min':'')||'0 min';};
 const giorniTxt=g=>{const s=[...g].sort((a,b)=>((a+6)%7)-((b+6)%7));if(s.length===7)return 'Ogni giorno';if(s.join()==='1,2,3,4,5')return 'Dal lunedì al venerdì';return s.map(x=>GNOMI[x]).join(', ').replace(/^./,c=>c.toUpperCase());};
+const canSkip=id=>SALTABILI.includes(id)||!!(HABITS.find(h=>h.id===id)||{}).custom;
 function applyObiettivi(){
   const o=OSET();
+  /* obiettivi aggiunti da te: {id,n,e,giorni} in impostazioni/obiettivi.custom */
+  for(let i=HABITS.length-1;i>=0;i--)if(HABITS[i].custom)HABITS.splice(i,1);
+  (o.custom||[]).forEach(c=>HABITS.push({id:c.id,e:c.e||'✅',n:c.n,giorni:(c.giorni||[]).slice(),d:giorniTxt(c.giorni||[]),custom:true}));
   HABITS.forEach(h=>{const s=o[h.id];if(!s)return;h.giorni=s.giorni.slice();if(h.misura&&s.obj)h.misura.obj=s.obj;
     h.d=h.id==='yachtmaster'?minTxt(h.misura.obj)+' di studio':h.id==='lettura'?h.misura.obj+' pagine':h.id==='allenamento'?giorniTxt(h.giorni):h.d;});
 }
@@ -653,14 +683,22 @@ function vModifica(){
     '<div class="card"><b>📖 Lettura</b><label class="f">Pagine al giorno</label><input class="t" id="m_le" type="number" inputmode="numeric" value="'+o.lettura.obj+'"><label class="f">Giorni</label>'+days('lettura')+'</div>'+
     '<div class="card"><b>🏋️ Allenamento</b><div class="small muted" style="margin:4px 0 8px">Con il programma attivo i giorni li decide il programma (e gli spostamenti dal calendario). Questi valgono prima dell\'inizio del programma.</div>'+days('allenamento')+'</div>'+
     '<div class="card"><b>📓 Diario serale</b><label class="f">Giorni</label>'+days('diario')+'</div>'+
+    '<div class="ghd">➕ I tuoi obiettivi</div><div id="cust">'+(o.custom.length?'':'<div class="card empty" id="cust0">Aggiungi obiettivi tuoi, per esempio «Stretching» o «Niente social dopo le 22».</div>')+'</div>'+
+    '<button class="btn sec full" id="m_add" type="button" style="margin-bottom:14px">+ Aggiungi obiettivo</button>'+
     '<button class="btn full" id="m_save" type="button">Salva obiettivi</button><div class="small muted" style="margin-top:8px;text-align:center">Valgono da oggi; i giorni passati restano come erano.</div>';
-  app.querySelectorAll('.days button').forEach(b=>b.onclick=()=>b.classList.toggle('on'));
+  const custCard=c=>'<div class="card cust" data-cid="'+esc(c.id)+'"><div class="custh"><input class="t ce" maxlength="4" value="'+esc(c.e||'✅')+'" aria-label="Emoji"><input class="t cn" placeholder="Nome dell\'obiettivo" value="'+esc(c.n||'')+'"><button type="button" class="x" data-cdel aria-label="Elimina">×</button></div>'+
+    '<label class="f">Giorni</label><div class="days" data-days="c">'+[1,2,3,4,5,6,0].map(g=>'<button type="button" data-g="'+g+'" class="'+((c.giorni||[]).includes(g)?'on':'')+'">'+GNOMI[g].slice(0,3)+'</button>').join('')+'</div></div>';
+  const addCust=c=>{const z=$('#cust0');if(z)z.remove();$('#cust').insertAdjacentHTML('beforeend',custCard(c));bindDays();};
+  const bindDays=()=>{app.querySelectorAll('.days button').forEach(b=>b.onclick=()=>b.classList.toggle('on'));app.querySelectorAll('[data-cdel]').forEach(b=>b.onclick=()=>b.closest('.cust').remove());};
+  o.custom.forEach(c=>$('#cust').insertAdjacentHTML('beforeend',custCard(c)));bindDays();
+  $('#m_add').onclick=()=>{addCust({id:'c_'+uid(),e:'✅',n:'',giorni:[0,1,2,3,4,5,6]});const l=app.querySelectorAll('.cust .cn');l[l.length-1].focus();};
   $('#m_save').onclick=()=>{
     const g=id=>[...app.querySelectorAll('[data-days="'+id+'"] button.on')].map(b=>+b.dataset.g);
     const n=(id,min)=>{const v=Math.round(Number($(id).value));return v>=min?v:null;};
     const ym=n('#m_ym',5),le=n('#m_le',1),ps=n('#m_ps',5),pp=n('#m_pp',1);
     if(!ym||!le||!ps||!pp){toast('Controlla i numeri');return;}
-    DB.put('impostazioni','obiettivi',{yachtmaster:{obj:ym,giorni:g('yachtmaster')},lettura:{obj:le,giorni:g('lettura')},allenamento:{giorni:g('allenamento')},diario:{giorni:g('diario')},pomodoro:{studio:ps,pausa:pp}});
+    const custom=[...app.querySelectorAll('.cust')].map(el=>({id:el.dataset.cid,e:el.querySelector('.ce').value.trim()||'✅',n:el.querySelector('.cn').value.trim(),giorni:[...el.querySelectorAll('.days button.on')].map(b=>+b.dataset.g)})).filter(c=>c.n);
+    DB.put('impostazioni','obiettivi',{custom,yachtmaster:{obj:ym,giorni:g('yachtmaster')},lettura:{obj:le,giorni:g('lettura')},allenamento:{giorni:g('allenamento')},diario:{giorni:g('diario')},pomodoro:{studio:ps,pausa:pp}});
     applyObiettivi();toast('✓ Obiettivi aggiornati');location.hash='#/obiettivi';};
 }
 
