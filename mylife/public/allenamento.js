@@ -488,13 +488,48 @@ const num=v=>{const x=parseFloat(String(v??'').replace(',','.'));return isNaN(x)
 const kgTxt=x=>x==null?'':(Math.round(x*100)/100).toLocaleString('it-IT',{maximumFractionDigits:2});
 const setsOf=L=>L?(L.serie&&L.serie.length?L.serie:(L.kg?[{kg:L.kg,rip:'',ok:true}]:[])):[];
 /* l'ultima volta che hai fatto questo esercizio (prima della data indicata) */
+/* famiglia dell'esercizio: lo stesso movimento con un nome diverso in un'altra settimana (es. Straight bar dip / Straight bar dip (weighted)) */
+let NOME2SCHEDA=null;
+function famiglia(nome){
+  if(!NOME2SCHEDA&&PIANO){NOME2SCHEDA={};PIANO.settimane.forEach(w=>w.giorni.forEach(g=>g.esercizi.forEach(e=>{NOME2SCHEDA[e.nome]=e.scheda;})));}
+  const k=animOf((NOME2SCHEDA||{})[nome]||'',nome);if(!k)return 'n:'+nome;
+  return k+(k==='bench'&&/close/i.test(nome)?'-cg':'')+(k==='c2b'&&/explosive/i.test(nome)?'-x':'');
+}
 function prevSets(nome,iso){
-  let best=null;Object.values(DB.all('allenamenti')).forEach(l=>{if(!l||!l.data||l.data>=iso)return;const L=(l.esercizi||{})[nome];
-    const ss=setsOf(L).filter(x=>x.ok!==false&&(x.kg!==''||x.rip!==''));if(ss.length&&(!best||l.data>best.data))best={data:l.data,serie:ss};});
-  return best;
+  const pick=match=>{let best=null;Object.values(DB.all('allenamenti')).forEach(l=>{if(!l||!l.data||l.data>=iso)return;
+    Object.entries(l.esercizi||{}).forEach(([n,L])=>{if(!match(n))return;const ss=setsOf(L).filter(x=>x.ok!==false&&(x.kg!==''||x.rip!==''));
+      if(ss.length&&(!best||l.data>best.data))best={data:l.data,serie:ss,imp:!!l.importato,nome:n};});});return best;};
+  const fm=famiglia(nome);
+  return pick(n=>n===nome)||pick(n=>famiglia(n)===fm);
 }
 const topSet=ss=>ss.reduce((b,x)=>{const k=num(x.kg);return k!=null&&(b==null||k>b)?k:b;},null);
 const volume=ss=>ss.reduce((v,x)=>v+(num(x.kg)||0)*(num(x.rip)||0),0);
+
+/* ---------- 📥 ultimi allenamenti fatti con Strong (marzo 2026): migliore serie di ogni esercizio ---------- */
+/* [nome nel programma (o di Strong se non c'è), serie fatte, kg, ripetizioni, nota] */
+const STRONG=[
+ {id:'strong-2026-03-09',data:'2026-03-09',sessione:'Monday - Upper Push',durata:72,volume:4623,es:[
+  ['Barbell Bench Press',5,'50','7'],['Incline Dumbbell Press',3,'35','12','Su Strong: Incline Bench Press'],['Overhead Press (barbell)',4,'30','7'],
+  ['Lateral Raise (DB/band)',4,'7,2','15'],['Triceps Pushdown',4,'5','20'],['Skull Crushers (DB/bar)',3,'5','12']]},
+ {id:'strong-2026-03-10',data:'2026-03-10',sessione:'Tuesday - Lower + Core',durata:87,volume:11931,es:[
+  ['Back Squat',5,'50','6'],['Romanian Deadlift',4,'60','6'],['Leg Curl (bench attachment)',4,'17,5','15','Su Strong: Lying Leg Curl'],
+  ['Leg Extension',3,'20','15'],['Standing Calf Raise (barbell)',5,'40','15'],['Ab Wheel',5,'','12']]},
+ {id:'strong-2026-03-12',data:'2026-03-12',sessione:'Thursday - Upper Pull',durata:86,volume:9601,es:[
+  ['Weighted Pull-Up',6,'0','5','Su Strong: Pull Up a corpo libero'],['Barbell Row',4,'50','8','Su Strong: Pendlay Row'],['Lat Pulldown (cavo)',3,'30','20'],
+  ['Face Pull (band)',3,'15','25','Su Strong: Face Pull al cavo'],['Shrug (bilanciere)',4,'50','12'],['Barbell Curl',3,'20','12'],['Hammer Curl (DB)',3,'7,2','13']]},
+ {id:'strong-2026-03-14',data:'2026-03-14',sessione:'Friday - Muscle Up + Arms',durata:91,volume:1917,es:[
+  ['Chest-to-bar pull-up (band if needed)',5,'0','4'],['Straight bar dip (use rack bar)',4,'0','6'],['Muscle-up attempts',7,'','1','Su Strong: Muscle Up'],
+  ['Close-Grip Bench Press',3,'40','10'],['Incline DB Curl',3,'7,2','15'],['Lateral Raise (pump)',2,'7,2','20']]}
+];
+function gymImportaStrong(){
+  try{if(!Object.keys(DB.all('giorni')||{}).length)return;          // dati non ancora caricati
+    const f=DB.get('impostazioni','allenamento-import')||{};if(f.strong)return;
+    STRONG.forEach(x=>{if(DB.get('allenamenti',x.id))return;const fine=new Date(x.data+'T19:00:00'),ini=new Date(fine-x.durata*60000);
+      DB.put('allenamenti',x.id,{importato:'Strong',sessione:x.sessione,data:x.data,inizio:ini.toISOString(),fine:fine.toISOString(),volume:x.volume,riscaldamento:{voci:[],fatto:true},
+        esercizi:Object.fromEntries(x.es.map(e=>[e[0],{serie:[{kg:e[2],rip:e[3],ok:true}],kg:e[2],nserie:e[1],note:'Da Strong: '+e[1]+' serie, qui la migliore.'+(e[4]?' '+e[4]+'.':'')}]))});});
+    DB.put('impostazioni','allenamento-import',Object.assign({},f,{strong:new Date().toISOString()}));
+  }catch(e){}
+}
 
 /* ---------- 🔔 recupero e cronometro della sessione ---------- */
 let REST=null,actx=null;
@@ -532,6 +567,7 @@ let gymSel=null,gymT=null,gymFlush=null;
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&gymFlush){clearTimeout(gymT);gymFlush();}});
 function animThumb(e){const k=animOf(e.scheda,e.nome);if(!k)return '';const sc=SCN[k],q=OM.seqOf(sc);return OM.svg(sc,MACT[k],q[0].d+q[1].d-.01);}
 async function vAllenamento(){
+  gymImportaStrong();
   if(/^#\/allenamento\/calendario/.test(location.hash))return vGymCal();
   if(!PIANO){app.innerHTML=bar('Allenamento')+'<div class="card empty">Carico il programma…</div>';await loadPiano();if(lastView!=='allenamento')return;
     if(!PIANO){app.innerHTML=bar('Allenamento')+'<div class="card empty">Non riesco a caricare il programma. Riprova con la rete.</div>';return;}}
@@ -552,7 +588,7 @@ async function vAllenamento(){
   const totSets=info.reduce((a,x)=>a+x.serie.length,0),okSets=info.reduce((a,x)=>a+x.serie.filter(s=>s.ok).length,0);
   const ex=info.map((x,i)=>{const {e,p,prev,serie,tk,rec}=x,link=e.scheda&&(PIANO.schede[e.scheda]||animOf(e.scheda,e.nome))?'#/esercizio/'+encodeURIComponent(e.scheda):'';
     const sub=[esc(e.serie)+(p.lato?' per lato':''),'⏱️ '+mmss(rec)];if(tk!=null)sub.push('<em>🎯 '+kgFmt(tk)+'</em>');else if(e.carico)sub.push('🎯 carico da impostare');
-    const rows=serie.map((s,j)=>{const pv=prev&&prev.serie[j],pvTxt=pv?((pv.kg!==''?pv.kg+' kg':'')+(pv.rip!==''?' × '+pv.rip:'')).trim():'—';
+    const rows=serie.map((s,j)=>{const pv=prev&&(prev.serie[j]||(prev.imp?prev.serie[0]:null)),pvTxt=pv?((pv.kg!==''?pv.kg+' kg':'')+(pv.rip!==''?' × '+pv.rip:'')).trim():'—';
       const phKg=pv&&pv.kg!==''?pv.kg:(tk!=null?kgTxt(Math.round(tk*4)/4):''),phRip=pv&&pv.rip!==''?pv.rip:(p.lo?(p.lo===p.hi?String(p.lo):p.lo+'–'+p.hi):'');
       return '<div class="gx-row gx-set'+(s.ok?' ok':'')+'" data-x="'+i+'" data-j="'+j+'"><span class="gx-n">'+(j+1)+'</span>'+
         '<button type="button" class="gx-prev" data-pk="'+esc(pv?pv.kg:'')+'" data-pr="'+esc(pv?pv.rip:'')+'"'+(pv?' title="Copia i valori dell’ultima volta"':' disabled')+'>'+esc(pvTxt)+'</button>'+
@@ -719,10 +755,12 @@ function gymSposta(w,gi,to){
   vGymCal();
 }
 function gymInfo(iso){
-  const h=HABITS.find(x=>x.id==='allenamento'),{w,gi}=gymSessOf(iso),sess=gi>=0&&w>=0?sessione(w,gi):null,id=sess?logId(w,gi):null,log=id?DB.get('allenamenti',id):null,done=habitDone(iso,h);
-  const ok=log?Object.values(log.esercizi||{}).reduce((a,v)=>a+setsOf(v).filter(x=>x.ok).length,0):0;
+  const h=HABITS.find(x=>x.id==='allenamento'),{w,gi}=gymSessOf(iso),sess=gi>=0&&w>=0?sessione(w,gi):null;let id=sess?logId(w,gi):null,log=id?DB.get('allenamenti',id):null;
+  if(!log){const e=Object.entries(DB.all('allenamenti')).find(([,l])=>l&&l.importato&&l.data===iso);if(e){id=e[0];log=e[1];}}
+  const imp=!!(log&&log.importato),done=habitDone(iso,h)||imp;
+  const ok=log?Object.values(log.esercizi||{}).reduce((a,v)=>a+(log.importato&&v.nserie?v.nserie:setsOf(v).filter(x=>x.ok).length),0):0;
   const st=done?'done':(ok||(log&&log.inizio))?'part':sess?(iso<TODAY()?'miss':'plan'):'';
-  return {w,gi,sess,id,log,done,ok,st};
+  return {w,gi,sess,id,log,done,ok,st,imp};
 }
 function vGymCal(){
   const t=TODAY();if(!gymCalM)gymCalM=t.slice(0,7);if(!gymCalSel)gymCalSel=t;
@@ -734,12 +772,12 @@ function vGymCal(){
     cells+='<button type="button" data-d="'+iso+'" class="'+[I.st,iso===t?'t':'',iso===gymCalSel?'sel':'',iso>t?'fut':''].filter(Boolean).join(' ')+'" aria-label="'+esc(fmtLong(iso))+'">'+d+'<i>'+(I.sess?(I.done?'✓':'D'+(I.gi+1)):I.done?'✓':'')+'</i></button>';}
   /* giorno scelto */
   const iso=gymCalSel,I=gymInfo(iso),L=I.log;let det='<div class="ghd">'+esc(fmtLong(iso))+'</div><div class="card">';
-  det+='<b style="font:700 17px Sora,Inter,sans-serif">'+(I.sess?esc(I.sess.titolo):'Giorno di riposo')+'</b>'+(I.sess?'<div class="small muted">Settimana '+(I.w+1)+' · fase '+esc(PIANO.settimane[I.w].fase)+'</div>':'');
+  det+='<b style="font:700 17px Sora,Inter,sans-serif">'+(I.sess?esc(I.sess.titolo):I.imp?esc(L.sessione||'Allenamento'):'Giorno di riposo')+'</b>'+(I.imp?'<div class="small muted">Importato da '+esc(L.importato)+': per ogni esercizio c’è la serie migliore</div>':'')+(I.sess?'<div class="small muted">Settimana '+(I.w+1)+' · fase '+esc(PIANO.settimane[I.w].fase)+'</div>':'');
   det+='<div style="margin-top:8px">'+(I.done?'<span class="pill ok" style="margin:0">✓ Fatto</span>':I.st==='part'?'<span class="pill wait" style="margin:0">Iniziato, non segnato come fatto</span>':I.sess?(iso<t?'<span class="pill" style="margin:0;background:#3a1d1a;color:var(--red)">Non fatto</span>':'<span class="pill" style="margin:0">Da fare</span>'):'')+'</div>';
   if(L){const es=Object.entries(L.esercizi||{}).map(([n,v])=>[n,setsOf(v).filter(x=>x.ok)]).filter(([,ss])=>ss.length);
-    const vol=es.reduce((a,[,ss])=>a+volume(ss),0),dur=L.inizio&&L.fine?mmss((new Date(L.fine)-new Date(L.inizio))/1000):'';
+    const vol=L.volume||es.reduce((a,[,ss])=>a+volume(ss),0),dur=L.inizio&&L.fine?mmss((new Date(L.fine)-new Date(L.inizio))/1000):'';
     det+='<div class="small muted" style="margin-top:8px">'+[I.ok+' serie fatte',vol?Math.round(vol).toLocaleString('it-IT')+' kg di volume':'',dur?'durata '+dur:'',L.riscaldamento&&L.riscaldamento.fatto?'🔥 riscaldamento fatto':''].filter(Boolean).join(' · ')+'</div>';
-    if(es.length)det+='<div class="lst" style="margin-top:6px">'+es.map(([n,ss])=>'<div class="it"><div class="tx"><b style="font-weight:600">'+esc(n)+'</b><div class="small muted">'+esc(ss.map(x=>(x.kg!==''?x.kg+' kg':'')+(x.rip!==''?' × '+x.rip:'')).join(' · '))+'</div></div></div>').join('')+'</div>';}
+    if(es.length)det+='<div class="lst" style="margin-top:6px">'+es.map(([n,ss])=>'<div class="it"><div class="tx"><b style="font-weight:600">'+esc(n)+'</b><div class="small muted">'+(I.imp&&L.esercizi[n].nserie?L.esercizi[n].nserie+' serie · migliore ':'')+esc(ss.map(x=>(x.kg!==''?x.kg+' kg':'')+(x.rip!==''?' × '+x.rip:'')).join(' · '))+'</div></div></div>').join('')+'</div>';}
   if(I.sess){const ws=addDays(weekStart(GSET().inizio),I.w*7),std=gymDateStd(I.w,I.gi),moved=std!==iso;
     det+=(moved?'<div class="small muted" style="margin-top:6px">↔︎ Spostato da '+esc(fmtLong(std).toLowerCase())+'</div>':'');
     if(gymMoveOpen){det+='<div class="gx-mvp"><b>In che giorno la fai?</b><div class="small muted">Settimana '+(I.w+1)+'. Se scegli un giorno con un’altra sessione, le due si scambiano.</div><div class="gx-mvd">'+
@@ -749,7 +787,7 @@ function vGymCal(){
       '<button type="button" class="btn sec full" id="gc-mvx" style="margin-top:8px">Annulla</button></div>';}
   }
   det+='<div class="gx-acts">'+(I.sess?'<button type="button" class="btn" id="gc-open">▶ Apri la sessione</button>'+(gymMoveOpen?'':'<button type="button" class="btn sec" id="gc-mv">↔︎ Sposta in un altro giorno</button>'):'')+
-    '<button type="button" class="btn sec" id="gc-tog">'+(I.done?'↩︎ Segna come da fare':'✓ Segna come fatto')+'</button>'+
+    (I.imp?'<button type="button" class="btn danger" id="gc-deli">🗑 Elimina questo allenamento importato</button>':'<button type="button" class="btn sec" id="gc-tog">'+(I.done?'↩︎ Segna come da fare':'✓ Segna come fatto')+'</button>')+
     (I.sess&&(gymHasData(L)||I.done)?'<button type="button" class="btn danger" id="gc-del">🗑 Elimina questo allenamento</button>':'')+'</div></div>';
   const dw=['L','M','M','G','V','S','D'].map(x=>'<span class="dw">'+x+'</span>').join('');
   app.innerHTML=bar('Calendario','allenamento')+
@@ -764,7 +802,8 @@ function vGymCal(){
   const mx=$('#gc-mvx');if(mx)mx.onclick=()=>{gymMoveOpen=false;vGymCal();};
   app.querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>gymSposta(I.w,I.gi,b.dataset.mv));
   const op=$('#gc-open');if(op)op.onclick=()=>{gymSel={w:I.w,gi:I.gi};location.hash='#/allenamento';};
-  $('#gc-tog').onclick=()=>{setHabit(iso,'allenamento',!I.done);
+  const di=$('#gc-deli');if(di)di.onclick=()=>{if(!confirm('Eliminare l’allenamento importato del '+fmtShort(iso)+'?'))return;const old=L;DB.del('allenamenti',I.id);toast('🗑 Eliminato',()=>{DB.put('allenamenti',I.id,old);vGymCal();});vGymCal();};
+  const tg=$('#gc-tog');if(tg)tg.onclick=()=>{setHabit(iso,'allenamento',!I.done);
     if(!I.done&&L&&!L.fine&&I.id)DB.put('allenamenti',I.id,Object.assign({},L,{fine:new Date().toISOString()}));
     toast(I.done?'↩︎ Segnato come da fare':'✓ Segnato come fatto');vGymCal();};
   const dl=$('#gc-del');if(dl)dl.onclick=()=>gymElimina(I.w,I.gi,vGymCal);
