@@ -164,7 +164,7 @@ export default {
 
     if (url.pathname === '/login') return login(req, env);
     // Comandi Rapidi: hanno la loro chiave, non il cookie
-    if (url.pathname === '/api/promemoria/nuovi' || url.pathname === '/api/promemoria/fatti') {
+    if (['/api/promemoria/nuovi', '/api/promemoria/fatti', '/api/promemoria/completare'].includes(url.pathname)) {
       try { return await promemoriaPubblico(req, env, url); } catch (e) { return json({ errore: 'errore del server' }, 500); }
     }
     if (url.pathname === '/logout') {

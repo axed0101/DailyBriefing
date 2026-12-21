@@ -535,8 +535,8 @@ function vRevisione(){
 
 /* ---- 🔔 Promemoria Apple (Comandi Rapidi) ---- */
 const PM_COMANDO='MyLife Promemoria';
-const PM_ORARI={yachtmaster:'10:00',allenamento:'18:00',lettura:'21:00',diario:'21:30',scadenze:'09:00'};
-const PM_VOCI=[['yachtmaster','⛵ Yachtmaster'],['allenamento','🏋️ Allenamento'],['lettura','📖 Lettura'],['diario','📓 Diario serale'],['scadenze','🧾 Scadenze P.IVA']];
+const PM_ORARI={briefing:'08:00',yachtmaster:'10:00',allenamento:'18:00',lettura:'21:00',diario:'21:30',scadenze:'09:00'};
+const PM_VOCI=[['briefing','📰 Briefing'],['yachtmaster','⛵ Yachtmaster'],['allenamento','🏋️ Allenamento'],['lettura','📖 Lettura'],['diario','📓 Diario serale'],['scadenze','🧾 Scadenze P.IVA']];
 const PSET=()=>{const x=DB.get('impostazioni','promemoria')||{};return {orari:Object.assign({},PM_ORARI,x.orari||{}),spenti:x.spenti||{}};};
 const bellBtn=(t,c,d)=>'<button type="button" class="bell" data-bt="'+esc(t)+'" data-bc="'+esc(c)+'" data-bd="'+esc(d)+'" aria-label="Crea un promemoria">🔔</button>';
 const runShortcut=()=>{location.href='shortcuts://run-shortcut?name='+encodeURIComponent(PM_COMANDO);};
@@ -583,6 +583,7 @@ function vPromemoria(){
       '<button type="button" class="btn '+(pmKey?'sec':'')+' full" id="pm_key">'+(pmKey?'Genera un\'altra chiave':'🔑 Genera la chiave')+'</button>'+
       '<label class="f">Indirizzo 1 · nuovi promemoria</label>'+copia('u1',base+'nuovi?chiave='+k)+
       '<label class="f">Indirizzo 2 · promemoria completati</label>'+copia('u2',base+'fatti?chiave='+k)+
+      '<label class="f">Indirizzo 3 · da spuntare in Promemoria</label>'+copia('u3',base+'completare?chiave='+k)+
       '<details class="more"><summary>📱 Comando 1 · «'+PM_COMANDO+'» (crea i promemoria)</summary><ol class="guide">'+
         '<li>In <b>Promemoria</b> crea un elenco chiamato <b>MyLife</b>.</li>'+
         '<li>In <b>Comandi</b> tocca <b>+</b> e chiama il comando esattamente <b>'+PM_COMANDO+'</b> (il pulsante 🔔 di MyLife lo apre con questo nome).</li>'+
@@ -593,13 +594,14 @@ function vPromemoria(){
         '<li>Aggiungi <b>Ottieni date dall\'input</b> e scegli la variabile <b>Quando</b>.</li>'+
         '<li>Aggiungi <b>Aggiungi nuovo promemoria</b>: testo = variabile <b>Titolo</b>, elenco = <b>MyLife</b>, «con» = <b>Avviso</b>, poi <b>Data/Ora</b> e la variabile <b>Date</b> (il risultato di «Ottieni date»). Apri le opzioni con ⌄ e nel campo in fondo (le note) metti la variabile <b>Note</b>: contiene il codice <i>mylife:…</i> che serve per il ritorno.</li>'+
         '<li>In <b>Automazione</b> crea una nuova automazione personale: <b>Ora del giorno</b>, alle 7:30, ogni giorno, <b>Esegui immediatamente</b>, azione <b>Esegui comando</b> → '+PM_COMANDO+'. Se vuoi, aggiungine una seconda alle 13:00 per i promemoria aggiunti in giornata.</li></ol></details>'+
-      '<details class="more"><summary>📱 Comando 2 · «MyLife Completati» (rimanda i fatti)</summary><ol class="guide">'+
-        '<li>Nuovo comando chiamato <b>MyLife Completati</b>.</li>'+
-        '<li>Aggiungi <b>Trova promemoria</b> con i filtri: elenco è <b>MyLife</b>, è completato, data di completamento è <b>oggi</b>.</li>'+
-        '<li>Aggiungi <b>Ottieni dettagli dei promemoria</b> → <b>Note</b>.</li>'+
-        '<li>Aggiungi <b>Combina testo</b> (con «Nuova riga»).</li>'+
-        '<li>Aggiungi <b>Ottieni contenuti dell\'URL</b> con l\'<b>indirizzo 2</b>, metodo <b>POST</b>, corpo della richiesta: <b>File</b> → il testo combinato (va bene anche JSON con un campo che contiene il testo).</li>'+
-        '<li>In <b>Automazione</b>: <b>Ora del giorno</b> alle 22:00, ogni giorno, <b>Esegui immediatamente</b> → MyLife Completati. Puoi anche eseguirlo a mano quando vuoi.</li></ol></details>'+
+      '<details class="more"><summary>📱 Comando 2 · «MyLife Completati» (sincronizza i fatti)</summary><ol class="guide">'+
+        '<li>Nuovo comando chiamato esattamente <b>MyLife Completati</b> (il pulsante del briefing lo apre con questo nome).</li>'+
+        '<li><b>Parte A · da Promemoria a MyLife.</b> Aggiungi <b>Trova promemoria</b> con i filtri: elenco è <b>MyLife</b>, è completato, data di completamento negli ultimi <b>2 giorni</b>.</li>'+
+        '<li>Aggiungi <b>Ottieni dettagli dei promemoria</b> → <b>Note</b>, poi <b>Combina testo</b> con «Nuova riga».</li>'+
+        '<li>Aggiungi <b>Ottieni contenuti dell\'URL</b> con l\'<b>indirizzo 2</b>, metodo <b>POST</b>, corpo <b>File</b> → il testo combinato.</li>'+
+        '<li><b>Parte B · da MyLife a Promemoria.</b> Aggiungi <b>Ottieni contenuti dell\'URL</b> con l\'<b>indirizzo 3</b> (GET), poi <b>Ottieni valore dizionario</b>: valore per <b>codici</b> in Contenuti URL.</li>'+
+        '<li>Aggiungi <b>Ripeti per ciascun elemento</b> in quel Valore dizionario. Dentro: <b>Trova promemoria</b> con i filtri elenco è <b>MyLife</b>, non è completato, <b>Note contiene Elemento ripetizione</b>; poi l\'azione che modifica il promemoria trovato (<b>Modifica promemoria</b> o <b>Imposta dettaglio promemoria</b>) impostando <b>Completato</b> su attivo.</li>'+
+        '<li>In <b>Automazione</b>: <b>Ora del giorno</b> alle 23:30, ogni giorno, <b>Esegui immediatamente</b> → MyLife Completati. Se vuoi, aggiungine altre durante il giorno (es. 10:00 e 15:00).</li></ol></details>'+
       '<div class="hrow" style="margin-top:10px;border-top:1px solid var(--line);padding-top:12px;align-items:center"><span><b>Comandi pronti</b><div class="small muted">Spunta quando li hai creati: da allora il pulsante 🔔 apre subito il comando.</div></span><input type="checkbox" id="pm_on"'+(attivo?' checked':'')+' style="width:22px;height:22px"></div>'+
       '<div class="two" style="margin-top:10px"><button type="button" class="btn sec" id="pm_run">▶︎ Prova comando 1</button><button type="button" class="btn sec" id="pm_again">↺ Rimanda oggi</button></div>'+
       '<div class="small muted" style="margin-top:6px">«Rimanda oggi» fa riconsegnare i promemoria di oggi al prossimo giro: utile mentre prepari il comando.</div></div>';

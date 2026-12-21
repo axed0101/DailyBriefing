@@ -8,8 +8,12 @@
 //        i promemoria da creare che non sono ancora stati consegnati (poi li segna come consegnati)
 //   POST /api/promemoria/fatti?chiave=…   (corpo: testo con dentro uno o più "mylife:<id>")
 //        segna in MyLife come fatto ciò che hai completato in Promemoria
+//   GET  /api/promemoria/completare?chiave=…
+//        i codici dei promemoria consegnati (ultimi 2 giorni) che in MyLife risultano già fatti:
+//        il comando rapido li spunta in Promemoria (es. il briefing quando finisci i 5 capitoli)
 //
 // Id dei promemoria (finiscono nelle note come "mylife:<id>"):
+//   <data>.briefing      il briefing mattutino (fatto quando tutti e 5 i capitoli sono completati)
 //   <data>.allenamento | <data>.yachtmaster | <data>.lettura | <data>.diario   abitudini del giorno
 //   scad.<id>   una scadenza della partita IVA
 //   p.<id>      un promemoria aggiunto con il pulsante 🔔 (può essere collegato a un'abitudine)
@@ -18,7 +22,7 @@ const enc = new TextEncoder();
 const FUSO = 'Europe/Rome';
 const GYM_OFF = [0, 1, 3, 4]; // sessioni del programma: lunedì, martedì, giovedì, venerdì
 
-export const ORARI_PREDEFINITI = { yachtmaster: '10:00', allenamento: '18:00', lettura: '21:00', diario: '21:30', scadenze: '09:00' };
+export const ORARI_PREDEFINITI = { briefing: '08:00', yachtmaster: '10:00', allenamento: '18:00', lettura: '21:00', diario: '21:30', scadenze: '09:00' };
 const ABITUDINI = [
   { id: 'yachtmaster', titolo: '⛵ Yachtmaster: 1 ora e 30 di studio', giorni: [1, 2, 3, 4, 5], obj: 90 },
   { id: 'allenamento', titolo: '🏋️ Allenamento', giorni: [1, 2, 4, 5] },
@@ -107,6 +111,7 @@ async function daRicordare(env, url, iso) {
     out.push({ id, titolo, data, ora, quando: `${+d} ${MESI[+m - 1]} ${y} alle ${ora}`, quando_iso: `${data}T${ora}:00`, note: `mylife:${id}` }); // solo il codice: serve al comando «MyLife Completati»
   };
 
+  if (!spenti.briefing && !capitoliFatti(g.capitoli)) voce(`${iso}.briefing`, '📰 Briefing mattutino', iso, orari.briefing);
   for (const h of ABITUDINI) {
     if (spenti[h.id]) continue;
     let titolo = h.titolo, oggi = h.giorni.includes(dow(iso));
@@ -138,6 +143,29 @@ async function chiaveValida(req, env, url) {
 }
 
 // segna come fatto in MyLife l'elemento di un promemoria completato
+const CAPITOLI = ['rifl', 'english', 'news', 'nautica', 'curiosita'];
+const capitoliFatti = c => !!c && CAPITOLI.every(k => c[k]);
+
+// in MyLife questo elemento risulta già fatto?
+async function giaFatto(db, id, cache) {
+  const leggiC = (col, k) => { const key = col + '/' + k; if (!(key in cache)) cache[key] = leggi(db, col, k); return cache[key]; };
+  let m = id.match(/^(\d{4}-\d{2}-\d{2})\.(briefing|allenamento|yachtmaster|lettura|diario)$/);
+  if (m) {
+    const [, iso, h] = m, g = (await leggiC('giorni', iso)) || {};
+    if (h === 'briefing') return capitoliFatti(g.capitoli);
+    if ((g.abitudini || {})[h]) return true;
+    const obj = { yachtmaster: 90, lettura: 50 }[h];
+    if (obj && ((g.misure || {})[h] || 0) >= obj) return true;
+    return h === 'diario' && !!(await leggiC('diario', iso));
+  }
+  if ((m = id.match(/^scad\.(.+)$/))) { const x = await leggiC('scadenze', m[1]); return !!(x && x.fatto); }
+  if ((m = id.match(/^p\.(.+)$/))) {
+    const x = await leggiC('promemoria', m[1]);
+    return !!x && (x.fatto || (!!x.collega && x.collega !== id && await giaFatto(db, x.collega, cache)));
+  }
+  return false;
+}
+
 async function segnaFatto(db, id) {
   let m = id.match(/^(\d{4}-\d{2}-\d{2})\.(allenamento|yachtmaster|lettura|diario)$/);
   if (m) {
@@ -187,6 +215,13 @@ export async function promemoriaPubblico(req, env, url) {
     let n = 0;
     for (const id of ids) if (await segnaFatto(env.DB, id)) n++;
     return risposta({ ricevuti: ids.length, segnati: n });
+  }
+  if (azione === 'completare' && req.method === 'GET') {
+    const da = addGiorni(oggiRoma(), -2), cache = {}, codici = [];
+    for (const [id, v] of await tutti(env.DB, 'consegnati')) {
+      if ((v.data || '') >= da && await giaFatto(env.DB, id, cache)) codici.push('mylife:' + id);
+    }
+    return risposta({ quanti: codici.length, codici });
   }
   return risposta({ errore: 'percorso sconosciuto' }, 404);
 }

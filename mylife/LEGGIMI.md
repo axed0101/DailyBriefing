@@ -33,4 +33,6 @@ Il codice della sezione sta in `mylife/public/allenamento.js`, separato da `inde
 Codice del server in `src/promemoria.js`, pagina in Altro → Promemoria (con la guida passo passo per i due comandi).
 - `GET /api/promemoria/nuovi?chiave=…` restituisce i promemoria da creare e non ancora consegnati: abitudini del giorno non fatte (allenamento secondo il programma, spostamenti compresi), scadenze dei prossimi 3 giorni e promemoria aggiunti con 🔔.
 - `POST /api/promemoria/fatti?chiave=…` riceve il testo con i codici `mylife:<id>` dei promemoria completati e li segna come fatti in MyLife.
+- `GET /api/promemoria/completare?chiave=…` restituisce i codici dei promemoria consegnati negli ultimi 2 giorni che in MyLife risultano già fatti (per esempio il briefing quando sono completati tutti e 5 i capitoli): il comando «MyLife Completati» li spunta in Promemoria.
+- Nella copia pubblicata del briefing (`ritorno-briefing.html`) i capitoli completati vengono salvati subito nel database; quando sono tutti fatti compare il pulsante «Spunta il promemoria», che avvia il comando «MyLife Completati».
 - La chiave si genera dall'app; nel database ne resta solo l'impronta (raccolta `segreti`, non leggibile dall'API generica). Gli orari stanno in `impostazioni/promemoria`.
