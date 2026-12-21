@@ -5,6 +5,7 @@
 //   PASSWORD  la password di accesso (dal secret GitHub SITE_PASSWORD)
 
 import { promemoriaPubblico, nuovaChiave, rimanda } from './promemoria.js';
+import { apiNotifiche, controllaNotifiche } from './notifiche.js';
 
 const COOKIE = 'mylife';
 const ANNO = 400 * 24 * 3600; // il massimo che i browser accettano per un cookie
@@ -115,6 +116,7 @@ async function login(req, env) {
 async function api(req, env, url) {
   const parti = url.pathname.split('/').filter(Boolean); // ['api', 'docs', col, id?]
   if (parti[1] === 'stato') return json({ ok: true, ora: Date.now() });
+  if (parti[1] === 'notifiche') return apiNotifiche(req, env, url, parti[2]);
   if (parti[1] === 'promemoria' && req.method === 'POST') {
     if (parti[2] === 'chiave') return nuovaChiave(env);
     if (parti[2] === 'rimanda') {
@@ -158,6 +160,10 @@ async function api(req, env, url) {
 }
 
 export default {
+  // ogni 5 minuti: notifiche delle cose in programma adesso
+  async scheduled(evento, env, ctx) {
+    ctx.waitUntil(controllaNotifiche(env).catch(e => console.log('notifiche:', e && e.message)));
+  },
   async fetch(req, env) {
     const url = new URL(req.url);
     if (!env.PASSWORD) return new Response('MyLife: password non ancora configurata.', { status: 503 });
@@ -171,7 +177,7 @@ export default {
       return new Response(null, { status: 303, headers: { Location: '/login', 'Set-Cookie': `${COOKIE}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax` } });
     }
     // icone e manifest restano pubblici: servono a iOS per l'icona della schermata Home
-    const pubblico = url.pathname.startsWith('/icons/') || url.pathname === '/manifest.webmanifest';
+    const pubblico = url.pathname.startsWith('/icons/') || url.pathname === '/manifest.webmanifest' || url.pathname === '/mylife-sw.js';
 
     if (!pubblico && !(await autenticato(req, env))) {
       if (url.pathname.startsWith('/api/')) return json({ errore: 'accesso richiesto' }, 401);

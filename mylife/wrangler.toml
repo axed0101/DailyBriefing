@@ -7,6 +7,10 @@ compatibility_date = "2025-09-01"
 workers_dev = true
 preview_urls = false
 
+# controllo delle notifiche ogni 5 minuti (src/notifiche.js)
+[triggers]
+crons = ["*/5 * * * *"]
+
 [assets]
 directory = "../dist"
 binding = "ASSETS"

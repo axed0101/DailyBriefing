@@ -29,7 +29,15 @@ Lo script scrive `mylife/public/piano-allenamento.json` (13 settimane, 4 session
 
 Il codice della sezione sta in `mylife/public/allenamento.js`, separato da `index.html`: la sezione Allenamento si sviluppa in una chat dedicata, che modifica solo `allenamento.js`, `piano-allenamento.json` e `strumenti/converti_gymapp.py`.
 
-## Promemoria Apple (Comandi Rapidi)
+## Notifiche (attive)
+MyLife manda notifiche web proprie (Web Push), senza Promemoria né Comandi Rapidi.
+- `src/notifiche.js`: chiavi VAPID create la prima volta e salvate in `segreti/vapid`, iscrizioni dei telefoni in `iscrizioni`, cifratura aes128gcm, invio.
+- Il Worker ha un cron ogni 5 minuti (`wrangler.toml`, `scheduled` in `src/worker.js`): notifica una sola volta (`notificati`) le voci in programma negli ultimi 30 minuti e non ancora fatte né saltate, agli orari di `impostazioni/promemoria`.
+- `public/mylife-sw.js`: service worker che mostra la notifica e apre la pagina giusta al tocco.
+- In app: Impostazioni › Notifiche (attivazione, orari, prova). Su iPhone funziona solo dall'app aperta dalla schermata Home.
+
+## Promemoria Apple (Comandi Rapidi) · dormienti
+Non più visibili nell'app (pagina, pulsanti 🔔 e riquadro a fine briefing tolti dalla vista), ma il server è rimasto com'era: per riattivarli basta rimettere i collegamenti alla pagina `#/promemoria`, che esiste ancora.
 Codice del server in `src/promemoria.js`, pagina in Altro → Promemoria (con la guida passo passo per i due comandi).
 - `GET /api/promemoria/nuovi?chiave=…` restituisce i promemoria da creare e non ancora consegnati: abitudini del giorno non fatte (allenamento secondo il programma, spostamenti compresi), scadenze dei prossimi 3 giorni e promemoria aggiunti con 🔔.
 - `POST /api/promemoria/fatti?chiave=…` riceve il testo con i codici `mylife:<id>` dei promemoria completati e li segna come fatti in MyLife.

@@ -2,15 +2,8 @@
 .ml-back{flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid #253442;background:#0d151d;color:#e8eef3;display:inline-flex;align-items:center;justify-content:center;font:600 22px/1 system-ui,sans-serif;text-decoration:none;margin-right:2px}
 #ml-cov{position:fixed;top:calc(10px + env(safe-area-inset-top));left:12px;z-index:30;display:none;background:rgba(13,21,29,.7)}
 #cover:not(.off):not([hidden]) ~ #ml-cov{display:inline-flex}
-#ml-done{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:.25s;z-index:40;width:min(92vw,420px);background:#123526;border:1px solid #4cc58c;color:#e8eef3;border-radius:18px;padding:12px 14px;font:600 15px/1.35 system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.45)}
-#ml-done.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
-#ml-done .r{display:flex;gap:8px;margin-top:10px}
-#ml-done button,#ml-done a{flex:1;min-height:40px;border-radius:12px;border:0;font:700 14px system-ui,sans-serif;display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}
-#ml-done a{background:#f3b52f;color:#2b1d00}
-#ml-done button{background:transparent;color:#e8eef3;border:1.5px solid #2f5a45}
 </style>
 <a class="ml-back" id="ml-cov" href="/" aria-label="Torna a MyLife">&#8249;</a>
-<div id="ml-done" role="status"><div>✓ Briefing di oggi completato</div><div class="r"><button type="button" id="ml-done-x">Chiudi</button><a id="ml-done-go" href="shortcuts://run-shortcut?name=MyLife%20Completati">Spunta il promemoria</a></div></div>
 <script>
 (function(){
   /* pulsante ‹ per tornare a MyLife */
@@ -26,13 +19,7 @@
     if(mi>=0)dataBr=m[3]+'-'+String(mi+1).padStart(2,'0')+'-'+String(+m[1]).padStart(2,'0');}).catch(function(){});
   function giorno(){return dataBr;}
   function capitoli(iso){try{var j=JSON.parse(localStorage.getItem('briefing.v2')||'{}');return (j.days&&j.days[iso]&&j.days[iso].capitoli)||{};}catch(e){return {};}}
-  function mostra(iso){
-    try{if(localStorage.getItem('ml.brfatto.'+iso))return;localStorage.setItem('ml.brfatto.'+iso,'1');}catch(e){}
-    var b=document.getElementById('ml-done');
-    document.getElementById('ml-done-x').onclick=function(){b.classList.remove('on');};
-    document.getElementById('ml-done-go').onclick=function(){b.classList.remove('on');};
-    b.classList.add('on');setTimeout(function(){b.classList.remove('on');},12000);
-  }
+  function mostra(iso){} /* il riquadro «Spunta il promemoria» è spento: MyLife non usa più Promemoria */
   async function sync(){
     var iso=giorno();if(!iso)return;
     var c=capitoli(iso),k=JSON.stringify(c);if(k===ultimo)return;ultimo=k;

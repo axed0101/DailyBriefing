@@ -564,7 +564,7 @@ let calMonth=null;
 function goalRow(o){
   const hid=o.k.startsWith('hab:')?o.k.slice(4):null;
   /* azioni rapide sotto il testo: 🔔 promemoria e ⏭ salta oggi */
-  const acts=hid&&!o.done?'<span class="gacts">'+(!o.noBell?'<button type="button" class="bell gact" data-bt="'+esc(o.e+' '+o.n)+'" data-bc="'+esc(TODAY()+'.'+hid)+'" data-bd="'+TODAY()+'">🔔 Ricorda</button>':'')+
+  const acts=hid&&!o.done?'<span class="gacts">'+(false&&!o.noBell?'<button type="button" class="bell gact" data-bt="'+esc(o.e+' '+o.n)+'" data-bc="'+esc(TODAY()+'.'+hid)+'" data-bd="'+TODAY()+'">🔔 Ricorda</button>':'')+
     (canSkip(hid)?'<button type="button" class="skipb gact" data-skip="'+hid+'" data-iso="'+TODAY()+'">⏭ Salta</button>':'')+'</span>':'';
   return '<div class="goal'+(o.done?' done':'')+'" data-k="'+o.k+'" role="checkbox" tabindex="0" aria-checked="'+(o.done?'true':'false')+'"><span class="tick">✓</span><span class="e">'+o.e+'</span><span class="tx"><b>'+esc(o.n)+'</b>'+(o.s?'<span>'+o.s+'</span>':'')+acts+'</span>'+(o.extra||'')+'</div>';
 }
@@ -654,7 +654,6 @@ function vAltro(){
     row('#/lavoro','💼','Lavoro','Logbook nautico · Partita IVA e scadenze')+
     row('#/diario','📓','Diario','Umore, energia, tre righe e gratitudine')+
     row('#/revisione','📅','Revisione settimanale','Com\'è andata la settimana')+
-    row('#/promemoria','🔔','Promemoria','Promemoria Apple con Comandi Rapidi')+
     row('#/impostazioni','⚙️','Impostazioni','Limite forfettario, esportazione dati, uscita')+
   '</div>';
 }
@@ -886,7 +885,7 @@ function vLavoro(){
       '<div class="lst" style="margin-top:10px">'+(fat.length?fat.map(([id,f])=>'<div class="it"><div class="tx"><b>'+eur(f.importo)+'</b><div class="small muted">'+fmtShort(f.data)+(f.nota?' · '+esc(f.nota):'')+'</div></div><button class="x" data-df="'+id+'" aria-label="Elimina">×</button></div>').join(''):'<div class="empty">Nessuna fattura registrata quest\'anno.</div>')+'</div>'+
       '<details class="more"><summary>+ Aggiungi fattura</summary><div class="two"><div><label class="f">Data</label><input class="t" id="f_d" type="date" value="'+t+'"></div><div><label class="f">Importo (€)</label><input class="t" id="f_i" type="number" inputmode="decimal"></div></div><label class="f">Nota (facoltativa)</label><input class="t" id="f_n" placeholder="Es. charter luglio"><div style="margin-top:12px"><button class="btn full" id="f_add" type="button">Aggiungi</button></div></details></div>'+
     '<div class="ghd">📆 Scadenze</div><div class="card"><div class="lst">'+(sc.length?sc.map(([id,s])=>{const late=!s.fatto&&s.data<t,soon=!s.fatto&&s.data>=t&&s.data<=addDays(t,30);
-        return '<div class="it"><div class="goal'+(s.fatto?' done':'')+'" data-s="'+id+'" role="checkbox" tabindex="0" aria-checked="'+(s.fatto?'true':'false')+'" style="flex:1;border:0;padding:0"><span class="tick">✓</span><span class="tx"><b>'+esc(s.titolo)+'</b><span>'+fmtLong(s.data)+(late?' · <span style="color:var(--red)">scaduta</span>':soon?' · <span style="color:var(--sun)">entro 30 giorni</span>':'')+'</span></span></div>'+(s.fatto?'':bellBtn('🧾 '+s.titolo,'scad.'+id,s.data>=t?s.data:t))+'<button class="x" data-ds="'+id+'" aria-label="Elimina">×</button></div>';}).join(''):'<div class="empty">Nessuna scadenza. Puoi aggiungere quelle tipiche del forfettario qui sotto.</div>')+'</div>'+
+        return '<div class="it"><div class="goal'+(s.fatto?' done':'')+'" data-s="'+id+'" role="checkbox" tabindex="0" aria-checked="'+(s.fatto?'true':'false')+'" style="flex:1;border:0;padding:0"><span class="tick">✓</span><span class="tx"><b>'+esc(s.titolo)+'</b><span>'+fmtLong(s.data)+(late?' · <span style="color:var(--red)">scaduta</span>':soon?' · <span style="color:var(--sun)">entro 30 giorni</span>':'')+'</span></span></div>'+'<button class="x" data-ds="'+id+'" aria-label="Elimina">×</button></div>';}).join(''):'<div class="empty">Nessuna scadenza. Puoi aggiungere quelle tipiche del forfettario qui sotto.</div>')+'</div>'+
       '<details class="more"><summary>+ Aggiungi scadenza</summary><label class="f">Descrizione</label><input class="t" id="s_t" placeholder="Es. Contributi INPS"><label class="f">Data</label><input class="t" id="s_d" type="date"><div style="margin-top:12px"><button class="btn full" id="s_add" type="button">Aggiungi</button></div>'+
       '<div style="margin-top:10px"><button class="btn sec full" id="s_std" type="button">Aggiungi le scadenze tipiche del forfettario</button><div class="small muted" style="margin-top:6px">Imposta sostitutiva: saldo e primo acconto a fine giugno, secondo acconto a fine novembre. Le date dei contributi INPS dipendono dalla tua gestione: verificale con il commercialista.</div></div></details></div>';
   app.querySelectorAll('[data-df]').forEach(b=>b.onclick=()=>{const id=b.dataset.df,old=DB.get('fatture',id);DB.del('fatture',id);vLavoro();toast('Fattura eliminata',()=>{DB.put('fatture',id,old);vLavoro();});});
@@ -1035,14 +1034,58 @@ function vPromemoria(){
   $('#pm_again').onclick=async()=>{try{const r=await fetch('/api/promemoria/rimanda?data='+t,{method:'POST'});if(!r.ok)throw 0;toast('✓ I promemoria di oggi verranno riconsegnati');}catch(e){toast('Serve la rete');}};
 }
 
+/* ---- 🔔 Notifiche di MyLife (Web Push) ----
+   Il Worker manda le notifiche agli orari di impostazioni/promemoria (src/notifiche.js).
+   Su iPhone funzionano solo dall'app aperta dalla schermata Home. */
+const standalone=()=>window.navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+const pushOk=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+async function swReg(){return navigator.serviceWorker.register('/mylife-sw.js',{scope:'/'});}
+async function iscrivi(){
+  const reg=await swReg();await navigator.serviceWorker.ready;
+  let sub=await reg.pushManager.getSubscription();
+  if(!sub){const k=(await (await fetch('/api/notifiche/chiave')).json()).chiave;
+    const raw=Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')+'==='.slice((k.length+3)%4)),c=>c.charCodeAt(0));
+    sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:raw});}
+  const r=await fetch('/api/notifiche/iscrivi',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(sub.toJSON())});
+  if(!r.ok)throw new Error('iscrizione '+r.status);
+  return sub;
+}
+/* all'avvio: se le notifiche sono già permesse, tengo aggiornata l'iscrizione */
+async function rinnovaIscrizione(){try{if(pushOk()&&Notification.permission==='granted')await iscrivi();}catch(e){}}
+async function drawNotifiche(){
+  const el=$('#notif');if(!el)return;const ps=PSET();
+  const voci=PM_VOCI.concat(HABITS.filter(h=>h.custom).map(h=>[h.id,h.e+' '+h.n]));
+  let stato,btn='';
+  if(!pushOk())stato='Questo browser non supporta le notifiche.';
+  else if(!standalone())stato='Apri MyLife dall\'icona sulla schermata Home per attivare le notifiche.';
+  else if(Notification.permission==='denied')stato='Notifiche bloccate: riattivale in Impostazioni › Notifiche › MyLife.';
+  else{let sub=null;try{const reg=await navigator.serviceWorker.getRegistration('/');sub=reg&&await reg.pushManager.getSubscription();}catch(e){}
+    if(Notification.permission==='granted'&&sub){stato='✅ Attive su questo telefono.';btn='<div class="two" style="margin-top:10px"><button class="btn sec" id="n_prova" type="button">Invia una prova</button><button class="btn sec" id="n_off" type="button">Disattiva</button></div>';}
+    else{stato='Ricevi un avviso all\'orario di ogni obiettivo non ancora fatto.';btn='<button class="btn full" id="n_on" type="button" style="margin-top:10px">🔔 Attiva le notifiche</button>';}}
+  el.innerHTML='<div class="small">'+stato+'</div>'+btn+
+    '<label class="f">Orari</label>'+voci.map(([id,n])=>'<div class="hrow" style="align-items:center"><label style="display:flex;align-items:center;gap:10px;flex:1"><input type="checkbox" data-on="'+id+'"'+(ps.spenti[id]?'':' checked')+' style="width:20px;height:20px"><b>'+esc(n)+'</b></label><input class="t" type="time" data-or="'+id+'" value="'+esc(ps.orari[id]||'09:00')+'" style="width:110px"></div>').join('')+
+    '<div style="margin-top:12px"><button class="btn full" id="n_save" type="button">Salva orari</button></div>'+
+    '<div class="small muted" style="margin-top:8px">Arrivano solo per le cose non ancora fatte né saltate. Il controllo avviene ogni 5 minuti.</div>';
+  const on=$('#n_on');if(on)on.onclick=async()=>{on.disabled=true;on.textContent='Attivo…';
+    try{const p=await Notification.requestPermission();if(p!=='granted'){toast('Permesso non concesso');drawNotifiche();return;}await iscrivi();toast('✓ Notifiche attive');}
+    catch(e){toast('Non riesco ad attivarle: '+e.message);}drawNotifiche();};
+  const pr=$('#n_prova');if(pr)pr.onclick=async()=>{try{const r=await (await fetch('/api/notifiche/prova',{method:'POST'})).json();
+    const ok=(r.risultati||[]).filter(x=>x.stato>=200&&x.stato<300).length;toast(ok?'✓ Notifica inviata: arriva fra pochi secondi':'Invio non riuscito ('+((r.risultati||[])[0]||{}).stato+')');}catch(e){toast('Serve la rete');}};
+  const of=$('#n_off');if(of)of.onclick=async()=>{try{const reg=await navigator.serviceWorker.getRegistration('/'),sub=reg&&await reg.pushManager.getSubscription();
+    if(sub){await fetch('/api/notifiche/disiscrivi',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({endpoint:sub.endpoint})});await sub.unsubscribe();}toast('Notifiche disattivate');}catch(e){}drawNotifiche();};
+  $('#n_save').onclick=()=>{const orari={},spenti={};el.querySelectorAll('[data-or]').forEach(i=>{if(i.value)orari[i.dataset.or]=i.value;});el.querySelectorAll('[data-on]').forEach(i=>{if(!i.checked)spenti[i.dataset.on]=true;});
+    DB.put('impostazioni','promemoria',Object.assign({},DB.get('impostazioni','promemoria'),{orari,spenti}));toast('✓ Orari salvati');};
+}
+
 /* ---- ⚙️ Impostazioni ---- */
 function vImpostazioni(){
   const s=SETT();
   app.innerHTML=bar('Impostazioni','altro')+
     '<div class="card"><label class="f" style="margin-top:0">Limite di fatturato del forfettario (€)</label><input class="t" id="i_lim" type="number" inputmode="numeric" value="'+esc(s.limite)+'"><div style="margin-top:12px"><button class="btn full" id="i_save" type="button">Salva</button></div></div>'+
     '<div class="card"><b>I tuoi dati</b><div class="small muted" style="margin:4px 0 12px">Stanno nel database del tuo Worker Cloudflare, con una copia sul telefono per l\'uso offline.</div><button class="btn sec full" id="i_exp" type="button">Scarica una copia (JSON)</button></div>'+
-    '<a class="row" href="#/promemoria" style="margin-bottom:12px"><span class="ic">🔔</span><span class="tx"><b>Promemoria Apple</b><span>Chiave, orari e Comandi Rapidi</span></span><span class="go">›</span></a>'+
+    '<div class="ghd">🔔 Notifiche</div><div class="card" id="notif"></div>'+
     '<a class="btn danger full" href="/logout">Esci da MyLife</a>';
+  drawNotifiche();
   $('#i_save').onclick=()=>{const v=Number($('#i_lim').value);if(!v){toast('Inserisci un numero');return;}DB.put('impostazioni','generali',Object.assign({},DB.get('impostazioni','generali'),{limite:v}));toast('✓ Salvato');};
   $('#i_exp').onclick=()=>{const b=new Blob([JSON.stringify({esportato:new Date().toISOString(),dati:DB.data,briefing:BR.read()},null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='mylife-'+TODAY()+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);};
 }
@@ -1084,7 +1127,7 @@ async function checkVer(){try{const r=await fetch('/versione.json',{cache:'no-st
   addEventListener('touchend',async()=>{if(y0===null)return;y0=null;if(dy>95){el.classList.add('go');el.style.transform='translate(-50%,20px)';try{await flushNow();}catch(e){}location.reload();}else el.style.transform='';},{passive:true});
 })();
 (async()=>{
-  DB.load();render(false);checkVer();
+  DB.load();render(false);checkVer();rinnovaIscrizione();
   await Promise.all([DB.pull(),BR.today(),loadPiano()]);
   syncCaps();DB.flush();render(true);
 })();

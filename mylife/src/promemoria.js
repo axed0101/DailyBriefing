@@ -42,7 +42,8 @@ function adessoRoma(piu = 0) {
     .formatToParts(new Date(Date.now() + piu * 60000)).map(x => [x.type, x.value]));
   return { iso: `${p.year}-${p.month}-${p.day}`, hm: `${p.hour}:${p.minute}` };
 }
-const oggiRoma = () => new Intl.DateTimeFormat('en-CA', { timeZone: FUSO, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+export { adessoRoma };
+export const oggiRoma = () => new Intl.DateTimeFormat('en-CA', { timeZone: FUSO, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 const utc = iso => { const [y, m, d] = iso.split('-').map(Number); return Date.UTC(y, m - 1, d); };
 const isoDi = ms => new Date(ms).toISOString().slice(0, 10);
 const addGiorni = (iso, n) => isoDi(utc(iso) + n * 864e5);
@@ -90,7 +91,7 @@ async function caricaPiano(env, url) {
 }
 
 // ---- che cosa va ricordato in un giorno
-async function daRicordare(env, url, iso) {
+export async function daRicordare(env, url, iso, adatta = true) {
   const db = env.DB;
   const [imp, impAll, giorno, obiettivi, diario, scadenze, manuali, piano] = await Promise.all([
     leggi(db, 'impostazioni', 'promemoria'), leggi(db, 'impostazioni', 'allenamento'), leggi(db, 'giorni', iso), leggi(db, 'impostazioni', 'obiettivi'),
@@ -106,7 +107,7 @@ async function daRicordare(env, url, iso) {
   // iOS rifiuta un avviso nel passato: se l'orario è già passato, l'avviso arriva fra 5 minuti
   const ora0 = adessoRoma(), fra5 = adessoRoma(5);
   const voce = (id, titolo, data, ora, nota) => {
-    if (data < ora0.iso || (data === ora0.iso && ora <= ora0.hm)) { data = fra5.iso; ora = fra5.hm; }
+    if (adatta && (data < ora0.iso || (data === ora0.iso && ora <= ora0.hm))) { data = fra5.iso; ora = fra5.hm; }
     const [y, m, d] = data.split('-');
     out.push({ id, titolo, data, ora, quando: `${+d} ${MESI[+m - 1]} ${y} alle ${ora}`, quando_iso: `${data}T${ora}:00`, note: `mylife:${id}` }); // solo il codice: serve al comando «MyLife Completati»
   };
