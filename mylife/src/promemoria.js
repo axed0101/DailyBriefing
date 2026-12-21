@@ -121,7 +121,7 @@ async function daRicordare(env, url, iso) {
       if (s !== undefined) oggi = !!s;
       if (s) titolo = '🏋️ Allenamento: ' + titoloSess(s);
     }
-    if (!oggi) continue;
+    if (!oggi || (g.saltati || {})[h.id]) continue; // saltata oggi: nessun promemoria
     const fatto = ab[h.id] || (o.obj && (mis[h.id] || 0) >= o.obj) || (h.id === 'diario' && diario);
     if (!fatto) voce(`${iso}.${h.id}`, titolo, iso, orari[h.id], 'MyLife · obiettivo di oggi');
   }
@@ -164,6 +164,7 @@ async function giaFatto(db, id, cache) {
   if (m) {
     const [, iso, h] = m, g = (await leggiC('giorni', iso)) || {};
     if (h === 'briefing') return capitoliFatti(g.capitoli);
+    if ((g.saltati || {})[h]) return true; // saltata: il promemoria si spunta da solo
     if ((g.abitudini || {})[h]) return true;
     const obj = obiettiviDi(await leggiObiettivi(db), { id: h }).obj;
     if (obj && ((g.misure || {})[h] || 0) >= obj) return true;

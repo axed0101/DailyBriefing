@@ -220,6 +220,12 @@ html,body{overflow-x:hidden;max-width:100%}
 .hab .hnum b{font-size:26px}
 .hab .hnum small{font-size:12px;color:var(--muted);margin-top:2px;white-space:nowrap}
 .hab .hnum em{font-style:normal;font-size:11px;color:var(--muted);margin-top:6px}
+.gacts{display:flex!important;gap:6px;margin-top:6px;flex-wrap:wrap}
+.gact.bell,.gact.skipb{width:auto!important;height:28px!important;border-radius:999px!important;padding:0 10px;font-size:12px!important;font-weight:600;color:var(--muted);margin:0!important;border:1px solid var(--line)!important;background:rgba(255,255,255,.04)!important}
+.skipb{flex:none;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);font-size:14px;cursor:pointer;margin-left:4px;color:var(--muted)}
+.btn.skipb{width:100%;height:auto;border-radius:12px;font-size:15px;margin-left:0;color:var(--ink)}
+.skiprow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding:8px 10px;border-radius:14px;background:rgba(255,255,255,.04);font-size:13px;color:var(--muted)}
+.skiprow .btn{min-height:36px;padding:6px 12px}
 /* barra in basso */
 .tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:12;display:flex;gap:2px;padding:6px;border-radius:26px;background:rgba(22,32,45,.78);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.45)}
 .tabbar a{width:64px;height:52px;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:19px;color:var(--muted);text-decoration:none}
@@ -261,7 +267,10 @@ html,body{overflow-x:hidden;max-width:100%}
 .cv.on{border-color:var(--sun)}
 .cv.none{justify-content:center;aspect-ratio:2/3.4}
 .shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.bk{display:flex;flex-direction:column;gap:6px}
+.shelfh{display:flex;justify-content:space-between;align-items:center}
+.shelfh .btnp{padding:6px 12px;font-size:12px;text-transform:none;letter-spacing:0}
+.bk{display:flex;flex-direction:column;gap:6px;border:0;background:none;padding:0;text-align:left;cursor:pointer;color:var(--ink)}
+.bk small{font-size:11px;color:var(--muted)}
 .bk img,.bk>span{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:10px;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:28px}
 .bk b{font-size:12px;font-weight:600;line-height:1.25}
 /* giorni della settimana */
@@ -392,7 +401,17 @@ const HABITS=[
 ];
 /* l'allenamento segue il programma (sessioni spostate comprese); prima dell'inizio o senza piano, i giorni fissi */
 const habitOn=(h,iso)=>h.id==='allenamento'&&PIANO&&typeof gymIsDay==='function'&&gymWeekOf(iso)>=0?gymIsDay(iso):h.giorni.includes(dow(iso));
-const habitsOf=iso=>HABITS.filter(h=>habitOn(h,iso));
+/* abitudini che si possono saltare in un giorno: escono dagli obiettivi (e dalla percentuale) di quel giorno */
+const SALTABILI=['allenamento','yachtmaster','lettura'];
+const isSkipped=(iso,id)=>!!(((DB.get('giorni',iso)||{}).saltati||{})[id]);
+function setSkip(iso,id,v){const g=Object.assign({},DB.get('giorni',iso)||{});g.saltati=Object.assign({},g.saltati,{[id]:!!v});if(!v)delete g.saltati[id];DB.put('giorni',iso,g);}
+const habitsOf=iso=>HABITS.filter(h=>habitOn(h,iso)&&!isSkipped(iso,h.id));
+const saltatiOf=iso=>HABITS.filter(h=>habitOn(h,iso)&&isSkipped(iso,h.id));
+const skipBtn=(id,iso)=>'<button type="button" class="skipb" data-skip="'+id+'" data-iso="'+iso+'" aria-label="Salta oggi">⏭</button>';
+function saltaConferma(iso,id,again){const h=HABITS.find(x=>x.id===id);
+  if(!confirm('Salto '+h.n.toLowerCase()+' oggi? Non conterà negli obiettivi di oggi e la serie 🔥 non si interrompe.'))return;
+  setSkip(iso,id,true);toast('⏭ '+h.n+' saltato oggi',()=>{setSkip(iso,id,false);again();});again();}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.skipb');if(!b)return;e.preventDefault();e.stopPropagation();saltaConferma(b.dataset.iso,b.dataset.skip,()=>render(true));},true);
 const dayDoc=iso=>DB.get('giorni',iso)||{};
 const capsOf=iso=>{const loc=BR.caps(iso);return loc||dayDoc(iso).capitoli||{};};
 function habitDone(iso,h){
@@ -458,7 +477,9 @@ function vHome(){
   /* allenamento */
   const hAll=HABITS.find(x=>x.id==='allenamento'),allOggi=habitOn(hAll,iso),allFatto=habitDone(iso,hAll);
   const ps=prossimaSessione(iso);let gym;
-  if(ps&&ps.iso===iso){
+  if(ps&&ps.iso===iso&&isSkipped(iso,'allenamento')){
+    gym='<a class="c gym riposo" href="#/obiettivi"><div class="lab">🏋️ Allenamento</div><h3>⏭ Saltato</h3><div class="sub">'+esc(titoloSess(ps.s))+' non conta oggi.<br>Tocca per annullare.</div></a>';
+  }else if(ps&&ps.iso===iso){
     const S=PIANO.settimane[ps.w],log=DB.get('allenamenti',logId(ps.w,ps.gi))||{esercizi:{}};
     let tot=0,ok=0;if(typeof parseSerie==='function')ps.s.esercizi.forEach(e=>{const n=parseSerie(e.serie).n||0;tot+=n;ok+=Math.min(n,setsOf(log.esercizi[e.nome]).filter(x=>x.ok).length);});
     gym='<a class="c gym'+(allFatto?' fatto':'')+'" href="#/allenamento"><div class="lab">🏋️ Allenamento</div><h3>'+esc(titoloSess(ps.s))+'</h3>'+
@@ -472,13 +493,14 @@ function vHome(){
   const hYm=HABITS.find(x=>x.id==='yachtmaster'),hLe=HABITS.find(x=>x.id==='lettura'),mis=dayDoc(iso).misure||{};
   const ym=mis.yachtmaster||0,le=mis.lettura||0,P=pomoState();
   const ymOn=habitOn(hYm,iso),leOn=habitOn(hLe,iso),ymOk=ym>=hYm.misura.obj,leOk=le>=hLe.misura.obj;
-  const ymSub=P&&!P.pausa?(P.fase==='studio'?'🍅 '+mmssP(P)+' in corso':'☕ pausa '+mmssP(P)):ymOn?'oggi':'non previsto oggi';
+  const ymSk=isSkipped(iso,'yachtmaster'),leSk=isSkipped(iso,'lettura');
+  const ymSub=ymSk?'⏭ saltato oggi':P&&!P.pausa?(P.fase==='studio'?'🍅 '+mmssP(P)+' in corso':'☕ pausa '+mmssP(P)):ymOn?'oggi':'non previsto oggi';
   const lib=libroAttuale();
   const cover=lib&&lib.b.copertina?'<img src="'+esc(lib.b.copertina)+'" alt="" loading="lazy">':'<span>📖</span>';
-  const ymCard='<a class="c hab'+(ymOn?'':' off')+(ymOk?' ok':'')+'" href="#/studio"><div class="lab2">⛵ Yachtmaster</div><div class="hrow2"><div class="ringic big">'+ringSvg(ym/hYm.misura.obj,84,6,ymOk?'#4cc58c':'#4fb3d9')+'<span>⛵</span></div>'+
+  const ymCard='<a class="c hab'+(ymOn&&!ymSk?'':' off')+(ymOk?' ok':'')+'" href="#/studio"><div class="lab2">⛵ Yachtmaster</div><div class="hrow2"><div class="ringic big">'+ringSvg(ym/hYm.misura.obj,84,6,ymOk?'#4cc58c':'#4fb3d9')+'<span>⛵</span></div>'+
     '<div class="hnum"><b>'+ym+'</b><small>/ '+hYm.misura.obj+' min</small><em>'+ymSub+'</em></div></div></a>';
-  const leCard='<a class="c hab'+(leOn?'':' off')+(leOk?' ok':'')+'" href="#/lettura"><div class="lab2">📖 '+(lib?esc(lib.b.titolo):'Lettura')+'</div><div class="hrow2"><div class="ringic big cover">'+ringSvg(le/hLe.misura.obj,84,6,leOk?'#4cc58c':'#f3b52f')+cover+'</div>'+
-    '<div class="hnum"><b>'+le+'</b><small>/ '+hLe.misura.obj+' pag.</small><em>'+(leOn?'oggi':'non previsto oggi')+'</em></div></div></a>';
+  const leCard='<a class="c hab'+(leOn&&!leSk?'':' off')+(leOk?' ok':'')+'" href="#/lettura"><div class="lab2">📖 '+(lib?esc(lib.b.titolo):'Lettura')+'</div><div class="hrow2"><div class="ringic big cover">'+ringSvg(le/hLe.misura.obj,84,6,leOk?'#4cc58c':'#f3b52f')+cover+'</div>'+
+    '<div class="hnum"><b>'+le+'</b><small>/ '+hLe.misura.obj+' pag.</small><em>'+(leSk?'⏭ saltato oggi':leOn?'oggi':'non previsto oggi')+'</em></div></div></a>';
   /* diario */
   const di=DB.get('diario',iso),faces=['😞','😕','😐','🙂','😄'],sera=hr>=18;
   const diCard='<button type="button" class="c wide dia'+(di?' ok':sera?' sera':'')+'" id="h_dia"><span class="ic">'+(di&&di.umore?faces[di.umore-1]:'📓')+'</span><span class="tx"><b>Diario serale</b><span>'+(di?'Scritto · tocca per rileggerlo':sera?'È sera: due minuti per chiudere la giornata':'Umore, tre righe, gratitudine')+'</span></span><span class="chk">'+(di?'✓':'')+'</span></button>';
@@ -517,8 +539,10 @@ function diarioSheet(iso){
 let calMonth=null;
 function goalRow(o){
   const hid=o.k.startsWith('hab:')?o.k.slice(4):null;
-  const bell=hid&&!o.done&&!o.noBell?bellBtn(o.e+' '+o.n,TODAY()+'.'+hid,TODAY()):'';
-  return '<div class="goal'+(o.done?' done':'')+'" data-k="'+o.k+'" role="checkbox" tabindex="0" aria-checked="'+(o.done?'true':'false')+'"><span class="tick">✓</span><span class="e">'+o.e+'</span><span class="tx"><b>'+esc(o.n)+'</b>'+(o.s?'<span>'+o.s+'</span>':'')+'</span>'+(o.extra||'')+bell+'</div>';
+  /* azioni rapide sotto il testo: 🔔 promemoria e ⏭ salta oggi */
+  const acts=hid&&!o.done?'<span class="gacts">'+(!o.noBell?'<button type="button" class="bell gact" data-bt="'+esc(o.e+' '+o.n)+'" data-bc="'+esc(TODAY()+'.'+hid)+'" data-bd="'+TODAY()+'">🔔 Ricorda</button>':'')+
+    (SALTABILI.includes(hid)?'<button type="button" class="skipb gact" data-skip="'+hid+'" data-iso="'+TODAY()+'">⏭ Salta</button>':'')+'</span>':'';
+  return '<div class="goal'+(o.done?' done':'')+'" data-k="'+o.k+'" role="checkbox" tabindex="0" aria-checked="'+(o.done?'true':'false')+'"><span class="tick">✓</span><span class="e">'+o.e+'</span><span class="tx"><b>'+esc(o.n)+'</b>'+(o.s?'<span>'+o.s+'</span>':'')+acts+'</span>'+(o.extra||'')+'</div>';
 }
 function measureUI(iso,h){
   const v=(dayDoc(iso).misure||{})[h.id]||0;
@@ -531,11 +555,13 @@ function vObiettivi(){
     if(h.id==='allenamento'&&PIANO){const gs=gymSessOf(iso),ss=gs.gi>=0?sessione(gs.w,gs.gi):null;if(ss)return {k:'hab:'+h.id,e:h.e,n:h.n,s:esc(ss.titolo)+' · <a href="#/allenamento">apri la scheda</a>',done:habitDone(iso,h)};}
     return {k:'hab:'+h.id,e:h.e,n:h.n,s:h.misura?h.d+'<div class="meter"><i style="width:'+Math.min(100,v*100/h.misura.obj)+'%"></i></div>':h.d,done:habitDone(iso,h),extra:h.misura?measureUI(iso,h):''};});
   const off=HABITS.filter(h=>!habitOn(h,iso));
+  setTimeout(()=>app.querySelectorAll('[data-unskip]').forEach(b=>b.onclick=()=>{setSkip(iso,b.dataset.unskip,false);vObiettivi();}),0);
   const st=streak(),wk=weekStart(iso);
   app.innerHTML=bar('Obiettivi')+
     '<div class="ghd">📰 Briefing di oggi</div><div class="card" id="gcap">'+caps.map(goalRow).join('')+'</div>'+
     '<div class="ghd">✅ Abitudini di oggi</div><div class="card" id="ghab">'+(habs.length?habs.map(goalRow).join(''):'<div class="empty">Oggi nessuna abitudine prevista.</div>')+
-      (off.length?'<div class="small muted" style="margin-top:8px">Non previsto oggi: '+off.map(h=>h.e+' '+h.n).join(' · ')+'</div>':'')+'</div>'+
+      (off.length?'<div class="small muted" style="margin-top:8px">Non previsto oggi: '+off.map(h=>h.e+' '+h.n).join(' · ')+'</div>':'')+
+      saltatiOf(iso).map(h=>'<div class="skiprow"><span>⏭ '+h.e+' '+h.n+' · saltato oggi</span><button type="button" class="btn sec" data-unskip="'+h.id+'">Annulla</button></div>').join('')+'</div>'+
     '<a class="btn sec full" href="#/modifica" style="margin-top:12px">✏️ Modifica obiettivi</a>'+
     '<div class="ghd">📈 Andamento</div><div class="card"><div class="stats">'+
       '<div class="stat"><b>'+st+'</b><span>🔥 giorni di fila</span></div>'+
@@ -547,7 +573,7 @@ function vObiettivi(){
     '<div class="ghd">🏁 Obiettivi a lungo termine</div><div class="card" id="trag"></div>';
   app.querySelectorAll('.goal').forEach(el=>{
     el.addEventListener('click',e=>{
-      if(e.target.closest('.step,.bell'))return;e.preventDefault();
+      if(e.target.closest('.step,.bell,.skipb'))return;e.preventDefault();
       const k=el.dataset.k,[t,id]=k.split(':'),done=!el.classList.contains('done');
       if(t==='cap'){BR.setCap(iso,id,done);const g=Object.assign({},dayDoc(iso));g.capitoli=Object.assign({},BR.caps(iso));DB.put('giorni',iso,g);}
       else{const h=HABITS.find(x=>x.id===id);
@@ -686,7 +712,7 @@ function vStudio(){
       '<div class="toms">'+tomatoes+'</div><div class="pomo-b">'+btns+'</div>'+
       '<div class="small muted" style="text-align:center;margin-top:8px">'+o.pomodoro.studio+' min di studio + '+o.pomodoro.pausa+' di pausa · <a href="#/modifica">cambia</a></div>'+
       '<details class="more"><summary>Correggi i minuti di oggi</summary><div style="display:flex;justify-content:center;margin-top:6px">'+measureUI(iso,ym)+'</div></details>'+
-      '<div class="hrow" style="margin-top:6px"><span class="muted small">Questa settimana</span><b>'+minTxt(sum('yachtmaster'))+'</b></div></div>'+
+      '<div class="hrow" style="margin-top:6px"><span class="muted small">Questa settimana</span><b>'+minTxt(sum('yachtmaster'))+'</b></div>'+skipLine(iso,'yachtmaster')+'</div>'+
     '<div class="ghd">📖 Lettura</div><a class="card row2" href="#/lettura"><span class="ringic cover">'+ringSvg(le/hLe.misura.obj,58,5,'#f3b52f')+(lib&&lib.b.copertina?'<img src="'+esc(lib.b.copertina)+'" alt="">':'<span>📖</span>')+'</span><span class="tx"><b>'+(lib?esc(lib.b.titolo):'Nessun libro in corso')+'</b><span>'+(lib?'Pagina '+(lib.b.pagina||0)+' di '+lib.b.pagine+' · oggi '+le+' / '+hLe.misura.obj:'Aggiungi il libro che stai leggendo')+'</span></span><span class="go2">›</span></a>'+
     '<div class="ghd">🇬🇧 Parole inglesi</div><div class="card lock"><span class="ic">🃏</span><div><b>'+words+' parole nel tuo mazzo</b><div class="small muted">Le parole del briefing che stai ripassando. Le flashcard dedicate arriveranno qui.</div></div></div>';
   const st=fn=>()=>{fn();render(true);};
@@ -700,6 +726,10 @@ function vStudio(){
   bindMeasures(iso,vStudio);
 }
 
+function skipLine(iso,id){const h=HABITS.find(x=>x.id===id);if(!habitOn(h,iso)||habitDone(iso,h))return '';
+  return isSkipped(iso,id)?'<div class="skiprow"><span>⏭ Saltato oggi: non conta negli obiettivi</span><button type="button" class="btn sec" data-unskip2="'+id+'">Annulla</button></div>':
+    '<button type="button" class="btn sec full skipb" data-skip="'+id+'" data-iso="'+iso+'" style="margin-top:10px">⏭ Salta oggi</button>';}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-unskip2]');if(!b)return;setSkip(TODAY(),b.dataset.unskip2,false);render(true);});
 /* ---- 📖 Lettura: libro in corso, copertina, pagina a cui sei arrivato ---- */
 async function cercaCopertine(q){
   const out=[],seen=new Set();
@@ -720,10 +750,50 @@ function setPagina(id,nuova){
   if(b.pagine&&nuova>=b.pagine)setTimeout(()=>{if(confirm('Hai finito «'+b.titolo+'»? Lo metto tra i libri letti.')){const x=Object.assign({},DB.get('libri',id),{stato:'finito',finito:TODAY()});DB.put('libri',id,x);toast('📚 Libro finito: bravo!');render(true);}},300);
 }
 let libroNuovo=null;
+const fmtFinito=f=>{if(!f)return '';const [y,m]=f.split('-');return m?MESI[+m-1].slice(0,3)+' '+y:y;};
+/* scelta della copertina: cerca e mostra le copertine trovate in box; onPick(x) con {img,pagine,autore} */
+function coverPicker(box,q,onPick){
+  if(!q){toast('Scrivi il titolo');return;}
+  box.innerHTML='<div class="small muted">Cerco…</div>';
+  cercaCopertine(q).then(r=>{
+    if(!r.length){box.innerHTML='<div class="small muted">Nessuna copertina trovata: puoi salvarlo lo stesso.</div>';return;}
+    box.innerHTML=r.map((x,i)=>'<button type="button" class="cv" data-i="'+i+'"><img src="'+esc(x.img)+'" alt=""><span>'+esc(x.autore||x.titolo)+'</span></button>').join('')+'<button type="button" class="cv none" data-i="-1"><span>Nessuna</span></button>';
+    box.querySelectorAll('.cv').forEach(b=>b.onclick=()=>{box.querySelectorAll('.cv').forEach(x=>x.classList.toggle('on',x===b));onPick(r[+b.dataset.i]||null);});
+  });
+}
+/* aggiungere un libro letto in passato */
+function libroLettoSheet(){
+  const el=document.createElement('div');el.className='sheet';let img='';
+  el.innerHTML='<div class="sheetin" role="dialog" aria-label="Libro già letto"><h2>📚 Libro già letto</h2>'+
+    '<label class="f">Titolo</label><input class="t" id="ll_t" placeholder="Es. Siddharta"><label class="f">Autore (facoltativo)</label><input class="t" id="ll_a">'+
+    '<button class="btn sec full" id="ll_c" type="button" style="margin-top:12px">🔍 Cerca la copertina</button><div class="covers" id="ll_r"></div>'+
+    '<div class="two"><div><label class="f">Pagine (facoltativo)</label><input class="t" id="ll_p" type="number" inputmode="numeric"></div><div><label class="f">Finito nel (facoltativo)</label><input class="t" id="ll_m" type="month"></div></div>'+
+    '<div class="two" style="margin-top:14px"><button class="btn sec" type="button" id="ll_no">Annulla</button><button class="btn" type="button" id="ll_ok">Aggiungi</button></div></div>';
+  document.body.appendChild(el);requestAnimationFrame(()=>el.classList.add('on'));
+  const q=x=>el.querySelector(x),close=()=>{el.classList.remove('on');setTimeout(()=>el.remove(),200);};
+  el.onclick=e=>{if(e.target===el)close();};q('#ll_no').onclick=close;
+  q('#ll_c').onclick=()=>coverPicker(q('#ll_r'),(q('#ll_t').value+' '+q('#ll_a').value).trim(),x=>{img=x?x.img:'';if(x&&x.pagine&&!q('#ll_p').value)q('#ll_p').value=x.pagine;if(x&&x.autore&&!q('#ll_a').value)q('#ll_a').value=x.autore;});
+  q('#ll_ok').onclick=()=>{const t=q('#ll_t').value.trim();if(!t){toast('Scrivi il titolo');return;}
+    DB.put('libri',uid(),{titolo:t,autore:q('#ll_a').value.trim(),pagine:Math.round(+q('#ll_p').value)||null,copertina:img,stato:'finito',finito:q('#ll_m').value||'',passato:true,agg:Date.now()});
+    close();toast('📚 Aggiunto ai tuoi libri');render(true);};
+}
+/* dettaglio di un libro dello scaffale */
+function libroDettaglio(id){
+  const b=DB.get('libri',id);if(!b)return;const el=document.createElement('div');el.className='sheet';
+  el.innerHTML='<div class="sheetin" role="dialog" aria-label="Libro"><div class="book"><div class="bcov">'+(b.copertina?'<img src="'+esc(b.copertina)+'" alt="">':'<span>📖</span>')+'</div><div class="binfo"><b>'+esc(b.titolo)+'</b><span class="muted small">'+esc(b.autore||'')+'</span>'+
+    '<div class="small muted" style="margin-top:8px">'+(b.pagine?b.pagine+' pagine':'')+(b.finito?(b.pagine?' · ':'')+'finito '+esc(fmtFinito(b.finito)):'')+'</div></div></div>'+
+    '<div class="two" style="margin-top:16px"><button class="btn danger" type="button" id="ld_del">Elimina</button><button class="btn" type="button" id="ld_ok">Chiudi</button></div></div>';
+  document.body.appendChild(el);requestAnimationFrame(()=>el.classList.add('on'));
+  const close=()=>{el.classList.remove('on');setTimeout(()=>el.remove(),200);};
+  el.onclick=e=>{if(e.target===el)close();};el.querySelector('#ld_ok').onclick=close;
+  el.querySelector('#ld_del').onclick=()=>{close();DB.del('libri',id);render(true);toast('Libro tolto dallo scaffale',()=>{DB.put('libri',id,b);render(true);});};
+}
 function vLettura(){
   const iso=TODAY(),lib=libroAttuale(),h=HABITS.find(x=>x.id==='lettura'),le=(dayDoc(iso).misure||{}).lettura||0;
   const letti=Object.entries(DB.all('libri')).filter(([,b])=>b.stato==='finito').sort((a,b)=>(b[1].finito||'').localeCompare(a[1].finito||''));
-  const shelf='<div class="ghd">📚 Libri letti</div>'+(letti.length?'<div class="shelf">'+letti.map(([,b])=>'<div class="bk">'+(b.copertina?'<img src="'+esc(b.copertina)+'" alt="">':'<span>📖</span>')+'<b>'+esc(b.titolo)+'</b></div>').join('')+'</div>':'<div class="card empty">Qui compariranno i libri che finisci.</div>');
+  const shelf='<div class="ghd shelfh"><span>📚 I miei libri · '+letti.length+'</span><button type="button" class="btnp sec" id="bk_add">+ Aggiungi già letto</button></div>'+
+    (letti.length?'<div class="shelf">'+letti.map(([id,b])=>'<button type="button" class="bk" data-bk="'+id+'">'+(b.copertina?'<img src="'+esc(b.copertina)+'" alt="">':'<span>📖</span>')+'<b>'+esc(b.titolo)+'</b>'+(b.finito?'<small>'+esc(fmtFinito(b.finito))+'</small>':'')+'</button>').join('')+'</div>':'<div class="card empty">Qui finiscono i libri che hai letto. Aggiungi anche quelli letti in passato con «+ Aggiungi già letto».</div>')+
+    '<div class="ghd">📖 In lettura</div>';
   let main;
   if(lib&&!libroNuovo){const b=lib.b,pg=b.pagina||0,pc=b.pagine?Math.round(pg*100/b.pagine):0;
     main='<div class="card book"><div class="bcov">'+(b.copertina?'<img src="'+esc(b.copertina)+'" alt="">':'<span>📖</span>')+'</div><div class="binfo"><b>'+esc(b.titolo)+'</b><span class="muted small">'+esc(b.autore||'')+'</span>'+
@@ -731,7 +801,7 @@ function vLettura(){
       '<div class="card"><label class="f" style="margin-top:0">Sono arrivato a pagina</label><div class="pgset"><button type="button" class="pgb" data-d="-1">−</button><input class="t" id="pg_in" type="number" inputmode="numeric" value="'+pg+'"><button type="button" class="pgb" data-d="1">+</button></div>'+
       '<button class="btn full" id="pg_ok" type="button" style="margin-top:10px">Aggiorna</button>'+
       '<div class="hrow" style="margin-top:10px"><span class="muted small">Pagine lette oggi</span><b>'+le+' / '+h.misura.obj+'</b></div>'+
-      '<details class="more"><summary>Correggi le pagine di oggi</summary><div style="display:flex;justify-content:center;margin-top:6px">'+measureUI(iso,h)+'</div></details></div>'+
+      '<details class="more"><summary>Correggi le pagine di oggi</summary><div style="display:flex;justify-content:center;margin-top:6px">'+measureUI(iso,h)+'</div></details>'+skipLine(iso,'lettura')+'</div>'+
       '<div class="two"><button class="btn sec" id="bk_fin" type="button">✓ Libro finito</button><button class="btn sec" id="bk_new" type="button">Cambia libro</button></div>';
   }else{
     main='<div class="card"><b>Aggiungi il libro che stai leggendo</b><label class="f">Titolo</label><input class="t" id="nb_t" placeholder="Es. Il vecchio e il mare" value="'+esc(libroNuovo&&libroNuovo.titolo||'')+'"><label class="f">Autore (facoltativo)</label><input class="t" id="nb_a" value="'+esc(libroNuovo&&libroNuovo.autore||'')+'">'+
@@ -740,7 +810,9 @@ function vLettura(){
       '<label class="f">A che pagina sei</label><input class="t" id="nb_g" type="number" inputmode="numeric" value="0">'+
       '<button class="btn full" id="nb_ok" type="button" style="margin-top:14px">Inizia a leggerlo</button>'+(lib?'<button class="btn sec full" id="nb_no" type="button" style="margin-top:8px">Annulla</button>':'')+'</div>';
   }
-  app.innerHTML=bar('Lettura','studio')+main+shelf;
+  app.innerHTML=bar('Lettura','studio')+shelf+main;
+  $('#bk_add').onclick=()=>libroLettoSheet();
+  app.querySelectorAll('[data-bk]').forEach(b=>b.onclick=()=>libroDettaglio(b.dataset.bk));
   if(lib&&!libroNuovo){
     app.querySelectorAll('.pgb').forEach(b=>b.onclick=()=>{const i=$('#pg_in');i.value=Math.max(0,(+i.value||0)+(+b.dataset.d));});
     $('#pg_ok').onclick=()=>{setPagina(lib.id,+$('#pg_in').value||0);vLettura();};
@@ -751,12 +823,8 @@ function vLettura(){
   }else{
     let scelta=libroNuovo&&libroNuovo.img||'';
     const keep=()=>{libroNuovo={titolo:$('#nb_t').value,autore:$('#nb_a').value,pagine:$('#nb_p').value,img:scelta};};
-    $('#nb_cerca').onclick=async()=>{const q=($('#nb_t').value+' '+$('#nb_a').value).trim();if(!q){toast('Scrivi il titolo');return;}
-      const box=$('#nb_res');box.innerHTML='<div class="small muted">Cerco…</div>';
-      const r=await cercaCopertine(q);if(!r.length){box.innerHTML='<div class="small muted">Nessuna copertina trovata: puoi salvarlo lo stesso.</div>';return;}
-      box.innerHTML=r.map((x,i)=>'<button type="button" class="cv" data-i="'+i+'"><img src="'+esc(x.img)+'" alt=""><span>'+esc(x.autore||x.titolo)+'</span></button>').join('')+'<button type="button" class="cv none" data-i="-1"><span>Nessuna</span></button>';
-      box.querySelectorAll('.cv').forEach(b=>b.onclick=()=>{box.querySelectorAll('.cv').forEach(x=>x.classList.toggle('on',x===b));const x=r[+b.dataset.i];scelta=x?x.img:'';
-        if(x&&x.pagine&&!$('#nb_p').value)$('#nb_p').value=x.pagine;if(x&&x.autore&&!$('#nb_a').value)$('#nb_a').value=x.autore;});};
+    $('#nb_cerca').onclick=()=>coverPicker($('#nb_res'),($('#nb_t').value+' '+$('#nb_a').value).trim(),x=>{scelta=x?x.img:'';
+      if(x&&x.pagine&&!$('#nb_p').value)$('#nb_p').value=x.pagine;if(x&&x.autore&&!$('#nb_a').value)$('#nb_a').value=x.autore;});
     $('#nb_ok').onclick=()=>{const t=$('#nb_t').value.trim(),p=Math.round(+$('#nb_p').value);if(!t||!p){toast('Scrivi titolo e numero di pagine');return;}
       if(lib)DB.put('libri',lib.id,Object.assign({},lib.b,{stato:'sospeso'}));
       DB.put('libri',uid(),{titolo:t,autore:$('#nb_a').value.trim(),pagine:p,pagina:Math.max(0,Math.round(+$('#nb_g').value||0)),copertina:scelta,stato:'lettura',iniziato:TODAY(),agg:Date.now()});
@@ -827,7 +895,7 @@ function vRevisione(){
   const f0=firstDay(),days=[];for(let k=ws<f0?f0:ws;k<=end;k=addDays(k,1))days.push(k); // i giorni prima di iniziare a usare MyLife non contano
   const full=days.filter(fullDay).length;
   const rows=[{n:'📰 Briefing (capitoli)',f:x=>x.key.startsWith('cap:')}].concat(HABITS.map(h=>({n:h.e+' '+h.n,f:x=>x.key==='hab:'+h.id})));
-  const missed=days.map(k=>{const c=capsOf(k);const m=CAPS.filter(x=>!c[x.g]).map(x=>x.e+' '+x.n).concat(habitsOf(k).filter(h=>!habitDone(k,h)).map(h=>h.e+' '+h.n));return [k,m];}).filter(([,m])=>m.length);
+  const missed=days.map(k=>{const c=capsOf(k);const m=CAPS.filter(x=>!c[x.g]).map(x=>x.e+' '+x.n).concat(habitsOf(k).filter(h=>!habitDone(k,h)).map(h=>h.e+' '+h.n)).concat(saltatiOf(k).map(h=>'⏭ '+h.n+' (saltato)'));return [k,m];}).filter(([,m])=>m.length);
   const di=days.map(k=>DB.get('diario',k)).filter(Boolean),avg=f=>{const v=di.map(x=>x[f]).filter(Boolean);return v.length?(v.reduce((a,b)=>a+b,0)/v.length).toFixed(1):'–';};
   const sumM=id=>days.reduce((s,k)=>s+((dayDoc(k).misure||{})[id]||0),0);
   const r=DB.get('revisioni',ws)||{};
