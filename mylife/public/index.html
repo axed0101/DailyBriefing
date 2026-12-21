@@ -143,6 +143,11 @@ details.more.card summary{color:var(--ink)}
 .copy .btn{min-height:40px;padding:8px 12px}
 ol.guide{margin:6px 0 4px;padding-left:20px;font-size:14px;line-height:1.5}
 ol.guide li{margin:6px 0}
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:50%;border:1.5px solid var(--line);background:var(--sea);color:#06202c;font:700 26px/1 system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.45);cursor:pointer;z-index:7;display:flex;align-items:center;justify-content:center}
+.fab:active{transform:scale(.94)}
+.fab.spin{animation:giro .8s linear infinite}
+@keyframes giro{to{transform:rotate(360deg)}}
+.wrap{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 details.more summary{cursor:pointer;color:var(--sea);font-weight:600;font-size:14px;padding:6px 0}
 </style>
 </head>
@@ -334,7 +339,11 @@ function vHome(){
       (sun?row('#/revisione','📅','Revisione settimanale','È domenica: guarda com\'è andata la settimana','hl'):'')+
       (h>=19&&!DB.get('diario',iso)?row('#/diario','📓','Diario serale','Due minuti per chiudere la giornata','hl'):'')+
       row('#/altro','☰','Altro','Studio · Lavoro · Diario · Revisione · Impostazioni')+
-    '</div>';
+    '</div>'+
+    '<button type="button" class="fab" id="refresh" aria-label="Aggiorna la pagina">↻</button>';
+  // ricarica tutto (app nuova, briefing e dati), dopo aver salvato le modifiche in sospeso
+  $('#refresh').onclick=async e=>{const b=e.currentTarget;if(b.classList.contains('spin'))return;b.classList.add('spin');
+    try{await flushNow();}catch(x){}location.reload();};
 }
 
 /* ---- 🎯 Obiettivi ---- */
