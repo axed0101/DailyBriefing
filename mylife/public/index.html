@@ -210,6 +210,16 @@ html,body{overflow-x:hidden;max-width:100%}
 .dia:not(.sera):not(.ok){opacity:.7}
 .dia.sera{border-color:rgba(155,140,255,.45)!important;background:linear-gradient(140deg,#211d3d,#141d29 70%)!important}
 .go2{color:var(--muted);font-size:22px}
+
+.hab .lab2{font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hrow2{display:flex;align-items:center;gap:10px;margin-top:6px}
+.ringic.big{width:84px;height:84px;flex:none}
+.ringic.big>span{font-size:36px}
+.ringic.big.cover img{left:9px;top:9px;width:66px;height:66px}
+.hab .hnum{display:flex;flex-direction:column;line-height:1.1;min-width:0}
+.hab .hnum b{font-size:26px}
+.hab .hnum small{font-size:12px;color:var(--muted);margin-top:2px;white-space:nowrap}
+.hab .hnum em{font-style:normal;font-size:11px;color:var(--muted);margin-top:6px}
 /* barra in basso */
 .tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:12;display:flex;gap:2px;padding:6px;border-radius:26px;background:rgba(22,32,45,.78);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.45)}
 .tabbar a{width:64px;height:52px;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:19px;color:var(--muted);text-decoration:none}
@@ -465,10 +475,10 @@ function vHome(){
   const ymSub=P&&!P.pausa?(P.fase==='studio'?'🍅 '+mmssP(P)+' in corso':'☕ pausa '+mmssP(P)):ymOn?'oggi':'non previsto oggi';
   const lib=libroAttuale();
   const cover=lib&&lib.b.copertina?'<img src="'+esc(lib.b.copertina)+'" alt="" loading="lazy">':'<span>📖</span>';
-  const ymCard='<a class="c hab'+(ymOn?'':' off')+(ymOk?' ok':'')+'" href="#/studio"><div class="ringic">'+ringSvg(ym/hYm.misura.obj,58,5,ymOk?'#4cc58c':'#4fb3d9')+'<span>⛵</span></div>'+
-    '<div class="hnum"><b>'+ym+'</b><small> / '+hYm.misura.obj+' min</small></div><div class="lab2">Yachtmaster · '+ymSub+'</div></a>';
-  const leCard='<a class="c hab'+(leOn?'':' off')+(leOk?' ok':'')+'" href="#/lettura"><div class="ringic cover">'+ringSvg(le/hLe.misura.obj,58,5,leOk?'#4cc58c':'#f3b52f')+cover+'</div>'+
-    '<div class="hnum"><b>'+le+'</b><small> / '+hLe.misura.obj+' pag.</small></div><div class="lab2">'+(lib?esc(lib.b.titolo):'Lettura')+(leOn?'':' · non previsto oggi')+'</div></a>';
+  const ymCard='<a class="c hab'+(ymOn?'':' off')+(ymOk?' ok':'')+'" href="#/studio"><div class="lab2">⛵ Yachtmaster</div><div class="hrow2"><div class="ringic big">'+ringSvg(ym/hYm.misura.obj,84,6,ymOk?'#4cc58c':'#4fb3d9')+'<span>⛵</span></div>'+
+    '<div class="hnum"><b>'+ym+'</b><small>/ '+hYm.misura.obj+' min</small><em>'+ymSub+'</em></div></div></a>';
+  const leCard='<a class="c hab'+(leOn?'':' off')+(leOk?' ok':'')+'" href="#/lettura"><div class="lab2">📖 '+(lib?esc(lib.b.titolo):'Lettura')+'</div><div class="hrow2"><div class="ringic big cover">'+ringSvg(le/hLe.misura.obj,84,6,leOk?'#4cc58c':'#f3b52f')+cover+'</div>'+
+    '<div class="hnum"><b>'+le+'</b><small>/ '+hLe.misura.obj+' pag.</small><em>'+(leOn?'oggi':'non previsto oggi')+'</em></div></div></a>';
   /* diario */
   const di=DB.get('diario',iso),faces=['😞','😕','😐','🙂','😄'],sera=hr>=18;
   const diCard='<button type="button" class="c wide dia'+(di?' ok':sera?' sera':'')+'" id="h_dia"><span class="ic">'+(di&&di.umore?faces[di.umore-1]:'📓')+'</span><span class="tx"><b>Diario serale</b><span>'+(di?'Scritto · tocca per rileggerlo':sera?'È sera: due minuti per chiudere la giornata':'Umore, tre righe, gratitudine')+'</span></span><span class="chk">'+(di?'✓':'')+'</span></button>';
