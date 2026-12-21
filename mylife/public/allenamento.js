@@ -399,6 +399,9 @@ function animOf(scheda,nome){
 .gx-rb .m{height:5px;border-radius:99px;background:var(--line);margin-top:8px;overflow:hidden}
 .gx-rb .m i{display:block;height:100%;background:var(--sun);border-radius:99px}
 body.gx-resting .wrap{padding-bottom:130px}
+/* con la barra delle sezioni in basso (#tabbar) il recupero sta sopra di lei */
+body:has(#tabbar) .gx-rb{bottom:calc(92px + env(safe-area-inset-bottom))}
+body.gx-resting:has(#tabbar) .wrap{padding-bottom:calc(210px + env(safe-area-inset-bottom))}
 .gx-calbtn{width:44px;height:44px;flex:none;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:21px;text-decoration:none}
 .gx-calbtn:active{background:var(--card2)}
 .gx-wu summary{list-style:none;display:flex;align-items:center;gap:10px;cursor:pointer}
