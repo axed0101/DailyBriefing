@@ -21,7 +21,10 @@ self.addEventListener('notificationclick', e => {
     const tutti = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
     for (const c of tutti) {
       if (new URL(c.url).origin === self.location.origin) {
-        try { await c.focus(); if ('navigate' in c) await c.navigate(url); return; } catch (x) {}
+        // l'app è già aperta: la porto in primo piano e le dico quale pagina mostrare
+        try { await c.focus(); } catch (x) {}
+        c.postMessage({ tipo: 'apri', url });
+        return;
       }
     }
     await self.clients.openWindow(url);

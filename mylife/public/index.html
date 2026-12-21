@@ -1050,6 +1050,10 @@ async function iscrivi(){
   if(!r.ok)throw new Error('iscrizione '+r.status);
   return sub;
 }
+/* tocco su una notifica con l'app già aperta: vado alla pagina giusta */
+if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{const d=e.data||{};if(d.tipo!=='apri'||!d.url)return;
+  const u=new URL(d.url,location.origin);if(u.origin!==location.origin)return;
+  if(u.pathname==='/'||u.pathname===''){if(location.pathname!=='/')location.href=u.href;else{location.hash=u.hash||'#/';render(false);}}else location.href=u.href;});
 /* all'avvio: se le notifiche sono già permesse, tengo aggiornata l'iscrizione */
 async function rinnovaIscrizione(){try{if(pushOk()&&Notification.permission==='granted')await iscrivi();}catch(e){}}
 async function drawNotifiche(){
