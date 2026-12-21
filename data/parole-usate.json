@@ -280,7 +280,12 @@
   "To potter around",
   "To recharge",
   "To take it easy",
-  "To snuggle up"
+  "To snuggle up",
+  "To swing by",
+  "A heads-up",
+  "To be swamped",
+  "To grab",
+  "To be up for"
  ],
  "nautici": [
   "Leech",
@@ -667,7 +672,17 @@
   "Building slip",
   "Searchlight",
   "Sextant",
-  "Silencer"
+  "Silencer",
+  "Tide",
+  "To cleat",
+  "Forepeak",
+  "Marlinspike",
+  "Distress flag",
+  "Shipyard",
+  "Sailing vessel",
+  "Funnel",
+  "Engine logbook",
+  "Whaleboat"
  ],
  "grammatica": [
   "Mixed conditionals",
@@ -708,7 +723,8 @@
   "Comparazioni di uguaglianza: as ... as, the same as",
   "Say vs tell",
   "Some, any, no e i composti",
-  "Preposizioni di luogo: in, on, at"
+  "Preposizioni di luogo: in, on, at",
+  "For, since e ago"
  ],
  "modi_di_dire": [
   "To cut corners",
@@ -749,7 +765,8 @@
   "To clear the decks",
   "To steer clear of",
   "Dead in the water",
-  "To rest on your oars"
+  "To rest on your oars",
+  "To touch base"
  ],
  "barche_vela": [
   "Outremer 51",
@@ -790,7 +807,8 @@
   "Jeanneau Sun Odyssey 410",
   "Hanse 348",
   "Beneteau Oceanis 30.1",
-  "Dufour 44"
+  "Dufour 44",
+  "Lagoon 51"
  ],
  "barche_motore": [
   "Riva Aquarama",
@@ -831,7 +849,8 @@
   "Fairline Squadron 50",
   "Axopar 45 XC Cross Cabin",
   "Jeanneau DB/43",
-  "Prestige 520 Flybridge"
+  "Prestige 520 Flybridge",
+  "Jeanneau NC 37"
  ],
  "riflessioni": [
   "Montaigne – Il nostro grande e glorioso capolavoro è vivere a proposito (vita)",
@@ -858,7 +877,8 @@
   "Giuseppe Ungaretti – M'illumino d'immenso (meraviglia e natura)",
   "Dante Alighieri – Fatti non foste a viver come bruti (conoscenza e curiosità)",
   "Emily Dickinson – La speranza è quella cosa piumata (speranza)",
-  "Rabindranath Tagore – Il riposo appartiene al lavoro come le palpebre agli occhi (riposo e lavoro)"
+  "Rabindranath Tagore – Il riposo appartiene al lavoro come le palpebre agli occhi (riposo e lavoro)",
+  "Albert Camus – Nel cuore dell'inverno ho imparato che c'era in me un'estate invincibile (forza interiore e stagioni)"
  ],
  "curiosita": {
   "ai": [
@@ -879,7 +899,8 @@
    "SHRDLU di Winograd e il mondo dei blocchi (MIT 1970)",
    "Ada Lovelace, la Nota G e l'«obiezione di Lovelace» (1843)",
    "AlphaGo contro Lee Sedol e la mossa 37 (2016)",
-   "Esperimento Georgetown-IBM, prima traduzione automatica (1954)"
+   "Esperimento Georgetown-IBM, prima traduzione automatica (1954)",
+   "Leggenda della rete che riconosceva i carri armati (shortcut learning)"
   ],
   "nautica": [
    "Port e starboard: origine dei nomi (steerboard, larboard)",
@@ -899,7 +920,8 @@
    "Joshua Slocum e lo Spray, primo giro del mondo in solitario (1895-98)",
    "Il cronometro H4 di John Harrison e la longitudine (1761)",
    "Alinghi, prima squadra europea a vincere l'America's Cup (2003)",
-   "Amerigo Vespucci, «la nave più bella del mondo» (1962)"
+   "Amerigo Vespucci, «la nave più bella del mondo» (1962)",
+   "Mary Celeste, nave trovata senza equipaggio (1872)"
   ],
   "scienza": [
    "DNA: circa due metri in ogni cellula",
@@ -919,7 +941,8 @@
    "Perché il pane diventa raffermo (retrogradazione dell'amido)",
    "Effetto Coriolis e il mito del lavandino (1835)",
    "Perché le api costruiscono esagoni (congettura del nido d'ape, Hales 1999)",
-   "Allicina: perché l'aglio tagliato profuma"
+   "Allicina: perché l'aglio tagliato profuma",
+   "Effetto Mpemba: l'acqua calda che gela prima (1963-1969)"
   ],
   "spazio": [
    "Su Venere il giorno dura più dell'anno",
@@ -939,7 +962,8 @@
    "Sprite, elfi e getti blu: fulmini verso l'alto (1989)",
    "Nucleosintesi primordiale: 75% idrogeno, 25% elio",
    "Primo atterraggio di un razzo orbitale (Falcon 9, 21 dicembre 2015)",
-   "Fondo cosmico a microonde scoperto per caso (Penzias e Wilson, 1964)"
+   "Fondo cosmico a microonde scoperto per caso (Penzias e Wilson, 1964)",
+   "Disco d'oro delle Voyager (1977)"
   ]
  },
  "fisco": [
@@ -961,6 +985,7 @@
   "Riva 82' Diva (25 m)",
   "Azimut Grande 27 Metri (27 m)",
   "Custom Line 106 (33 m)",
-  "Benetti Oasis 34M (34 m, Oasis Deck)"
+  "Benetti Oasis 34M (34 m, Oasis Deck)",
+  "Sanlorenzo SD118 (35,8 m, semidislocante)"
  ]
 }
