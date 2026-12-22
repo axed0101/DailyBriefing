@@ -1,131 +1,131 @@
 {
- "data": "Lunedì 21 dicembre 2026",
+ "data": "Martedì 22 dicembre 2026",
  "riflessione": {
-  "testo": "In the depth of winter, I finally learned that within me there lay an invincible summer.",
-  "testo_it": "Nel cuore dell'inverno ho finalmente imparato che c'era in me un'estate invincibile.",
-  "autore": "Albert Camus, Return to Tipasa",
-  "commento": "The longest night of the year, your first Monday back home: the summer season is far away, but what drives it is already inside you.",
-  "commento_it": "La notte più lunga dell'anno, il tuo primo lunedì di nuovo a casa: la stagione estiva è lontana, ma quello che la muove è già dentro di te."
+  "testo": "Such as are your habitual thoughts, such also will be the character of your mind; for the soul is dyed by the thoughts.",
+  "testo_it": "Quali sono i tuoi pensieri abituali, tale sarà anche il carattere della tua mente: perché l'anima si tinge dei pensieri.",
+  "autore": "Marcus Aurelius, Meditations",
+  "commento": "The winter months are when habits are built: what you repeat every day now is what you will be at the helm next summer.",
+  "commento_it": "I mesi d'inverno sono quelli in cui si costruiscono le abitudini: quello che ripeti ogni giorno adesso è quello che sarai al timone la prossima estate."
  },
  "inglese": {
   "parole": [
    {
-    "en": "Lie-in",
-    "it": "Dormita lunga",
-    "spiegazione": "Il restare a letto più a lungo del solito al mattino, soprattutto nel weekend. Britannico e informale; il verbo è «to have a lie-in» o «to sleep in». «It's Sunday, I'm having a lie-in.»",
-    "ripasso": true
-   },
-   {
-    "en": "To potter around",
-    "it": "Gironzolare",
-    "spiegazione": "Passare il tempo facendo piccole cose senza fretta, in casa o in giardino. Britannico; in americano si dice «to putter around». «I spent the afternoon pottering around the boat, fixing small things.»",
-    "ripasso": true
-   },
-   {
-    "en": "To recharge",
-    "it": "Ricaricarsi",
-    "spiegazione": "Recuperare le energie dopo un periodo intenso, come una batteria. «I need a quiet week to recharge before the new season.» Si dice anche «to recharge your batteries».",
-    "ripasso": true
-   },
-   {
-    "en": "To take it easy",
-    "it": "Prendersela comoda",
-    "spiegazione": "Rilassarsi, non sforzarsi troppo; si usa anche per calmare qualcuno («Take it easy!» = Calma!). «The doctor told me to take it easy for a few days.»",
-    "ripasso": true
-   },
-   {
-    "en": "To snuggle up",
-    "it": "Accoccolarsi",
-    "spiegazione": "Mettersi comodi e al caldo, spesso sotto una coperta o vicino a qualcuno. Informale e affettuoso. «On rainy evenings I like to snuggle up on the sofa with a book.»",
-    "ripasso": true
-   },
-   {
     "en": "To swing by",
     "it": "Fare un salto",
-    "spiegazione": "Passare da un posto o da qualcuno per poco tempo, di solito lungo la strada. Molto informale e frequente in americano. «I'll swing by the chandlery on my way to the marina.» Simile a «to drop by», ma suona ancora più rilassato."
+    "spiegazione": "Passare da un posto o da qualcuno per poco tempo, di solito lungo la strada. Molto informale e frequente in americano. «I'll swing by the chandlery on my way to the marina.» Simile a «to drop by», ma suona ancora più rilassato.",
+    "ripasso": true
    },
    {
     "en": "A heads-up",
     "it": "Un preavviso",
-    "spiegazione": "Un avviso dato in anticipo, perché qualcuno possa prepararsi. Si usa tantissimo al lavoro e nei messaggi. «Just a heads-up: the guests are arriving an hour early.» Da non confondere con «Heads up!», che vuol dire «Attenzione!» quando qualcosa sta per colpirti."
+    "spiegazione": "Un avviso dato in anticipo, perché qualcuno possa prepararsi. Si usa tantissimo al lavoro e nei messaggi. «Just a heads-up: the guests are arriving an hour early.» Da non confondere con «Heads up!», che vuol dire «Attenzione!» quando qualcosa sta per colpirti.",
+    "ripasso": true
    },
    {
     "en": "To be swamped",
     "it": "Essere sommerso",
-    "spiegazione": "Avere troppo lavoro o troppe cose da fare. Informale, comune in tutti i Paesi. «Sorry I didn't call back, I've been swamped with paperwork.» Curiosità: «to swamp» in origine vuol dire riempire d'acqua una barca fino a farla affondare."
+    "spiegazione": "Avere troppo lavoro o troppe cose da fare. Informale, comune in tutti i Paesi. «Sorry I didn't call back, I've been swamped with paperwork.» Curiosità: «to swamp» in origine vuol dire riempire d'acqua una barca fino a farla affondare.",
+    "ripasso": true
    },
    {
     "en": "To grab",
     "it": "Prendere al volo",
-    "spiegazione": "Prendere qualcosa velocemente, soprattutto cibo o bevande: «to grab a coffee», «to grab a bite». Informale e usatissimo. «Let's grab lunch before we leave the dock.» Il senso letterale è «afferrare»."
+    "spiegazione": "Prendere qualcosa velocemente, soprattutto cibo o bevande: «to grab a coffee», «to grab a bite». Informale e usatissimo. «Let's grab lunch before we leave the dock.» Il senso letterale è «afferrare».",
+    "ripasso": true
    },
    {
     "en": "To be up for",
     "it": "Essere in vena di",
-    "spiegazione": "Avere voglia di fare qualcosa o essere disponibile. Molto colloquiale. «Are you up for a sail this afternoon?» – «Sure, I'm up for it!» Non confondere con «to be up to», che vuol dire «essere capace di» o «combinare qualcosa»."
+    "spiegazione": "Avere voglia di fare qualcosa o essere disponibile. Molto colloquiale. «Are you up for a sail this afternoon?» – «Sure, I'm up for it!» Non confondere con «to be up to», che vuol dire «essere capace di» o «combinare qualcosa».",
+    "ripasso": true
+   },
+   {
+    "en": "A no-brainer",
+    "it": "Una scelta ovvia",
+    "spiegazione": "Una decisione così facile che non serve pensarci. Molto informale e frequentissimo. «Taking the job with winters off? That's a no-brainer.» Si usa anche come aggettivo: «a no-brainer decision»."
+   },
+   {
+    "en": "To cut corners",
+    "it": "Fare le cose alla buona",
+    "spiegazione": "Risparmiare tempo o soldi saltando passaggi importanti, con il rischio di fare un lavoro peggiore o meno sicuro. Ha un tono negativo. «Never cut corners on safety checks before a passage.»"
+   },
+   {
+    "en": "To zone out",
+    "it": "Estraniarsi",
+    "spiegazione": "Perdere la concentrazione e smettere di ascoltare, come se la mente andasse altrove. Informale, molto americano. «Sorry, I zoned out for a second, what did you say?»"
+   },
+   {
+    "en": "A rain check",
+    "it": "Un rinvio",
+    "spiegazione": "Si usa nell'espressione «to take a rain check (on something)»: rifiutare un invito ora, ma con l'idea di accettarlo un'altra volta. «Can I take a rain check on dinner? I'm exhausted tonight.» Viene dal baseball americano: i biglietti delle partite annullate per pioggia valevano per un'altra data."
+   },
+   {
+    "en": "To be on top of",
+    "it": "Avere sotto controllo",
+    "spiegazione": "Gestire bene qualcosa ed essere aggiornati, senza farsi sommergere. «I need to get on top of my emails before the season starts.» / «She's really on top of the maintenance schedule.»"
    }
   ],
   "grammatica": {
-   "titolo": "For, since e ago",
-   "testo": "<p><b>📌 A cosa serve</b><br>Per dire da quanto tempo dura una cosa l'inglese usa <b>for</b> e <b>since</b>, quasi sempre con il present perfect. Per dire quanto tempo fa è successa una cosa usa <b>ago</b>, con il past simple.</p><p><b>🧩 Struttura</b></p><ul><li>for + durata → for two weeks, for ten years (da / per)</li><li>since + momento d'inizio → since Monday, since 2019, since I was a kid (da)</li><li>durata + ago → three days ago, a long time ago (fa)</li><li>How long have you…? (Da quanto tempo…?) · When did you…? (Quando…?)</li></ul><p><b>💬 Esempi</b></p><ul><li><i>I've been a skipper <b>for</b> eight years.</i><br>Faccio lo skipper da otto anni.</li><li><i>We've been at anchor <b>since</b> this morning.</i><br>Siamo all'ancora da stamattina.</li><li><i>I got back to Olbia four days <b>ago</b>.</i><br>Sono tornato a Olbia quattro giorni fa.</li></ul><p><b>⚠️ Errore tipico</b><br>Tradurre «da» con il presente: «I live here since 2020» è sbagliato. L'italiano usa il presente, l'inglese il present perfect: «I've lived here <b>since</b> 2020». E con ago non si usa mai il present perfect: «I've arrived two days ago» è sbagliato, si dice «I arrived two days ago».</p><p><b>✏️ Esercizio</b> · completa con for, since o ago</p><ol><li>The engine has been making that noise ___ yesterday.</li><li>We left Porto Cervo two hours ___.</li><li>She's been studying for the Yachtmaster ___ three months.</li></ol><details><summary>Soluzioni</summary><div class=\"deep\">1. since (yesterday è il momento d'inizio) <br>2. ago (quanto tempo fa, con il past simple) <br>3. for (three months è una durata)</div></details>"
+   "titolo": "Whoever, whatever, wherever, however: le parole in -ever",
+   "testo": "<p><b>📌 A cosa serve</b><br>Le parole in <b>-ever</b> (whoever, whatever, wherever, whenever, however, whichever) vogliono dire «chiunque», «qualunque cosa», «ovunque», «ogni volta che». Servono per dire che non importa chi, cosa, dove o quando.</p><p><b>🧩 Struttura</b></p><ul><li>whoever → chiunque · whatever → qualunque cosa</li><li>wherever → ovunque · whenever → ogni volta che, quando vuoi</li><li>however + aggettivo/avverbio → per quanto · whichever → qualunque (tra alcune scelte)</li><li>no matter + who/what/where/how → stesso significato, più enfatico</li></ul><p><b>💬 Esempi</b></p><ul><li><i><b>Whoever</b> is on watch must log the position every hour.</i><br>Chiunque sia di guardia deve segnare la posizione ogni ora.</li><li><i>We can anchor <b>wherever</b> the holding is good.</i><br>Possiamo ancorare ovunque il fondale tenga bene.</li><li><i><b>However</b> calm it looks, check the forecast.</i><br>Per quanto sembri calmo, controlla le previsioni.</li></ul><p><b>⚠️ Errore tipico</b><br>Dopo whenever, wherever, whoever, quando si parla del futuro, si usa il presente, non will: «<b>Whenever</b> you <b>arrive</b>, call me», non «whenever you will arrive». E «however» all'inizio di una frase con la virgola vuol dire «tuttavia»: «However, the wind dropped».</p><p><b>✏️ Esercizio</b> · completa con whoever, whatever, wherever o however</p><ol><li>___ happens, don't leave the boat unattended.</li><li>___ hard the exam is, you'll be ready.</li><li>Give the spare keys to ___ arrives first.</li></ol><details><summary>Soluzioni</summary><div class=\"deep\">1. Whatever (qualunque cosa succeda) <br>2. However (per quanto difficile) <br>3. whoever (chiunque arrivi prima)</div></details>"
   },
   "modo_di_dire": {
-   "espressione": "To touch base",
-   "significato": "Sentirsi o vedersi brevemente per aggiornarsi su qualcosa.",
-   "esempio": "«Let's touch base after the holidays and plan next season's charters.»",
-   "nota": "Viene dal baseball, dove il giocatore deve toccare la base. È molto usato nel lavoro, soprattutto in americano, ed è informale ma educato. Simili: «to check in with someone», «to catch up»."
+   "espressione": "To get the ball rolling",
+   "significato": "Dare il via a qualcosa, fare il primo passo perché le cose si mettano in moto.",
+   "esempio": "«Let's get the ball rolling on next season's bookings before the holidays.»",
+   "nota": "Comune sia in inglese britannico sia americano, anche al lavoro. Simili: «to kick things off», «to set the wheels in motion». L'opposto è quando qualcosa «stalls» (si blocca)."
   }
  },
  "vocab_nautico": [
   {
-   "en": "Tide",
-   "it": "Marea",
-   "spiegazione": "L'innalzamento e l'abbassamento periodico del livello del mare dovuto all'attrazione di Luna e Sole; «high tide» è l'alta marea, «low tide» la bassa. Nel Mediterraneo è debole, ma per lo Yachtmaster va calcolata bene. «Check the tide tables before entering the harbour.»"
+   "en": "Tug",
+   "it": "Rimorchiatore",
+   "spiegazione": "Una piccola nave molto potente che spinge o traina navi più grandi nelle manovre in porto. Il PDF dice «tow boat», che si usa soprattutto in America per i fiumi; in mare si dice «tug» o «tugboat». «Two tugs are helping the cruise ship off the quay.»"
   },
   {
-   "en": "To cleat",
-   "it": "Dare volta",
-   "spiegazione": "Fissare una cima a una galloccia («cleat») con i giri a otto e un mezzo collo finale. «Cleat the bow line and take the stern line ashore.»"
+   "en": "Line of position",
+   "it": "Retta d'altezza",
+   "spiegazione": "Una linea su cui si trova la barca, ricavata da un rilevamento o da un'osservazione astronomica; due o più rette che si incrociano danno il punto nave. Si abbrevia LOP. Nella navigazione astronomica la retta d'altezza è una LOP ottenuta dall'altezza di un astro."
   },
   {
-   "en": "Forepeak",
-   "it": "Gavone di prua",
-   "spiegazione": "Il locale più a prua della barca, spesso usato come deposito per vele, parabordi e catena. Il PDF dice solo «peak = gavone»: «peak» da solo in inglese è il picco della randa aurica, la forma giusta è «forepeak» (e «afterpeak» per quello di poppa)."
+   "en": "Half ahead",
+   "it": "Avanti a mezza forza",
+   "spiegazione": "Ordine di macchina: motore avanti a metà potenza. Gli altri ordini sono «slow ahead», «full ahead», «stop», «half astern» (indietro a mezza forza). «Half ahead, then steer for the harbour entrance.»"
   },
   {
-   "en": "Marlinspike",
-   "it": "Caviglia per impiombare",
-   "spiegazione": "L'attrezzo appuntito di metallo usato per aprire i trefoli di una cima quando si fa un'impiombatura o si scioglie un nodo stretto. Il PDF scrive «spike»; il termine completo è «marlinspike» (o «marlinespike»). «Use the marlinspike to open the strands.»"
+   "en": "Tonnage",
+   "it": "Stazza",
+   "spiegazione": "La misura del volume interno di una nave (non del peso), usata per tasse, regole e iscrizioni: si distinguono stazza lorda («gross tonnage», GT) e stazza netta («net tonnage»). Il peso della nave è invece il «displacement» (dislocamento)."
   },
   {
-   "en": "Distress flag",
-   "it": "Bandiera di soccorso",
-   "spiegazione": "Una bandiera che segnala una situazione di pericolo grave: il segnale internazionale è la coppia di bandiere N sopra C. Il PDF traduce «bandiera d'avaria», ma «avaria» è un guasto; il pericolo è «distress», mentre il guasto si dice «breakdown» o «damage»."
+   "en": "Caulking",
+   "it": "Calafataggio",
+   "spiegazione": "Il lavoro di riempire le giunture tra le tavole di uno scafo o di una coperta in legno per renderle stagne, un tempo con stoppa e pece, oggi spesso con sigillanti. «The teak deck needs new caulking.» Il verbo è «to caulk»."
   },
   {
-   "en": "Shipyard",
-   "it": "Cantiere navale",
-   "spiegazione": "Il luogo dove si costruiscono o si riparano le navi; per le barche da diporto si dice spesso «boatyard», e per i grandi yacht «yard». «The boat is at the shipyard for her winter refit.»"
+   "en": "Spare sail",
+   "it": "Vela di rispetto",
+   "spiegazione": "Una vela di scorta tenuta a bordo per sostituirne una danneggiata; in generale «spare» vuol dire «di ricambio»: «spare parts», «spare impeller». «We carry a spare jib for the ocean passage.»"
   },
   {
-   "en": "Sailing vessel",
-   "it": "Veliero",
-   "spiegazione": "Una nave a vela; nelle regole COLREG «sailing vessel» è qualsiasi unità che naviga solo a vela, anche una piccola barca. Se va anche a motore, per le regole è una «power-driven vessel». «A sailing vessel on port tack shall keep out of the way.»"
+   "en": "Hull plating",
+   "it": "Fasciame",
+   "spiegazione": "Il rivestimento esterno dello scafo; per le navi in metallo si dice «shell plating» o «hull plating», per le barche in legno «planking». Il PDF mette insieme «plating, skin, shell»: «skin» si usa per gli scafi in composito."
   },
   {
-   "en": "Funnel",
-   "it": "Fumaiolo",
-   "spiegazione": "Il camino da cui escono i fumi dei motori di una nave. Il PDF dice «smoke stack», che è più americano e più usato per le fabbriche; sulle navi si dice di solito «funnel». «Ferries have the company logo painted on the funnel.»"
+   "en": "Pressure gauge",
+   "it": "Manometro",
+   "spiegazione": "Lo strumento che misura la pressione, per esempio dell'olio motore, dell'impianto dell'acqua o delle bombole. «Keep an eye on the oil pressure gauge when you start the engine.»"
   },
   {
-   "en": "Engine logbook",
-   "it": "Giornale di macchina",
-   "spiegazione": "Il registro dove si annotano ore motore, manutenzioni, consumi e guasti. Il PDF scrive «engine book»; la forma comune è «engine logbook» o «engine log». «Write the oil change in the engine logbook.»"
+   "en": "Sidelight",
+   "it": "Fanale laterale",
+   "spiegazione": "Ciascuno dei due fanali di via: verde a dritta e rosso a sinistra, visibili da prua fino a 22,5° dietro il traverso. Il PDF traduce «oblò», ma l'oblò è «porthole»; «sidelight» indica una finestrella laterale solo nell'inglese navale antico."
   },
   {
-   "en": "Whaleboat",
-   "it": "Baleniera",
-   "spiegazione": "Una lancia lunga e stretta, appuntita sia a prua sia a poppa, usata in origine per la caccia alle balene e poi come scialuppa delle navi. Si scrive anche «whale boat». «The old ship still carries a wooden whaleboat on davits.»"
+   "en": "Plane sailing",
+   "it": "Navigazione piana",
+   "spiegazione": "Il metodo di calcolo della navigazione che tratta la superficie del mare come un piano, valido per brevi distanze. Da qui l'espressione «plain sailing», che oggi vuol dire «tutto liscio»: in origine era proprio «plane sailing»."
   }
  ],
  "sezioni": [
@@ -134,55 +134,55 @@
    "titolo": "🌍 Mondo",
    "notizie": [
     {
-     "titolo": "France counts the cost of its cost-of-living protests.",
-     "titolo_it": "La Francia fa i conti con le proteste contro il carovita.",
-     "testo": "After a weekend of nationwide protests against the rising cost of living, with about 70,000 police deployed and more than 660 arrests, French cities are cleaning up and shopkeepers report a 50% drop in Christmas trade.",
-     "testo_it": "Dopo un fine settimana di proteste in tutto il Paese contro il carovita, con circa 70.000 agenti schierati e oltre 660 arresti, le città francesi fanno pulizia e i commercianti segnalano un calo del 50% degli affari natalizi.",
-     "approfondimento": "The protests are about the rising cost of living. Clashes with police took place in several cities. For shops, the timing could not be worse: the weeks before Christmas are usually the most important of the year. The government is under pressure to find measures to support household incomes.",
-     "approfondimento_it": "Le proteste sono contro l'aumento del costo della vita. In diverse città ci sono stati scontri con la polizia. Per i negozi il momento è il peggiore possibile: le settimane prima di Natale sono di solito le più importanti dell'anno. Il governo è sotto pressione per trovare misure a sostegno dei redditi delle famiglie.",
+     "titolo": "Ukraine hits the Crimean Bridge again; trains partly back.",
+     "titolo_it": "L'Ucraina colpisce di nuovo il ponte di Crimea; treni in parte ripartiti.",
+     "testo": "Russian-installed officials said Ukraine fired more than 200 drones and missiles at the already damaged Crimean Bridge; after more than 24 hours of suspension, train traffic was partly restored.",
+     "testo_it": "Secondo le autorità installate dalla Russia, l'Ucraina ha lanciato più di 200 droni e missili contro il ponte di Crimea, già danneggiato; dopo oltre 24 ore di stop, il traffico ferroviario è ripreso in parte.",
+     "approfondimento": "The 19-km bridge over the Kerch Strait links Russia to occupied Crimea and is a key supply route for Russian forces in the south. Ukraine has attacked it several times since 2022. Satellite images taken on Saturday already appeared to show repair work. The attacks come while the EU opens the last chapters of Ukraine's accession talks.",
+     "approfondimento_it": "Il ponte di 19 km sullo stretto di Kerch collega la Russia alla Crimea occupata ed è una via di rifornimento chiave per le forze russe nel sud. L'Ucraina lo ha attaccato più volte dal 2022. Le immagini satellitari di sabato sembravano già mostrare lavori di riparazione. Gli attacchi arrivano mentre l'UE apre gli ultimi capitoli dei negoziati di adesione dell'Ucraina.",
      "fonti": "Euronews",
      "link": [
       {
        "nome": "Euronews",
-       "url": "https://www.euronews.com/2026/12/20/french-cities-clean-up-after-protests-as-shopkeepers-report-50-drop-in-christmas-revenue"
+       "url": "https://www.euronews.com/2026/12/21/traffic-suspended-on-crimea-bridge-after-fresh-ukrainian-drone-and-missile-strike"
       }
      ]
     },
     {
-     "titolo": "Serbia blast: US intelligence reportedly blames Russia.",
-     "titolo_it": "Esplosione in Serbia: per l'intelligence USA dietro c'è la Russia.",
-     "testo": "According to the New York Times, US intelligence believes Russia's military spy agency was behind last week's deadly explosion at an explosives factory in Serbia; Moscow rejects the claim.",
-     "testo_it": "Secondo il New York Times, l'intelligence americana ritiene che dietro l'esplosione mortale della settimana scorsa in una fabbrica di esplosivi in Serbia ci sia il servizio segreto militare russo; Mosca respinge l'accusa.",
-     "approfondimento": "Euronews reports at least 16 dead. Serbian officials have not yet announced the cause, although the defence minister had not ruled out sabotage. A team of experts and prosecutors from Eurojust, the EU's judicial cooperation agency, arrives in Serbia today to help with the investigation. Serbia is traditionally close to Russia but is a candidate to join the EU, so the case is politically delicate.",
-     "approfondimento_it": "Euronews parla di almeno 16 morti. Le autorità serbe non hanno ancora indicato la causa, anche se il ministro della Difesa non aveva escluso il sabotaggio. Una squadra di esperti e magistrati di Eurojust, l'agenzia europea per la cooperazione giudiziaria, arriva oggi in Serbia per aiutare le indagini. La Serbia è tradizionalmente vicina alla Russia ma è candidata a entrare nell'UE, quindi il caso è politicamente delicato.",
+     "titolo": "Macron calls for a new multinational mission in southern Lebanon.",
+     "titolo_it": "Macron chiede una nuova missione multinazionale nel sud del Libano.",
+     "testo": "Visiting French peacekeepers in Lebanon, President Emmanuel Macron called for a 'new multinational mission' in the south of the country, as the UN's UNIFIL mandate ends on 31 December.",
+     "testo_it": "Visitando i caschi blu francesi in Libano, il presidente Emmanuel Macron ha chiesto una «nuova missione multinazionale» nel sud del Paese, mentre il mandato della missione ONU UNIFIL scade il 31 dicembre.",
+     "approfondimento": "UNIFIL has monitored the border area between Lebanon and Israel since 1978, and Italy is one of its largest contributors, with about a thousand soldiers. With the mandate ending, Europe is trying to avoid a security vacuum in a region that is still very tense. The same weekend France's foreign minister, Jean-Noël Barrot, became the first foreign minister to enter Gaza since the war began.",
+     "approfondimento_it": "UNIFIL controlla l'area di confine tra Libano e Israele dal 1978, e l'Italia è tra i principali contributori, con circa mille militari. Con la fine del mandato, l'Europa cerca di evitare un vuoto di sicurezza in una regione ancora molto tesa. Nello stesso fine settimana il ministro degli Esteri francese, Jean-Noël Barrot, è stato il primo ministro degli Esteri a entrare a Gaza dall'inizio della guerra.",
      "fonti": "Euronews",
      "link": [
       {
        "nome": "Euronews",
-       "url": "https://www.euronews.com/2026/12/20/us-intelligence-believes-russia-was-behind-deadly-serbia-explosives-factory-blast-report"
+       "url": "https://www.euronews.com/2026/12/21/macron-calls-for-new-multinational-mission-in-southern-lebanon-as-he-visits-french-troops"
       },
       {
-       "nome": "Euronews (Eurojust)",
-       "url": "https://www.euronews.com/2026/12/21/eurojust-team-to-assist-serbia-with-probe-into-munitions-plant-blast-that-killed-16"
+       "nome": "Euronews (Barrot)",
+       "url": "https://www.euronews.com/video/2026/12/21/frances-barrot-becomes-first-foreign-minister-to-enter-gaza-since-war-began"
       }
      ]
     },
     {
-     "titolo": "Ukraine and Moldova open the last chapters of their EU talks.",
-     "titolo_it": "Ucraina e Moldova aprono gli ultimi capitoli dei negoziati UE.",
-     "testo": "After Hungarian Prime Minister Péter Magyar gave his final green light at the EU summit, Ukraine and Moldova opened the last two groups of chapters of their EU accession negotiations.",
-     "testo_it": "Dopo il via libera finale del premier ungherese Péter Magyar al vertice UE, Ucraina e Moldova hanno aperto gli ultimi due gruppi di capitoli dei negoziati di adesione all'Unione.",
-     "approfondimento": "Hungary's veto had blocked the process for years. Because the two countries' bids were linked, Moldova was also stuck; now it hopes to finish talks by 2028 and could move ahead of Ukraine. Magyar said this does not mean a fast track for Ukraine and promised a referendum in Hungary before final accession, which still needs the unanimous approval of all member states.",
-     "approfondimento_it": "Il veto ungherese aveva bloccato il processo per anni. Poiché le candidature dei due Paesi erano legate, anche la Moldova era ferma; ora spera di chiudere i negoziati entro il 2028 e potrebbe superare l'Ucraina. Magyar ha detto che questo non significa una corsia veloce per Kiev e ha promesso un referendum in Ungheria prima dell'adesione finale, che richiede comunque il voto unanime di tutti gli Stati membri.",
-     "fonti": "Euronews, Kyiv Independent",
+     "titolo": "Storm Diane batters Spain with waves of up to 12 metres.",
+     "titolo_it": "La tempesta Diane colpisce la Spagna con onde fino a 12 metri.",
+     "testo": "Storm Diane brought red warnings to coastal parts of the Iberian Peninsula, with winds above 100 km/h and waves forecast at 8 to 12 metres; at least one person was reported missing.",
+     "testo_it": "La tempesta Diane ha portato l'allerta rossa su parti della costa della penisola iberica, con venti oltre i 100 km/h e onde previste tra 8 e 12 metri; almeno una persona risulta dispersa.",
+     "approfondimento": "Galicia, the French Atlantic coast and Ireland were among the worst-hit areas. In San Sebastián big waves crashed over the seafront, and in Cambrils, in Catalonia, gusts scattered branches and sand on the promenade. Winter storms like this are a reminder of why many charter boats in Spain and France are hauled out or moved to sheltered marinas for the season.",
+     "approfondimento_it": "Galizia, costa atlantica francese e Irlanda sono state tra le zone più colpite. A San Sebastián onde enormi hanno superato il lungomare, e a Cambrils, in Catalogna, le raffiche hanno sparso rami e sabbia sulla passeggiata. Tempeste invernali come questa ricordano perché molte barche charter in Spagna e Francia vengono tirate a secco o spostate in porti riparati per la stagione.",
+     "fonti": "Euronews",
      "link": [
       {
        "nome": "Euronews",
-       "url": "https://euronews.com/2026/12/18/hungary-lifts-its-veto-on-ukraines-eu-accession-but-the-real-winner-is-moldova"
+       "url": "https://www.euronews.com/2026/12/19/storm-diane-batters-western-europe-as-spain-braces-for-12-metre-waves"
       },
       {
-       "nome": "Kyiv Independent",
-       "url": "https://kyivindependent.com/hungary-lifts-block-on-further-progress-for-ukraine-moldova-eu-membership-bids/"
+       "nome": "Euronews (video)",
+       "url": "https://www.euronews.com/video/2026/12/21/storm-diane-batters-spain-with-huge-waves-and-powerful-winds"
       }
      ]
     }
@@ -193,36 +193,40 @@
    "titolo": "🇮🇹 Italia",
    "notizie": [
     {
-     "titolo": "Budget law: confidence vote in the Chamber today.",
-     "titolo_it": "Manovra: oggi il voto di fiducia alla Camera.",
-     "testo": "The 2027 budget reached the Chamber floor on Sunday; the confidence vote is expected today and the first final approval tomorrow, before the Senate's definitive vote by 31 December.",
-     "testo_it": "La manovra 2027 è arrivata domenica nell'Aula della Camera; il voto di fiducia è atteso oggi e il primo via libera domani, prima del voto definitivo del Senato entro il 31 dicembre.",
-     "approfondimento": "The opposition is criticising a fund of about 180 million euros for local projects chosen by majority MPs, which it calls a return of the old 'legge mancia'. For Alessio, the text also contains the higher flat-rate tax threshold for self-employed people (100,000 euros), which becomes law only with the final vote, and an amendment that lets Sardinia scrap the airport boarding surcharge.",
-     "approfondimento_it": "L'opposizione critica un fondo di circa 180 milioni di euro per piccoli interventi locali scelti dai parlamentari di maggioranza, che chiama un ritorno della vecchia «legge mancia». Per Alessio, il testo contiene anche la soglia più alta del regime forfettario (100.000 euro), che diventa legge solo con il voto finale, e un emendamento che permette alla Sardegna di azzerare l'addizionale sui biglietti aerei.",
-     "fonti": "QuiFinanza, ANSA",
-     "link": [
-      {
-       "nome": "QuiFinanza",
-       "url": "https://quifinanza.it/politica/legge-di-bilancio-2027-calendario-date/1028399/amp/"
-      },
-      {
-       "nome": "ANSA (180 milioni)",
-       "url": "https://www.ansa.it/sito/notizie/politica/2026/12/20/arrivano-180-milioni-per-i-parlamentari-anche-per-micro-interventi_17194870-baf0-4e5c-905c-62beb292e8c4.html"
-      }
-     ]
-    },
-    {
-     "titolo": "OECD: tax offices are becoming digital, from pre-filled returns to AI.",
-     "titolo_it": "OCSE: il fisco diventa digitale, dalla precompilata all'AI.",
-     "testo": "An OECD report describes how tax administrations, Italy's included, are moving to digital services, automatic data exchange and artificial intelligence to collect information and deal with taxpayers.",
-     "testo_it": "Un rapporto dell'OCSE descrive come le amministrazioni fiscali, compresa quella italiana, stiano passando a servizi digitali, scambio automatico di dati e intelligenza artificiale per raccogliere informazioni e gestire i rapporti con i contribuenti.",
-     "approfondimento": "In practice, more and more data reaches the tax office directly from banks, e-invoices and payment systems, and returns are increasingly pre-filled. For a sole trader this means less paperwork, but also that inconsistencies between invoices, payments and declarations are spotted faster.",
-     "approfondimento_it": "In pratica sempre più dati arrivano al fisco direttamente da banche, fatture elettroniche e sistemi di pagamento, e le dichiarazioni sono sempre più precompilate. Per una ditta individuale vuol dire meno carte, ma anche che le incongruenze tra fatture, pagamenti e dichiarazioni vengono notate più in fretta.",
+     "titolo": "Budget: confidence vote passed, final Chamber vote tonight.",
+     "titolo_it": "Manovra: passa la fiducia, stasera il voto finale alla Camera.",
+     "testo": "The government won the confidence vote on the 2027 budget in the Chamber with 216 votes in favour, 134 against and 4 abstentions; the final vote is expected this evening, then the text goes to the Senate.",
+     "testo_it": "Il governo ha ottenuto la fiducia sulla manovra 2027 alla Camera con 216 sì, 134 no e 4 astenuti; il voto finale è atteso stasera, poi il testo passa al Senato.",
+     "approfondimento": "The government has already announced a first correction: the Labour Ministry intends to rewrite the rule on joint bank accounts for women in the first available law. The League also obtained the government's approval for a motion to reopen the 2003 building amnesty for Campania. The Senate must approve the budget by 31 December.",
+     "approfondimento_it": "Il governo ha già annunciato una prima correzione: il ministero del Lavoro intende riscrivere la norma sui conti cointestati per le donne nel primo provvedimento utile. La Lega ha anche ottenuto il parere favorevole del governo su un ordine del giorno per riaprire il condono edilizio del 2003 per la Campania. Il Senato deve approvare la manovra entro il 31 dicembre.",
      "fonti": "ANSA",
      "link": [
       {
        "nome": "ANSA",
-       "url": "https://www.ansa.it/sito/notizie/economia/2026/12/20/fisco-sempre-piu-digitale-dalla-precompilata-allia_03b543d4-81c7-4de8-8d24-c1c3b9aa8ccd.html"
+       "url": "https://www.ansa.it/sito/notizie/topnews/2026/12/21/il-governo-incassa-la-fiducia-alla-camera-sulla-manovra-216-i-si_d7f4f297-dd1d-4c72-935c-91e685f653d1.html"
+      },
+      {
+       "nome": "ANSA (conti cointestati)",
+       "url": "https://www.ansa.it/sito/notizie/politica/2026/12/21/la-manovra-incassa-la-fiducia-dietrofront-sui-conti-cointestati-per-le-donne_501f9958-d2f2-4d5d-8060-48243afb86d5.html"
+      }
+     ]
+    },
+    {
+     "titolo": "F1 world champion Kimi Antonelli welcomed by the Pope and Meloni.",
+     "titolo_it": "Il campione del mondo di F1 Kimi Antonelli ricevuto dal Papa e da Meloni.",
+     "testo": "Kimi Antonelli, the young Italian driver who won the Formula 1 world title, met Pope Leo XIV at the Vatican and Prime Minister Giorgia Meloni in Rome.",
+     "testo_it": "Kimi Antonelli, il giovane pilota italiano che ha vinto il titolo mondiale di Formula 1, ha incontrato papa Leone XIV in Vaticano e la premier Giorgia Meloni a Roma.",
+     "approfondimento": "Antonelli, from Bologna, drives for Mercedes and is the first Italian world champion in decades. In the same days he was also a guest at the Christmas concert in the Senate with President Mattarella. His success has brought new attention to Formula 1 in Italy.",
+     "approfondimento_it": "Antonelli, bolognese, guida per la Mercedes ed è il primo campione del mondo italiano da decenni. Negli stessi giorni è stato anche ospite del concerto di Natale al Senato con il presidente Mattarella. Il suo successo ha riportato grande attenzione sulla Formula 1 in Italia.",
+     "fonti": "Euronews, ANSA",
+     "link": [
+      {
+       "nome": "Euronews",
+       "url": "https://www.euronews.com/2026/12/21/kimi-antonelli-welcomed-by-pope-leo-xiv-and-meloni-after-f1-world-title"
+      },
+      {
+       "nome": "ANSA",
+       "url": "https://www.ansa.it/sito/notizie/politica/2026/12/20/al-senato-il-concerto-di-natale-con-mattarella.-ospiti-speciali-larissa-iapichino-e-kimi_1990796d-8dfc-4148-aad6-0f9e8e74b767.html"
       }
      ]
     }
@@ -233,36 +237,40 @@
    "titolo": "🏝️ Sardegna e Olbia",
    "notizie": [
     {
-     "titolo": "Sardinia will be able to scrap the airport boarding surcharge.",
-     "titolo_it": "La Sardegna potrà azzerare la tassa d'imbarco negli aeroporti.",
-     "testo": "The Chamber's Budget Committee approved an amendment that allows the Region to reduce or cancel the 6.50-euro municipal surcharge on passengers departing from Cagliari, Olbia and Alghero.",
-     "testo_it": "La commissione Bilancio della Camera ha approvato un emendamento che permette alla Regione di ridurre o azzerare l'addizionale comunale di 6,50 euro sui passeggeri in partenza da Cagliari, Olbia e Alghero.",
-     "approfondimento": "In August the Region set aside 18.2 million euros to cover the surcharge in the low season until 2028, but it lacked the national law needed to apply the exemption; the cut planned for 1 November had stalled. The Region must fully compensate the bodies that receive the money. The aim is to convince airlines, Ryanair first, to add winter flights to the island. The amendment becomes law with the final approval of the budget.",
-     "approfondimento_it": "Ad agosto la Regione aveva stanziato 18,2 milioni di euro per coprire l'addizionale in bassa stagione fino al 2028, ma mancava la norma nazionale per applicare l'esenzione; il taglio previsto dal 1° novembre si era bloccato. La Regione dovrà rimborsare per intero gli enti che incassano quei soldi. L'obiettivo è convincere le compagnie aeree, Ryanair in testa, ad aggiungere voli invernali sull'isola. L'emendamento diventa legge con l'approvazione finale della manovra.",
-     "fonti": "ANSA, L'Unione Sarda",
+     "titolo": "Region: temporary budget for January, real budget debate from mid-month.",
+     "titolo_it": "Regione: esercizio provvisorio a gennaio, il bilancio in aula da metà mese.",
+     "testo": "The regional government approved a bill for a one-month temporary budget, from 1 to 31 January 2027; the debate on the 2027-2029 budget in the Regional Council will start only in mid-January.",
+     "testo_it": "La Giunta regionale ha approvato un disegno di legge per l'esercizio provvisorio di un mese, dall'1 al 31 gennaio 2027; la discussione sul bilancio 2027-2029 in Consiglio regionale partirà solo a metà gennaio.",
+     "approfondimento": "With a temporary budget the Region can only spend in twelfths on ordinary items, which slows down new measures and funding. Tensions in the centre-left majority remain high: the 'Uniti per Todde' group has been boycotting committee meetings after losing the Council vice-presidency, though it says dialogue with the president is open.",
+     "approfondimento_it": "Con l'esercizio provvisorio la Regione può spendere solo per dodicesimi sulle voci ordinarie, cosa che rallenta nuove misure e finanziamenti. Le tensioni nella maggioranza di centrosinistra restano alte: il gruppo «Uniti per Todde» diserta le commissioni dopo aver perso la vicepresidenza del Consiglio, pur dicendo che il dialogo con la presidente è aperto.",
+     "fonti": "Sardiniapost, ANSA",
      "link": [
       {
-       "nome": "ANSA",
-       "url": "https://www.ansa.it/sardegna/notizie/2026/12/19/manovra-ok-emendamento-la-sardegna-potra-azzerare-la-tassa-dimbarco_6db697cf-5972-4195-bfb7-0e89ed95b10e.html"
+       "nome": "Sardiniapost",
+       "url": "https://www.sardiniapost.it/politica/regione-si-allesercizio-provvisorio-lincubo-si-e-materializzato-del-bilancio-si-comincera-a-parlare-in-aula-da-meta-gennaio/"
       },
       {
-       "nome": "L'Unione Sarda",
-       "url": "https://www.unionesarda.it/news-sardegna/sardegna-via-la-tassa-dimbarco-dagli-scali-arriva-il-si-decisivo-nella-manovra-fjsgrvje"
+       "nome": "ANSA",
+       "url": "https://www.ansa.it/sardegna/notizie/2026/12/17/uniti-diserta-anche-commissione-energia-ma-dialogo-aperto-con-todde_e1388f3c-58d8-4ec0-b866-571255b70eac.html"
       }
      ]
     },
     {
-     "titolo": "Olbia today: colder, dry, rough sea until the afternoon.",
-     "titolo_it": "Olbia oggi: più freddo, niente pioggia, mare molto mosso fino al pomeriggio.",
-     "testo": "No rain is expected in Gallura today; temperatures drop, with a low of 9 and a high of 12 degrees in Olbia, and a westerly wind, light at first and then moderate.",
-     "testo_it": "Oggi in Gallura non è prevista pioggia; le temperature scendono, con minime di 9 e massime di 12 gradi a Olbia, e vento da ovest, debole all'inizio e poi moderato.",
-     "approfondimento": "In the north-east sector the sea is very rough in the morning and until the afternoon, with significant waves around 1.5 metres, easing to about 1.2 metres in the evening. A good day to check mooring lines and fenders on boats left in the water for the winter.",
-     "approfondimento_it": "Nel settore nord-orientale il mare è molto mosso al mattino e fino al pomeriggio, con onde significative intorno a 1,5 metri, in calo a circa 1,2 metri in serata. Una buona giornata per controllare cime d'ormeggio e parabordi delle barche rimaste in acqua per l'inverno.",
-     "fonti": "Gallura Oggi",
+     "titolo": "Olbia today: grey sky and light rain; a concert in Arzachena tonight.",
+     "titolo_it": "Olbia oggi: cielo coperto e pioggia debole; stasera un concerto ad Arzachena.",
+     "testo": "Today Gallura has a cloudy sky with light, on-and-off rain; in Olbia the low is 7 and the high 13 degrees, with the sea rough early on and calming in the afternoon.",
+     "testo_it": "Oggi in Gallura cielo nuvoloso con piogge deboli e intermittenti; a Olbia minima di 7 e massima di 13 gradi, con mare mosso nelle prime ore e in calo nel pomeriggio.",
+     "approfondimento": "Easterly winds pick up from the afternoon, locally strong on the northern coasts. In Arzachena, piazza Risorgimento hosts a concert by Arthur Gremillion & Friends at 19:00; in Badesi the LEGO exhibition is open from 15:00 to 19:00, and the exhibition on traditional Sardinian costumes continues at the Archaeological Museum of Olbia until 31 December.",
+     "approfondimento_it": "Dal pomeriggio si rinforzano i venti orientali, localmente forti sulle coste settentrionali. Ad Arzachena, in piazza Risorgimento, alle 19 c'è il concerto di Arthur Gremillion & Friends; a Badesi la mostra LEGO è aperta dalle 15 alle 19, e al Museo Archeologico di Olbia continua fino al 31 dicembre la mostra sui costumi tradizionali sardi.",
+     "fonti": "Gallura Oggi, Olbia.it",
      "link": [
       {
        "nome": "Gallura Oggi",
-       "url": "https://www.galluraoggi.it/meteo/meteo-olbia-21-dicembre-2026/"
+       "url": "https://www.galluraoggi.it/meteo/meteo-olbia-22-dicembre-2026/"
+      },
+      {
+       "nome": "Olbia.it",
+       "url": "https://www.olbia.it/meteo-olbia-e-gallura-martedi-22-dicembre-2026-nuvole-e-piogge"
       }
      ]
     }
@@ -273,32 +281,36 @@
    "titolo": "💻 Tech",
    "notizie": [
     {
-     "titolo": "Huawei asks customers to bring their own AI memory.",
-     "titolo_it": "Huawei chiede ai clienti di portarsi la memoria per l'AI.",
-     "testo": "With Nvidia shipments to China paused, Huawei aims to deliver about 2 million AI chips, but China's own production of HBM3E high-speed memory would be enough for only about 800,000, so it is asking customers to supply the memory themselves.",
-     "testo_it": "Con le spedizioni di Nvidia verso la Cina sospese, Huawei punta a consegnare circa 2 milioni di chip per l'AI, ma la produzione cinese di memoria veloce HBM3E basterebbe solo per circa 800.000: per questo chiede ai clienti di procurarsi la memoria da soli.",
-     "approfondimento": "HBM is the stacked memory that sits next to AI processors and feeds them data very fast; today it is one of the biggest bottlenecks in the industry. The case shows how US export controls still limit China's ability to build AI hardware on its own.",
-     "approfondimento_it": "La HBM è la memoria impilata che sta accanto ai processori per l'AI e li alimenta di dati molto velocemente; oggi è uno dei principali colli di bottiglia del settore. Il caso mostra quanto i controlli americani sulle esportazioni limitino ancora la capacità della Cina di costruire da sola l'hardware per l'AI.",
-     "fonti": "Tom's Hardware",
+     "titolo": "Proton launches a privacy-focused rival to Google Translate.",
+     "titolo_it": "Proton lancia un'alternativa a Google Traduttore che protegge la privacy.",
+     "testo": "Proton, the Swiss company behind Proton Mail, launched Proton Translate, which translates text, images and documents in 75 languages and does not keep users' content.",
+     "testo_it": "Proton, l'azienda svizzera di Proton Mail, ha lanciato Proton Translate, che traduce testi, immagini e documenti in 75 lingue e non conserva i contenuti degli utenti.",
+     "approfondimento": "Free translation services often use what people paste in to improve their systems or for other purposes. Proton is betting that more people and companies want to translate contracts, emails or documents without sharing them.",
+     "approfondimento_it": "I servizi di traduzione gratuiti usano spesso quello che le persone incollano per migliorare i loro sistemi o per altri scopi. Proton scommette che sempre più persone e aziende vogliano tradurre contratti, email o documenti senza condividerli.",
+     "fonti": "TechCrunch",
      "link": [
       {
-       "nome": "Tom's Hardware",
-       "url": "https://www.tomshardware.com/tech-industry/semiconductors/chinas-huawei-asks-customers-to-bring-their-own-hbm-memory-as-nvidia-pauses-shipments-targets-2-million-ai-chip-deliveries-but-chinas-homegrown-hbm3e-production-only-enough-for-800-000"
+       "nome": "TechCrunch",
+       "url": "https://techcrunch.com/2026/12/21/proton-takes-on-google-translate-with-a-privacy-focused-translation-service/"
       }
      ]
     },
     {
-     "titolo": "US blacklists three Japanese AI firms over chip smuggling.",
-     "titolo_it": "Gli USA mettono in lista nera tre aziende giapponesi dell'AI per contrabbando di chip.",
-     "testo": "The US Department of Commerce added three Tokyo-based companies, Ubitus, Visual Technology and NHP Solution, to its Entity List, which makes it very hard for them to buy the most powerful Nvidia chips.",
-     "testo_it": "Il Dipartimento del Commercio americano ha inserito tre aziende di Tokyo, Ubitus, Visual Technology e NHP Solution, nella sua Entity List, che rende molto difficile per loro comprare i chip Nvidia più potenti.",
-     "approfondimento": "According to Tom's Hardware, they are part of a batch of 47 entities added to the list. Two of them build AI servers and computing systems, while Ubitus provides cloud and GPU services and had received an investment from Nvidia in 2024. Washington is trying to stop advanced chips from reaching China through third countries, even allied ones such as Japan.",
-     "approfondimento_it": "Secondo Tom's Hardware fanno parte di un gruppo di 47 soggetti aggiunti alla lista. Due di loro costruiscono server e sistemi di calcolo per l'AI, mentre Ubitus offre servizi cloud e GPU e aveva ricevuto un investimento da Nvidia nel 2024. Washington cerca di impedire che i chip avanzati arrivino in Cina passando da Paesi terzi, anche alleati come il Giappone.",
-     "fonti": "Tom's Hardware",
+     "titolo": "AT&T pays US states $59 million over data breaches.",
+     "titolo_it": "AT&T paga 59 milioni agli Stati USA per le violazioni di dati.",
+     "testo": "A coalition of US states secured 59 million dollars from AT&T after two data breaches that exposed the information of millions of customers.",
+     "testo_it": "Una coalizione di Stati americani ha ottenuto 59 milioni di dollari da AT&T dopo due violazioni di dati che hanno esposto le informazioni di milioni di clienti.",
+     "approfondimento": "Settlements like this are becoming more frequent as authorities push telecom companies to protect customer data better. The same weekend IKEA said customer data was exposed through a breach at Yotpo, a company it uses to manage reviews: often the weak point is a third-party supplier, not the company itself.",
+     "approfondimento_it": "Accordi come questo sono sempre più frequenti, perché le autorità spingono le compagnie telefoniche a proteggere meglio i dati dei clienti. Nello stesso fine settimana IKEA ha detto che alcuni dati dei clienti sono stati esposti per una violazione di Yotpo, un'azienda che usa per gestire le recensioni: spesso il punto debole è un fornitore esterno, non l'azienda stessa.",
+     "fonti": "TechCrunch, Euronews",
      "link": [
       {
-       "nome": "Tom's Hardware",
-       "url": "https://www.tomshardware.com/tech-industry/policy/us-blacklists-three-nvidia-backed-japanese-ai-firms-for-chip-smuggling-adds-them-to-entity-list-move-comes-amid-scrutiny-of-nvidia-commerce-sec-lutnick-for-chip-smuggling"
+       "nome": "TechCrunch",
+       "url": "https://techcrunch.com/2026/12/21/us-states-secure-59m-from-att-after-dual-breaches-exposed-millions-of-customers-data/"
+      },
+      {
+       "nome": "Euronews (IKEA)",
+       "url": "https://www.euronews.com/2026/12/21/ikea-customers-data-exposed-in-breach-at-third-party-provider"
       }
      ]
     }
@@ -309,47 +321,47 @@
    "titolo": "🤖 AI",
    "notizie": [
     {
-     "titolo": "Anthropic limits the use of Claude for building rival AI models.",
-     "titolo_it": "Anthropic limita l'uso di Claude per costruire modelli AI concorrenti.",
-     "testo": "Anthropic announced that its next Opus model will refuse to help with core AI development work, such as pretraining data, model architectures, optimizers and scaling, while still allowing other kinds of AI and machine learning work.",
-     "testo_it": "Anthropic ha annunciato che il suo prossimo modello Opus si rifiuterà di aiutare nel lavoro di base per sviluppare modelli AI, come dati di preaddestramento, architetture, ottimizzatori e scalabilità, continuando però a consentire altri tipi di lavoro di AI e machine learning.",
-     "approfondimento": "The company presents it as a safety measure, to slow down the use of AI to accelerate the development of ever more powerful AI. Critics argue it could also be a way to hold back competitors. Work on things like financial models, recommendation systems or fraud detection remains allowed.",
-     "approfondimento_it": "L'azienda la presenta come una misura di sicurezza, per frenare l'uso dell'AI per accelerare lo sviluppo di AI sempre più potenti. I critici sostengono che potrebbe essere anche un modo per frenare i concorrenti. Restano consentiti lavori come modelli finanziari, sistemi di raccomandazione o rilevamento delle frodi.",
-     "fonti": "TechCrunch, CNBC",
+     "titolo": "Anthropic releases new Sonnet and Opus models.",
+     "titolo_it": "Anthropic rilascia i nuovi modelli Sonnet e Opus.",
+     "testo": "Anthropic released version 5.6 of its Sonnet and Opus models, which score clearly higher than their predecessors on coding and legal tasks, and added a '3D build' feature for creating editable 3D models.",
+     "testo_it": "Anthropic ha rilasciato la versione 5.6 dei suoi modelli Sonnet e Opus, con punteggi nettamente più alti dei predecessori in programmazione e compiti legali, e ha aggiunto una funzione «3D build» per creare modelli 3D modificabili.",
+     "approfondimento": "The release comes days after the company announced that its next Opus model will refuse to help with core AI development such as pretraining and model architectures, a choice that critics see as a way to slow down competitors. The ability to create 3D objects could be useful for design, prototyping and 3D printing.",
+     "approfondimento_it": "Il rilascio arriva pochi giorni dopo che l'azienda ha annunciato che il suo prossimo modello Opus si rifiuterà di aiutare nello sviluppo di base dell'AI, come il preaddestramento e le architetture dei modelli, una scelta che i critici vedono come un modo per frenare i concorrenti. La capacità di creare oggetti 3D potrebbe essere utile per design, prototipi e stampa 3D.",
+     "fonti": "TechCrunch",
      "link": [
       {
        "nome": "TechCrunch",
-       "url": "https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/"
-      },
-      {
-       "nome": "CNBC",
-       "url": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html"
+       "url": "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/"
       }
      ]
     },
     {
-     "titolo": "Google launches Gemini Helium to make coding cheaper.",
-     "titolo_it": "Google lancia Gemini Helium per rendere più economica la programmazione.",
-     "testo": "Google released Gemini Helium, a new model that the company says can cut the cost of some coding tasks by 20 to 30%, two days after a cybersecurity model, Gemini Titanium, reserved for vetted partners.",
-     "testo_it": "Google ha rilasciato Gemini Helium, un nuovo modello che secondo l'azienda può ridurre del 20-30% il costo di alcuni lavori di programmazione, due giorni dopo un modello per la sicurezza informatica, Gemini Titanium, riservato a partner selezionati.",
-     "approfondimento": "The race between AI companies is moving from pure power to cost: businesses use these models for huge volumes of work, so a cheaper model can matter more than a slightly smarter one. In the same week OpenAI added live video chat to ChatGPT.",
-     "approfondimento_it": "La gara tra le aziende dell'AI si sta spostando dalla potenza pura al costo: le aziende usano questi modelli per enormi quantità di lavoro, quindi un modello più economico può contare più di uno leggermente più intelligente. Nella stessa settimana OpenAI ha aggiunto la videochiamata dal vivo a ChatGPT.",
-     "fonti": "CNBC",
+     "titolo": "OpenAI opens its unreleased GPT-Ada model to selected partners.",
+     "titolo_it": "OpenAI apre a partner selezionati il suo modello inedito GPT-Ada.",
+     "testo": "OpenAI launched a programme called Voyager that gives selected partners access to GPT-Ada, a powerful model not yet released to the public; early partners include AMD, Shopify and Epic Games.",
+     "testo_it": "OpenAI ha lanciato un programma chiamato Voyager che dà a partner selezionati l'accesso a GPT-Ada, un modello potente non ancora disponibile al pubblico; tra i primi partner ci sono AMD, Shopify ed Epic Games.",
+     "approfondimento": "According to Tom's Hardware, Voyager targets AI-assisted chip design and the next generation of game development. Giving the most powerful models first to a few partners is becoming common: it lets companies test them in real work, and control risks, before a wider launch.",
+     "approfondimento_it": "Secondo Tom's Hardware, Voyager punta sulla progettazione di chip assistita dall'AI e sulla nuova generazione di sviluppo dei videogiochi. Dare i modelli più potenti prima a pochi partner sta diventando comune: permette di provarli in lavori reali, e di controllarne i rischi, prima di un lancio più ampio.",
+     "fonti": "TechCrunch, Tom's Hardware",
      "link": [
       {
-       "nome": "CNBC",
-       "url": "https://www.cnbc.com/2026/12/18/google-gemini-helium-ai-model.html"
+       "nome": "TechCrunch",
+       "url": "https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model/"
+      },
+      {
+       "nome": "Tom's Hardware",
+       "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/openai-voyager-debuts-for-ai-assisted-chip-design-and-the-next-generation-of-game-development-amd-and-epic-games-among-first-customers-using-new-gpt-ada-model"
       }
      ]
     }
    ],
    "curiosita": {
-    "titolo": "Clever by accident: the tank-detecting network that learned the weather",
-    "titolo_it": "Intelligente per sbaglio: la rete che riconosceva i carri armati e imparò il meteo",
-    "testo": "A famous story in AI tells of an early neural network trained to spot camouflaged tanks in photos. It seemed to work perfectly, until someone noticed that all the photos with tanks had been taken on cloudy days and those without on sunny days: the network had learned to tell the weather, not tanks. Historians of AI have shown the story is probably a legend, with no reliable original source. But it survived because it describes a real problem, today called 'shortcut learning': models often find the easiest clue in the data, not the one we meant to teach.",
-    "testo_it": "Una storia famosa dell'AI racconta di una delle prime reti neurali addestrata a riconoscere carri armati mimetizzati nelle foto. Sembrava funzionare perfettamente, finché qualcuno notò che tutte le foto con i carri armati erano state scattate in giornate nuvolose e quelle senza in giornate di sole: la rete aveva imparato a riconoscere il tempo, non i carri armati. Gli storici dell'AI hanno mostrato che la storia è probabilmente una leggenda, senza una fonte originale affidabile. Ma è sopravvissuta perché descrive un problema reale, oggi chiamato «shortcut learning»: i modelli trovano spesso l'indizio più facile nei dati, non quello che volevamo insegnare.",
-    "immagine_pagina": "https://en.wikipedia.org/wiki/Artificial_neural_network",
-    "immagine_ricerca": "neural network diagram"
+    "titolo": "The perceptron's first big headline: 'the embryo of a computer'",
+    "titolo_it": "Il primo grande titolo sul perceptron: «l'embrione di un computer»",
+    "testo": "In July 1958 the US Navy presented Frank Rosenblatt's perceptron to the press, and the New York Times wrote that the Navy expected it to become a computer able to 'walk, talk, see, write, reproduce itself and be conscious of its existence'. The machine could in fact only learn to tell simple shapes apart. In 1969 Marvin Minsky and Seymour Papert showed in their book 'Perceptrons' that a single-layer network cannot learn even simple functions such as XOR, and funding for neural networks dropped for years. The story is a classic example of AI hype: the idea was right, but it needed many layers and much more computing power, which arrived decades later.",
+    "testo_it": "Nel luglio 1958 la Marina americana presentò alla stampa il perceptron di Frank Rosenblatt, e il New York Times scrisse che la Marina si aspettava che diventasse un computer capace di «camminare, parlare, vedere, scrivere, riprodursi ed essere cosciente della propria esistenza». In realtà la macchina sapeva solo imparare a distinguere forme semplici. Nel 1969 Marvin Minsky e Seymour Papert mostrarono nel libro «Perceptrons» che una rete a un solo strato non può imparare nemmeno funzioni semplici come lo XOR, e i finanziamenti alle reti neurali crollarono per anni. La storia è un classico esempio di esagerazione sull'AI: l'idea era giusta, ma servivano molti strati e molta più potenza di calcolo, arrivati decenni dopo.",
+    "immagine_pagina": "https://en.wikipedia.org/wiki/Perceptrons_(book)",
+    "immagine_ricerca": "Perceptrons book Minsky Papert"
    }
   },
   {
@@ -357,40 +369,36 @@
    "titolo": "📈 Finanza",
    "notizie": [
     {
-     "titolo": "Gulf attacks keep oil on edge: pumping halted in Basra.",
-     "titolo_it": "Gli attacchi nel Golfo tengono il petrolio sotto tensione: stop al pompaggio a Basra.",
-     "testo": "A drone strike halted crude oil pumping in Basra, Iraq's main export hub, while Iran's Revolutionary Guards reported explosions on tankers in the Strait of Hormuz.",
-     "testo_it": "Un attacco con droni ha fermato il pompaggio di greggio a Bassora, il principale terminale di esportazione dell'Iraq, mentre i Pasdaran iraniani hanno segnalato esplosioni su alcune petroliere nello Stretto di Hormuz.",
-     "approfondimento": "In recent days there has been a new wave of attacks on tankers in the Gulf, and Brent rose by more than 3 dollars in a single session last week. About a fifth of the world's oil passes through Hormuz, so every attack pushes up prices of fuel, including diesel for boats, and weighs on inflation in Europe.",
-     "approfondimento_it": "Negli ultimi giorni c'è stata una nuova ondata di attacchi alle petroliere nel Golfo, e la settimana scorsa il Brent è salito di oltre 3 dollari in una sola seduta. Da Hormuz passa circa un quinto del petrolio mondiale, quindi ogni attacco fa salire i prezzi dei carburanti, compreso il gasolio per le barche, e pesa sull'inflazione in Europa.",
-     "fonti": "Euronews, The National",
+     "titolo": "Milan back above 50,000 points, led by Stellantis and defence.",
+     "titolo_it": "Milano torna sopra i 50.000 punti, spinta da Stellantis e dalla difesa.",
+     "testo": "The FTSE MIB closed up 1.13% at 50,336 points, the best performance in Europe, with Stellantis up about 5% and defence stocks such as Leonardo and Fincantieri also rising; the BTP-Bund spread ended at about 100-101 points.",
+     "testo_it": "Il FTSE MIB ha chiuso in rialzo dell'1,13% a 50.336 punti, il migliore d'Europa, con Stellantis in salita di circa il 5% e in crescita anche i titoli della difesa come Leonardo e Fincantieri; lo spread BTP-Bund ha chiuso intorno a 100-101 punti.",
+     "approfondimento": "It was the first session of a short week because of the Christmas break, with all major European markets up. Investors are watching AI stocks and new US inflation data. Among smaller stocks, BFF Bank jumped 56% after presenting a new plan and a capital increase.",
+     "approfondimento_it": "È stata la prima seduta di una settimana corta per la pausa natalizia, con tutte le principali Borse europee in rialzo. Gli investitori guardano ai titoli legati all'AI e ai nuovi dati sull'inflazione americana. Tra i titoli minori, BFF Bank è balzata del 56% dopo aver presentato un nuovo piano e un aumento di capitale.",
+     "fonti": "ANSA, Teleborsa",
      "link": [
       {
-       "nome": "Euronews",
-       "url": "https://www.euronews.com/2026/12/20/drone-strike-halts-oil-pumping-in-basra-as-irgc-reports-tanker-blasts-in-the-strait-of-hor"
+       "nome": "ANSA",
+       "url": "https://www.ansa.it/sito/notizie/economia/2026/12/21/borsa-milano-torna-sopra-50.000-punti-spinta-da-stellantis-e-dalla-difesa_c4003485-8e57-4100-b83f-c2957c5387b2.html"
       },
       {
-       "nome": "The National",
-       "url": "https://thenationalnews.com/business/energy/2026/12/17/oil-prices-climb-for-a-second-day-as-tanker-attacks-spread-across-the-gulf"
+       "nome": "Teleborsa",
+       "url": "https://www.teleborsa.it/News/2026/12/21/brillano-i-mercati-europei-a-milano-guida-stellantis-e-la-difesa-56percent-bff-bank-dopo-piano-e-aucap-225.html"
       }
      ]
     },
     {
-     "titolo": "Milan closed the week up, near 49,800 points.",
-     "titolo_it": "Milano ha chiuso la settimana in rialzo, vicino ai 49.800 punti.",
-     "testo": "The FTSE MIB ended Friday's session up 1.08% at 49,773.8 points, recovering most of the losses from the start of the week; Christmas week usually brings thin trading.",
-     "testo_it": "Il FTSE MIB ha chiuso la seduta di venerdì in rialzo dell'1,08% a 49.773,8 punti, recuperando gran parte delle perdite di inizio settimana; la settimana di Natale porta di solito scambi ridotti.",
-     "approfondimento": "On Wednesday Milan had been the best market in Europe, up 2%, driven by tech stocks such as Technoprobe and STMicroelectronics. The week was also marked by the Bank of Japan raising rates to 1.5%, the highest since 1995.",
-     "approfondimento_it": "Mercoledì Milano era stata la migliore Borsa d'Europa, con un +2% trainato da titoli tecnologici come Technoprobe e STMicroelectronics. La settimana è stata segnata anche dalla Banca del Giappone, che ha alzato i tassi all'1,5%, il livello più alto dal 1995.",
-     "fonti": "Borsa Italiana (Teleborsa), ANSA",
+     "titolo": "Slovenia tops The Economist's ranking of the best economies of 2026.",
+     "titolo_it": "La Slovenia in testa alla classifica dell'Economist sulle migliori economie del 2026.",
+     "testo": "Slovenia has the best-performing economy of 2026 among the 38 OECD countries, according to The Economist's annual ranking.",
+     "testo_it": "La Slovenia ha l'economia con i risultati migliori del 2026 tra i 38 Paesi dell'OCSE, secondo la classifica annuale dell'Economist.",
+     "approfondimento": "The ranking combines several indicators, such as economic growth, inflation, employment, the stock market and public finances. In a year marked by the energy shock and high interest rates, smaller economies with stable public finances and low inflation did better than some large countries.",
+     "approfondimento_it": "La classifica mette insieme diversi indicatori, come crescita economica, inflazione, occupazione, Borsa e conti pubblici. In un anno segnato dallo shock energetico e dai tassi alti, alcune economie più piccole con conti pubblici stabili e inflazione bassa sono andate meglio di alcuni grandi Paesi.",
+     "fonti": "Euronews",
      "link": [
       {
-       "nome": "Teleborsa",
-       "url": "https://www.borsaitaliana.it/borsa/notizie/teleborsa/commenti/positiva-la-giornata-per-la-borsa-di-milano-allineata-ai-mercati-europei-149_2026-12-18_TLB.html"
-      },
-      {
-       "nome": "ANSA",
-       "url": "https://www.ansa.it/sito/notizie/topnews/2026/12/17/borsa-milano-regina-deuropa-204-brillano-technoprobe-ed-stm_561f4aa0-ecc3-4824-9142-841b589bbe2b.html"
+       "nome": "Euronews",
+       "url": "https://www.euronews.com/2026/12/21/slovenia-tops-the-economists-ranking-of-best-performing-economies-in-2026"
       }
      ]
     }
@@ -401,40 +409,40 @@
    "titolo": "⛵ Nautica",
    "notizie": [
     {
-     "titolo": "Bavaria Yachtbau files for insolvency.",
-     "titolo_it": "Bavaria Yachtbau presenta istanza di insolvenza.",
-     "testo": "Bavaria Yachtbau GmbH, the company that runs production at the German yard in Giebelstadt, filed for insolvency and asked the court to open proceedings, after talks with investors broke off suddenly.",
-     "testo_it": "La Bavaria Yachtbau GmbH, la società che gestisce la produzione del cantiere tedesco di Giebelstadt, ha presentato istanza di insolvenza e chiesto al tribunale di aprire la procedura, dopo che le trattative con gli investitori si sono interrotte all'improvviso.",
-     "approfondimento": "The cause given is a fall in orders. According to reports, the 310 employees have not been paid since early December. The plant and the brand are not directly part of the filing and could be sold, together or separately. It is not yet clear what will happen to boats under construction or already ordered. Bavaria is one of the best-known names in charter fleets, so the crisis matters for the whole charter market.",
-     "approfondimento_it": "La causa indicata è il calo degli ordini. Secondo le notizie, i 310 dipendenti non ricevono lo stipendio da inizio dicembre. Lo stabilimento e il marchio non rientrano direttamente nella procedura e potrebbero essere venduti, insieme o separatamente. Non è ancora chiaro cosa succederà alle barche in costruzione o già ordinate. Bavaria è uno dei nomi più diffusi nelle flotte charter, quindi la crisi riguarda tutto il mercato del noleggio.",
-     "fonti": "SoloVela, Yacht.de",
+     "titolo": "Perini Navi: court rejects Sanlorenzo's offer, sale to SRI goes ahead.",
+     "titolo_it": "Perini Navi: il tribunale respinge l'offerta di Sanlorenzo, avanti con SRI.",
+     "testo": "The Court of Florence rejected a 250-million-euro offer from Sanlorenzo and confirmed the sale of The Italian Sea Group, owner of Perini Navi, to SRI Global.",
+     "testo_it": "Il Tribunale di Firenze ha respinto l'offerta da 250 milioni di euro di Sanlorenzo e ha confermato la vendita di The Italian Sea Group, proprietaria di Perini Navi, a SRI Global.",
+     "approfondimento": "SRI Global, linked to Giulio Gallazzi and Bernardo Vacchi, had won the auction in November for 220 million euros. After the signing was delayed, Massimo Perotti's Sanlorenzo had come back with a higher bid, but the court stuck to the result of the procedure. It closes, for now, one of the biggest contests in Italian yacht building.",
+     "approfondimento_it": "SRI Global, che fa capo a Giulio Gallazzi e Bernardo Vacchi, aveva vinto l'asta a novembre per 220 milioni di euro. Dopo il rinvio della firma, la Sanlorenzo di Massimo Perotti si era rifatta avanti con un'offerta più alta, ma il tribunale ha confermato l'esito della procedura. Si chiude così, per ora, una delle sfide più importanti della cantieristica italiana.",
+     "fonti": "SoloVela, Forbes Italia",
      "link": [
       {
        "nome": "SoloVela",
-       "url": "https://solovela.net/notizie/3/bavaria-yachts-crisi-istanza-insolvenza/1355478"
+       "url": "https://www.solovela.net/notizie/3/perini-navi-tribunale-respinge-sanlorenzo-vendita-sri/1355499/"
       },
       {
-       "nome": "Yacht.de",
-       "url": "https://www.yacht.de/en/yachts/cruising-yachts/bavaria-yachtbau-application-for-voluntary-administration-filed/"
+       "nome": "Forbes Italia",
+       "url": "https://forbes.it/2026/11/17/asta-the-italian-sea-group-sri-global"
       }
      ]
     },
     {
-     "titolo": "The biggest Swan ever built arrives in La Spezia.",
-     "titolo_it": "Il più grande Swan mai costruito arriva a La Spezia.",
-     "testo": "The aluminium hull of the Swan Alloy 44, a 43.5-metre sailing yacht and the largest ever built by Finland's Nautor Swan, has arrived in La Spezia for about 18 months of fitting out.",
-     "testo_it": "Lo scafo in alluminio dello Swan Alloy 44, una barca a vela di 43,5 metri e la più grande mai costruita dalla finlandese Nautor Swan, è arrivato a La Spezia per circa 18 mesi di allestimento.",
-     "approfondimento": "It is the yard's first aluminium yacht in its 60-year history; hull and deck were built in the Netherlands. Designed by Malcolm McKeon, it should be delivered in summer 2028. Nautor Swan has already announced a 50-metre version.",
-     "approfondimento_it": "È la prima barca in alluminio dei 60 anni di storia del cantiere; scafo e coperta sono stati costruiti nei Paesi Bassi. Disegnata da Malcolm McKeon, dovrebbe essere consegnata nell'estate 2028. Nautor Swan ha già annunciato una versione da 50 metri.",
-     "fonti": "SoloVela, Yachting World",
+     "titolo": "Solo sailor missing for six weeks reaches South Africa on his own.",
+     "titolo_it": "Velista scomparso da sei settimane arriva da solo in Sudafrica.",
+     "testo": "Lithuanian solo sailor Audrius Daunys, 59, who had not been heard from for 42 days, reached South Africa with his nine-metre ketch and almost no food left.",
+     "testo_it": "Il navigatore solitario lituano Audrius Daunys, 59 anni, di cui non si avevano notizie da 42 giorni, è arrivato in Sudafrica con il suo ketch di nove metri e i viveri quasi finiti.",
+     "approfondimento": "He had been crossing the Indian Ocean alone. His story is a reminder of how important redundant communications are on long passages: a satellite messenger or an EPIRB with spare batteries can spare family and rescuers weeks of worry. Meanwhile in the Golden Globe Race Damien Guillou has entered the Pacific with more than 2,000 miles' lead.",
+     "approfondimento_it": "Stava attraversando da solo l'Oceano Indiano. La sua storia ricorda quanto siano importanti comunicazioni di riserva nelle traversate lunghe: un messaggero satellitare o un EPIRB con batterie di scorta possono risparmiare settimane di preoccupazione a famiglia e soccorritori. Intanto nella Golden Globe Race Damien Guillou è entrato nel Pacifico con oltre 2.000 miglia di vantaggio.",
+     "fonti": "SoloVela",
      "link": [
       {
        "nome": "SoloVela",
-       "url": "https://www.solovela.net/notizie/3/swan-alloy-44-lo-swan-piu-grande-mai-costruito-arriva-a-la-spezia/1355495/"
+       "url": "https://www.solovela.net/notizie/3/velista-scomparso-oceano-indiano-ritrovato-vivo-sudafrica/1355498/"
       },
       {
-       "nome": "Yachting World",
-       "url": "https://www.yachtingworld.com/news/the-biggest-swan-ever-built-just-landed-in-italy-165085"
+       "nome": "SoloVela (Golden Globe)",
+       "url": "https://www.solovela.net/notizie/3/golden-globe-race-damien-guillou-pacifico-2000-miglia-vantaggio/1355494/"
       }
      ]
     }
@@ -442,51 +450,51 @@
    "barche": [
     {
      "tipo": "Vela",
-     "nome": "Lagoon 51",
-     "sagoma": "catamarano",
-     "testo": "A 15.4-metre cruising catamaran from Lagoon, the French brand of the Beneteau group and the world's best-known name in charter catamarans. Designed by VPLP, it has a large flybridge and cruises at about 8 to 12 knots under sail. It was the first Lagoon with the Seanapps system for monitoring the boat from a phone, and it is popular both with owners and with charter fleets.",
-     "testo_it": "Catamarano da crociera di 15,4 metri di Lagoon, il marchio francese del gruppo Beneteau e il nome più conosciuto al mondo nei catamarani charter. Disegnato da VPLP, ha un grande flybridge e naviga a vela a circa 8-12 nodi. È stato il primo Lagoon con il sistema Seanapps per controllare la barca dal telefono, ed è amato sia dagli armatori sia dalle flotte charter.",
-     "prezzo": "Base about €1.12 million excl. VAT",
-     "prezzo_it": "Base circa 1,12 mln € IVA esclusa",
-     "prezzo_nota": "Base price excluding VAT listed by the dealer Ancasta; ready to sail it rises to about €1.45-1.56 million excluding VAT with options and commissioning.",
-     "prezzo_nota_it": "Prezzo base IVA esclusa indicato dal concessionario Ancasta; pronta a navigare sale a circa 1,45-1,56 milioni IVA esclusa con optional e messa in acqua.",
-     "prezzo_url": "https://ancasta.com/boats-for-sale/new-boats/lagoon/sailing-catamarans/51/",
-     "foto_pagina": "https://www.catamarans-lagoon.com/news/article/lagoon-51-pictures"
+     "nome": "Beneteau First 44",
+     "sagoma": "monoscafo",
+     "testo": "A 13-metre performance cruiser from Beneteau's First range, the line the French yard has used for its sportier boats since the 1970s. Designed by Roberto Biscontini, it aims to be fast and rewarding under sail while keeping a comfortable interior for cruising. It suits owners who want to race at club level and still go on holiday with family.",
+     "testo_it": "Barca da crociera veloce di 13 metri della gamma First di Beneteau, la linea che il cantiere francese usa per le sue barche più sportive dagli anni Settanta. Disegnata da Roberto Biscontini, punta a essere veloce e divertente a vela, mantenendo interni comodi per la crociera. È adatta a chi vuole fare regate di club e andare comunque in vacanza con la famiglia.",
+     "prezzo": "From €386,500 excl. VAT (Beneteau)",
+     "prezzo_it": "Da 386.500 € IVA esclusa (Beneteau)",
+     "prezzo_nota": "Starting price shown on Beneteau's official French site, excluding VAT and options; in the UK the base price is about £312,000 excluding VAT, and around £371,000 ready to sail.",
+     "prezzo_nota_it": "Prezzo di partenza indicato sul sito ufficiale francese di Beneteau, IVA e optional esclusi; nel Regno Unito il prezzo base è di circa 312.000 sterline IVA esclusa, circa 371.000 pronta a navigare.",
+     "prezzo_url": "https://www.beneteau.com/offre-ready-sail-first-44",
+     "foto_pagina": "https://www.beneteau.com/first/first-44"
     },
     {
      "tipo": "Motore",
-     "nome": "Jeanneau NC 37",
+     "nome": "Fairline Phantom 65",
      "sagoma": "yacht",
-     "testo": "A 12-metre motor cruiser from Jeanneau's NC range, unveiled at the Cannes Yachting Festival in 2018. Its idea is the 'terrace on the sea': cockpit and saloon flow into one living space close to the water. It has two or three cabins and can have twin engines with joystick control, and it is a common choice for couples and families cruising along the coast.",
-     "testo_it": "Motoscafo da crociera di 12 metri della gamma NC di Jeanneau, presentato al Cannes Yachting Festival nel 2018. La sua idea è la «terrazza sul mare»: pozzetto e salone formano un unico spazio vicino all'acqua. Ha due o tre cabine e può avere due motori con joystick, ed è una scelta frequente per coppie e famiglie che navigano lungo costa.",
-     "prezzo": "About €360,000-445,000 excl. VAT (new)",
-     "prezzo_it": "Circa 360.000-445.000 € IVA esclusa (nuovo)",
-     "prezzo_nota": "Range from Jeanneau's factory price sheets, excluding VAT, transport and commissioning: the lower figure is a special offer, the higher one a well-equipped version.",
-     "prezzo_nota_it": "Fascia presa dai listini di fabbrica Jeanneau, IVA, trasporto e messa in acqua esclusi: la cifra più bassa è un'offerta speciale, quella più alta una versione ben accessoriata.",
-     "prezzo_url": "https://www.jeanneau.com/zh-hans/articles/2558-nc37-up-to-eur80-670-64-incl-vat-2-customer-benefit",
-     "foto_pagina": "https://www.jeanneau.com/boats/powerboat/10-nc/651-nc-37"
+     "testo": "A 20-metre motor yacht from Fairline, the British yard founded in 1963 and based in Oundle, England. The Phantom is Fairline's 'sportsbridge' line: a flybridge kept low and integrated into the lines of the boat, for a sportier look than a classic flybridge. It offers a large main deck living area and several cabins, for families cruising for long weeks in the Mediterranean.",
+     "testo_it": "Motoryacht di 20 metri della Fairline, il cantiere britannico fondato nel 1963 con sede a Oundle, in Inghilterra. La Phantom è la linea «sportsbridge» di Fairline: un flybridge basso e integrato nelle linee della barca, per un aspetto più sportivo di un flybridge classico. Offre un grande salone sul ponte principale e diverse cabine, per famiglie che navigano per settimane nel Mediterraneo.",
+     "prezzo": "About £2.6 million new, VAT unpaid",
+     "prezzo_it": "Circa 2,6 mln £ nuovo, IVA non pagata",
+     "prezzo_nota": "Asking price of a 2025 boat listed at £2,594,950 VAT unpaid on YachtBuyer; at launch the starting price was £2.05 million excluding VAT, and used boats are listed at about €1.5-3.2 million.",
+     "prezzo_nota_it": "Prezzo richiesto per una barca del 2025, in vendita a 2.594.950 sterline IVA non pagata su YachtBuyer; al lancio il prezzo di partenza era di 2,05 milioni IVA esclusa, e le usate sono proposte a circa 1,5-3,2 milioni di euro.",
+     "prezzo_url": "https://yachtbuyer.com/en/fairline/for-sale/phantom-65",
+     "foto_pagina": "https://www.mby.com/news/fairline-phantom-65-first-look-british-yard-launch-sportsbridge-range-118857"
     },
     {
      "tipo": "Superyacht",
-     "nome": "Sanlorenzo SD118",
+     "nome": "Azimut Grande 36 Metri",
      "sagoma": "yacht",
-     "testo": "A 35.8-metre semi-displacement motor yacht from Sanlorenzo, the yard in La Spezia and Viareggio. Launched at Cannes in 2021, it sits between the SD96 and the SD126 and combines classic lines with modern interiors. With a top speed of about 19 knots, it is built for long, comfortable cruising rather than pure speed.",
-     "testo_it": "Motoryacht semidislocante di 35,8 metri della Sanlorenzo, il cantiere di La Spezia e Viareggio. Presentato a Cannes nel 2021, si colloca tra l'SD96 e l'SD126 e unisce linee classiche e interni moderni. Con una velocità massima di circa 19 nodi, è pensato per crociere lunghe e comode più che per la velocità pura.",
-     "prezzo": "For sale from about €14.8 to €18.2 million",
-     "prezzo_it": "In vendita da circa 14,8 a 18,2 mln €",
-     "prezzo_nota": "Broker asking prices for units built between 2024 and 2026, from €14.8 million for a 2025 boat to €18.2 million for one delivered in June 2026 (YachtBuyer); check whether VAT is included.",
-     "prezzo_nota_it": "Prezzi richiesti dai broker per unità costruite tra il 2024 e il 2026, da 14,8 milioni per una barca del 2025 a 18,2 milioni per una consegnata a giugno 2026 (YachtBuyer); controllare se l'IVA è inclusa.",
-     "prezzo_url": "https://www.yachtbuyer.com/en/sanlorenzo/for-sale/sd118-b5366acb",
-     "foto_pagina": "https://sanlorenzoyacht.com/uk/yacht/sd118.asp"
+     "testo": "A 36-metre motor yacht from the Grande range of Azimut, the Italian yard of the Azimut-Benetti group, founded in 1969 by Paolo Vitelli. The Grande line is Azimut's range of its largest yachts. An updated EVO version has been announced for summer 2027.",
+     "testo_it": "Motoryacht di 36 metri della gamma Grande di Azimut, il cantiere italiano del gruppo Azimut-Benetti fondato nel 1969 da Paolo Vitelli. La linea Grande è la gamma degli yacht più grandi di Azimut. È stata annunciata una versione aggiornata EVO per l'estate 2027.",
+     "prezzo": "Nearly new from about €16.5 million",
+     "prezzo_it": "Quasi nuovo da circa 16,5 mln €",
+     "prezzo_nota": "According to YachtBuyer a nearly new unit is available from about €16.5 million; broker asking prices range from about €12.95 million for a 2023 boat to €19.9 million for one built in 2026 (Burgess), usually tax not paid.",
+     "prezzo_nota_it": "Secondo YachtBuyer un'unità quasi nuova si trova da circa 16,5 milioni di euro; i prezzi richiesti dai broker vanno da circa 12,95 milioni per una barca del 2023 a 19,9 milioni per una del 2026 (Burgess), di solito tasse escluse.",
+     "prezzo_url": "https://yachtbuyer.com/en/azimut/for-sale/grande-36-metri",
+     "foto_pagina": "https://www.burgessyachts.com/en/buy-a-yacht/yachts-for-sale/grande-36-10001991"
     }
    ],
    "curiosita": {
-    "titolo": "The Mary Celeste, the ship found with nobody on board",
-    "titolo_it": "La Mary Celeste, la nave trovata senza nessuno a bordo",
-    "testo": "On 4 December 1872, between the Azores and Portugal, the crew of the Dei Gratia spotted a brigantine sailing erratically: it was the Mary Celeste, which had left New York a month earlier with a cargo of alcohol. Nobody was on board. The ship was seaworthy, there was food and water for months, and the crew's belongings were still there, but the lifeboat was missing. Captain Briggs, his wife, their two-year-old daughter and seven sailors were never found. The most likely explanation is that the captain feared an explosion or that the ship was sinking and ordered everyone into the boat, which was then lost.",
-    "testo_it": "Il 4 dicembre 1872, tra le Azzorre e il Portogallo, l'equipaggio della Dei Gratia avvistò un brigantino che navigava in modo strano: era la Mary Celeste, partita un mese prima da New York con un carico di alcol. A bordo non c'era nessuno. La nave era in buone condizioni, c'erano cibo e acqua per mesi e gli effetti personali dell'equipaggio erano ancora lì, ma mancava la scialuppa. Il capitano Briggs, sua moglie, la figlia di due anni e sette marinai non furono mai ritrovati. La spiegazione più probabile è che il capitano temesse un'esplosione o che la nave stesse affondando e abbia ordinato a tutti di salire sulla scialuppa, che poi andò perduta.",
-    "immagine_pagina": "https://en.wikipedia.org/wiki/Mary_Celeste",
-    "immagine_ricerca": "Mary Celeste ship painting"
+    "titolo": "Benjamin Franklin's chart of the Gulf Stream",
+    "titolo_it": "La carta della Corrente del Golfo di Benjamin Franklin",
+    "testo": "Around 1768, as deputy postmaster for the American colonies, Benjamin Franklin wondered why mail ships from England took about two weeks longer to reach New York than merchant ships to Rhode Island. His cousin, the whaling captain Timothy Folger, explained that American whalers knew a strong current flowing north-east and avoided sailing against it, while English captains did not. Franklin had the current drawn on a chart, printed in 1768-1770, and named it the Gulf Stream. Later he measured the water temperature on his own crossings to find its edges. The current carries warm water from the Gulf of Mexico towards Europe and helps explain the mild climate of western Europe.",
+    "testo_it": "Intorno al 1768, come vice responsabile delle poste delle colonie americane, Benjamin Franklin si chiese perché le navi postali dall'Inghilterra impiegassero circa due settimane in più per arrivare a New York rispetto alle navi mercantili dirette in Rhode Island. Suo cugino, il capitano baleniere Timothy Folger, gli spiegò che i balenieri americani conoscevano una forte corrente diretta a nord-est e evitavano di navigarle contro, mentre i capitani inglesi no. Franklin fece disegnare la corrente su una carta, stampata tra il 1768 e il 1770, e la chiamò Gulf Stream. Più tardi misurò la temperatura dell'acqua durante le sue traversate per trovarne i confini. La corrente porta acqua calda dal Golfo del Messico verso l'Europa e aiuta a spiegare il clima mite dell'Europa occidentale.",
+    "immagine_pagina": "https://en.wikipedia.org/wiki/Gulf_Stream",
+    "immagine_ricerca": "Franklin Folger Gulf Stream chart"
    }
   },
   {
@@ -494,42 +502,63 @@
    "titolo": "🔬 Scienza",
    "gruppi": [
     {
-     "campo": "🌋 Climate history",
-     "campo_it": "🌋 Storia del clima",
+     "campo": "🌍 Earth",
+     "campo_it": "🌍 Terra",
      "notizie": [
       {
-       "titolo": "Volcanic eruptions may have triggered centuries of cold.",
-       "titolo_it": "Le eruzioni vulcaniche potrebbero aver causato secoli di freddo.",
-       "testo": "A study in Nature Communications led by Alice Paine of the University of Basel suggests that volcanic eruptions likely triggered the cold periods lasting centuries over the last 11,000 years: more than 80% of glacier advances coincided with at least one major eruption.",
-       "testo_it": "Uno studio su Nature Communications guidato da Alice Paine dell'Università di Basilea suggerisce che le eruzioni vulcaniche abbiano probabilmente innescato i periodi freddi durati secoli negli ultimi 11.000 anni: oltre l'80% delle avanzate dei ghiacciai coincide con almeno una grande eruzione.",
-       "approfondimento": "Large eruptions throw sulphur into the stratosphere, where it reflects sunlight and cools the planet for a few years. The researchers, who catalogued 51 major eruptions, argue that feedbacks in the climate system then keep the cold going long after the particles have gone. Eruptions of medium strength work best. Whether a future eruption could do the same is unknown, because human-driven warming changes the picture.",
-       "approfondimento_it": "Le grandi eruzioni lanciano zolfo nella stratosfera, dove riflette la luce del Sole e raffredda il pianeta per qualche anno. I ricercatori, che hanno catalogato 51 grandi eruzioni, sostengono che poi alcuni meccanismi del sistema climatico mantengano il freddo a lungo anche dopo che le particelle sono sparite. Le eruzioni di media potenza sono le più efficaci. Non si sa se una futura eruzione potrebbe fare lo stesso, perché il riscaldamento causato dall'uomo cambia il quadro.",
-       "fonti": "ScienceDaily",
+       "titolo": "One of the largest ozone holes in nearly 50 years forms over Antarctica.",
+       "titolo_it": "Sull'Antartide uno dei buchi dell'ozono più grandi in quasi 50 anni.",
+       "testo": "According to ESA, the 2026 ozone hole over Antarctica is among the largest in about 48 years, because of a strong and long-lasting polar vortex.",
+       "testo_it": "Secondo l'ESA, il buco dell'ozono del 2026 sopra l'Antartide è tra i più grandi degli ultimi 48 anni circa, a causa di un vortice polare forte e duraturo.",
+       "approfondimento": "The polar vortex keeps the air over Antarctica very cold and isolated, and in that cold the chemicals left by old CFCs destroy ozone more easily. ESA stresses that this is a weather effect of one year: the long-term recovery of the ozone layer, thanks to the 1987 Montreal Protocol, remains on track.",
+       "approfondimento_it": "Il vortice polare mantiene l'aria sopra l'Antartide molto fredda e isolata, e in quel freddo le sostanze lasciate dai vecchi CFC distruggono l'ozono più facilmente. L'ESA sottolinea che si tratta di un effetto meteorologico di un solo anno: il recupero a lungo termine dello strato di ozono, grazie al Protocollo di Montréal del 1987, resta sulla buona strada.",
+       "fonti": "ScienceDaily (ESA)",
        "link": [
         {
          "nome": "ScienceDaily",
-         "url": "https://www.sciencedaily.com/releases/2026/12/261212075405.htm"
+         "url": "https://www.sciencedaily.com/releases/2026/12/261220024128.htm"
         }
        ]
       }
      ]
     },
     {
-     "campo": "📡 Technology",
-     "campo_it": "📡 Tecnologia",
+     "campo": "🐝 Biology",
+     "campo_it": "🐝 Biologia",
      "notizie": [
       {
-       "titolo": "Video calls could become real-time 3D holograms.",
-       "titolo_it": "Le videochiamate potrebbero diventare ologrammi 3D in tempo reale.",
-       "testo": "A KAIST team in South Korea showed real-time holographic video at about 28 frames per second, a step towards calls in which the other person appears in three dimensions.",
-       "testo_it": "Un gruppo del KAIST, in Corea del Sud, ha mostrato video olografici in tempo reale a circa 28 fotogrammi al secondo, un passo verso chiamate in cui l'altra persona appare in tre dimensioni.",
-       "approfondimento": "Real holograms recreate light as if the object were really there, so you can see depth without special glasses, but they need enormous computing power. The prototype still uses single-colour laser light, so full-colour holographic calls are still some years away.",
-       "approfondimento_it": "I veri ologrammi ricreano la luce come se l'oggetto fosse davvero lì, quindi si vede la profondità senza occhiali speciali, ma richiedono un'enorme potenza di calcolo. Il prototipo usa ancora luce laser di un solo colore, quindi le chiamate olografiche a colori sono ancora lontane qualche anno.",
+       "titolo": "Scientists find the missing nutrients bees need.",
+       "titolo_it": "Trovati i nutrienti che mancano alle api.",
+       "testo": "Oxford-led researchers found that a yeast-based feed that supplies sterols, nutrients bees normally get from pollen, helped honeybee colonies raise up to 15 times more young.",
+       "testo_it": "Ricercatori guidati da Oxford hanno scoperto che un mangime a base di lievito che fornisce steroli, nutrienti che le api di solito prendono dal polline, ha aiutato le colonie ad allevare fino a 15 volte più giovani api.",
+       "approfondimento": "When flowers are scarce, beekeepers give bees sugar syrup and pollen substitutes, but these lack some essential nutrients, and colonies weaken. A complete feed could help bees survive bad seasons and pesticide stress, which matters for the crops that depend on pollination.",
+       "approfondimento_it": "Quando i fiori scarseggiano, gli apicoltori danno alle api sciroppo di zucchero e sostituti del polline, ma a questi mancano alcuni nutrienti essenziali e le colonie si indeboliscono. Un mangime completo potrebbe aiutare le api a superare le stagioni difficili e lo stress da pesticidi, cosa importante per le colture che dipendono dall'impollinazione.",
        "fonti": "ScienceDaily",
        "link": [
         {
          "nome": "ScienceDaily",
-         "url": "http://www.sciencedaily.com/releases/2026/12/261211205619.htm"
+         "url": "https://www.sciencedaily.com/releases/2026/12/261220203223.htm"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "campo": "🧠 Medicine",
+     "campo_it": "🧠 Medicina",
+     "notizie": [
+      {
+       "titolo": "Boosting one protein helps the brain clear Alzheimer's plaques in mice.",
+       "titolo_it": "Aumentare una proteina aiuta il cervello a ripulirsi dalle placche dell'Alzheimer nei topi.",
+       "testo": "A Baylor College of Medicine study found that increasing the protein Sox9 made astrocytes, support cells in the brain, clear amyloid plaques in mice.",
+       "testo_it": "Uno studio del Baylor College of Medicine ha scoperto che aumentare la proteina Sox9 spinge gli astrociti, cellule di supporto del cervello, a eliminare le placche di amiloide nei topi.",
+       "approfondimento": "Amyloid plaques are one of the hallmarks of Alzheimer's disease. Most treatments so far use antibodies to remove them; this approach instead tries to strengthen the brain's own cleaning system. The authors stress that the results have not yet been shown in patients.",
+       "approfondimento_it": "Le placche di amiloide sono uno dei segni tipici dell'Alzheimer. Finora la maggior parte delle cure usa anticorpi per rimuoverle; questo approccio prova invece a rafforzare il sistema di pulizia del cervello stesso. Gli autori sottolineano che i risultati non sono ancora stati dimostrati nei pazienti.",
+       "fonti": "ScienceDaily",
+       "link": [
+        {
+         "nome": "ScienceDaily",
+         "url": "http://www.sciencedaily.com/releases/2026/12/261221073127.htm"
         }
        ]
       }
@@ -537,12 +566,12 @@
     }
    ],
    "curiosita": {
-    "titolo": "The Mpemba effect: can hot water freeze faster than cold?",
-    "titolo_it": "L'effetto Mpemba: l'acqua calda può gelare prima di quella fredda?",
-    "testo": "In 1963 Erasto Mpemba, a schoolboy in Tanzania, noticed that his hot ice-cream mixture froze faster than his classmates' cold one. His teacher laughed, but in 1969 Mpemba and physicist Denis Osborne published experiments showing that, in some conditions, hot water can indeed freeze first. Aristotle and Francis Bacon had already described something similar. Possible reasons include faster evaporation, gases dissolved in the water and currents inside the container. Still today scientists debate how real and repeatable the effect is: it depends a lot on how the experiment is done.",
-    "testo_it": "Nel 1963 Erasto Mpemba, uno studente in Tanzania, notò che il suo miscuglio caldo per il gelato si congelava prima di quello freddo dei compagni. Il professore rise, ma nel 1969 Mpemba e il fisico Denis Osborne pubblicarono esperimenti che mostravano che, in certe condizioni, l'acqua calda può davvero gelare prima. Già Aristotele e Francis Bacon avevano descritto qualcosa di simile. Tra le possibili cause ci sono l'evaporazione più rapida, i gas disciolti nell'acqua e le correnti dentro il contenitore. Ancora oggi gli scienziati discutono di quanto l'effetto sia reale e ripetibile: dipende molto da come si fa l'esperimento.",
-    "immagine_pagina": "https://en.wikipedia.org/wiki/Mpemba_effect",
-    "immagine_ricerca": "Mpemba effect ice freezing"
+    "titolo": "Why soap bubbles shine with colours",
+    "titolo_it": "Perché le bolle di sapone hanno tanti colori",
+    "testo": "A soap bubble is a film of water between two layers of soap, only a few hundred nanometres thick. Light bounces off both the outer and the inner surface of the film, and the two reflected waves overlap: for some colours they add up, for others they cancel out. Which colours we see depends on the exact thickness of the film, so as gravity pulls water down and the film thins, the colours swirl and change. Just before it pops, the top of the bubble becomes so thin that it reflects almost no light and looks black. The same effect, called thin-film interference, creates the rainbow colours of oil on wet roads.",
+    "testo_it": "Una bolla di sapone è una pellicola d'acqua tra due strati di sapone, spessa solo qualche centinaio di nanometri. La luce rimbalza sia sulla superficie esterna sia su quella interna della pellicola, e le due onde riflesse si sovrappongono: per alcuni colori si sommano, per altri si annullano. I colori che vediamo dipendono dallo spessore esatto della pellicola, quindi mentre la gravità tira l'acqua verso il basso e la pellicola si assottiglia, i colori girano e cambiano. Poco prima di scoppiare, la parte alta della bolla diventa così sottile che non riflette quasi luce e sembra nera. Lo stesso effetto, chiamato interferenza da film sottile, crea i colori arcobaleno dell'olio sulle strade bagnate.",
+    "immagine_pagina": "https://en.wikipedia.org/wiki/Thin-film_interference",
+    "immagine_ricerca": "soap bubble colours interference"
    }
   },
   {
@@ -550,50 +579,50 @@
    "titolo": "🔭 Spazio",
    "notizie": [
     {
-     "titolo": "Starship's double-landing flight moved to tonight after an abort.",
-     "titolo_it": "Il volo di Starship con doppio atterraggio rinviato a stasera dopo un'interruzione.",
-     "testo": "SpaceX called off Sunday's launch of Starship Flight 16 about 20 minutes before liftoff because of a propellant leak on the ground; the new attempt is today at 22:00 Italian time.",
-     "testo_it": "SpaceX ha annullato il lancio di domenica di Starship Flight 16 circa 20 minuti prima della partenza per una perdita di propellente a terra; il nuovo tentativo è oggi alle 22 ora italiana.",
-     "approfondimento": "The flight will try to land both stages, the Super Heavy booster and the Ship, which would be the first full recovery of an orbital rocket. If the data look bad, SpaceX can drop the Ship into the ocean instead. If today fails, there is one more chance on Tuesday before a pause until 4 January.",
-     "approfondimento_it": "Il volo proverà a far atterrare entrambi gli stadi, il booster Super Heavy e la Ship: sarebbe il primo recupero completo di un razzo orbitale. Se i dati non sono buoni, SpaceX può invece far finire la Ship nell'oceano. Se oggi non va, c'è un'altra occasione martedì prima di una pausa fino al 4 gennaio.",
-     "fonti": "Space.com, Spaceflight Now",
+     "titolo": "Starship Flight 16: booster caught by the tower, Ship lands tonight.",
+     "titolo_it": "Starship Flight 16: booster preso al volo dalla torre, stasera l'atterraggio della Ship.",
+     "testo": "SpaceX launched Starship Flight 16 and caught the Super Heavy booster with the launch tower's 'chopstick' arms about six and a half minutes after liftoff, the first catch of the new Version 3 booster.",
+     "testo_it": "SpaceX ha lanciato Starship Flight 16 e ha preso al volo il booster Super Heavy con i bracci «a bacchette» della torre di lancio circa sei minuti e mezzo dopo il decollo, la prima cattura del nuovo booster Version 3.",
+     "approfondimento": "The Ship, the upper stage, deployed all 24 Starlink V3 satellites and is in orbit. Its return is planned for today, with a tower catch expected at about 20:45 Italian time: if it works, it will be the first full recovery of an orbital rocket, a key step towards fully reusable rockets and much cheaper launches.",
+     "approfondimento_it": "La Ship, lo stadio superiore, ha rilasciato tutti i 24 satelliti Starlink V3 ed è in orbita. Il rientro è previsto oggi, con la cattura da parte della torre attesa intorno alle 20:45 ora italiana: se riesce, sarà il primo recupero completo di un razzo orbitale, un passo chiave verso razzi del tutto riutilizzabili e lanci molto più economici.",
+     "fonti": "Space.com",
      "link": [
       {
        "nome": "Space.com",
-       "url": "https://www.space.com/news/live/spacex-starship-flight-16-live-updates-december-20-2026-starship-launch-double-landing-attempt"
+       "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-flight-16-super-heavy-catch-starlink-satellites"
       },
       {
-       "nome": "Spaceflight Now",
-       "url": "https://spaceflightnow.com/2026/12/20/live-coverage-spacex-attempts-full-rocket-recovery-with-starship-flight-16/"
+       "nome": "Space.com (live)",
+       "url": "https://www.space.com/news/live/spacex-starship-flight-16-live-updates-december-21-2026-starship-launch-double-landing-attempt"
       }
      ]
     },
     {
-     "titolo": "The longest night of the year: today is the winter solstice.",
-     "titolo_it": "La notte più lunga dell'anno: oggi è il solstizio d'inverno.",
-     "testo": "Today the Sun reaches its lowest point in the sky at midday for the Northern Hemisphere: it is the winter solstice, with the shortest day and the longest night of the year.",
-     "testo_it": "Oggi il Sole raggiunge il punto più basso nel cielo a mezzogiorno per l'emisfero nord: è il solstizio d'inverno, con il giorno più corto e la notte più lunga dell'anno.",
-     "approfondimento": "It happens because the Earth's axis is tilted by about 23.4 degrees: in December the Northern Hemisphere is tilted away from the Sun. From tomorrow the days start getting longer again, slowly at first. Curiously, the earliest sunset was already a couple of weeks ago and the latest sunrise comes in early January, because of the Earth's elliptical orbit.",
-     "approfondimento_it": "Succede perché l'asse terrestre è inclinato di circa 23,4 gradi: a dicembre l'emisfero nord è inclinato lontano dal Sole. Da domani le giornate ricominciano ad allungarsi, all'inizio piano. Curiosamente, il tramonto più presto c'è già stato un paio di settimane fa e l'alba più tardi arriva all'inizio di gennaio, per via dell'orbita ellittica della Terra.",
-     "fonti": "Wikipedia",
+     "titolo": "Webb's mysterious 'Little Red Dots' may be young star clusters.",
+     "titolo_it": "I misteriosi «Little Red Dots» di Webb potrebbero essere giovani ammassi di stelle.",
+     "testo": "Astronomers at the University of Texas at Austin suggest that the 'Little Red Dots', compact red objects seen by the James Webb telescope in the early universe, may be globular clusters in formation rather than a completely new kind of object.",
+     "testo_it": "Astronomi dell'Università del Texas ad Austin suggeriscono che i «Little Red Dots», oggetti rossi e compatti visti dal telescopio James Webb nell'universo primordiale, potrebbero essere ammassi globulari in formazione e non un tipo di oggetto del tutto nuovo.",
+     "approfondimento": "Since Webb found them, these dots have puzzled astronomers: some thought they were early black holes, others unusually dense galaxies. Globular clusters are tight balls of hundreds of thousands of old stars that orbit galaxies like the Milky Way; seeing them as they form would help explain how galaxies were built.",
+     "approfondimento_it": "Da quando Webb li ha trovati, questi puntini hanno messo in difficoltà gli astronomi: alcuni pensavano a buchi neri primordiali, altri a galassie insolitamente dense. Gli ammassi globulari sono sfere compatte di centinaia di migliaia di stelle antiche che orbitano attorno a galassie come la Via Lattea; vederli mentre si formano aiuterebbe a capire come si sono costruite le galassie.",
+     "fonti": "ScienceDaily",
      "link": [
       {
-       "nome": "Wikipedia",
-       "url": "https://en.wikipedia.org/wiki/Winter_solstice"
+       "nome": "ScienceDaily",
+       "url": "https://www.sciencedaily.com/releases/2026/12/261219225145.htm"
       }
      ]
     }
    ],
    "curiosita": {
-    "titolo": "The Voyager Golden Record, a message for whoever finds it",
-    "titolo_it": "Il Disco d'oro delle Voyager, un messaggio per chi lo troverà",
-    "testo": "Each of the two Voyager probes, launched in 1977, carries a gold-plated copper record with sounds and images from Earth: greetings in 55 languages, whale songs, thunder, a heartbeat, and music from Bach to Chuck Berry. A committee led by Carl Sagan chose the content. On the cover, diagrams explain how to play the record and where the Earth is, using the positions of 14 pulsars. The Voyagers have now left the Solar System, but it will be about 40,000 years before either passes relatively close to another star.",
-    "testo_it": "Ognuna delle due sonde Voyager, lanciate nel 1977, porta un disco di rame placcato d'oro con suoni e immagini della Terra: saluti in 55 lingue, canti delle balene, tuoni, un battito del cuore e musica da Bach a Chuck Berry. Il contenuto fu scelto da un comitato guidato da Carl Sagan. Sulla copertina, dei disegni spiegano come suonare il disco e dove si trova la Terra, usando le posizioni di 14 pulsar. Le Voyager sono ormai uscite dal Sistema solare, ma ci vorranno circa 40.000 anni prima che una delle due passi relativamente vicino a un'altra stella.",
-    "immagine_pagina": "https://en.wikipedia.org/wiki/Voyager_Golden_Record",
-    "immagine_ricerca": "Voyager Golden Record cover"
+    "titolo": "Tunguska, the explosion that flattened a forest",
+    "titolo_it": "Tunguska, l'esplosione che rase al suolo una foresta",
+    "testo": "On the morning of 30 June 1908, above the Podkamennaya Tunguska river in Siberia, a huge explosion flattened about 80 million trees over more than 2,000 square kilometres. People 60 kilometres away were thrown to the ground by the heat and the blast. Yet no crater was ever found. Today most scientists think a stony asteroid or a comet fragment, a few tens of metres wide, exploded in the air at an altitude of several kilometres. The first scientific expedition, led by Leonid Kulik, arrived only in 1927. Tunguska is the largest impact event in recorded history, and the anniversary, 30 June, is now Asteroid Day.",
+    "testo_it": "La mattina del 30 giugno 1908, sopra il fiume Podkamennaja Tunguska in Siberia, un'enorme esplosione abbatté circa 80 milioni di alberi su più di 2.000 chilometri quadrati. Persone a 60 chilometri di distanza furono gettate a terra dal calore e dall'onda d'urto. Eppure non fu mai trovato un cratere. Oggi la maggior parte degli scienziati pensa che un asteroide roccioso o un frammento di cometa, largo qualche decina di metri, sia esploso in aria a diversi chilometri di quota. La prima spedizione scientifica, guidata da Leonid Kulik, arrivò solo nel 1927. Tunguska è il più grande impatto della storia documentata, e l'anniversario, il 30 giugno, è oggi l'Asteroid Day.",
+    "immagine_pagina": "https://en.wikipedia.org/wiki/Tunguska_event",
+    "immagine_ricerca": "Tunguska event fallen trees 1927"
    }
   }
  ],
- "incoraggiamento": "From tomorrow the days get longer again. Start the week light: one block of Yachtmaster study, some pages, a good workout.",
- "incoraggiamento_it": "Da domani le giornate tornano ad allungarsi. Comincia la settimana leggero: un blocco di studio Yachtmaster, qualche pagina, un buon allenamento."
+ "incoraggiamento": "A grey, quiet day in Olbia: perfect for a long block of Yachtmaster study. Tonight, take a break and watch Starship try to come home.",
+ "incoraggiamento_it": "Una giornata grigia e tranquilla a Olbia: perfetta per un lungo blocco di studio Yachtmaster. Stasera fai una pausa e guarda Starship che prova a tornare a casa."
 }
