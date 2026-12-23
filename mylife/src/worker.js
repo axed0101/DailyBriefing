@@ -4,7 +4,7 @@
 // Segreti (impostati da GitHub Actions, mai nel repository):
 //   PASSWORD  la password di accesso (dal secret GitHub SITE_PASSWORD)
 
-import { promemoriaPubblico, nuovaChiave, rimanda } from './promemoria.js';
+import { promemoriaPubblico, nuovaChiave, rimanda, riepilogoWidget } from './promemoria.js';
 import { apiNotifiche, controllaNotifiche } from './notifiche.js';
 
 const COOKIE = 'mylife';
@@ -172,6 +172,12 @@ export default {
     // Comandi Rapidi: hanno la loro chiave, non il cookie
     if (['/api/promemoria/nuovi', '/api/promemoria/fatti', '/api/promemoria/completare'].includes(url.pathname)) {
       try { return await promemoriaPubblico(req, env, url); } catch (e) { return json({ errore: 'errore del server' }, 500); }
+    }
+    // widget della schermata Home: riepilogo di sola lettura, senza password (solo lo stato delle spunte di oggi)
+    if (url.pathname === '/api/widget' && req.method === 'GET') {
+      try {
+        return new Response(JSON.stringify(await riepilogoWidget(env, url)), { headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } });
+      } catch (e) { return json({ errore: 'errore del server' }, 500); }
     }
     if (url.pathname === '/logout') {
       return new Response(null, { status: 303, headers: { Location: '/login', 'Set-Cookie': `${COOKIE}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax` } });

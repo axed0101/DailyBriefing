@@ -267,3 +267,53 @@ export async function rimanda(env, iso) {
   const r = await env.DB.prepare("DELETE FROM docs WHERE col = 'consegnati' AND json_extract(data, '$.data') = ?").bind(iso).run();
   return risposta({ ok: true, tolti: r.meta ? r.meta.changes : null });
 }
+
+// ---- riepilogo di SOLA LETTURA per il widget della schermata Home (pubblico, senza password).
+// Contiene solo lo stato delle spunte: niente testo del diario, note, soldi o altri dati.
+const INIZIO = '2026-12-21';
+const NOMI = { allenamento: ['🏋️', 'Allenamento'], yachtmaster: ['⛵', 'Yachtmaster'], lettura: ['📖', 'Lettura'], diario: ['📓', 'Diario'] };
+export async function riepilogoWidget(env, url) {
+  const db = env.DB, oggi = oggiRoma();
+  const [giorni, diari, obiettivi, impAll, piano, libri] = await Promise.all([
+    tutti(db, 'giorni'), db.prepare('SELECT id FROM docs WHERE col = ?').bind('diario').all(), leggiObiettivi(db),
+    leggi(db, 'impostazioni', 'allenamento'), caricaPiano(env, url), tutti(db, 'libri'),
+  ]);
+  const G = Object.fromEntries(giorni), D = new Set(diari.results.map(x => x.id));
+  const custom = ((obiettivi || {}).custom || []).filter(c => c && c.id);
+  const voci = iso => {
+    const g = G[iso] || {}, ab = g.abitudini || {}, mis = g.misure || {}, sal = g.saltati || {}, out = [];
+    const c = g.capitoli || {};
+    out.push({ id: 'briefing', e: '📰', n: 'Briefing', fatti: CAPITOLI.filter(k => c[k]).length, di: CAPITOLI.length });
+    for (const h of ABITUDINI) {
+      const o = obiettiviDi(obiettivi, h);
+      let on = o.giorni.includes(dow(iso));
+      if (h.id === 'allenamento') { const s = sessioneDi(iso, piano, impAll || {}); if (s !== undefined) on = !!s; }
+      if (!on) continue;
+      const fatto = !!(ab[h.id] || (o.obj && (mis[h.id] || 0) >= o.obj) || (h.id === 'diario' && D.has(iso)));
+      out.push({ id: h.id, e: NOMI[h.id][0], n: NOMI[h.id][1], stato: sal[h.id] ? 'saltato' : fatto ? 'fatto' : 'da fare', ...(o.obj ? { val: mis[h.id] || 0, obj: o.obj } : {}) });
+    }
+    for (const x of custom) {
+      if (!(x.giorni || []).includes(dow(iso))) continue;
+      out.push({ id: x.id, e: x.e || '✅', n: String(x.n || '').slice(0, 40), stato: sal[x.id] ? 'saltato' : ab[x.id] ? 'fatto' : 'da fare' });
+    }
+    return out;
+  };
+  // come l'app: ogni capitolo del briefing è un obiettivo, le abitudini saltate non contano
+  const conta = iso => {
+    if (iso < INIZIO) return { f: 0, t: 0 };
+    let f = 0, t = 0;
+    for (const v of voci(iso)) {
+      if (v.id === 'briefing') { f += v.fatti; t += v.di; } else if (v.stato !== 'saltato') { t++; if (v.stato === 'fatto') f++; }
+    }
+    return { f, t };
+  };
+  const pieno = iso => { const s = conta(iso); return s.t > 0 && s.f === s.t; };
+  let serie = 0, d = oggi;
+  if (!pieno(d)) d = addGiorni(d, -1);
+  while (d >= INIZIO && pieno(d) && serie < 3650) { serie++; d = addGiorni(d, -1); }
+  const settimana = [];
+  for (let i = 6; i >= 0; i--) { const iso = addGiorni(oggi, -i), s = conta(iso); settimana.push({ data: iso, pct: s.t ? Math.round(s.f * 100 / s.t) : null }); }
+  const s = conta(oggi);
+  const libro = libri.filter(([, b]) => b && b.stato === 'lettura').sort((a, b) => (b[1].agg || 0) - (a[1].agg || 0))[0];
+  return { data: oggi, fatti: s.f, totale: s.t, pct: s.t ? Math.round(s.f * 100 / s.t) : 0, serie, voci: voci(oggi), settimana, libro: libro ? String(libro[1].titolo || '').slice(0, 80) : null };
+}
