@@ -295,7 +295,12 @@
   "To pull through",
   "A long shot",
   "To be out of the loop",
-  "A game changer"
+  "A game changer",
+  "To unwrap",
+  "To be stuffed",
+  "Leftovers",
+  "A treat",
+  "To catch up with"
  ],
  "nautici": [
   "Leech",
@@ -712,7 +717,17 @@
   "Sandpaper",
   "Hand pump",
   "Filler",
-  "Individual recall"
+  "Individual recall",
+  "Backed sail",
+  "Catenary",
+  "V-drive",
+  "Shipwright",
+  "Sander",
+  "Starting line",
+  "Terminal block",
+  "Centreboard case",
+  "To yaw",
+  "Steward"
  ],
  "grammatica": [
   "Mixed conditionals",
@@ -756,7 +771,8 @@
   "Preposizioni di luogo: in, on, at",
   "For, since e ago",
   "Whoever, whatever, wherever, however: le parole in -ever",
-  "Esprimere lo scopo: to, in order to, so that"
+  "Esprimere lo scopo: to, in order to, so that",
+  "Preposizione + verbo in -ing (look forward to, before, without)"
  ],
  "modi_di_dire": [
   "To cut corners",
@@ -800,7 +816,8 @@
   "To rest on your oars",
   "To touch base",
   "To get the ball rolling",
-  "To be in it for the long haul"
+  "To be in it for the long haul",
+  "To be in someone's good books"
  ],
  "barche_vela": [
   "Outremer 51",
@@ -844,7 +861,8 @@
   "Dufour 44",
   "Lagoon 51",
   "Beneteau First 44",
-  "Hanse 418"
+  "Hanse 418",
+  "Solaris 44"
  ],
  "barche_motore": [
   "Riva Aquarama",
@@ -888,7 +906,8 @@
   "Prestige 520 Flybridge",
   "Jeanneau NC 37",
   "Fairline Phantom 65",
-  "Riva 76' Bahamas"
+  "Riva 76' Bahamas",
+  "Pardo 38"
  ],
  "riflessioni": [
   "Montaigne – Il nostro grande e glorioso capolavoro è vivere a proposito (vita)",
@@ -918,7 +937,8 @@
   "Rabindranath Tagore – Il riposo appartiene al lavoro come le palpebre agli occhi (riposo e lavoro)",
   "Albert Camus – Nel cuore dell'inverno ho imparato che c'era in me un'estate invincibile (forza interiore e stagioni)",
   "Marco Aurelio – L'anima si tinge dei pensieri (abitudini e pensieri)",
-  "Rainer Maria Rilke – Sii paziente verso tutto ciò che è irrisolto nel tuo cuore (pazienza e domande)"
+  "Rainer Maria Rilke – Sii paziente verso tutto ciò che è irrisolto nel tuo cuore (pazienza e domande)",
+  "Kahlil Gibran – È quando dai di te stesso che dai davvero (generosità e dono)"
  ],
  "curiosita": {
   "ai": [
@@ -942,7 +962,8 @@
    "Esperimento Georgetown-IBM, prima traduzione automatica (1954)",
    "Leggenda della rete che riconosceva i carri armati (shortcut learning)",
    "Perceptron sul New York Times (1958) e libro «Perceptrons» di Minsky e Papert (1969)",
-   "Premio Loebner (1991-2019)"
+   "Premio Loebner (1991-2019)",
+   "Filtro bayesiano anti-spam di Paul Graham («A Plan for Spam», 2002)"
   ],
   "nautica": [
    "Port e starboard: origine dei nomi (steerboard, larboard)",
@@ -965,7 +986,8 @@
    "Amerigo Vespucci, «la nave più bella del mondo» (1962)",
    "Mary Celeste, nave trovata senza equipaggio (1872)",
    "Carta della Corrente del Golfo di Franklin e Folger (1768-1770)",
-   "Triangolo delle Bermuda e le verifiche di Larry Kusche (1975)"
+   "Triangolo delle Bermuda e le verifiche di Larry Kusche (1975)",
+   "Naufragio della Santa María di Colombo, Natale 1492 (La Navidad)"
   ],
   "scienza": [
    "DNA: circa due metri in ogni cellula",
@@ -988,7 +1010,8 @@
    "Allicina: perché l'aglio tagliato profuma",
    "Effetto Mpemba: l'acqua calda che gela prima (1963-1969)",
    "Colori delle bolle di sapone (interferenza da film sottile)",
-   "Riflesso fotico dello starnuto"
+   "Riflesso fotico dello starnuto",
+   "Perché le conifere restano verdi d'inverno"
   ],
   "spazio": [
    "Su Venere il giorno dura più dell'anno",
@@ -1011,7 +1034,8 @@
    "Fondo cosmico a microonde scoperto per caso (Penzias e Wilson, 1964)",
    "Disco d'oro delle Voyager (1977)",
    "Evento di Tunguska (1908) e Asteroid Day",
-   "I 382 kg di campioni lunari Apollo"
+   "I 382 kg di campioni lunari Apollo",
+   "Earthrise, la foto dell'Apollo 8 (24 dicembre 1968)"
   ]
  },
  "fisco": [
@@ -1036,6 +1060,7 @@
   "Benetti Oasis 34M (34 m, Oasis Deck)",
   "Sanlorenzo SD118 (35,8 m, semidislocante)",
   "Azimut Grande 36 Metri (36 m)",
-  "Benetti B.Yond 37M (37 m, explorer)"
+  "Benetti B.Yond 37M (37 m, explorer)",
+  "Custom Line 120 (37 m)"
  ]
 }
