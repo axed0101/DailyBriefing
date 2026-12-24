@@ -60,12 +60,20 @@ jobs:
           ID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; print([x['udid'] for d in json.load(sys.stdin)['devices'].values() for x in d if x['name'].startswith('iPhone')][-1])")
           set -o pipefail
           xcodebuild test -project MyLife.xcodeproj -scheme MyLife -destination "id=$ID" \
-            -resultBundlePath build/prova.xcresult CODE_SIGNING_ALLOWED=NO 2>&1 | tee build.log | grep -E "error:|warning: .*swift|Test Case|TEST|failed" || { tail -60 build.log; exit 1; }
+            -resultBundlePath build/prova.xcresult CODE_SIGNING_ALLOWED=NO 2>&1 | tee build.log | grep -E "error:|warning: .*swift|Test Case|TEST|failed" || { tail -150 build.log; exit 1; }
       - name: Foto e registri
         if: always()
         run: |
           mkdir -p "$RUNNER_TEMP/esito"
           xcrun xcresulttool export attachments --path mylife/ios/build/prova.xcresult --output-path "$RUNNER_TEMP/esito" || true
+          # piccole copie delle foto anche nel registro, per chi non può scaricare l'artefatto
+          tail -40 "$RUNNER_TEMP/rete.log" || true
+          for f in "$RUNNER_TEMP"/esito/*.png; do
+            [ -f "$f" ] || continue
+            sips -s format jpeg -s formatOptions 55 -Z 900 "$f" --out "$RUNNER_TEMP/mini.jpg" >/dev/null
+            echo "FOTO $(basename "$f") $(base64 -i "$RUNNER_TEMP/mini.jpg" | tr -d '\n')"
+          done
+          grep -o '"suggestedHumanReadableName"[^,]*\|"exportedFileName"[^,]*' "$RUNNER_TEMP/esito/manifest.json" || true
           cp "$RUNNER_TEMP/rete.log" "$RUNNER_TEMP/worker.log" mylife/ios/build.log "$RUNNER_TEMP/esito/" || true
       - uses: actions/upload-artifact@v4
         if: always()
