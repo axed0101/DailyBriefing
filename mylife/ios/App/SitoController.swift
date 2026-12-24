@@ -1,0 +1,162 @@
+import UIKit
+import WebKit
+
+final class SitoController: UIViewController {
+    private static let casa: URL = {
+        #if DEBUG
+        // solo nelle prove: un server locale al posto del sito
+        if let s = ProcessInfo.processInfo.environment["MYLIFE_URL"], let u = URL(string: s) { return u }
+        #endif
+        return URL(string: "https://mylife.alessioderosas01.workers.dev/")!
+    }()
+
+    private var web: WKWebView!
+    private let avviso = UIStackView()
+    private var scaricati: [ObjectIdentifier: URL] = [:]
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        let fondo = UIColor(named: "Fondo")
+        view.backgroundColor = fondo
+
+        let conf = WKWebViewConfiguration()
+        conf.limitsNavigationsToAppBoundDomains = true // senza questo iOS non attiva la copia offline
+        conf.applicationNameForUserAgent = "MyLifeApp"
+        conf.allowsInlineMediaPlayback = true
+        web = WKWebView(frame: .zero, configuration: conf)
+        web.isOpaque = false
+        web.backgroundColor = fondo
+        web.scrollView.backgroundColor = fondo
+        web.scrollView.contentInsetAdjustmentBehavior = .never // ai margini pensa già il sito
+        web.allowsBackForwardNavigationGestures = true
+        web.navigationDelegate = self
+        web.uiDelegate = self
+        #if DEBUG
+        web.isInspectable = true
+        #endif
+        riempi(web)
+        preparaAvviso()
+        apri()
+    }
+
+    private func apri() {
+        avviso.isHidden = true
+        web.load(URLRequest(url: web.url ?? Self.casa))
+    }
+
+    private func riempi(_ v: UIView) {
+        v.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(v)
+        NSLayoutConstraint.activate([
+            v.topAnchor.constraint(equalTo: view.topAnchor), v.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+            v.leadingAnchor.constraint(equalTo: view.leadingAnchor), v.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+        ])
+    }
+
+    // si vede solo se manca la rete e non c'è ancora una copia salvata
+    private func preparaAvviso() {
+        let testo = UILabel()
+        testo.text = "Non riesco ad aprire MyLife.\nControlla la connessione."
+        testo.numberOfLines = 0
+        testo.textAlignment = .center
+        testo.textColor = .secondaryLabel
+        testo.font = .preferredFont(forTextStyle: .body)
+        var c = UIButton.Configuration.filled()
+        c.title = "Riprova"
+        c.baseBackgroundColor = UIColor(red: 0.95, green: 0.71, blue: 0.18, alpha: 1)
+        c.baseForegroundColor = .black
+        c.cornerStyle = .capsule
+        let riprova = UIButton(configuration: c, primaryAction: UIAction { [weak self] _ in self?.apri() })
+        avviso.axis = .vertical
+        avviso.alignment = .center
+        avviso.spacing = 20
+        avviso.addArrangedSubview(testo)
+        avviso.addArrangedSubview(riprova)
+        avviso.isHidden = true
+        avviso.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(avviso)
+        NSLayoutConstraint.activate([
+            avviso.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+            avviso.centerYAnchor.constraint(equalTo: view.centerYAnchor),
+        ])
+    }
+
+    private func delSito(_ u: URL) -> Bool { u.host == Self.casa.host && u.port == Self.casa.port }
+
+    private func fuori(_ u: URL) {
+        if ["http", "https", "mailto", "tel"].contains(u.scheme?.lowercased() ?? "") { UIApplication.shared.open(u) }
+    }
+
+    private func fallita(_ errore: Error) {
+        let e = errore as NSError
+        if e.code == NSURLErrorCancelled || e.domain == "WebKitErrorDomain" { return } // navigazione sostituita da un'altra
+        avviso.isHidden = false
+    }
+}
+
+extension SitoController: WKNavigationDelegate {
+    func webView(_ webView: WKWebView, decidePolicyFor azione: WKNavigationAction, decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
+        guard let u = azione.request.url else { return decisionHandler(.cancel) }
+        if azione.shouldPerformDownload { return decisionHandler(.download) }
+        // i link verso altri siti si aprono in Safari
+        if azione.targetFrame?.isMainFrame ?? true, ["http", "https", "mailto", "tel"].contains(u.scheme ?? ""), !delSito(u) {
+            fuori(u)
+            return decisionHandler(.cancel)
+        }
+        decisionHandler(.allow)
+    }
+
+    func webView(_ webView: WKWebView, didCommit navigation: WKNavigation!) { avviso.isHidden = true }
+    func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) { fallita(error) }
+
+    // iOS può chiudere la pagina in secondo piano per liberare memoria: la riapro
+    func webViewWebContentProcessDidTerminate(_ webView: WKWebView) { apri() }
+
+    func webView(_ webView: WKWebView, navigationAction: WKNavigationAction, didBecome download: WKDownload) { download.delegate = self }
+}
+
+// "Esporta" nelle Impostazioni di MyLife: il file si salva o si condivide dal foglio di iOS
+extension SitoController: WKDownloadDelegate {
+    func download(_ download: WKDownload, decideDestinationUsing response: URLResponse, suggestedFilename: String, completionHandler: @escaping (URL?) -> Void) {
+        let cartella = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try? FileManager.default.createDirectory(at: cartella, withIntermediateDirectories: true)
+        let file = cartella.appendingPathComponent(suggestedFilename)
+        scaricati[ObjectIdentifier(download)] = file
+        completionHandler(file)
+    }
+
+    func downloadDidFinish(_ download: WKDownload) {
+        guard let file = scaricati.removeValue(forKey: ObjectIdentifier(download)) else { return }
+        let foglio = UIActivityViewController(activityItems: [file], applicationActivities: nil)
+        foglio.popoverPresentationController?.sourceView = view
+        present(foglio, animated: true)
+    }
+
+    func download(_ download: WKDownload, didFailWithError error: Error, resumeData: Data?) {
+        scaricati[ObjectIdentifier(download)] = nil
+    }
+}
+
+// finestre di conferma del sito (per esempio "Salto allenamento oggi?") e link in una nuova scheda
+extension SitoController: WKUIDelegate {
+    func webView(_ webView: WKWebView, createWebViewWith configuration: WKWebViewConfiguration, for azione: WKNavigationAction, windowFeatures: WKWindowFeatures) -> WKWebView? {
+        if let u = azione.request.url { if delSito(u) { webView.load(azione.request) } else { fuori(u) } }
+        return nil
+    }
+
+    func webView(_ webView: WKWebView, runJavaScriptAlertPanelWithMessage message: String, initiatedByFrame frame: WKFrameInfo, completionHandler: @escaping () -> Void) {
+        chiedi(message, annulla: false) { _ in completionHandler() }
+    }
+
+    func webView(_ webView: WKWebView, runJavaScriptConfirmPanelWithMessage message: String, initiatedByFrame frame: WKFrameInfo, completionHandler: @escaping (Bool) -> Void) {
+        chiedi(message, annulla: true, completionHandler)
+    }
+
+    private func chiedi(_ testo: String, annulla: Bool, _ fine: @escaping (Bool) -> Void) {
+        guard presentedViewController == nil, view.window != nil else { return fine(false) }
+        let a = UIAlertController(title: nil, message: testo, preferredStyle: .alert)
+        if annulla { a.addAction(UIAlertAction(title: "Annulla", style: .cancel) { _ in fine(false) }) }
+        a.addAction(UIAlertAction(title: "OK", style: .default) { _ in fine(true) })
+        present(a, animated: true)
+    }
+}

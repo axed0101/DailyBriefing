@@ -1055,12 +1055,20 @@ if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('messag
   const u=new URL(d.url,location.origin);if(u.origin!==location.origin)return;
   if(u.pathname==='/'||u.pathname===''){if(location.pathname!=='/')location.href=u.href;else{location.hash=u.hash||'#/';render(false);}}else location.href=u.href;});
 /* all'avvio: se le notifiche sono già permesse, tengo aggiornata l'iscrizione */
+/* copia offline: le pagine di MyLife (/mylife-sw.js) e il briefing di oggi con le foto (/briefing/sw.js) */
+async function preparaOffline(){
+  if(!('serviceWorker' in navigator))return;
+  for(const [f,scope] of [['/mylife-sw.js','/'],['/briefing/sw.js','/briefing/']]){
+    try{const reg=await navigator.serviceWorker.register(f,{scope}),w=reg.active||reg.waiting||reg.installing;if(w)w.postMessage('prepara');}catch(e){}
+  }
+}
 async function rinnovaIscrizione(){try{if(pushOk()&&Notification.permission==='granted')await iscrivi();}catch(e){}}
 async function drawNotifiche(){
   const el=$('#notif');if(!el)return;const ps=PSET();
   const voci=PM_VOCI.concat(HABITS.filter(h=>h.custom).map(h=>[h.id,h.e+' '+h.n]));
   let stato,btn='';
-  if(!pushOk())stato='Questo browser non supporta le notifiche.';
+  if(/MyLifeApp/.test(navigator.userAgent))stato='Nell\'app installata le notifiche non ci sono ancora: per riceverle tieni anche MyLife aggiunta da Safari alla schermata Home.';
+  else if(!pushOk())stato='Questo browser non supporta le notifiche.';
   else if(!standalone())stato='Apri MyLife dall\'icona sulla schermata Home per attivare le notifiche.';
   else if(Notification.permission==='denied')stato='Notifiche bloccate: riattivale in Impostazioni › Notifiche › MyLife.';
   else{let sub=null;try{const reg=await navigator.serviceWorker.getRegistration('/');sub=reg&&await reg.pushManager.getSubscription();}catch(e){}
@@ -1134,6 +1142,7 @@ async function checkVer(){try{const r=await fetch('/versione.json',{cache:'no-st
   DB.load();render(false);checkVer();rinnovaIscrizione();
   await Promise.all([DB.pull(),BR.today(),loadPiano()]);
   syncCaps();DB.flush();render(true);
+  if(navigator.onLine!==false)preparaOffline();
 })();
 </script>
 </body>

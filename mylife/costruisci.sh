@@ -27,4 +27,34 @@ i = s.rfind('</body>')
 s = s[:i] + snip + s[i:] if i >= 0 else s + snip
 open(p, 'w', encoding='utf-8').write(s)
 PY
+# copia offline del briefing: nella copia pubblicata il suo service worker non deve cancellare quella di MyLife,
+# e si aggiorna anche quando apro MyLife (messaggio "prepara"), non solo quando apro il briefing
+if [ -f dist/briefing/sw.js ]; then
+python3 - <<'PY'
+p = 'dist/briefing/sw.js'
+s = open(p, encoding='utf-8').read()
+vecchio = 'if (!keep.includes(k)) await caches.delete(k);'
+if vecchio in s:
+    s = s.replace(vecchio, "if (k.startsWith('briefing-') && !keep.includes(k)) await caches.delete(k);")
+else:
+    print('ATTENZIONE: sw.js del briefing cambiato, controllare che non cancelli la copia di MyLife')
+s += """
+self.addEventListener('message', e => {
+  if (e.data !== 'prepara') return;
+  e.waitUntil((async () => {
+    const c = await caches.open(SHELL);
+    for (const u of ['./', 'data/oggi.json']) {
+      try {
+        const r = await fetch(new Request(u, {cache: 'no-cache'}));
+        if (!r.ok || r.redirected) continue;
+        await c.put(u, r.clone());
+        if (u === 'data/oggi.json') await cacheImages(await r.json());
+      } catch (x) {}
+    }
+  })());
+});
+"""
+open(p, 'w', encoding='utf-8').write(s)
+PY
+fi
 echo "dist pronto: $(find dist -type f | wc -l) file"

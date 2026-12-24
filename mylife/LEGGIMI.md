@@ -44,3 +44,15 @@ Codice del server in `src/promemoria.js`, pagina in Altro → Promemoria (con la
 - `GET /api/promemoria/completare?chiave=…` restituisce i codici dei promemoria consegnati negli ultimi 2 giorni che in MyLife risultano già fatti (per esempio il briefing quando sono completati tutti e 5 i capitoli): il comando «MyLife Completati» li spunta in Promemoria.
 - Nella copia pubblicata del briefing (`ritorno-briefing.html`) i capitoli completati vengono salvati subito nel database; quando sono tutti fatti compare il pulsante «Spunta il promemoria», che avvia il comando «MyLife Completati».
 - La chiave si genera dall'app; nel database ne resta solo l'impronta (raccolta `segreti`, non leggibile dall'API generica). Gli orari stanno in `impostazioni/promemoria`.
+
+## Copia offline
+Con la rete MyLife si apre sempre dal sito; senza rete dall'ultima copia salvata sul telefono.
+- `public/mylife-sw.js` salva le pagine di MyLife (prima la rete, la copia solo se la rete manca o tarda più di 5 secondi). `/api/` ne resta fuori: i dati li tiene l'app in localStorage, con la coda delle modifiche.
+- Il briefing usa il suo `sw.js`. `costruisci.sh` ritocca solo la copia pubblicata: non cancella la copia di MyLife e si aggiorna (foto comprese) ogni volta che si apre MyLife, non solo il briefing.
+
+## App per iPhone (`mylife/ios`)
+Un guscio in Swift che apre il sito a tutto schermo. Si aggiorna solo quando cambia il guscio: le modifiche a MyLife arrivano dal sito.
+- `project.yml` descrive il progetto (lo crea XcodeGen), `App/` il codice, `Prove/` la prova automatica (accesso, home, riapertura senza rete) con `server_prova.py`.
+- `.github/workflows/mylife-ios.yml`: sui branch `claude/**` compila e prova su un iPhone simulato (foto e registri nell'artefatto `esito-prova`); su main manda l'app a TestFlight, a ogni modifica di `mylife/ios` e ogni due mesi, prima che scadano i 90 giorni.
+- Secret: `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8`, `APPLE_TEAM_ID`. Se il Bundle ID registrato da Apple non è `app.mylife.personale`, va nella variabile `IOS_BUNDLE_ID` (Settings › Secrets and variables › Actions › Variables).
+- Le notifiche web non funzionano dentro l'app: servono quelle di Apple (APNs), ancora da fare.

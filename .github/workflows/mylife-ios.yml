@@ -1,0 +1,118 @@
+name: MyLife per iPhone
+
+# Sui branch claude/**: compila l'app e la prova su un iPhone simulato, anche senza rete.
+# Su main: la compila e la manda a TestFlight, quando cambia mylife/ios e ogni due mesi
+#   (le versioni di TestFlight scadono dopo 90 giorni).
+# Secret usati: ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8, APPLE_TEAM_ID.
+# Variabile facoltativa: IOS_BUNDLE_ID (altrimenti app.mylife.personale).
+
+on:
+  push:
+    branches: [main, "claude/**"]
+    paths: ["mylife/ios/**", ".github/workflows/mylife-ios.yml"]
+  schedule:
+    - cron: "17 3 4 */2 *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mylife-ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  prova:
+    if: github.ref != 'refs/heads/main'
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: MyLife in locale, con una rete che si può staccare
+        env:
+          WRANGLER_SEND_METRICS: "false"
+        run: |
+          command -v sha1sum >/dev/null || brew install --quiet coreutils
+          npm install --global --silent wrangler@4.170.0
+          bash mylife/costruisci.sh --senza-foto
+          cd mylife
+          echo "PASSWORD=prova" > .dev.vars
+          wrangler d1 execute mylife --local --file=schema.sql
+          nohup wrangler dev --local --port 8788 > "$RUNNER_TEMP/worker.log" 2>&1 &
+          nohup python3 ios/server_prova.py 8787 8788 > "$RUNNER_TEMP/rete.log" 2>&1 &
+          for i in $(seq 60); do curl -sf -o /dev/null http://localhost:8787/login && exit 0; sleep 1; done
+          cat "$RUNNER_TEMP/worker.log"; exit 1
+      - name: Progetto
+        working-directory: mylife/ios
+        run: |
+          brew install --quiet xcodegen
+          xcodegen generate
+          # solo per la prova: il server locale vale come dominio dell'app
+          /usr/libexec/PlistBuddy -c "Add :WKAppBoundDomains: string localhost" \
+            -c "Add :NSAppTransportSecurity:NSAllowsLocalNetworking bool true" App/Info.plist
+      - name: Prova sull'iPhone simulato
+        working-directory: mylife/ios
+        run: |
+          xcodebuild -version
+          ID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; print([x['udid'] for d in json.load(sys.stdin)['devices'].values() for x in d if x['name'].startswith('iPhone')][-1])")
+          set -o pipefail
+          xcodebuild test -project MyLife.xcodeproj -scheme MyLife -destination "id=$ID" \
+            -resultBundlePath build/prova.xcresult CODE_SIGNING_ALLOWED=NO 2>&1 | tee build.log | grep -E "error:|warning: .*swift|Test Case|TEST|failed" || { tail -60 build.log; exit 1; }
+      - name: Foto e registri
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/esito"
+          xcrun xcresulttool export attachments --path mylife/ios/build/prova.xcresult --output-path "$RUNNER_TEMP/esito" || true
+          cp "$RUNNER_TEMP/rete.log" "$RUNNER_TEMP/worker.log" mylife/ios/build.log "$RUNNER_TEMP/esito/" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: esito-prova
+          path: ${{ runner.temp }}/esito
+          retention-days: 7
+
+  testflight:
+    if: github.ref == 'refs/heads/main'
+    runs-on: macos-26
+    timeout-minutes: 40
+    env:
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      BUNDLE_ID: ${{ vars.IOS_BUNDLE_ID || 'app.mylife.personale' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Controlla i secret di Apple
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          for n in ASC_KEY_ID ASC_ISSUER_ID ASC_KEY_P8 APPLE_TEAM_ID; do
+            [ -n "${!n}" ] || { echo "::error::Manca il secret $n (Settings > Secrets and variables > Actions)"; exit 1; }
+          done
+          umask 077
+          printf '%s\n' "$ASC_KEY_P8" > "$RUNNER_TEMP/chiave.p8"
+      - name: Compila
+        working-directory: mylife/ios
+        run: |
+          brew install --quiet xcodegen
+          xcodegen generate
+          # senza firma: la mette il passo dopo, con il certificato gestito da Apple (così non se ne crea uno a ogni giro)
+          xcodebuild archive -quiet -project MyLife.xcodeproj -scheme MyLife -destination "generic/platform=iOS" \
+            -archivePath build/MyLife.xcarchive CODE_SIGNING_ALLOWED=NO \
+            PRODUCT_BUNDLE_IDENTIFIER="$BUNDLE_ID" CURRENT_PROJECT_VERSION="${{ github.run_number }}.${{ github.run_attempt }}"
+      - name: Firma e manda a TestFlight
+        working-directory: mylife/ios
+        run: |
+          O=build/opzioni.plist
+          /usr/libexec/PlistBuddy -c "Add :method string app-store-connect" -c "Add :destination string upload" \
+            -c "Add :signingStyle string automatic" -c "Add :teamID string $APPLE_TEAM_ID" \
+            -c "Add :manageAppVersionAndBuildNumber bool false" "$O"
+          xcodebuild -exportArchive -archivePath build/MyLife.xcarchive -exportPath build/esito -exportOptionsPlist "$O" \
+            -allowProvisioningUpdates -authenticationKeyPath "$RUNNER_TEMP/chiave.p8" \
+            -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+      - name: Cancella la chiave
+        if: always()
+        run: rm -f "$RUNNER_TEMP/chiave.p8"

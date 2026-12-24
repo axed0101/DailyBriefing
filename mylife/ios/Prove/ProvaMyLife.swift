@@ -1,0 +1,43 @@
+import XCTest
+
+// Accesso, home, chiusura dell'app, rete staccata, riapertura: MyLife e il briefing devono aprirsi lo stesso.
+// Il server di prova è mylife/ios/server_prova.py.
+final class ProvaMyLife: XCTestCase {
+    let base = "http://localhost:8787"
+
+    func rete(_ stato: String) async throws { _ = try await URLSession.shared.data(from: URL(string: "\(base)/__\(stato)")!) }
+
+    @MainActor func foto(_ nome: String) {
+        let f = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        f.name = nome
+        f.lifetime = .keepAlways
+        add(f)
+    }
+
+    @MainActor func testAccessoEPoiSenzaRete() async throws {
+        continueAfterFailure = false
+        try await rete("acceso")
+        let app = XCUIApplication()
+        app.launchEnvironment["MYLIFE_URL"] = "\(base)/"
+        app.launch()
+        let password = app.webViews.secureTextFields.firstMatch
+        XCTAssertTrue(password.waitForExistence(timeout: 60), "manca la pagina di accesso")
+        password.tap()
+        password.typeText("prova")
+        app.webViews.buttons["Entra"].tap()
+        let home = app.webViews.staticTexts.containing(NSPredicate(format: "label CONTAINS 'Briefing di oggi'")).firstMatch
+        XCTAssertTrue(home.waitForExistence(timeout: 30), "la home non si apre")
+        try await Task.sleep(nanoseconds: 8_000_000_000) // il tempo di salvare la copia
+        foto("1-home")
+
+        app.terminate()
+        try await rete("spento")
+        app.launch()
+        let ok = home.waitForExistence(timeout: 30)
+        try await Task.sleep(nanoseconds: 2_000_000_000)
+        foto("2-home-senza-rete")
+        XCTAssertTrue(ok, "senza rete la home non si apre")
+        XCTAssertFalse(app.buttons["Riprova"].isHittable)
+        try await rete("acceso")
+    }
+}
