@@ -1,6 +1,7 @@
 name: MyLife per iPhone
 
-# Sui branch claude/**: compila l'app e la prova su un iPhone simulato, anche senza rete.
+# Sui branch claude/**: compila l'app e basta (veloce). Con [prova] nel messaggio del commit, o avviandolo
+#   a mano dal branch, fa anche la prova completa su un iPhone simulato, anche senza rete.
 # Su main: la compila e la manda a TestFlight, quando cambia mylife/ios e ogni due mesi
 #   (le versioni di TestFlight scadono dopo 90 giorni).
 # Secret usati: ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8, APPLE_TEAM_ID.
@@ -22,8 +23,24 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  prova:
+  compila:
     if: github.ref != 'refs/heads/main'
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compila l'app come per TestFlight, senza firma
+        working-directory: mylife/ios
+        run: |
+          brew install --quiet xcodegen
+          xcodegen generate
+          set -o pipefail
+          xcodebuild build -quiet -project MyLife.xcodeproj -scheme MyLife -configuration Release \
+            -destination "generic/platform=iOS" -derivedDataPath build CODE_SIGNING_ALLOWED=NO
+          ls build/Build/Products/Release-iphoneos/MyLife.app/PlugIns
+
+  prova:
+    if: github.ref != 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[prova]'))
     runs-on: macos-26
     timeout-minutes: 40
     steps:

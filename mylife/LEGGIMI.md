@@ -53,7 +53,7 @@ Con la rete MyLife si apre sempre dal sito; senza rete dall'ultima copia salvata
 ## App per iPhone (`mylife/ios`)
 Un guscio in Swift che apre il sito a tutto schermo. Si aggiorna solo quando cambia il guscio: le modifiche a MyLife arrivano dal sito.
 - `project.yml` descrive il progetto (lo crea XcodeGen), `App/` il codice, `Prove/` la prova automatica (accesso, home, riapertura senza rete) con `server_prova.py`.
-- `.github/workflows/mylife-ios.yml`: sui branch `claude/**` compila e prova su un iPhone simulato (foto e registri nell'artefatto `esito-prova`); su main manda l'app a TestFlight, a ogni modifica di `mylife/ios` e ogni due mesi, prima che scadano i 90 giorni.
+- `.github/workflows/mylife-ios.yml`: sui branch `claude/**` compila soltanto; con `[prova]` nel messaggio del commit fa anche la prova su un iPhone simulato (foto e registri nell'artefatto `esito-prova`); su main manda l'app a TestFlight, a ogni modifica di `mylife/ios` e ogni due mesi, prima che scadano i 90 giorni.
 - Secret: `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8`, `APPLE_TEAM_ID`. Se il Bundle ID registrato da Apple non è `app.mylife.personale`, va nella variabile `IOS_BUNDLE_ID` (Settings › Secrets and variables › Actions › Variables).
 - Widget (`Widget/`, viste in `Comune/`): piccolo, medio, grande e schermata di blocco. Leggono `GET /api/riepilogo` con l'accesso fatto nell'app, passato nel portachiavi condiviso; si aggiornano uscendo dall'app e ogni 30 minuti circa. Il tocco apre la sezione giusta (`mylife://apri/…`).
 - `GET /api/widget` (pubblico, solo spunte) serve soltanto al widget fatto con Claude: quando non si usa più, va tolto da `src/worker.js`.

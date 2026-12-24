@@ -85,6 +85,21 @@ struct Riepilogo: Codable {
 
     /// prima le cose da fare, poi le fatte, poi le saltate
     var inOrdine: [Voce] { [.daFare, .fatto, .saltato].flatMap { s in voci.filter { $0.come == s } } }
+    /// da lunedì a domenica; i giorni che devono ancora venire sono vuoti
+    var questaSettimana: [Giorno] {
+        let f = DateFormatter()
+        f.locale = Locale(identifier: "en_US_POSIX")
+        f.timeZone = TimeZone(identifier: "UTC")
+        f.dateFormat = "yyyy-MM-dd"
+        guard let oggi = f.date(from: data) else { return settimana }
+        var c = Calendar(identifier: .gregorian)
+        c.timeZone = f.timeZone
+        let daLunedi = (c.component(.weekday, from: oggi) + 5) % 7
+        return (0..<7).map { i in
+            let g = f.string(from: oggi.addingTimeInterval(Double(i - daLunedi) * 86400))
+            return settimana.first { $0.data == g } ?? Giorno(data: g, pct: nil)
+        }
+    }
     var completo: Bool { totale > 0 && fatti >= totale }
 
     static var roma: Calendar = {

@@ -45,7 +45,7 @@ struct Settimana: View {
     var altezza: CGFloat
     var body: some View {
         HStack(alignment: .bottom, spacing: 0) {
-            ForEach(r.settimana) { g in
+            ForEach(r.questaSettimana) { g in
                 VStack(spacing: 3) {
                     Capsule().fill((g.pct ?? 0) == 0 ? Tinta.testo.opacity(0.13) : g.pct! >= 100 ? Tinta.verde : Tinta.sole)
                         .frame(width: 7, height: max(7, altezza * CGFloat(g.pct ?? 0) / 100))
@@ -56,7 +56,7 @@ struct Settimana: View {
             }
         }
         .accessibilityElement()
-        .accessibilityLabel("Ultimi 7 giorni")
+        .accessibilityLabel("Questa settimana, da lunedì a domenica")
     }
 }
 
@@ -129,13 +129,13 @@ struct Medio: View {
         HStack(spacing: 18) {
             VStack(spacing: 0) {
                 Anello(r: r, lato: 66)
-                Spacer(minLength: 4)
+                Spacer(minLength: 3).frame(maxHeight: 5)
                 HStack(spacing: 8) {
                     Text("\(r.fatti) di \(r.totale)").font(.system(size: 13, weight: .bold)).foregroundStyle(Tinta.testo)
                     Fiamma(r: r)
                 }
-                Spacer(minLength: 4)
-                Settimana(r: r, altezza: 20)
+                Spacer(minLength: 6)
+                Settimana(r: r, altezza: 14)
             }
             .frame(width: 96)
             Elenco(r: r, massimo: 6, corpo: 13)
