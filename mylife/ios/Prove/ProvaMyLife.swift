@@ -21,12 +21,12 @@ final class ProvaMyLife: XCTestCase {
         app.launchEnvironment["MYLIFE_URL"] = "\(base)/"
         app.launch()
         let password = app.webViews.secureTextFields.firstMatch
-        XCTAssertTrue(password.waitForExistence(timeout: 60), "manca la pagina di accesso")
+        XCTAssertTrue(password.waitForExistence(timeout: 180), "manca la pagina di accesso")
         password.tap()
         password.typeText("prova")
         app.webViews.buttons["Entra"].tap()
         let home = app.webViews.staticTexts.containing(NSPredicate(format: "label CONTAINS[c] 'Briefing di oggi'")).firstMatch
-        let entrato = home.waitForExistence(timeout: 30)
+        let entrato = home.waitForExistence(timeout: 90)
         if !entrato { foto("0-dopo-la-password"); print(app.debugDescription) }
         XCTAssertTrue(entrato, "la home non si apre")
         try await Task.sleep(nanoseconds: 8_000_000_000) // il tempo di salvare la copia

@@ -5,6 +5,8 @@ import WidgetKit
 final class SitoController: UIViewController {
     private static let casa = Sito.casa
     private var daAprire: URL?
+    private var ultimo: URL?
+    private var riprova: Timer?
     private var web: WKWebView!
     private let avviso = UIStackView()
     private var scaricati: [ObjectIdentifier: URL] = [:]
@@ -35,9 +37,10 @@ final class SitoController: UIViewController {
     }
 
     private func apri() {
-        avviso.isHidden = true
-        web.load(URLRequest(url: daAprire ?? web.url ?? Self.casa))
+        riprova?.invalidate()
+        ultimo = daAprire ?? web.url ?? ultimo ?? Self.casa
         daAprire = nil
+        web.load(URLRequest(url: ultimo ?? Self.casa))
     }
 
     /// mylife://apri/briefing/ oppure mylife://apri/!/studio, che sta per /#/studio
@@ -115,7 +118,11 @@ final class SitoController: UIViewController {
     private func fallita(_ errore: Error) {
         let e = errore as NSError
         if e.code == NSURLErrorCancelled || e.domain == "WebKitErrorDomain" { return } // navigazione sostituita da un'altra
+        print("apertura non riuscita: \(e.domain) \(e.code) \(e.localizedDescription)")
         avviso.isHidden = false
+        // riprova da solo finché non torna la rete; il pulsante serve solo ad anticipare
+        riprova?.invalidate()
+        riprova = Timer.scheduledTimer(withTimeInterval: 4, repeats: false) { [weak self] _ in self?.apri() }
     }
 }
 
