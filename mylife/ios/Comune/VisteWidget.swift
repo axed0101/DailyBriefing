@@ -47,7 +47,7 @@ struct Settimana: View {
         HStack(alignment: .bottom, spacing: 0) {
             ForEach(r.settimana) { g in
                 VStack(spacing: 3) {
-                    Capsule().fill(g.pct == nil ? Tinta.testo.opacity(0.13) : g.pct! >= 100 ? Tinta.verde : Tinta.sole)
+                    Capsule().fill((g.pct ?? 0) == 0 ? Tinta.testo.opacity(0.13) : g.pct! >= 100 ? Tinta.verde : Tinta.sole)
                         .frame(width: 7, height: max(7, altezza * CGFloat(g.pct ?? 0) / 100))
                     Text(g.iniziale).font(.system(size: 10, weight: g.data == r.data ? .bold : .regular))
                         .foregroundStyle(g.data == r.data ? Tinta.testo : Tinta.grigio)
