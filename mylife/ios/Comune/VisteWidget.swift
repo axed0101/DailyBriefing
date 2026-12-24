@@ -89,9 +89,15 @@ struct Elenco: View {
     var massimo: Int
     var corpo: CGFloat
     var body: some View {
-        // le cose da fare stanno in cima: spuntandone una scende in fondo e salgono quelle nascoste
+        let tutte = r.inOrdine, qui = tutte.count > massimo ? Array(tutte.prefix(massimo - 1)) : tutte
         VStack(spacing: 0) {
-            ForEach(Array(r.inOrdine.prefix(massimo))) { Riga(v: $0, corpo: corpo) }
+            ForEach(qui) { Riga(v: $0, corpo: corpo) }
+            if qui.count < tutte.count {
+                Link(destination: apri("/#/obiettivi")) {
+                    Text("+ altri \(tutte.count - qui.count)").font(.system(size: corpo, weight: .semibold)).foregroundStyle(Tinta.grigio)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+                }
+            }
         }
     }
 }
