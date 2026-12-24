@@ -1,15 +1,10 @@
 import UIKit
 import WebKit
+import WidgetKit
 
 final class SitoController: UIViewController {
-    private static let casa: URL = {
-        #if DEBUG
-        // solo nelle prove: un server locale al posto del sito
-        if let s = ProcessInfo.processInfo.environment["MYLIFE_URL"], let u = URL(string: s) { return u }
-        #endif
-        return URL(string: "https://mylife.alessioderosas01.workers.dev/")!
-    }()
-
+    private static let casa = Sito.casa
+    private var daAprire: URL?
     private var web: WKWebView!
     private let avviso = UIStackView()
     private var scaricati: [ObjectIdentifier: URL] = [:]
@@ -41,7 +36,37 @@ final class SitoController: UIViewController {
 
     private func apri() {
         avviso.isHidden = true
-        web.load(URLRequest(url: web.url ?? Self.casa))
+        web.load(URLRequest(url: daAprire ?? web.url ?? Self.casa))
+        daAprire = nil
+    }
+
+    /// mylife://apri/briefing/ oppure mylife://apri/!/studio, che sta per /#/studio
+    func apri(collegamento u: URL) {
+        guard u.scheme == "mylife", u.host == "apri" else { return }
+        let percorso = u.path(percentEncoded: true).replacingOccurrences(of: "/!", with: "/#")
+        guard let meta = URL(string: percorso, relativeTo: Self.casa)?.absoluteURL, delSito(meta) else { return }
+        daAprire = meta
+        if isViewLoaded { apri() } // altrimenti ci pensa viewDidLoad
+    }
+
+    func aggiornaWidget() {
+        let compito = UIApplication.shared.beginBackgroundTask()
+        Task { @MainActor in
+            await ricordaAccesso()
+            try? await Task.sleep(nanoseconds: 2_000_000_000) // il tempo di salvare sul sito le ultime spunte
+            WidgetCenter.shared.reloadAllTimelines()
+            UIApplication.shared.endBackgroundTask(compito)
+        }
+    }
+
+    /// passa ai widget l'accesso fatto nel sito, e lo toglie quando esci da MyLife
+    @MainActor private func ricordaAccesso() async {
+        guard web != nil else { return }
+        let c = await web.configuration.websiteDataStore.httpCookieStore.allCookies().first { $0.name == "mylife" && $0.domain == Self.casa.host }
+        guard c?.value != Accesso.leggi() else { return }
+        let esito = Accesso.salva(c?.value)
+        if esito != errSecSuccess { print("portachiavi: \(esito)") }
+        WidgetCenter.shared.reloadAllTimelines()
     }
 
     private func riempi(_ v: UIView) {
@@ -106,6 +131,7 @@ extension SitoController: WKNavigationDelegate {
         decisionHandler(.allow)
     }
 
+    func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) { Task { await ricordaAccesso() } }
     func webView(_ webView: WKWebView, didCommit navigation: WKNavigation!) { avviso.isHidden = true }
     func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) { fallita(error) }
 

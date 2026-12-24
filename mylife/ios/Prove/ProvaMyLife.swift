@@ -43,5 +43,15 @@ final class ProvaMyLife: XCTestCase {
         XCTAssertTrue(ok, "senza rete la home non si apre")
         XCTAssertFalse(app.buttons["Riprova"].exists)
         try await rete("acceso")
+
+        // i widget: con i dati d'esempio, poi con quelli veri del server (accesso preso dal portachiavi)
+        for (v, nome) in [("esempio", "5-widget-esempio"), ("vera", "6-widget-server")] {
+            app.terminate()
+            app.launchEnvironment["MYLIFE_VETRINA"] = v
+            app.launch()
+            let pronta = app.staticTexts["vetrina pronta"].waitForExistence(timeout: 60)
+            foto(nome)
+            XCTAssertTrue(pronta, "widget \(v): \(app.staticTexts.firstMatch.label)")
+        }
     }
 }

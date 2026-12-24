@@ -116,6 +116,7 @@ async function login(req, env) {
 async function api(req, env, url) {
   const parti = url.pathname.split('/').filter(Boolean); // ['api', 'docs', col, id?]
   if (parti[1] === 'stato') return json({ ok: true, ora: Date.now() });
+  if (parti[1] === 'riepilogo' && req.method === 'GET') return json(await riepilogoWidget(env, url)); // widget dell'app iPhone, con l'accesso
   if (parti[1] === 'notifiche') return apiNotifiche(req, env, url, parti[2]);
   if (parti[1] === 'promemoria' && req.method === 'POST') {
     if (parti[2] === 'chiave') return nuovaChiave(env);

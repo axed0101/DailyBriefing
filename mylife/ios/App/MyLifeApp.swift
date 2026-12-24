@@ -1,24 +1,46 @@
 import SwiftUI
+import WidgetKit
 
 // L'app è un guscio: apre MyLife dal sito a tutto schermo. Pagine, dati e password restano sul sito,
 // quindi le modifiche a MyLife arrivano senza una nuova versione dell'app.
 // Senza rete il sito si apre dalla copia salvata dal suo service worker (mylife/public/mylife-sw.js).
 @main
 struct MyLifeApp: App {
+    @Environment(\.scenePhase) private var fase
+    @State private var sito = SitoController()
+
     var body: some Scene {
         WindowGroup {
             ZStack {
                 Color("Fondo").ignoresSafeArea()
-                Sito()
-                    .ignoresSafeArea(.container, edges: .bottom)
-                    .ignoresSafeArea(.keyboard)
+                contenuto
             }
             .preferredColorScheme(.dark)
+            .onOpenURL { sito.apri(collegamento: $0) } // tocco su un widget
         }
+        .onChange(of: fase) { _, f in
+            // uscendo dall'app i widget si aggiornano con quello che hai appena spuntato
+            if f == .background { sito.aggiornaWidget() }
+        }
+    }
+
+    @ViewBuilder private var contenuto: some View {
+        #if DEBUG
+        if let v = ProcessInfo.processInfo.environment["MYLIFE_VETRINA"] { Vetrina(vera: v == "vera") } else { web }
+        #else
+        web
+        #endif
+    }
+
+    private var web: some View {
+        VistaSito(controller: sito)
+            .ignoresSafeArea(.container, edges: .bottom)
+            .ignoresSafeArea(.keyboard)
     }
 }
 
-struct Sito: UIViewControllerRepresentable {
-    func makeUIViewController(context: Context) -> SitoController { SitoController() }
+struct VistaSito: UIViewControllerRepresentable {
+    let controller: SitoController
+    func makeUIViewController(context: Context) -> SitoController { controller }
     func updateUIViewController(_ c: SitoController, context: Context) {}
 }

@@ -60,7 +60,7 @@ jobs:
           ID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; print([x['udid'] for d in json.load(sys.stdin)['devices'].values() for x in d if x['name'].startswith('iPhone')][-1])")
           set -o pipefail
           xcodebuild test -project MyLife.xcodeproj -scheme MyLife -destination "id=$ID" \
-            -resultBundlePath build/prova.xcresult CODE_SIGNING_ALLOWED=NO 2>&1 | tee build.log | grep -E "error:|warning: .*swift|Test Case|TEST|failed" || { tail -150 build.log; exit 1; }
+            -resultBundlePath build/prova.xcresult CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual 2>&1 | tee build.log | grep -E "error:|warning: .*swift|Test Case|TEST|failed" || { tail -150 build.log; exit 1; }
       - name: Foto e registri
         if: always()
         run: |
@@ -110,7 +110,12 @@ jobs:
           # senza firma: la mette il passo dopo, con il certificato gestito da Apple (così non se ne crea uno a ogni giro)
           xcodebuild archive -quiet -project MyLife.xcodeproj -scheme MyLife -destination "generic/platform=iOS" \
             -archivePath build/MyLife.xcarchive CODE_SIGNING_ALLOWED=NO \
-            PRODUCT_BUNDLE_IDENTIFIER="$BUNDLE_ID" CURRENT_PROJECT_VERSION="${{ github.run_number }}.${{ github.run_attempt }}"
+            BASE_ID="$BUNDLE_ID" CURRENT_PROJECT_VERSION="${{ github.run_number }}.${{ github.run_attempt }}"
+          # i permessi (portachiavi in comune) vanno scritti ora: la firma vera li riprende da qui
+          sed "s/\$(AppIdentifierPrefix)/$APPLE_TEAM_ID./" App/MyLife.entitlements > build/permessi.plist
+          A=build/MyLife.xcarchive/Products/Applications/MyLife.app
+          codesign --force --sign - --entitlements build/permessi.plist "$A/PlugIns/MyLifeWidget.appex"
+          codesign --force --sign - --entitlements build/permessi.plist "$A"
       - name: Firma e manda a TestFlight
         working-directory: mylife/ios
         run: |

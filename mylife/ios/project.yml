@@ -8,15 +8,17 @@ settings:
     SWIFT_VERSION: "5.0"
     MARKETING_VERSION: "1.0"
     CURRENT_PROJECT_VERSION: "1"
+    BASE_ID: app.mylife.personale
     TARGETED_DEVICE_FAMILY: "1"
 targets:
   MyLife:
     type: application
     platform: iOS
-    sources: [App]
+    sources: [App, Comune]
+    dependencies: [{ target: MyLifeWidget }]
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: app.mylife.personale
+        PRODUCT_BUNDLE_IDENTIFIER: $(BASE_ID)
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
     info:
       path: App/Info.plist
@@ -32,7 +34,30 @@ targets:
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         # il dominio "dell'app": permette al sito di tenere la copia offline (service worker)
         WKAppBoundDomains: [mylife.alessioderosas01.workers.dev]
+        CFBundleURLTypes: [{ CFBundleURLName: mylife, CFBundleURLSchemes: [mylife] }]
         NSCameraUsageDescription: Serve solo se scatti una foto da aggiungere a MyLife.
+    entitlements: &condiviso
+      path: App/MyLife.entitlements
+      properties:
+        # il portachiavi in comune tra app e widget
+        keychain-access-groups: [$(AppIdentifierPrefix)app.mylife.personale]
+  MyLifeWidget:
+    type: app-extension
+    platform: iOS
+    sources: [Widget, Comune]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(BASE_ID).widget
+        SKIP_INSTALL: YES
+    info:
+      path: Widget/Info.plist
+      properties:
+        CFBundleDisplayName: MyLife
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDevelopmentRegion: it
+        NSExtension: { NSExtensionPointIdentifier: com.apple.widgetkit-extension }
+    entitlements: *condiviso
   MyLifeProve:
     type: bundle.ui-testing
     platform: iOS
@@ -40,7 +65,7 @@ targets:
     dependencies: [{ target: MyLife }]
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: app.mylife.personale.prove
+        PRODUCT_BUNDLE_IDENTIFIER: $(BASE_ID).prove
         GENERATE_INFOPLIST_FILE: YES
 schemes:
   MyLife:
