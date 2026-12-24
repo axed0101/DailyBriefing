@@ -6,7 +6,7 @@
 
 Toglie "Secure" dal cookie, che su http://localhost Safari rifiuterebbe. Solo per le prove.
 """
-import http.client, sys
+import http.client, sys, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 PORTA, DIETRO = int(sys.argv[1]), int(sys.argv[2])
@@ -15,7 +15,7 @@ rete = {"accesa": True}
 
 class H(BaseHTTPRequestHandler):
     def log_message(self, f, *a):
-        print(("" if rete["accesa"] else "[spento] ") + f % a, flush=True)
+        print(time.strftime("%H:%M:%S ") + ("" if rete["accesa"] else "[spento] ") + f % a, flush=True)
 
     def tutto(self):
         if self.path in ("/__spento", "/__acceso"):

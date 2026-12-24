@@ -67,13 +67,13 @@ jobs:
           mkdir -p "$RUNNER_TEMP/esito"
           xcrun xcresulttool export attachments --path mylife/ios/build/prova.xcresult --output-path "$RUNNER_TEMP/esito" || true
           # piccole copie delle foto anche nel registro, per chi non può scaricare l'artefatto
-          tail -40 "$RUNNER_TEMP/rete.log" || true
+          tail -80 "$RUNNER_TEMP/rete.log" || true
           for f in "$RUNNER_TEMP"/esito/*.png; do
             [ -f "$f" ] || continue
-            sips -s format jpeg -s formatOptions 55 -Z 900 "$f" --out "$RUNNER_TEMP/mini.jpg" >/dev/null
+            sips -s format jpeg -s formatOptions 55 -Z 700 "$f" --out "$RUNNER_TEMP/mini.jpg" >/dev/null
             echo "FOTO $(basename "$f") $(base64 -i "$RUNNER_TEMP/mini.jpg" | tr -d '\n')"
           done
-          grep -o '"suggestedHumanReadableName"[^,]*\|"exportedFileName"[^,]*' "$RUNNER_TEMP/esito/manifest.json" || true
+          grep -o '"suggestedHumanReadableName"[^,]*png"\|"exportedFileName"[^,]*png"' "$RUNNER_TEMP/esito/manifest.json" || true
           cp "$RUNNER_TEMP/rete.log" "$RUNNER_TEMP/worker.log" mylife/ios/build.log "$RUNNER_TEMP/esito/" || true
       - uses: actions/upload-artifact@v4
         if: always()

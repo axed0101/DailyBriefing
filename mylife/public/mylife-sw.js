@@ -3,12 +3,14 @@
    (o se la rete non risponde entro ATTESA). I dati (/api/) non passano da qui: li tiene l'app
    sul telefono, con la coda delle modifiche. /briefing/ ha il suo service worker. */
 const COPIA = 'mylife-copia-v1';
-const ATTESA = 5000;
+const ATTESA = 3000;
+const CARATTERI = 'mylife-caratteri-v1';
+let reteGiu = 0; // quando la rete non ha risposto: per 20 secondi si apre subito la copia, senza aspettare per ogni file
 const PAGINE = ['/', '/allenamento.js', '/piano-allenamento.json', '/briefing/data/oggi.json', '/manifest.webmanifest?v=2', '/icons/favicon-32.png?v=2', '/icons/apple-touch-icon.png?v=2'];
 
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil((async () => {
-  for (const k of await caches.keys()) if (k.startsWith('mylife-') && k !== COPIA) await caches.delete(k);
+  for (const k of await caches.keys()) if (k.startsWith('mylife-') && k !== COPIA && k !== CARATTERI) await caches.delete(k);
   await self.clients.claim();
 })()));
 
@@ -17,18 +19,30 @@ const buona = r => r.ok && !r.redirected && r.type === 'basic';
 async function salva(chiave, r) { try { await (await caches.open(COPIA)).put(chiave, r); } catch (x) {} }
 
 async function primaLaRete(e, req, chiave) {
-  const rete = fetch(req).then(r => { if (buona(r)) e.waitUntil(salva(chiave, r.clone())); return r; });
+  const rete = fetch(req).then(r => { reteGiu = 0; if (buona(r)) e.waitUntil(salva(chiave, r.clone())); return r; });
   rete.catch(() => {});
   const copia = await (await caches.open(COPIA)).match(chiave);
   if (!copia) return rete;
+  if (Date.now() - reteGiu < 20000) return copia;
   let t;
-  const tardi = new Promise(ok => { t = setTimeout(() => ok(copia), ATTESA); });
-  try { return await Promise.race([rete, tardi]); } catch (x) { return copia; } finally { clearTimeout(t); }
+  const tardi = new Promise(ok => { t = setTimeout(() => { reteGiu = Date.now(); ok(copia); }, ATTESA); });
+  try { return await Promise.race([rete, tardi]); } catch (x) { reteGiu = Date.now(); return copia; } finally { clearTimeout(t); }
+}
+
+// caratteri di Google: subito la copia, aggiornata in sottofondo
+async function primaLaCopia(e, req) {
+  const c = await caches.open(CARATTERI), copia = await c.match(req);
+  const rete = fetch(req).then(r => { if (r.ok || r.type === 'opaque') e.waitUntil(c.put(req, r.clone()).catch(() => {})); return r; });
+  if (!copia) return rete;
+  rete.catch(() => {});
+  return copia;
 }
 
 self.addEventListener('fetch', e => {
   const req = e.request, url = new URL(req.url);
-  if (req.method !== 'GET' || url.origin !== self.location.origin) return;
+  if (req.method !== 'GET') return;
+  if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') { e.respondWith(primaLaCopia(e, req)); return; }
+  if (url.origin !== self.location.origin) return;
   const p = url.pathname;
   if (p === '/logout') { e.waitUntil(caches.delete(COPIA)); return; }
   if (p === '/') { e.respondWith(primaLaRete(e, req, '/')); return; }

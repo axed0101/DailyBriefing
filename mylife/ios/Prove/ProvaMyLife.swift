@@ -35,11 +35,13 @@ final class ProvaMyLife: XCTestCase {
         app.terminate()
         try await rete("spento")
         app.launch()
-        let ok = home.waitForExistence(timeout: 30)
-        try await Task.sleep(nanoseconds: 2_000_000_000)
-        foto("2-home-senza-rete")
+        foto("2-senza-rete-subito")
+        try await Task.sleep(nanoseconds: 6_000_000_000)
+        foto("3-senza-rete-dopo-6-secondi")
+        let ok = home.waitForExistence(timeout: 90) // il simulatore di GitHub può essere molto lento a leggere la pagina
+        foto("4-senza-rete-fine")
         XCTAssertTrue(ok, "senza rete la home non si apre")
-        XCTAssertFalse(app.buttons["Riprova"].isHittable)
+        XCTAssertFalse(app.buttons["Riprova"].exists)
         try await rete("acceso")
     }
 }
