@@ -461,8 +461,11 @@ const Voice={on:true,v:null,
     if(!this.ok())return;const pick=()=>{const vs=speechSynthesis.getVoices()||[];const en=vs.filter(v=>/^en[-_]/i.test(v.lang));
       this.v=en.find(v=>/en[-_]GB/i.test(v.lang)&&/natural|neural|premium|enhanced|google|daniel|serena|kate|arthur|martha/i.test(v.name))||en.find(v=>/en[-_]GB/i.test(v.lang))||en.find(v=>/natural|neural|premium|enhanced|google|samantha/i.test(v.name))||en[0]||null;};
     pick();try{speechSynthesis.addEventListener('voiceschanged',pick);}catch(e){speechSynthesis.onvoiceschanged=pick;}},
-  say(txt,slow){if(!this.ok()||!txt)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(txt));
-    u.lang=this.v?this.v.lang:'en-GB';if(this.v)u.voice=this.v;u.rate=slow?0.6:0.92;speechSynthesis.speak(u);}catch(e){}},
+  /* lenta = molto più lenta, e per le parole brevi una piccola pausa tra una parola e l'altra, come la tartaruga di Duolingo */
+  say(txt,slow){if(!this.ok()||!txt)return;try{speechSynthesis.cancel();let s=String(txt);
+    if(slow&&s.trim().split(/\s+/).length<=4)s=s.trim().split(/\s+/).join(', ');
+    const u=new SpeechSynthesisUtterance(s);
+    u.lang=this.v?this.v.lang:'en-GB';if(this.v)u.voice=this.v;u.rate=slow?0.4:0.95;speechSynthesis.speak(u);}catch(e){}},
   auto(txt){if(this.on)setTimeout(()=>this.say(txt),120);},
   set(on){this.on=on;try{localStorage.setItem('briefing.voice',on?'on':'off');}catch(e){}if(!on&&this.ok())speechSynthesis.cancel();}
 };
