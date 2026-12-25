@@ -150,6 +150,16 @@ h2{font:700 18px/1.25 Sora,Inter,sans-serif;margin:24px 0 10px}
 .res .m.ok{color:var(--ok)}
 .res .m.bad{color:var(--red)}
 .res .s{color:var(--muted);font-size:14px;white-space:nowrap}
+.spk{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;flex:none;border-radius:50%;border:1.5px solid currentColor;background:rgba(255,255,255,.1);color:inherit;cursor:pointer;padding:0;vertical-align:middle}
+.spk svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.spk.sm{width:36px;height:36px}.spk.sm svg{width:18px;height:18px}
+.spk:active{transform:scale(.92)}
+.spk:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.spkrow{display:flex;gap:10px;justify-content:center;align-items:center;margin-top:8px}
+.prompt .spkrow{color:var(--sea)}
+.fb .spkrow,.back .spkrow,.deep .spkrow{justify-content:flex-start;color:var(--sea)}
+.vtog{border:1.5px solid var(--line);background:var(--bg);color:var(--muted);border-radius:999px;padding:2px 10px;font:600 12px Inter,sans-serif;cursor:pointer;margin-left:8px}
+.vtog.on{color:var(--sea);border-color:var(--sea)}
 .rip{display:inline-block;font-size:12px;font-weight:700;color:#3d2a00;background:var(--sun);border-radius:8px;padding:1px 7px;margin-left:6px;vertical-align:2px}
 .gram ul,.gram ol{padding-left:22px}
 .gram li{margin:6px 0}
@@ -282,7 +292,7 @@ en:{hello:'Good morning Alessio',loading:'Preparing your briefing…',g_goals:'G
  more:'Read more',ai_sum:'AI-generated summary',sources:'sources',source:'Source',photo:'Photo',story:'Story',
  b_sail:'Sailing boat of the day',b_motor:'Motor boat of the day',b_super:'Superyacht of the day',ext:'Exterior',int:'Interior',price_src:'Price source',more_photos:'More photos on Google',
  cur:'💡 Did you know?',
- load_rev:'Loading your review…',phase:'Step {a} of {b}',p_learn:'Learn',p_rec:'Recognise',p_write:'Remember and write',
+ load_rev:'Loading your review…',listen:'Listen',listen_slow:'Listen slowly',audio:'Audio',ex:'Example',phase:'Step {a} of {b}',p_learn:'Learn',p_rec:'Recognise',p_write:'Remember and write',
  flip:'Flip it',flip_aria:'Flip the card',tap_flip:'Tap to flip',got_it:'Got it, next',right:'Correct!',wrong:'Not quite',expl:'Explanation',cont:'Continue',
  q_mean:'What does it mean',q_write:'Write it in English',ph_en:'The English word',ans_aria:'Answer in English',check:'Check',hint:'Hint',dunno:'I don\'t know',
  spell:'Watch the spelling: you wrote «{w}».',rev:'review',rev_old:'from previous days',
@@ -311,7 +321,7 @@ it:{hello:'Buongiorno Alessio',loading:'Sto preparando il briefing…',g_goals:'
  more:'Approfondisci',ai_sum:'Riassunto generato da AI',sources:'fonti',source:'Fonte',photo:'Foto',story:'Notizia',
  b_sail:'Barca a vela del giorno',b_motor:'Barca a motore del giorno',b_super:'Superyacht del giorno',ext:'Esterno',int:'Interni',price_src:'Fonte del prezzo',more_photos:'Altre foto su Google',
  cur:'💡 Curiosità',
- load_rev:'Carico il tuo ripasso…',phase:'Fase {a} di {b}',p_learn:'Impara',p_rec:'Riconosci',p_write:'Ricorda e scrivi',
+ load_rev:'Carico il tuo ripasso…',listen:'Ascolta',listen_slow:'Ascolta lentamente',audio:'Audio',ex:'Esempio',phase:'Fase {a} di {b}',p_learn:'Impara',p_rec:'Riconosci',p_write:'Ricorda e scrivi',
  flip:'Girala',flip_aria:'Gira la carta',tap_flip:'Tocca per girare',got_it:'Ho capito, avanti',right:'Giusto!',wrong:'Non proprio',expl:'Spiegazione',cont:'Continua',
  q_mean:'Cosa vuol dire',q_write:'Scrivilo in inglese',ph_en:'La parola inglese',ans_aria:'Risposta in inglese',check:'Controlla',hint:'Suggerimento',dunno:'Non lo so',
  spell:'Attenzione allo spelling: hai scritto «{w}».',rev:'ripasso',rev_old:'dai giorni scorsi',
@@ -444,6 +454,29 @@ $('#prev').onclick=()=>go(cur-1);
 $('#next').onclick=fwd;
 document.addEventListener('keydown',e=>{if(/input|textarea/i.test(e.target.tagName)||!$('#rc').hidden)return;if(e.key==='ArrowRight')fwd();if(e.key==='ArrowLeft')go(cur-1);});
 
+/* ---------- pronuncia: voce inglese del telefono (Web Speech API), come le flashcard di Duolingo ---------- */
+const Voice={on:true,v:null,
+  ok(){return 'speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;},
+  init(){try{this.on=localStorage.getItem('briefing.voice')!=='off';}catch(e){}
+    if(!this.ok())return;const pick=()=>{const vs=speechSynthesis.getVoices()||[];const en=vs.filter(v=>/^en[-_]/i.test(v.lang));
+      this.v=en.find(v=>/en[-_]GB/i.test(v.lang)&&/natural|neural|premium|enhanced|google|daniel|serena|kate|arthur|martha/i.test(v.name))||en.find(v=>/en[-_]GB/i.test(v.lang))||en.find(v=>/natural|neural|premium|enhanced|google|samantha/i.test(v.name))||en[0]||null;};
+    pick();try{speechSynthesis.addEventListener('voiceschanged',pick);}catch(e){speechSynthesis.onvoiceschanged=pick;}},
+  say(txt,slow){if(!this.ok()||!txt)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(txt));
+    u.lang=this.v?this.v.lang:'en-GB';if(this.v)u.voice=this.v;u.rate=slow?0.6:0.92;speechSynthesis.speak(u);}catch(e){}},
+  auto(txt){if(this.on)setTimeout(()=>this.say(txt),120);},
+  set(on){this.on=on;try{localStorage.setItem('briefing.voice',on?'on':'off');}catch(e){}if(!on&&this.ok())speechSynthesis.cancel();}
+};
+Voice.init();
+const SPK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+const SLOW='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16c0-4 3.5-7 8-7s7 3 7 6.5H4z"/><path d="M19 15.5h2.2c.6 0 .8-.5.6-1L20.5 12"/><path d="M7 16v2.5M15 16v2.5"/><circle cx="12" cy="12.5" r="1"/></svg>';
+/* pulsanti 🔊 e 🐢: data-say porta il testo inglese da leggere */
+function spk(txt,small,label){if(!Voice.ok()||!txt)return '';const a=esc(txt);
+  return '<span class="spkrow"><button type="button" class="spk'+(small?' sm':'')+'" data-say="'+a+'" aria-label="'+t('listen')+'">'+SPK+'</button>'+(small?'':'<button type="button" class="spk sm" data-say="'+a+'" data-slow="1" aria-label="'+t('listen_slow')+'">'+SLOW+'</button>')+(label?'<span class="small" style="color:var(--muted)">'+esc(label)+'</span>':'')+'</span>';}
+/* frase d'esempio in inglese dentro la spiegazione, tra «» */
+const exOf=sp=>{const m=String(sp||'').match(/«([^»]{6,160})»/);return m&&/[a-z]{2,}\s+[a-z]{2,}/i.test(m[1])?m[1]:'';};
+document.addEventListener('click',e=>{const v=e.target.closest&&e.target.closest('[data-vtog]');if(v){e.preventDefault();Voice.set(!Voice.on);v.classList.toggle('on',Voice.on);v.setAttribute('aria-pressed',Voice.on);v.textContent=(Voice.on?'🔊':'🔇')+' '+t('audio');return;}});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-say]');if(!b)return;e.preventDefault();e.stopPropagation();Voice.say(b.dataset.say,!!b.dataset.slow);},true);
+
 /* ---------- allenamento parole (ripetizione dilazionata) ---------- */
 const norm=s=>String(s||'').toLowerCase().replace(/[’‘`]/g,"'").replace(/^to\s+/,'').replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim();
 function lev(a,b){const m=[];for(let i=0;i<=a.length;i++){m[i]=[i];for(let j=1;j<=b.length;j++)m[i][j]=i?Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]===b[j-1]?0:1)):j;}return m[a.length][b.length];}
@@ -464,29 +497,29 @@ async function trainer(el,list,tipo,label,dayKey){
   phases.push({id:'q2',name:'p_write',q:shuffle(all)});
   let pi=0,done=0,total=phases.reduce((a,p)=>a+p.q.length,0);
   const pool=all.length>=4?all:all.concat(Object.values(Store.words).filter(w=>w.tipo===tipo).map(w=>({en:w.en,it:w.it})));
-  function head(p){return '<div class="phase"><span>'+t('phase',{a:pi+1,b:phases.length})+' · <b>'+t(p.name)+'</b></span><span>'+done+'/'+total+'</span></div><div class="bar"><i style="width:'+Math.round(100*done/total)+'%"></i></div>';}
+  function head(p){return '<div class="phase"><span>'+t('phase',{a:pi+1,b:phases.length})+' · <b>'+t(p.name)+'</b></span><span>'+done+'/'+total+(Voice.ok()?'<button type="button" class="vtog'+(Voice.on?' on':'')+'" data-vtog="1" aria-pressed="'+Voice.on+'">'+(Voice.on?'🔊':'🔇')+' '+t('audio')+'</button>':'')+'</span></div><div class="bar"><i style="width:'+Math.round(100*done/total)+'%"></i></div>';}
   function next(){const p=phases[pi];if(!p){return finish();}if(!p.q.length){pi++;return next();}show(p,p.q[0]);}
   function advance(p,ok,w){p.q.shift();done++;if(!ok&&p.id!=='learn'){miss[w.k]=(miss[w.k]||0)+1;p.q.splice(Math.min(3,p.q.length),0,w);total++;}next();}
-  function fb(ok,w,extra){return '<div class="fb '+(ok?'ok':'bad')+'"><b class="t">'+(ok?t('right'):t('wrong'))+'</b><b>'+esc(w.en)+'</b> = '+esc(w.it)+(extra?'<div class="small">'+extra+'</div>':'')+(w.sp?'<details><summary>'+t('expl')+'</summary><div class="deep">'+esc(w.sp)+'</div></details>':'')+'<button class="btn pri" type="button" id="cont">'+t('cont')+'</button></div>';}
+  function fb(ok,w,extra){return '<div class="fb '+(ok?'ok':'bad')+'"><b class="t">'+(ok?t('right'):t('wrong'))+'</b><b>'+esc(w.en)+'</b> = '+esc(w.it)+spk(w.en,true)+(extra?'<div class="small">'+extra+'</div>':'')+(w.sp?'<details><summary>'+t('expl')+'</summary><div class="deep">'+esc(w.sp)+(exOf(w.sp)?spk(exOf(w.sp),true,t('ex')):'')+'</div></details>':'')+'<button class="btn pri" type="button" id="cont">'+t('cont')+'</button></div>';}
   function show(p,w){
     const tagR=w.rip?'<span class="rip">'+t('rev')+'</span>':w.old?'<span class="rip">'+t('rev_old')+'</span>':'';
     if(p.id==='learn'){
-      el.innerHTML=head(p)+'<div class="flash" id="fl" role="button" tabindex="0" aria-label="'+t('flip_aria')+'"><div class="in"><div class="face front"><div class="big">'+esc(w.en)+'</div><div class="small">'+t('tap_flip')+'</div></div><div class="face back"><div class="small" style="color:var(--muted)">'+esc(w.en)+'</div><div class="tr">'+esc(w.it)+'</div><div class="small">'+esc(w.sp)+'</div></div></div></div><button class="btn pri" style="width:100%" type="button" id="cont">'+t('flip')+'</button>';
+      el.innerHTML=head(p)+'<div class="flash" id="fl" role="button" tabindex="0" aria-label="'+t('flip_aria')+'"><div class="in"><div class="face front"><div class="big">'+esc(w.en)+'</div>'+spk(w.en)+'<div class="small">'+t('tap_flip')+'</div></div><div class="face back"><div class="small" style="color:var(--muted)">'+esc(w.en)+'</div><div class="tr">'+esc(w.it)+'</div><div class="small">'+esc(w.sp)+'</div>'+(exOf(w.sp)?spk(exOf(w.sp),true,t('ex')):'')+'</div></div></div><button class="btn pri" style="width:100%" type="button" id="cont">'+t('flip')+'</button>';
       const fl=el.querySelector('#fl'),b=el.querySelector('#cont');
       const flip=()=>{fl.classList.add('on');b.textContent=t('got_it');b.onclick=()=>advance(p,true,w);};
       fl.onclick=()=>{if(fl.classList.contains('on'))fl.classList.remove('on');else flip();};
-      fl.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fl.click();}};
-      b.onclick=flip;return;
+      fl.onkeydown=e=>{if(e.target!==fl)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();fl.click();}};
+      b.onclick=flip;Voice.auto(w.en);return;
     }
     if(p.id==='q1'){
       const opts=shuffle([w].concat(shuffle(pool.filter(x=>x.it!==w.it)).slice(0,3)));
-      el.innerHTML=head(p)+'<div class="prompt"><div class="small">'+t('q_mean')+tagR+'</div><div class="big">'+esc(w.en)+'</div></div><div class="opts">'+opts.map((o,i)=>'<button class="opt" type="button" data-i="'+i+'">'+esc(o.it)+'</button>').join('')+'</div><div id="fb"></div>';
+      el.innerHTML=head(p)+'<div class="prompt"><div class="small">'+t('q_mean')+tagR+'</div><div class="big">'+esc(w.en)+'</div>'+spk(w.en)+'</div><div class="opts">'+opts.map((o,i)=>'<button class="opt" type="button" data-i="'+i+'">'+esc(o.it)+'</button>').join('')+'</div><div id="fb"></div>';
       el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
         const o=opts[+b.dataset.i],ok=o.it===w.it;
         el.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(opts[+x.dataset.i].it===w.it)x.classList.add('ok');});
         if(!ok)b.classList.add('bad');
         el.querySelector('#fb').innerHTML=fb(ok,w);el.querySelector('#cont').onclick=()=>advance(p,ok,w);el.querySelector('#cont').focus();
-      });return;
+      });Voice.auto(w.en);return;
     }
     el.innerHTML=head(p)+'<div class="prompt"><div class="small">'+t('q_write')+tagR+'</div><div class="big">'+esc(w.it)+'</div></div><form class="type" id="tf" autocomplete="off"><input id="ans" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="'+t('ph_en')+'" aria-label="'+t('ans_aria')+'"><button class="btn pri" type="submit">'+t('check')+'</button></form><div class="row"><button class="btn sm" type="button" id="hint">'+t('hint')+'</button><button class="btn sm" type="button" id="dunno">'+t('dunno')+'</button></div><div id="fb"></div>';
     const inp=el.querySelector('#ans');let hints=0;setTimeout(()=>inp.focus(),50);
@@ -497,6 +530,7 @@ async function trainer(el,list,tipo,label,dayKey){
       if(!give&&!ok&&target.length>5&&lev(a,target)===1){ok=true;extra=t('spell',{w:esc(inp.value)});}
       inp.disabled=true;el.querySelectorAll('.type button,.row button').forEach(x=>x.disabled=true);
       el.querySelector('#fb').innerHTML=fb(ok,w,extra);el.querySelector('#cont').onclick=()=>advance(p,ok,w);el.querySelector('#cont').focus();
+      Voice.auto(w.en);
     };
     el.querySelector('#tf').onsubmit=e=>{e.preventDefault();if(inp.value.trim())check(false);};
     el.querySelector('#dunno').onclick=()=>check(true);
@@ -718,7 +752,7 @@ function build(){
   if(parole.length)steps.push({key:'parole',group:'english',title:t('s_words'),trainer:true,render:p=>{p.innerHTML='';const b=document.createElement('div');p.appendChild(b);trainer(b,parole,'en','','parole');}});
   if(ing.grammatica)steps.push({key:'grammatica',group:'english',title:t('s_gram'),render:p=>{p.innerHTML='<h1>'+esc(ing.grammatica.titolo)+'</h1><p class="lead">'+t('gram_lead')+'</p><div class="gram">'+cleanHtml(ing.grammatica.testo)+'</div>';}});
   if(ing.modo_di_dire)steps.push({key:'idiom',group:'english',title:t('s_idiom'),render:p=>{const m=ing.modo_di_dire;
-    p.innerHTML='<p class="lead" style="margin:0 0 6px">'+t('idiom_lead')+'</p><h1>'+esc(m.espressione)+'</h1><div class="panel"><b>'+esc(m.significato)+'</b>'+(m.esempio?'<p style="font-style:italic;margin:10px 0 0">'+esc(m.esempio)+'</p>':'')+'</div>'+(m.nota?'<div class="note">'+esc(m.nota)+'</div>':'');}});
+    p.innerHTML='<p class="lead" style="margin:0 0 6px">'+t('idiom_lead')+'</p><h1>'+esc(m.espressione)+'</h1>'+spk(m.espressione).replace('class="spkrow"','class="spkrow" style="justify-content:flex-start;color:var(--sea);margin:-4px 0 10px"')+'<div class="panel"><b>'+esc(m.significato)+'</b>'+(m.esempio?'<p style="font-style:italic;margin:10px 0 0">'+esc(m.esempio)+'</p>'+spk(String(m.esempio).replace(/[«»"]/g,''),true).replace('class="spkrow"','class="spkrow" style="justify-content:flex-start;color:var(--sea)"'):'')+'</div>'+(m.nota?'<div class="note">'+esc(m.nota)+'</div>':'');}});
   /* 📰 Notizie: ordine fisso; Tech e AI in una tappa sola */
   const news=secs.filter(s=>!NAUT_IDS.includes(s.id)&&!CUR_IDS.includes(s.id));
   const rank=s=>{const k=NEWS_ORDER.indexOf(s.id);return k<0?NEWS_ORDER.indexOf('juve')-.5:k;};
