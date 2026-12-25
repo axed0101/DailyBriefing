@@ -158,6 +158,8 @@ h2{font:700 18px/1.25 Sora,Inter,sans-serif;margin:24px 0 10px}
 .spkrow{display:flex;gap:10px;justify-content:center;align-items:center;margin-top:8px}
 .prompt .spkrow{color:var(--sea)}
 .fb .spkrow,.back .spkrow,.deep .spkrow{justify-content:flex-start;color:var(--sea)}
+.vrow{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin:-4px 0 10px}
+.vrow select{flex:1;min-width:0;max-width:260px;font:600 13px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:5px 8px}
 .vtog{border:1.5px solid var(--line);background:var(--bg);color:var(--muted);border-radius:999px;padding:2px 10px;font:600 12px Inter,sans-serif;cursor:pointer;margin-left:8px}
 .vtog.on{color:var(--sea);border-color:var(--sea)}
 .rip{display:inline-block;font-size:12px;font-weight:700;color:#3d2a00;background:var(--sun);border-radius:8px;padding:1px 7px;margin-left:6px;vertical-align:2px}
@@ -292,7 +294,7 @@ en:{hello:'Good morning Alessio',loading:'Preparing your briefing…',g_goals:'G
  more:'Read more',ai_sum:'AI-generated summary',sources:'sources',source:'Source',photo:'Photo',story:'Story',
  b_sail:'Sailing boat of the day',b_motor:'Motor boat of the day',b_super:'Superyacht of the day',ext:'Exterior',int:'Interior',price_src:'Price source',more_photos:'More photos on Google',
  cur:'💡 Did you know?',
- load_rev:'Loading your review…',listen:'Listen',listen_slow:'Listen slowly',audio:'Audio',ex:'Example',phase:'Step {a} of {b}',p_learn:'Learn',p_rec:'Recognise',p_write:'Remember and write',
+ load_rev:'Loading your review…',listen:'Listen',v_label:'Voice',v_sys_gb:'Phone voice · British English',v_sys_us:'Phone voice · American English',listen_slow:'Listen slowly',audio:'Audio',ex:'Example',phase:'Step {a} of {b}',p_learn:'Learn',p_rec:'Recognise',p_write:'Remember and write',
  flip:'Flip it',flip_aria:'Flip the card',tap_flip:'Tap to flip',got_it:'Got it, next',right:'Correct!',wrong:'Not quite',expl:'Explanation',cont:'Continue',
  q_mean:'What does it mean',q_write:'Write it in English',ph_en:'The English word',ans_aria:'Answer in English',check:'Check',hint:'Hint',dunno:'I don\'t know',
  spell:'Watch the spelling: you wrote «{w}».',rev:'review',rev_old:'from previous days',
@@ -321,7 +323,7 @@ it:{hello:'Buongiorno Alessio',loading:'Sto preparando il briefing…',g_goals:'
  more:'Approfondisci',ai_sum:'Riassunto generato da AI',sources:'fonti',source:'Fonte',photo:'Foto',story:'Notizia',
  b_sail:'Barca a vela del giorno',b_motor:'Barca a motore del giorno',b_super:'Superyacht del giorno',ext:'Esterno',int:'Interni',price_src:'Fonte del prezzo',more_photos:'Altre foto su Google',
  cur:'💡 Curiosità',
- load_rev:'Carico il tuo ripasso…',listen:'Ascolta',listen_slow:'Ascolta lentamente',audio:'Audio',ex:'Esempio',phase:'Fase {a} di {b}',p_learn:'Impara',p_rec:'Riconosci',p_write:'Ricorda e scrivi',
+ load_rev:'Carico il tuo ripasso…',listen:'Ascolta',v_label:'Voce',v_sys_gb:'Voce del telefono · inglese britannico',v_sys_us:'Voce del telefono · inglese americano',listen_slow:'Ascolta lentamente',audio:'Audio',ex:'Esempio',phase:'Fase {a} di {b}',p_learn:'Impara',p_rec:'Riconosci',p_write:'Ricorda e scrivi',
  flip:'Girala',flip_aria:'Gira la carta',tap_flip:'Tocca per girare',got_it:'Ho capito, avanti',right:'Giusto!',wrong:'Non proprio',expl:'Spiegazione',cont:'Continua',
  q_mean:'Cosa vuol dire',q_write:'Scrivilo in inglese',ph_en:'La parola inglese',ans_aria:'Risposta in inglese',check:'Controlla',hint:'Suggerimento',dunno:'Non lo so',
  spell:'Attenzione allo spelling: hai scritto «{w}».',rev:'ripasso',rev_old:'dai giorni scorsi',
@@ -455,20 +457,27 @@ $('#next').onclick=fwd;
 document.addEventListener('keydown',e=>{if(/input|textarea/i.test(e.target.tagName)||!$('#rc').hidden)return;if(e.key==='ArrowRight')fwd();if(e.key==='ArrowLeft')go(cur-1);});
 
 /* ---------- pronuncia: voce inglese del telefono (Web Speech API), come le flashcard di Duolingo ---------- */
-const Voice={on:true,v:null,
+/* voce: di base quella di sistema del telefono (nessuna voce forzata, solo la lingua inglese),
+   oppure una delle voci inglesi installate, scelta dal menu nel quiz */
+const Voice={on:true,pref:'sys:en-GB',list:[],
   ok(){return 'speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;},
-  init(){try{this.on=localStorage.getItem('briefing.voice')!=='off';}catch(e){}
-    if(!this.ok())return;const pick=()=>{const vs=speechSynthesis.getVoices()||[];const en=vs.filter(v=>/^en[-_]/i.test(v.lang));
-      this.v=en.find(v=>/en[-_]GB/i.test(v.lang)&&/natural|neural|premium|enhanced|google|daniel|serena|kate|arthur|martha/i.test(v.name))||en.find(v=>/en[-_]GB/i.test(v.lang))||en.find(v=>/natural|neural|premium|enhanced|google|samantha/i.test(v.name))||en[0]||null;};
-    pick();try{speechSynthesis.addEventListener('voiceschanged',pick);}catch(e){speechSynthesis.onvoiceschanged=pick;}},
+  init(){try{this.on=localStorage.getItem('briefing.voice')!=='off';this.pref=localStorage.getItem('briefing.voicePref')||'sys:en-GB';}catch(e){}
+    if(!this.ok())return;const load=()=>{const vs=speechSynthesis.getVoices()||[];this.list=vs.filter(v=>/^en[-_]/i.test(v.lang)).sort((a,b)=>a.lang===b.lang?a.name.localeCompare(b.name):a.lang.localeCompare(b.lang));document.querySelectorAll('select[data-vsel]').forEach(x=>{x.innerHTML=this.options();});};
+    load();try{speechSynthesis.addEventListener('voiceschanged',load);}catch(e){speechSynthesis.onvoiceschanged=load;}},
+  options(){const o=(v,l)=>'<option value="'+esc(v)+'"'+(v===this.pref?' selected':'')+'>'+esc(l)+'</option>';
+    return o('sys:en-GB',t('v_sys_gb'))+o('sys:en-US',t('v_sys_us'))+this.list.map(v=>o('v:'+v.name,v.name+' ('+v.lang.replace('_','-')+')')).join('');},
+  setPref(p){this.pref=p;try{localStorage.setItem('briefing.voicePref',p);}catch(e){}},
   /* lenta = molto più lenta, e per le parole brevi una piccola pausa tra una parola e l'altra, come la tartaruga di Duolingo */
   say(txt,slow){if(!this.ok()||!txt)return;try{speechSynthesis.cancel();let s=String(txt);
     if(slow&&s.trim().split(/\s+/).length<=4)s=s.trim().split(/\s+/).join(', ');
     const u=new SpeechSynthesisUtterance(s);
-    u.lang=this.v?this.v.lang:'en-GB';if(this.v)u.voice=this.v;u.rate=slow?0.4:0.95;speechSynthesis.speak(u);}catch(e){}},
+    if(this.pref.startsWith('v:')){const v=this.list.find(x=>x.name===this.pref.slice(2));if(v){u.voice=v;u.lang=v.lang;}else u.lang='en-GB';}
+    else u.lang=this.pref.slice(4)||'en-GB';
+    u.rate=slow?0.4:0.95;speechSynthesis.speak(u);}catch(e){}},
   auto(txt){if(this.on)setTimeout(()=>this.say(txt),120);},
   set(on){this.on=on;try{localStorage.setItem('briefing.voice',on?'on':'off');}catch(e){}if(!on&&this.ok())speechSynthesis.cancel();}
 };
+document.addEventListener('change',e=>{const x=e.target.closest&&e.target.closest('select[data-vsel]');if(!x)return;Voice.setPref(x.value);Voice.say('Hello Alessio, this is how I sound.');});
 Voice.init();
 const SPK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
 const SLOW='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16c0-4 3.5-7 8-7s7 3 7 6.5H4z"/><path d="M19 15.5h2.2c.6 0 .8-.5.6-1L20.5 12"/><path d="M7 16v2.5M15 16v2.5"/><circle cx="12" cy="12.5" r="1"/></svg>';
@@ -500,7 +509,7 @@ async function trainer(el,list,tipo,label,dayKey){
   phases.push({id:'q2',name:'p_write',q:shuffle(all)});
   let pi=0,done=0,total=phases.reduce((a,p)=>a+p.q.length,0);
   const pool=all.length>=4?all:all.concat(Object.values(Store.words).filter(w=>w.tipo===tipo).map(w=>({en:w.en,it:w.it})));
-  function head(p){return '<div class="phase"><span>'+t('phase',{a:pi+1,b:phases.length})+' · <b>'+t(p.name)+'</b></span><span>'+done+'/'+total+(Voice.ok()?'<button type="button" class="vtog'+(Voice.on?' on':'')+'" data-vtog="1" aria-pressed="'+Voice.on+'">'+(Voice.on?'🔊':'🔇')+' '+t('audio')+'</button>':'')+'</span></div><div class="bar"><i style="width:'+Math.round(100*done/total)+'%"></i></div>';}
+  function head(p){return '<div class="phase"><span>'+t('phase',{a:pi+1,b:phases.length})+' · <b>'+t(p.name)+'</b></span><span>'+done+'/'+total+(Voice.ok()?'<button type="button" class="vtog'+(Voice.on?' on':'')+'" data-vtog="1" aria-pressed="'+Voice.on+'">'+(Voice.on?'🔊':'🔇')+' '+t('audio')+'</button>':'')+'</span></div><div class="bar"><i style="width:'+Math.round(100*done/total)+'%"></i></div>'+(Voice.ok()?'<label class="vrow">'+t('v_label')+' <select data-vsel aria-label="'+t('v_label')+'">'+Voice.options()+'</select></label>':'');}
   function next(){const p=phases[pi];if(!p){return finish();}if(!p.q.length){pi++;return next();}show(p,p.q[0]);}
   function advance(p,ok,w){p.q.shift();done++;if(!ok&&p.id!=='learn'){miss[w.k]=(miss[w.k]||0)+1;p.q.splice(Math.min(3,p.q.length),0,w);total++;}next();}
   function fb(ok,w,extra){return '<div class="fb '+(ok?'ok':'bad')+'"><b class="t">'+(ok?t('right'):t('wrong'))+'</b><b>'+esc(w.en)+'</b> = '+esc(w.it)+spk(w.en,true)+(extra?'<div class="small">'+extra+'</div>':'')+(w.sp?'<details><summary>'+t('expl')+'</summary><div class="deep">'+esc(w.sp)+(exOf(w.sp)?spk(exOf(w.sp),true,t('ex')):'')+'</div></details>':'')+'<button class="btn pri" type="button" id="cont">'+t('cont')+'</button></div>';}
