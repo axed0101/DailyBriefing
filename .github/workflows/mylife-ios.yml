@@ -104,8 +104,23 @@ jobs:
           path: ${{ runner.temp }}/esito
           retention-days: 7
 
-  testflight:
+  # finché i secret di Apple non ci sono, su main non si compila niente (e non risulta un errore)
+  pronto:
     if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    outputs:
+      si: ${{ steps.c.outputs.si }}
+    steps:
+      - id: c
+        env:
+          TUTTI: ${{ secrets.ASC_KEY_ID != '' && secrets.ASC_ISSUER_ID != '' && secrets.ASC_KEY_P8 != '' && secrets.APPLE_TEAM_ID != '' }}
+        run: |
+          echo "si=$TUTTI" >> "$GITHUB_OUTPUT"
+          [ "$TUTTI" = true ] || echo "::notice::Mancano i secret di Apple: niente invio a TestFlight"
+
+  testflight:
+    needs: pronto
+    if: needs.pronto.outputs.si == 'true'
     runs-on: macos-26
     timeout-minutes: 40
     env:
