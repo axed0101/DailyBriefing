@@ -300,7 +300,12 @@
   "To be stuffed",
   "Leftovers",
   "A treat",
-  "To catch up with"
+  "To catch up with",
+  "To pig out",
+  "To toast",
+  "To pop by",
+  "Festive",
+  "A get-together"
  ],
  "nautici": [
   "Leech",
@@ -727,7 +732,17 @@
   "Terminal block",
   "Centreboard case",
   "To yaw",
-  "Steward"
+  "Steward",
+  "Collision bulkhead",
+  "To double",
+  "Zinc anode",
+  "Masthead light",
+  "Full ahead",
+  "Double berth",
+  "Headroom",
+  "Groyne",
+  "Breaker",
+  "Beam"
  ],
  "grammatica": [
   "Mixed conditionals",
@@ -772,7 +787,8 @@
   "For, since e ago",
   "Whoever, whatever, wherever, however: le parole in -ever",
   "Esprimere lo scopo: to, in order to, so that",
-  "Preposizione + verbo in -ing (look forward to, before, without)"
+  "Preposizione + verbo in -ing (look forward to, before, without)",
+  "Verbi di percezione: see, hear, watch + -ing o infinito"
  ],
  "modi_di_dire": [
   "To cut corners",
@@ -817,7 +833,8 @@
   "To touch base",
   "To get the ball rolling",
   "To be in it for the long haul",
-  "To be in someone's good books"
+  "To be in someone's good books",
+  "The more, the merrier"
  ],
  "barche_vela": [
   "Outremer 51",
@@ -862,7 +879,8 @@
   "Lagoon 51",
   "Beneteau First 44",
   "Hanse 418",
-  "Solaris 44"
+  "Solaris 44",
+  "Grand Soleil 42 LC"
  ],
  "barche_motore": [
   "Riva Aquarama",
@@ -907,7 +925,8 @@
   "Jeanneau NC 37",
   "Fairline Phantom 65",
   "Riva 76' Bahamas",
-  "Pardo 38"
+  "Pardo 38",
+  "Sanlorenzo SX76"
  ],
  "riflessioni": [
   "Montaigne – Il nostro grande e glorioso capolavoro è vivere a proposito (vita)",
@@ -938,7 +957,8 @@
   "Albert Camus – Nel cuore dell'inverno ho imparato che c'era in me un'estate invincibile (forza interiore e stagioni)",
   "Marco Aurelio – L'anima si tinge dei pensieri (abitudini e pensieri)",
   "Rainer Maria Rilke – Sii paziente verso tutto ciò che è irrisolto nel tuo cuore (pazienza e domande)",
-  "Kahlil Gibran – È quando dai di te stesso che dai davvero (generosità e dono)"
+  "Kahlil Gibran – È quando dai di te stesso che dai davvero (generosità e dono)",
+  "Charles Dickens – Onorerò il Natale nel mio cuore (Natale e bontà)"
  ],
  "curiosita": {
   "ai": [
@@ -963,7 +983,8 @@
    "Leggenda della rete che riconosceva i carri armati (shortcut learning)",
    "Perceptron sul New York Times (1958) e libro «Perceptrons» di Minsky e Papert (1969)",
    "Premio Loebner (1991-2019)",
-   "Filtro bayesiano anti-spam di Paul Graham («A Plan for Spam», 2002)"
+   "Filtro bayesiano anti-spam di Paul Graham («A Plan for Spam», 2002)",
+   "Illiac Suite, prima musica composta da un computer (Hiller e Isaacson, 1957)"
   ],
   "nautica": [
    "Port e starboard: origine dei nomi (steerboard, larboard)",
@@ -987,7 +1008,8 @@
    "Mary Celeste, nave trovata senza equipaggio (1872)",
    "Carta della Corrente del Golfo di Franklin e Folger (1768-1770)",
    "Triangolo delle Bermuda e le verifiche di Larry Kusche (1975)",
-   "Naufragio della Santa María di Colombo, Natale 1492 (La Navidad)"
+   "Naufragio della Santa María di Colombo, Natale 1492 (La Navidad)",
+   "Perché in inglese le navi sono «she» (Lloyd's List passa a «it» nel 2002)"
   ],
   "scienza": [
    "DNA: circa due metri in ogni cellula",
@@ -1011,7 +1033,8 @@
    "Effetto Mpemba: l'acqua calda che gela prima (1963-1969)",
    "Colori delle bolle di sapone (interferenza da film sottile)",
    "Riflesso fotico dello starnuto",
-   "Perché le conifere restano verdi d'inverno"
+   "Perché le conifere restano verdi d'inverno",
+   "Sonnolenza post-prandiale e il mito del triptofano"
   ],
   "spazio": [
    "Su Venere il giorno dura più dell'anno",
@@ -1035,7 +1058,8 @@
    "Disco d'oro delle Voyager (1977)",
    "Evento di Tunguska (1908) e Asteroid Day",
    "I 382 kg di campioni lunari Apollo",
-   "Earthrise, la foto dell'Apollo 8 (24 dicembre 1968)"
+   "Earthrise, la foto dell'Apollo 8 (24 dicembre 1968)",
+   "Stella di Betlemme e la congiunzione Giove-Saturno di Keplero (7 a.C.)"
   ]
  },
  "fisco": [
@@ -1061,6 +1085,7 @@
   "Sanlorenzo SD118 (35,8 m, semidislocante)",
   "Azimut Grande 36 Metri (36 m)",
   "Benetti B.Yond 37M (37 m, explorer)",
-  "Custom Line 120 (37 m)"
+  "Custom Line 120 (37 m)",
+  "Baglietto DOM133 (41 m)"
  ]
 }
