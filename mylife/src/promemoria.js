@@ -18,17 +18,13 @@
 //   scad.<id>   una scadenza della partita IVA
 //   p.<id>      un promemoria aggiunto con il pulsante 🔔 (può essere collegato a un'abitudine)
 
+import REGOLE from '../public/regole.js';
+
 const enc = new TextEncoder();
 const FUSO = 'Europe/Rome';
 const GYM_OFF = [0, 1, 3, 4]; // sessioni del programma: lunedì, martedì, giovedì, venerdì
 
-export const ORARI_PREDEFINITI = { briefing: '08:00', yachtmaster: '10:00', allenamento: '18:00', lettura: '21:00', diario: '21:30', scadenze: '09:00' };
-const ABITUDINI = [
-  { id: 'yachtmaster', titolo: '⛵ Yachtmaster: 1 ora e 30 di studio', giorni: [1, 2, 3, 4, 5], obj: 90 },
-  { id: 'allenamento', titolo: '🏋️ Allenamento', giorni: [1, 2, 4, 5] },
-  { id: 'lettura', titolo: '📖 Lettura: 50 pagine', giorni: [1, 2, 3, 4, 5], obj: 50 },
-  { id: 'diario', titolo: '📓 Diario serale', giorni: [0, 1, 2, 3, 4, 5, 6] },
-];
+const ORA_SCADENZE = '09:00';
 
 async function sha256(t) {
   const h = await crypto.subtle.digest('SHA-256', enc.encode(t));
@@ -91,53 +87,50 @@ async function caricaPiano(env, url) {
 }
 
 // ---- che cosa va ricordato in un giorno
+/* gli obiettivi: raccolta "obiettivi"; finché è vuota, quelli delle vecchie impostazioni */
+export async function caricaObiettivi(db) {
+  const l = (await tutti(db, 'obiettivi')).map(([id, g]) => ({ ...g, id }));
+  if (l.length) return l;
+  const [ob, pm] = await Promise.all([leggi(db, 'impostazioni', 'obiettivi'), leggi(db, 'impostazioni', 'promemoria')]);
+  return REGOLE.daVecchie(ob, pm);
+}
+const dovePorta = g => ({ briefing: '/briefing/', allenamento: '/#/allenamento', lettura: '/#/studio/lettura', diario: '/#/diario' })[g.legame] || `/#/obiettivo/${g.id}`;
+const FRASI = { briefing: 'Il briefing di oggi ti aspetta.', allenamento: 'È ora di allenarsi.', diario: 'Due minuti per chiudere la giornata.' };
+
 export async function daRicordare(env, url, iso, adatta = true) {
   const db = env.DB;
-  const [imp, impAll, giorno, obiettivi, diario, scadenze, manuali, piano] = await Promise.all([
-    leggi(db, 'impostazioni', 'promemoria'), leggi(db, 'impostazioni', 'allenamento'), leggi(db, 'giorni', iso), leggi(db, 'impostazioni', 'obiettivi'),
+  const [imp, impAll, giorno, lista, diario, scadenze, manuali, piano] = await Promise.all([
+    leggi(db, 'impostazioni', 'promemoria'), leggi(db, 'impostazioni', 'allenamento'), leggi(db, 'giorni', iso), caricaObiettivi(db),
     leggi(db, 'diario', iso), tutti(db, 'scadenze'), tutti(db, 'promemoria'), caricaPiano(env, url),
   ]);
-  const orari = Object.assign({}, ORARI_PREDEFINITI, (imp && imp.orari) || {});
-  const spenti = (imp && imp.spenti) || {};
-  const g = giorno || {}, ab = g.abitudini || {}, mis = g.misure || {};
+  const orari = (imp && imp.orari) || {}, spenti = (imp && imp.spenti) || {};
   const out = [];
   // "quando" in italiano naturale ("20 dicembre 2026 alle 21:30"): Comandi Rapidi lo legge come un'unica data con l'ora;
   // con "20/12/2026 21:30" riconosceva la data senza l'ora. "quando_iso" per altri usi.
   const MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
   // iOS rifiuta un avviso nel passato: se l'orario è già passato, l'avviso arriva fra 5 minuti
   const ora0 = adessoRoma(), fra5 = adessoRoma(5);
-  const voce = (id, titolo, data, ora, nota) => {
+  const voce = (id, titolo, data, ora, altro = {}) => {
     if (adatta && (data < ora0.iso || (data === ora0.iso && ora <= ora0.hm))) { data = fra5.iso; ora = fra5.hm; }
     const [y, m, d] = data.split('-');
-    out.push({ id, titolo, data, ora, quando: `${+d} ${MESI[+m - 1]} ${y} alle ${ora}`, quando_iso: `${data}T${ora}:00`, note: `mylife:${id}` }); // solo il codice: serve al comando «MyLife Completati»
+    out.push({ id, titolo, data, ora, quando: `${+d} ${MESI[+m - 1]} ${y} alle ${ora}`, quando_iso: `${data}T${ora}:00`, note: `mylife:${id}`, ...altro }); // la nota è solo il codice: serve al comando «MyLife Completati»
   };
 
-  if (!spenti.briefing && !capitoliFatti(g.capitoli)) voce(`${iso}.briefing`, '📰 Briefing mattutino', iso, orari.briefing);
-  for (const h of ABITUDINI) {
-    if (spenti[h.id]) continue;
-    const o = obiettiviDi(obiettivi, h);
-    let titolo = o.titolo, oggi = o.giorni.includes(dow(iso));
-    if (h.id === 'allenamento') {
-      const s = sessioneDi(iso, piano, impAll || {});
-      if (s !== undefined) oggi = !!s;
-      if (s) titolo = '🏋️ Allenamento: ' + titoloSess(s);
-    }
-    if (!oggi || (g.saltati || {})[h.id]) continue; // saltata oggi: nessun promemoria
-    const fatto = ab[h.id] || (o.obj && (mis[h.id] || 0) >= o.obj) || (h.id === 'diario' && diario);
-    if (!fatto) voce(`${iso}.${h.id}`, titolo, iso, orari[h.id], 'MyLife · obiettivo di oggi');
-  }
-  // obiettivi aggiunti dall'app (impostazioni/obiettivi.custom): promemoria alle 9:00
-  for (const c of ((obiettivi || {}).custom || [])) {
-    if (!c || !c.id || !(c.giorni || []).includes(dow(iso)) || (g.saltati || {})[c.id] || ab[c.id]) continue;
-    voce(`${iso}.${c.id}`, `${c.e || '✅'} ${c.n}`, iso, orari[c.id] || '09:00');
+  const sess = sessioneDi(iso, piano, impAll || {});
+  const oggi = REGOLE.giornata(lista, iso, { giorno, diario: !!diario, palestra: sess === undefined ? undefined : !!sess });
+  for (const v of oggi.voci) {
+    if (v.fatto || v.saltato) continue;
+    const g = v.g, titolo = g.legame === 'allenamento' && sess ? `${g.n}: ${titoloSess(sess)}` : g.n;
+    const testo = g.obj ? (v.val ? `Sei a ${v.val} di ${g.obj} ${g.u || ''}.` : `${g.obj} ${g.u || ''} per oggi.`).replace(' .', '.') : FRASI[g.legame] || 'Da fare oggi.';
+    (g.promemoria || []).forEach((ora, i) => voce(`${iso}.${g.id}${i ? '.' + (i + 1) : ''}`, titolo, iso, ora, { testo, url: dovePorta(g) }));
   }
   if (!spenti.scadenze) {
     for (const [id, s] of scadenze) {
-      if (!s.fatto && s.data && s.data >= iso && s.data <= addGiorni(iso, 3)) voce(`scad.${id}`, '🧾 ' + s.titolo, s.data, orari.scadenze, 'MyLife · scadenza partita IVA');
+      if (!s.fatto && s.data && s.data >= iso && s.data <= addGiorni(iso, 3)) voce(`scad.${id}`, s.titolo, s.data, orari.scadenze || ORA_SCADENZE, { testo: 'Scade oggi.', url: '/#/lavoro' });
     }
   }
   for (const [id, p] of manuali) {
-    if (!p.fatto && p.data) voce(`p.${id}`, p.titolo, p.data, p.ora || '09:00', 'MyLife');
+    if (!p.fatto && p.data) voce(`p.${id}`, p.titolo, p.data, p.ora || '09:00');
   }
   return out;
 }
@@ -150,35 +143,15 @@ async function chiaveValida(req, env, url) {
 }
 
 // segna come fatto in MyLife l'elemento di un promemoria completato
-// obiettivi modificabili dall'app (impostazioni/obiettivi): minuti, pagine e giorni
-async function leggiObiettivi(db) { return leggi(db, 'impostazioni', 'obiettivi'); }
-function obiettiviDi(doc, h) {
-  const base = ABITUDINI.find(x => x.id === h.id) || {};
-  const o = Object.assign({ giorni: base.giorni, obj: base.obj }, (doc || {})[h.id] || {});
-  const min = m => { const H = Math.floor(m / 60), r = m % 60; return (H ? H + (H === 1 ? ' ora' : ' ore') : '') + (H && r ? ' e ' : '') + (r ? r + ' min' : ''); };
-  o.titolo = h.id === 'yachtmaster' ? `⛵ Yachtmaster: ${min(o.obj)} di studio` : h.id === 'lettura' ? `📖 Lettura: ${o.obj} pagine` : base.titolo;
-  return o;
-}
-
-const CAPITOLI = ['rifl', 'english', 'news', 'nautica', 'curiosita'];
-const capitoliFatti = c => !!c && CAPITOLI.every(k => c[k]);
-
 // in MyLife questo elemento risulta già fatto?
 async function giaFatto(db, id, cache) {
   const leggiC = (col, k) => { const key = col + '/' + k; if (!(key in cache)) cache[key] = leggi(db, col, k); return cache[key]; };
-  let m = id.match(/^(\d{4}-\d{2}-\d{2})\.(briefing|allenamento|yachtmaster|lettura|diario)$/);
+  let m = id.match(/^(\d{4}-\d{2}-\d{2})\.([A-Za-z0-9_]+)(?:\.\d+)?$/);
   if (m) {
-    const [, iso, h] = m, g = (await leggiC('giorni', iso)) || {};
-    if (h === 'briefing') return capitoliFatti(g.capitoli);
-    if ((g.saltati || {})[h]) return true; // saltata: il promemoria si spunta da solo
-    if ((g.abitudini || {})[h]) return true;
-    const obj = obiettiviDi(await leggiObiettivi(db), { id: h }).obj;
-    if (obj && ((g.misure || {})[h] || 0) >= obj) return true;
-    return h === 'diario' && !!(await leggiC('diario', iso));
-  }
-  if ((m = id.match(/^(\d{4}-\d{2}-\d{2})\.(c_[A-Za-z0-9]+)$/))) {
-    const g = (await leggiC('giorni', m[1])) || {};
-    return !!((g.abitudini || {})[m[2]] || (g.saltati || {})[m[2]]);
+    const [, iso, h] = m, g = (cache.lista ||= await caricaObiettivi(db)).find(x => x.id === h);
+    if (!g) return true; // obiettivo tolto: il promemoria si spunta da solo
+    const giorno = (await leggiC('giorni', iso)) || {};
+    return REGOLE.saltato(g, giorno) || REGOLE.frazione(g, giorno, g.legame === 'diario' && !!(await leggiC('diario', iso))) >= 1;
   }
   if ((m = id.match(/^scad\.(.+)$/))) { const x = await leggiC('scadenze', m[1]); return !!(x && x.fatto); }
   if ((m = id.match(/^p\.(.+)$/))) {
@@ -189,19 +162,14 @@ async function giaFatto(db, id, cache) {
 }
 
 async function segnaFatto(db, id) {
-  let m = id.match(/^(\d{4}-\d{2}-\d{2})\.(allenamento|yachtmaster|lettura|diario)$/);
+  let m = id.match(/^(\d{4}-\d{2}-\d{2})\.([A-Za-z0-9_]+)(?:\.\d+)?$/);
   if (m) {
-    const [, iso, h] = m, g = (await leggi(db, 'giorni', iso)) || {};
+    const [, iso, h] = m, ob = (await caricaObiettivi(db)).find(x => x.id === h);
+    if (!ob || ob.legame === 'briefing') return false;
+    const g = (await leggi(db, 'giorni', iso)) || {};
     g.abitudini = Object.assign({}, g.abitudini, { [h]: true });
-    const obj = obiettiviDi(await leggiObiettivi(db), { id: h }).obj;
-    if (obj) g.misure = Object.assign({}, g.misure, { [h]: Math.max((g.misure || {})[h] || 0, obj) });
+    if (ob.obj) g.misure = Object.assign({}, g.misure, { [h]: Math.max((g.misure || {})[h] || 0, ob.obj) });
     await scrivi(db, 'giorni', iso, g);
-    return true;
-  }
-  if ((m = id.match(/^(\d{4}-\d{2}-\d{2})\.(c_[A-Za-z0-9]+)$/))) {
-    const g = (await leggi(db, 'giorni', m[1])) || {};
-    g.abitudini = Object.assign({}, g.abitudini, { [m[2]]: true });
-    await scrivi(db, 'giorni', m[1], g);
     return true;
   }
   if ((m = id.match(/^scad\.(.+)$/))) {
@@ -268,52 +236,29 @@ export async function rimanda(env, iso) {
   return risposta({ ok: true, tolti: r.meta ? r.meta.changes : null });
 }
 
-// ---- riepilogo di SOLA LETTURA per il widget della schermata Home (pubblico, senza password).
-// Contiene solo lo stato delle spunte: niente testo del diario, note, soldi o altri dati.
-const INIZIO = '2026-12-21';
-const NOMI = { allenamento: ['🏋️', 'Allenamento'], yachtmaster: ['⛵', 'Yachtmaster'], lettura: ['📖', 'Lettura'], diario: ['📓', 'Diario'] };
+// ---- riepilogo per i widget: solo lo stato delle spunte, niente testo del diario, note o soldi.
 export async function riepilogoWidget(env, url) {
   const db = env.DB, oggi = oggiRoma();
-  const [giorni, diari, obiettivi, impAll, piano, libri] = await Promise.all([
-    tutti(db, 'giorni'), db.prepare('SELECT id FROM docs WHERE col = ?').bind('diario').all(), leggiObiettivi(db),
+  const [giorni, diari, lista, impAll, piano, libri] = await Promise.all([
+    tutti(db, 'giorni'), db.prepare('SELECT id FROM docs WHERE col = ?').bind('diario').all(), caricaObiettivi(db),
     leggi(db, 'impostazioni', 'allenamento'), caricaPiano(env, url), tutti(db, 'libri'),
   ]);
   const G = Object.fromEntries(giorni), D = new Set(diari.results.map(x => x.id));
-  const custom = ((obiettivi || {}).custom || []).filter(c => c && c.id);
-  const voci = iso => {
-    const g = G[iso] || {}, ab = g.abitudini || {}, mis = g.misure || {}, sal = g.saltati || {}, out = [];
-    const c = g.capitoli || {};
-    out.push({ id: 'briefing', e: '📰', n: 'Briefing', fatti: CAPITOLI.filter(k => c[k]).length, di: CAPITOLI.length });
-    for (const h of ABITUDINI) {
-      const o = obiettiviDi(obiettivi, h);
-      let on = o.giorni.includes(dow(iso));
-      if (h.id === 'allenamento') { const s = sessioneDi(iso, piano, impAll || {}); if (s !== undefined) on = !!s; }
-      if (!on) continue;
-      const fatto = !!(ab[h.id] || (o.obj && (mis[h.id] || 0) >= o.obj) || (h.id === 'diario' && D.has(iso)));
-      out.push({ id: h.id, e: NOMI[h.id][0], n: NOMI[h.id][1], stato: sal[h.id] ? 'saltato' : fatto ? 'fatto' : 'da fare', ...(o.obj ? { val: mis[h.id] || 0, obj: o.obj } : {}) });
-    }
-    for (const x of custom) {
-      if (!(x.giorni || []).includes(dow(iso))) continue;
-      out.push({ id: x.id, e: x.e || '✅', n: String(x.n || '').slice(0, 40), stato: sal[x.id] ? 'saltato' : ab[x.id] ? 'fatto' : 'da fare' });
-    }
-    return out;
-  };
-  // come l'app: ogni capitolo del briefing è un obiettivo, le abitudini saltate non contano
   const conta = iso => {
-    if (iso < INIZIO) return { f: 0, t: 0 };
-    let f = 0, t = 0;
-    for (const v of voci(iso)) {
-      if (v.id === 'briefing') { f += v.fatti; t += v.di; } else if (v.stato !== 'saltato') { t++; if (v.stato === 'fatto') f++; }
-    }
-    return { f, t };
+    const s = sessioneDi(iso, piano, impAll || {});
+    return REGOLE.giornata(lista, iso, { giorno: G[iso], diario: D.has(iso), palestra: s === undefined ? undefined : !!s });
   };
-  const pieno = iso => { const s = conta(iso); return s.t > 0 && s.f === s.t; };
-  let serie = 0, d = oggi;
-  if (!pieno(d)) d = addGiorni(d, -1);
-  while (d >= INIZIO && pieno(d) && serie < 3650) { serie++; d = addGiorni(d, -1); }
+  const o = conta(oggi);
+  const serie = REGOLE.serie(conta, oggi);
   const settimana = [];
-  for (let i = 6; i >= 0; i--) { const iso = addGiorni(oggi, -i), s = conta(iso); settimana.push({ data: iso, pct: s.t ? Math.round(s.f * 100 / s.t) : null }); }
-  const s = conta(oggi);
+  for (let i = 6; i >= 0; i--) { const iso = addGiorni(oggi, -i), s = conta(iso); settimana.push({ data: iso, pct: s.totale ? s.pct : null }); }
+  const sess = sessioneDi(oggi, piano, impAll || {});
+  const voci = o.voci.map(v => ({
+    id: v.id, e: v.g.e || '✅', n: String(v.g.n || '').slice(0, 40), ic: v.g.ic, col: v.g.col, ora: v.g.ora, apre: dovePorta(v.g),
+    ...(v.g.legame === 'briefing' ? { fatti: Math.round(v.fraz * 5), di: 5 } : { stato: v.saltato ? 'saltato' : v.fatto ? 'fatto' : 'da fare' }),
+    ...(v.g.obj ? { val: v.val, obj: v.g.obj, u: v.g.u } : {}),
+    ...(v.g.legame === 'allenamento' && sess ? { titolo: titoloSess(sess) } : {}),
+  }));
   const libro = libri.filter(([, b]) => b && b.stato === 'lettura').sort((a, b) => (b[1].agg || 0) - (a[1].agg || 0))[0];
-  return { data: oggi, fatti: s.f, totale: s.t, pct: s.t ? Math.round(s.f * 100 / s.t) : 0, serie, voci: voci(oggi), settimana, libro: libro ? String(libro[1].titolo || '').slice(0, 80) : null };
+  return { data: oggi, fatti: o.fatti, totale: o.totale, pct: o.pct, serie, voci, settimana, libro: libro ? String(libro[1].titolo || '').slice(0, 80) : null };
 }

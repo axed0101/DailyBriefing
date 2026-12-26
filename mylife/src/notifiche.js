@@ -118,7 +118,7 @@ export async function controllaNotifiche(env) {
     const quando = `${v.data} ${v.ora}`;
     if (gia.has(v.id) || quando > `${now.iso} ${now.hm}` || quando < `${da.iso} ${da.hm}`) continue;
     await scrivi(env.DB, 'notificati', v.id, { t: Date.now(), data: now.iso });
-    await inviaATutti(env, ORIGINE(env), { titolo: v.titolo, testo: testoDi(v.id), url: doveApre(v.id), tag: v.id });
+    await inviaATutti(env, ORIGINE(env), { titolo: v.titolo, testo: v.testo || testoDi(v.id), url: v.url || doveApre(v.id), tag: v.id });
     n++;
   }
   // pulizia: notificati più vecchi di 3 giorni

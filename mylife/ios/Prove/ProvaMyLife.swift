@@ -25,7 +25,7 @@ final class ProvaMyLife: XCTestCase {
         password.tap()
         password.typeText("prova")
         app.webViews.buttons["Entra"].tap()
-        let home = app.webViews.staticTexts.containing(NSPredicate(format: "label CONTAINS[c] 'Briefing di oggi'")).firstMatch
+        let home = app.webViews.staticTexts.containing(NSPredicate(format: "label CONTAINS[c] 'Progressi'")).firstMatch
         let entrato = home.waitForExistence(timeout: 90)
         if !entrato { foto("0-dopo-la-password"); print(app.debugDescription) }
         XCTAssertTrue(entrato, "la home non si apre")
