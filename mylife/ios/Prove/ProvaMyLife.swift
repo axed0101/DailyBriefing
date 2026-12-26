@@ -54,4 +54,29 @@ final class ProvaMyLife: XCTestCase {
             XCTAssertTrue(pronta, "widget \(v): \(app.staticTexts.firstMatch.label)")
         }
     }
+
+    /// il recupero fuori dall'app: isola, schermata di blocco, avviso alla fine
+    @MainActor func testRecupero() async throws {
+        let app = XCUIApplication(), casa = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        app.launchEnvironment["MYLIFE_VETRINA"] = "recupero"
+        app.launch()
+        for nome in ["Consenti", "Allow"] {
+            let b = casa.buttons[nome]
+            if b.waitForExistence(timeout: 8) { b.tap(); break }
+        }
+        XCTAssertTrue(app.staticTexts["recupero avviato"].waitForExistence(timeout: 30))
+        XCUIDevice.shared.press(.home)
+        try await Task.sleep(nanoseconds: 3_000_000_000)
+        foto("7-isola")
+        casa.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.035)).press(forDuration: 1.2)
+        try await Task.sleep(nanoseconds: 1_000_000_000)
+        foto("8-isola-aperta")
+        XCUIDevice.shared.press(.home)
+        try await Task.sleep(nanoseconds: 1_000_000_000)
+        casa.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.0)).press(forDuration: 0.05, thenDragTo: casa.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.95)))
+        try await Task.sleep(nanoseconds: 2_000_000_000)
+        foto("9-schermata-di-blocco")
+        try await Task.sleep(nanoseconds: 70_000_000_000)
+        foto("10-recupero-finito")
+    }
 }

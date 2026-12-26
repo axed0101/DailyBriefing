@@ -74,7 +74,7 @@ jobs:
         working-directory: mylife/ios
         run: |
           xcodebuild -version
-          ID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; print([x['udid'] for d in json.load(sys.stdin)['devices'].values() for x in d if x['name'].startswith('iPhone')][-1])")
+          ID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; l=[x for d in json.load(sys.stdin)['devices'].values() for x in d if x['name'].startswith('iPhone')]; print(([x for x in l if x['name'].endswith(' Pro')] or l)[-1]['udid'])")
           xcrun simctl boot "$ID" || true
           set -o pipefail
           O=(-project MyLife.xcodeproj -scheme MyLife -destination "id=$ID" CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual)
@@ -92,7 +92,7 @@ jobs:
           tail -80 "$RUNNER_TEMP/rete.log" || true
           for f in "$RUNNER_TEMP"/esito/*.png; do
             [ -f "$f" ] || continue
-            sips -s format jpeg -s formatOptions 55 -Z 700 "$f" --out "$RUNNER_TEMP/mini.jpg" >/dev/null
+            sips -s format jpeg -s formatOptions 55 -Z 1000 "$f" --out "$RUNNER_TEMP/mini.jpg" >/dev/null
             echo "FOTO $(basename "$f") $(base64 -i "$RUNNER_TEMP/mini.jpg" | tr -d '\n')"
           done
           grep -o '"suggestedHumanReadableName"[^,]*png"\|"exportedFileName"[^,]*png"' "$RUNNER_TEMP/esito/manifest.json" || true

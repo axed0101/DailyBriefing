@@ -32,7 +32,7 @@ struct MyLifeApp: App {
 
     @ViewBuilder private var contenuto: some View {
         #if DEBUG
-        if let v = ProcessInfo.processInfo.environment["MYLIFE_VETRINA"] { Vetrina(vera: v == "vera") } else { web }
+        if let v = ProcessInfo.processInfo.environment["MYLIFE_VETRINA"] { if v == "recupero" { VetrinaRecupero() } else { Vetrina(vera: v == "vera") } } else { web }
         #else
         web
         #endif

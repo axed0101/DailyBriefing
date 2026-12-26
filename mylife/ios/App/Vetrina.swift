@@ -27,4 +27,17 @@ struct Vetrina: View {
             .overlay(RoundedRectangle(cornerRadius: 24).stroke(.white.opacity(0.15)))
     }
 }
+
+/// Solo per le prove: avvia un allenamento con un recupero di un minuto, per fotografare isola, schermata di blocco e avviso.
+struct VetrinaRecupero: View {
+    @State private var avviato = false
+    var body: some View {
+        Text(avviato ? "recupero avviato" : "…").task {
+            Recupero.unico.inizia(.now.addingTimeInterval(-1450), titolo: "Day 3 – Upper Pull")
+            Recupero.unico.parte(da: .now, a: .now.addingTimeInterval(75), esercizio: "Rematore bilanciere · serie 2 fatta", prossimo: "Serie 3 · Rematore bilanciere")
+            try? await Task.sleep(nanoseconds: 2_000_000_000)
+            avviato = true
+        }
+    }
+}
 #endif
