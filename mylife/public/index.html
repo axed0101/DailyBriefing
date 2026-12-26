@@ -1100,7 +1100,7 @@ async function drawCopie(){
   try{const r=await fetch('/api/copie');if(!r.ok)throw 0;l=(await r.json()).copie;}catch(e){if(el())el().innerHTML='<div class="small muted">Non riesco a leggere le copie: serve la rete.</div>';return;}
   if(!el())return;const qui=copieTutte?l:l.slice(0,3);
   el().innerHTML='<div class="small muted">Ogni notte MyLife copia tutti i tuoi dati in un archivio separato: gli ultimi 30 giorni, più una copia al mese per un anno.</div>'+
-    '<div class="lst" style="margin-top:8px">'+(qui.length?qui.map(c=>{const n=nomeCopia(c);return '<div class="it"><div class="tx"><b>'+n.q+'</b><div class="small muted">'+n.t+' · '+c.documenti+' elementi</div></div><button class="chip" type="button" data-rip="'+c.id+'">Ripristina</button></div>';}).join(''):'<div class="empty">La prima copia automatica arriva stanotte.</div>')+'</div>'+
+    '<div class="lst" style="margin-top:8px">'+(qui.length?qui.map(c=>{const n=nomeCopia(c);return '<div class="it"><div class="tx"><b>'+n.q+'</b><div class="small muted">'+n.t+' · '+c.documenti+' elementi</div></div><button class="btn sec" type="button" style="flex:none;padding:9px 14px;font-size:14px" data-rip="'+c.id+'">Ripristina</button></div>';}).join(''):'<div class="empty">La prima copia automatica arriva stanotte.</div>')+'</div>'+
     (l.length>3?'<button class="btn sec full" id="c_tutte" type="button" style="margin-top:10px">'+(copieTutte?'Mostra meno':'Mostra tutte ('+l.length+')')+'</button>':'')+
     '<button class="btn sec full" id="c_ora" type="button" style="margin-top:10px">Fai una copia adesso</button>';
   const t=$('#c_tutte');if(t)t.onclick=()=>{copieTutte=!copieTutte;drawCopie();};
