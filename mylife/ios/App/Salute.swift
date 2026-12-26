@@ -6,7 +6,7 @@ enum Salute {
     private static let archivio = HKHealthStore()
     private static let sonno = HKCategoryType(.sleepAnalysis), peso = HKQuantityType(.bodyMass)
 
-    /// giorno 'AAAA-MM-GG' → {data, sonno, peso, fonte} nel formato di gxSalute (public/allenamento.js); nil se non c'è niente
+    /// giorno 'AAAA-MM-GG' → {data, sonno, peso, pesoData, fonte} nel formato di gxSalute (public/allenamento.js); nil se non c'è niente
     static func leggi(_ giorno: String) async -> [String: Any]? {
         guard HKHealthStore.isHealthDataAvailable(), let inizio = mezzanotte(giorno) else { return nil }
         do { try await archivio.requestAuthorization(toShare: [], read: [sonno, peso]) } catch { return nil }
@@ -23,7 +23,11 @@ enum Salute {
             esito["fonte"] = dormito.last?.sourceRevision.source.name
         }
         let pesate = (try? await HKSampleQueryDescriptor(predicates: [.quantitySample(type: peso)], sortDescriptors: [SortDescriptor(\.startDate, order: .reverse)], limit: 1).result(for: archivio)) ?? []
-        if let p = pesate.first { esito["peso"] = (p.quantity.doubleValue(for: .gramUnit(with: .kilo)) * 10).rounded() / 10 }
+        if let p = pesate.first { // l'ultima pesata, da qualunque bilancia o app
+            esito["peso"] = (p.quantity.doubleValue(for: .gramUnit(with: .kilo)) * 10).rounded() / 10
+            let g = c.dateComponents([.year, .month, .day], from: p.startDate)
+            esito["pesoData"] = String(format: "%04d-%02d-%02d", g.year!, g.month!, g.day!)
+        }
         guard !esito.isEmpty else { return nil }
         esito["data"] = giorno
         return esito

@@ -844,7 +844,8 @@ function nativo(msg){try{const h=window.webkit&&window.webkit.messageHandlers&&w
 /* ---------- ⌚ sonno (e peso) da Apple Salute ----------
    La pagina chiede: nativo({tipo:'salute-richiesta',data:'AAAA-MM-GG'}).
    L'app iPhone legge da HealthKit il sonno della notte che finisce quel giorno e risponde con
-   window.gxSalute({data:'AAAA-MM-GG', sonno: ore, peso: kg (facoltativo), fonte:'Garmin'}).
+   window.gxSalute({data:'AAAA-MM-GG', sonno: ore, peso: kg, pesoData:'AAAA-MM-GG' (quando ti sei pesato), fonte:'Garmin'}).
+   Il peso segue l'ultima pesata della bilancia, se non l'hai scritto a mano e se ha meno di 30 giorni.
    Le ore vengono scritte nel check-in della sessione di quel giorno, se non le hai cambiate a mano. */
 let gxSalT=0,gxSalForza=false;
 function gxChiediSalute(iso,forza){if(!forza&&Date.now()-gxSalT<5*60000)return;gxSalT=Date.now();gxSalForza=!!forza;nativo({tipo:'salute-richiesta',data:iso});}
@@ -859,7 +860,7 @@ window.gxSalute=function(d){
     let ch=false;const ore=num(d.sonno);
     const forza=gxSalForza;gxSalForza=false;
     if(ore!=null&&ore>0&&(ck.sonno==null||ck.sonnoAuto||forza)&&ck.sonno!==Math.round(ore*60)/60){ck.sonno=Math.round(ore*60)/60;ck.sonnoAuto=d.fonte||'Salute';ch=true;}
-    const kg=num(d.peso);if(kg&&!ck.peso){ck.peso=kgTxt(Math.round(kg*10)/10);ch=true;}
+    const kg=num(d.peso),pd=d.pesoData||d.data,pt=kg?kgTxt(Math.round(kg*10)/10):'';if(kg&&(!ck.peso||ck.pesoAuto||forza)&&dayDiff(pd,d.data)<=30&&(ck.peso!==pt||ck.pesoAuto!==pd)){ck.peso=pt;ck.pesoAuto=pd;ch=true;}
     if(!ch){if(forza)toast('Sonno già aggiornato da Apple Salute');return;}if(forza)toast('⌚ Sonno aggiornato: '+oreHM(ck.sonno));l.checkin=ck;if(!l.data)l.data=d.data;DB.put('allenamenti',id,l);
     if(typeof lastView!=='undefined'&&lastView==='allenamento'&&!document.querySelector('.gx-fs,.gx-sheet')&&!document.activeElement.matches('input,textarea'))vAllenamento();
   }catch(e){}
@@ -1149,10 +1150,10 @@ async function vAllenamento(){
   /* check-in: sonno, energia, peso (solo un suggerimento) */
   const ck=log.checkin||{},stanco=ck.sonno!=null&&(ck.sonno<6||(ck.energia&&ck.energia<=2))||(ck.energia&&ck.energia<=2);
   const checkin=log.fine||done?'':'<details class="card gx-ck-card"'+(!log.checkin||!ck.energia||stanco?' open':'')+'><summary><span style="color:var(--ico)">'+ico('moon',22)+'</span><span class="tx"><b>Come stai oggi?</b><span>'+(log.checkin?[ck.sonno!=null?'sonno '+oreHM(ck.sonno)+(ck.sonnoAuto?' (Salute)':''):'',ck.energia?'energia '+ck.energia+'/5':'',ck.peso?ck.peso+' kg':''].filter(Boolean).join(' · '):'Sonno, energia e peso: facoltativo')+'</span></span>'+(log.leggera?'<span class="pill wait">leggera</span>':'')+'</summary>'+
-    '<div class="gx-ckrow"><span>Ore di sonno'+(ck.sonnoAuto?'<small class="gx-auto" style="display:block;font-size:11px;color:var(--ok);font-weight:600">da Apple Salute'+(ck.sonnoAuto!=='Salute'?' · '+esc(ck.sonnoAuto):'')+'</small>':'')+'</span><div class="gx-stp"><button type="button" data-ck="sonno" data-d="-0.5" aria-label="Mezz’ora in meno">−</button><label class="gx-hm" style="position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:76px;min-height:40px;border-radius:12px;background:var(--page);padding:0 8px;cursor:pointer"><b style="min-width:0;font-size:17px;white-space:nowrap">'+(ck.sonno!=null?oreHM(ck.sonno):'– h')+'</b><input type="time" id="gx-sonno-hm" value="'+(ck.sonno!=null?oreHHMM(ck.sonno):'07:00')+'" aria-label="Ore e minuti di sonno" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer"></label><button type="button" data-ck="sonno" data-d="0.5" aria-label="Mezz’ora in più">+</button></div></div>'+
+    '<div class="gx-ckrow"><span>Ore di sonno'+(ck.sonnoAuto?'<small class="gx-auto" style="display:block;font-size:12px;color:var(--ok);font-weight:600">da Apple Salute'+(ck.sonnoAuto!=='Salute'?' · '+esc(ck.sonnoAuto):'')+'</small>':'')+'</span><div class="gx-stp"><button type="button" data-ck="sonno" data-d="-0.5" aria-label="Mezz’ora in meno">−</button><label class="gx-hm" style="position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:76px;min-height:40px;border-radius:12px;background:var(--page);padding:0 8px;cursor:pointer"><b style="min-width:0;font-size:17px;white-space:nowrap">'+(ck.sonno!=null?oreHM(ck.sonno):'– h')+'</b><input type="time" id="gx-sonno-hm" value="'+(ck.sonno!=null?oreHHMM(ck.sonno):'07:00')+'" aria-label="Ore e minuti di sonno" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer"></label><button type="button" data-ck="sonno" data-d="0.5" aria-label="Mezz’ora in più">+</button></div></div>'+
     (iso===t?'<div class="gx-ckrow" style="border-top:0;padding-top:0"><span class="small muted">'+(ck.sonnoAuto?'Preso da Apple Salute: tocca il numero per correggerlo.':'Tocca il numero per scegliere ore e minuti.')+'</span><button type="button" class="btn sec" id="gx-salute" style="min-height:36px;padding:6px 12px;font-size:13px">Da Salute</button></div>':'')+
     '<div class="gx-ckrow"><span>Energia</span><div class="gx-en">'+['😫','😕','🙂','😀','🔥'].map((em,k)=>'<button type="button" data-en="'+(k+1)+'" aria-pressed="'+(ck.energia===k+1)+'" aria-label="Energia '+(k+1)+' su 5">'+em+'</button>').join('')+'</div></div>'+
-    '<div class="gx-ckrow"><span>Peso corporeo</span><input class="t" id="gx-peso" inputmode="decimal" placeholder="kg" value="'+esc(ck.peso||'')+'" style="width:100px"></div>'+
+    '<div class="gx-ckrow"><span>Peso corporeo'+(ck.pesoAuto?'<small class="gx-auto" style="display:block;font-size:12px;color:var(--ok);font-weight:600">da Apple Salute · '+(ck.pesoAuto===t?'oggi':esc(fmtShort(ck.pesoAuto)))+'</small>':'')+'</span><input class="t" id="gx-peso" inputmode="decimal" placeholder="kg" value="'+esc(ck.peso||'')+'" style="width:100px"></div>'+
     (stanco||log.leggera?'<div class="gx-sug" style="margin-top:10px">'+(stanco?'Oggi sei un po’ scarico: ti consiglio una sessione leggera, con carichi −10% e 1–2 ripetizioni in riserva in più. È solo un suggerimento.':'Carichi leggeri attivi.')+'</div><button type="button" class="btn sec full" id="gx-light" style="margin-top:8px">'+(log.leggera?'Torna ai carichi normali':'Usa carichi leggeri (−10%)')+'</button>':'')+'</details>';
   const s=GSET();
   app.innerHTML=bar('Allenamento').replace('</h1></div>','</h1><a class="gx-calbtn" href="#/allenamento/calendario" aria-label="Calendario, storico e progressi" title="Calendario, storico e progressi">'+ico('calendar-days',21)+'</a></div>')+
@@ -1227,7 +1228,7 @@ async function vAllenamento(){
   const sa=$('#gx-salute');if(sa)sa.onclick=()=>{if(!haApp()){toast('Funziona dall’app MyLife sull’iPhone');return;}gxChiediSalute(iso,true);toast('Chiedo il sonno ad Apple Salute…');};
   app.querySelectorAll('[data-ck]').forEach(b=>b.onclick=()=>{log.checkin=Object.assign({},log.checkin);const v=log.checkin.sonno??7;log.checkin.sonno=Math.max(0,Math.min(14,v+(+b.dataset.d)));delete log.checkin.sonnoAuto;salva();vAllenamento();});
   app.querySelectorAll('[data-en]').forEach(b=>b.onclick=()=>{log.checkin=Object.assign({},log.checkin,{energia:+b.dataset.en});salva();vAllenamento();});
-  const pe=$('#gx-peso');if(pe)pe.addEventListener('change',()=>{log.checkin=Object.assign({},log.checkin,{peso:pe.value.trim()});salva();});
+  const pe=$('#gx-peso');if(pe)pe.addEventListener('change',()=>{log.checkin=Object.assign({},log.checkin,{peso:pe.value.trim()});delete log.checkin.pesoAuto;salva();});
   const lg=$('#gx-light');if(lg)lg.onclick=()=>{log.leggera=!log.leggera;if(!log.leggera)delete log.leggera;salva();toast(log.leggera?'Carichi proposti −10%':'Carichi normali');vAllenamento();};
   /* righe delle serie */
   const aggiornaProposti=i=>{const ph=proposti(info[i]);app.querySelectorAll('.gx-set[data-x="'+i+'"]').forEach(r=>{const j=+r.dataset.j;if(!ph[j])return;
@@ -1267,7 +1268,7 @@ async function vAllenamento(){
   const su=app.querySelector('.gx-sum');if(su){$('#gx-sum-x').onclick=()=>{GXSUM=null;vAllenamento();};$('#gx-sum-img').onclick=()=>salvaRiepilogo();}
   /* schermo intero */
   const fs=app.querySelector('.gx-fs');if(fs)bindFs();
-  if(iso===t&&!log.fine&&!done&&!(log.checkin&&log.checkin.sonno!=null&&!log.checkin.sonnoAuto))gxChiediSalute(iso);
+  if(iso===t&&!log.fine&&!done&&!(ck.sonno!=null&&!ck.sonnoAuto&&ck.peso&&!ck.pesoAuto))gxChiediSalute(iso);
   $('#g_save').onclick=()=>{const ini=$('#g_ini').value;if(!ini){toast('Scegli la data di inizio');return;}
     const car={};app.querySelectorAll('[data-al]').forEach(i=>{const v=i.value.trim().replace(',','.');if(v!==''&&!isNaN(+v))car[i.dataset.al]=+v;});
     const old=GSET(),mvs=Object.keys(old.spostamenti||{}).length;
