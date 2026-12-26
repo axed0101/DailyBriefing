@@ -80,7 +80,7 @@ struct VetrinaAvvisi: View {
             c.body = "Da fare oggi."
             c.categoryIdentifier = "obiettivo"
             c.userInfo = ["id": "\(oggi).allenamento", "url": "/#/allenamento"]
-            try? await centro.add(UNNotificationRequest(identifier: "piano.prova", content: c, trigger: UNTimeIntervalNotificationTrigger(timeInterval: 14, repeats: false)))
+            try? await centro.add(UNNotificationRequest(identifier: "vetrina", content: c, trigger: UNTimeIntervalNotificationTrigger(timeInterval: 14, repeats: false)))
             testo = esito == nil ? "piano mancato" : n > 0 ? "piano pronto" : "piano vuoto"
             while !Task.isCancelled {
                 if let (s, d) = try? await Sito.chiama("api/docs/giorni/\(oggi)"), s == 200, String(decoding: d, as: UTF8.self).contains("\"allenamento\":true") { fatta = true }
