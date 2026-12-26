@@ -47,9 +47,9 @@ const minTxt=m=>{const h=Math.floor(m/60),r=m%60;return h?h+' h'+(r?' '+r+' min'
 const giorniTxt=g=>{const s=LUNDOM.filter(x=>g.includes(x));if(s.length===7)return 'Ogni giorno';if(!s.length)return 'Nessun giorno';if(s.join()==='1,2,3,4,5')return 'Dal lunedì al venerdì';if(s.join()==='6,0')return 'Nel fine settimana';return maiusc(s.map(x=>GNOMI[x].slice(0,3)).join(', '));};
 const icoOb=(g,s)=>'<span class="gi" style="--c:'+esc(g.col||REGOLE.COLORI[0])+'">'+(g.ic&&ICONE[g.ic]?ico(g.ic,s||22):esc(g.e||'✅'))+'</span>';
 const gi=(n,c)=>'<span class="gi"'+(c?' style="--c:'+c+'"':'')+'>'+ico(n)+'</span>';
-/* i gradienti approvati (progetto/DESIGN.md), uno per colore; un tema può non usarli */
-const GRAD={'#F3B52F':'#1D3150 0%,#5B4A66 56%,#BC7840 100%','#5CC0E6':'#17293D 0%,#17496A 58%,#1F7DA6 100%','#FF8F6B':'#2A2838 0%,#663A3A 58%,#A9523C 100%','#B7A2FF':'#22263F 0%,#453E78 58%,#7766BE 100%','#F28DB2':'#2A2338 0%,#663A5C 58%,#A85A80 100%','#5CD0C0':'#15293A 0%,#1A5058 58%,#2A8F88 100%','#9CCB6B':'#1B2B30 0%,#3A5438 58%,#6B8F45 100%',verde:'#152B33 0%,#1B5548 58%,#2F8F68 100%'};
-const tinta=c=>'--c:'+esc(c)+';--gr:linear-gradient(125deg,'+(GRAD[c]||GRAD['#5CC0E6'])+')';
+/* lo sfondo di ogni colore: fondo scuro uguale per tutti e una luce nell'angolo (progetto/DESIGN.md). Il giallo del briefing è «Sole» */
+const LUCE={'#5CC0E6':'#2F9FD0AA','#FF8F6B':'#E46F4CAA','#B7A2FF':'#8B76E6AA','#F28DB2':'#DB6B9FAA','#5CD0C0':'#35ADA0AA','#9CCB6B':'#7DAA4FAA',verde:'#2FA673BB'};
+const tinta=c=>'--c:'+esc(c)+';--gr:'+(c==='#F3B52F'?'radial-gradient(75% 130% at 100% 0%,#F0A93A 0%,#A8622F66 38%,transparent 72%),#18263C':'radial-gradient(120% 150% at 100% 0%,'+(LUCE[c]||LUCE['#5CC0E6'])+' 0%,transparent 62%),#1A2533');
 const SABBIA='#D9C3A0';
 const fatIco=()=>'<span class="okk">'+ico('check',16,3)+'</span>';
 const pallino=v=>v.fatto?fatIco():v.fraz>0?ringSvg(v.fraz,27,4,'var(--prog)'):'<span class="o"></span>';

@@ -42,7 +42,7 @@ html .fs-body{display:flex;flex-direction:column;padding:12px 20px 16px}html .fs
 html .fs-exh{flex-direction:row-reverse}html .fs-exh .tx>span{font-size:14.5px}html .fs-exh .tx b{font-size:23px;letter-spacing:-.025em}html .fs-fig{width:104px;height:88px;background:rgba(var(--v),.06)}
 html .fs-links{margin-top:9px;flex-wrap:nowrap}html .fs-links a,html .fs-links button{padding:7px 10px;white-space:nowrap}
 html .fs-cur,html .fs-rest{border:0;border-radius:24px;padding:18px;background:var(--b2);margin-top:14px}
-:root[data-tema=segnali] .fs-cur{background:linear-gradient(125deg,#2A2838 0%,#663A3A 58%,#A9523C 100%)}:root[data-tema=alba] .fs-cur{background:linear-gradient(135deg,#1D2C45,#3B3350 62%,#6A4350)}
+:root[data-tema=segnali] .fs-cur{background:radial-gradient(120% 150% at 100% 0%,#E46F4CAA 0%,transparent 62%),#1A2533}:root[data-tema=alba] .fs-cur{background:linear-gradient(135deg,#1D2C45,#3B3350 62%,#6A4350)}
 html .fs-cur .small{font-size:14.5px;color:inherit;opacity:.8}
 html .fs-steps{gap:14px;margin-top:8px}
 html .fs-st{background:none;padding:0}html .fs-st>span{display:block;font-size:14.5px;font-weight:500;letter-spacing:0;text-transform:none;color:inherit;opacity:.8}html .fs-st{display:flex;flex-direction:column-reverse}
