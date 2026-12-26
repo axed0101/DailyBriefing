@@ -192,6 +192,7 @@ html,body{overflow-x:hidden;max-width:100%}
 <script src="/allenamento.js"></script>
 <script src="/parole.js"></script>
 <script src="/nuova.js"></script>
+<script src="/fumo.js"></script>
 <script>
 'use strict';
 /* =========================================================================
@@ -218,7 +219,8 @@ const weekStart=iso=>{const g=dow(iso);return addDays(iso,-((g+6)%7));}; // lune
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 
 /* ---------------- archivio ---------------- */
-const COLS=['giorni','diario','traguardi','fatture','scadenze','revisioni','impostazioni','allenamenti','promemoria','libri','obiettivi'];
+const COLS=['giorni','diario','traguardi','fatture','scadenze','revisioni','impostazioni','allenamenti','promemoria','libri','obiettivi','fumo'];
+function applicaVoce(m,id,k,v){const d=Object.assign({s:{}},m[id]);d.s=Object.assign({},d.s);if(k.startsWith('s:')){if(v===null)delete d.s[k.slice(2)];else d.s[k.slice(2)]=v;}else if(v===null)delete d[k];else d[k]=v;m[id]=d;}
 const DB={data:{},queue:[],online:true,
   load(){
     try{const j=JSON.parse(localStorage.getItem('mylife.cache')||'{}');this.data=j.data||{};this.queue=j.queue||[];}catch(e){}
@@ -229,12 +231,14 @@ const DB={data:{},queue:[],online:true,
   all(c){return this.data[c];},
   put(c,id,v){this.data[c][id]=v;this.queue=this.queue.filter(q=>!(q.c===c&&q.id===id));this.queue.push({c,id,v,del:false});this.save();this.flush();},
   del(c,id){delete this.data[c][id];this.queue=this.queue.filter(q=>!(q.c===c&&q.id===id));this.queue.push({c,id,del:true});this.save();this.flush();},
+  /* cambia una sola voce dentro un documento (raccolta fumo): in coda va il cambiamento, non il documento */
+  voce(c,id,k,v){applicaVoce(this.data[c],id,k,v);this.queue.push({c,id,voce:{k,v}});this.save();this.flush();},
   async flush(){
     if(this.flushing)return;this.flushing=true;
     try{
       while(this.queue.length){
         const q=this.queue[0];
-        const r=await fetch('/api/docs/'+q.c+'/'+encodeURIComponent(q.id),q.del?{method:'DELETE'}:{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(q.v)});
+        const r=q.voce?await fetch('/api/'+q.c,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({data:q.id,k:q.voce.k,v:q.voce.v})}):await fetch('/api/docs/'+q.c+'/'+encodeURIComponent(q.id),q.del?{method:'DELETE'}:{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(q.v)});
         if(r.status===401){location.href='/login';return;}
         if(!r.ok)throw new Error(r.status);
         if(this.queue[0]===q)this.queue.shift();this.save();
@@ -248,7 +252,7 @@ const DB={data:{},queue:[],online:true,
       const res=await Promise.all(COLS.map(c=>fetch('/api/docs/'+c).then(r=>{if(r.status===401){location.href='/login';throw new Error('login');}if(!r.ok)throw new Error(r.status);return r.json();})));
       res.forEach((j,i)=>{const c=COLS[i],m={};j.items.forEach(x=>{m[x.id]=x.data;});
         // le modifiche locali non ancora inviate hanno la precedenza
-        this.queue.filter(q=>q.c===c).forEach(q=>{if(q.del)delete m[q.id];else m[q.id]=q.v;});
+        this.queue.filter(q=>q.c===c).forEach(q=>{if(q.voce)applicaVoce(m,q.id,q.voce.k,q.voce.v);else if(q.del)delete m[q.id];else m[q.id]=q.v;});
         this.data[c]=m;});
       this.save();setSync('');return true;
     }catch(e){if(String(e.message)!=='login')setSync('Offline: uso i dati salvati sul telefono');return false;}
@@ -641,17 +645,17 @@ async function drawFaceId(){
 /* ---------------- navigazione ---------------- */
 /* le rotte vecchie (obiettivi, altro, lettura, modifica, revisione) restano: le usano widget e notifiche già installati */
 const VIEWS={'':vHome,obiettivo:vObiettivo,diario:vDiarioOggi,elenco:vElenco,timer:vTimer,allenamento:vAllenamento,esercizio:vEsercizio,studio:vStudio,progressi:vProgressi,lavoro:vLavoro,impostazioni:vImpostazioni,promemoria:vPromemoria,
-  obiettivi:vHome,altro:vImpostazioni,lettura:vLettura,modifica:vElenco,revisione:vRevisione};
+  obiettivi:vHome,altro:vAltro,fumo:vFumo,lettura:vLettura,modifica:vElenco,revisione:vRevisione};
 let lastView='';
-const TABS=[['','sun','Oggi'],['allenamento','dumbbell','Allenamento'],['studio','book-open','Studio'],['progressi','chart-no-axes-column','Progressi'],['lavoro','briefcase','Lavoro']];
-const TAB_OF={esercizio:'allenamento',lettura:'studio',revisione:'progressi'};
+const TABS=[['','sun','Oggi'],['allenamento','dumbbell','Allenamento'],['studio','book-open','Studio'],['progressi','chart-no-axes-column','Progressi'],['altro','layout-grid','Altro']];
+const TAB_OF={esercizio:'allenamento',lettura:'studio',revisione:'progressi',lavoro:'altro',fumo:'altro'};
 function drawTabs(v){let t=$('#tabbar');if(!t){t=document.createElement('nav');t.id='tabbar';t.className='tabbar';t.setAttribute('aria-label','Sezioni');document.body.appendChild(t);}
   const cur=TAB_OF[v]!=null?TAB_OF[v]:(TABS.some(x=>x[0]===v)?v:'');
   t.innerHTML=TABS.map(([k,ic,n])=>'<a href="#/'+k+'" class="'+(k===cur?'on':'')+'"'+(k===cur?' aria-current="page"':'')+'>'+ico(ic,24,k===cur?2.2:1.9)+'<i>'+n+'</i></a>').join('');}
 function render(keepScroll){
   applyObiettivi();
   const v=(location.hash.replace(/^#\/?/,'').split('/')[0])||'';
-  if(v!==lastView){revWeek=null;calMonth=null;progOff=0;mazzo=null;libroNuovo=null;if(lastView!=='esercizio')gymSel=null;}
+  if(v!==lastView){revWeek=null;calMonth=null;progOff=0;mazzo=null;fumoSett=0;fumoTutti=false;libroNuovo=null;if(lastView!=='esercizio')gymSel=null;}
   drawTabs(v);
   const y=window.scrollY;(VIEWS[v]||vHome)();
   window.scrollTo(0,keepScroll&&v===lastView?y:0);lastView=v;

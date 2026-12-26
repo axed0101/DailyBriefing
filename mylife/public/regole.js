@@ -68,6 +68,17 @@ var REGOLE=(function(){
     for(var d=meno(oggi);d>=INIZIO&&n<3650;d=meno(d)){var x=conta(d);if(!x.totale)continue;if(!x.piena)break;n++;}
     return n;
   }
-  return {serie:serie,INIZIO:INIZIO,CAPITOLI:CAPITOLI,COLORI:COLORI,BASE:BASE,daVecchie:daVecchie,giorniAl:giorniAl,previsto:previsto,valore:valore,frazione:frazione,saltato:saltato,giornata:giornata};
+  /* ---- fumo: giorno = {s:{id:'HH:MM'}, libero?}, imp = impostazioni/fumo {limite, liberi:[giorni], prima:[{fino,limite,liberi}]} ---- */
+  function fumoAl(imp,iso){imp=imp||{};return (imp.prima||[]).filter(function(x){return iso<=x.fino;}).sort(function(a,b){return a.fino<b.fino?-1:1;})[0]||imp;}
+  var FUMO={
+    LIMITE:10,
+    voci:function(g){return Object.entries((g&&g.s)||{}).sort(function(a,b){return a[1]<b[1]?-1:a[1]>b[1]?1:0;});},
+    orari:function(g){return FUMO.voci(g).map(function(x){return x[1];});},
+    quante:function(g){return Object.keys((g&&g.s)||{}).length;},
+    limite:function(imp,iso){var l=fumoAl(imp,iso).limite;return l==null?FUMO.LIMITE:l;},
+    /* senza limite quel giorno: la scelta del giorno vince sull'abitudine della settimana */
+    libero:function(imp,g,iso){return g&&g.libero!=null?!!g.libero:(fumoAl(imp,iso).liberi||[]).indexOf(dow(iso))>=0;}
+  };
+  return {FUMO:FUMO,serie:serie,INIZIO:INIZIO,CAPITOLI:CAPITOLI,COLORI:COLORI,BASE:BASE,daVecchie:daVecchie,giorniAl:giorniAl,previsto:previsto,valore:valore,frazione:frazione,saltato:saltato,giornata:giornata};
 })();
 if(typeof module==='object'&&module.exports)module.exports=REGOLE;

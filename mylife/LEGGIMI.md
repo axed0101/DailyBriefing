@@ -1,6 +1,6 @@
 # MyLife
 
-L'app personale di Alessio, in cinque sezioni: Oggi, Allenamento, Studio, Progressi, Lavoro. Le impostazioni stanno nell'ingranaggio di Oggi. Il progetto grafico è in `progetto/DESIGN.md`.
+L'app personale di Alessio, in cinque sezioni: Oggi, Allenamento, Studio, Progressi, Altro (Lavoro, Fumo, diario, traguardi, impostazioni). Le impostazioni stanno nell'ingranaggio di Oggi. Il progetto grafico è in `progetto/DESIGN.md`.
 
 ## Come è fatta
 - `public/`: l'app, una sola pagina, con il manifest e le icone per la schermata Home:
@@ -73,3 +73,4 @@ Un guscio in Swift che apre il sito a tutto schermo. Si aggiorna solo quando cam
 - **Widget** (`ios/Widget`, `ios/Comune`): stesse icone e stessi gradienti dell'app. Le icone in `ios/Comune/Icone.xcassets` le crea `strumenti/icone.cjs`; icona, colore e orario di ogni obiettivo arrivano da `/api/riepilogo`.
 - **Allenamento in corso**: `allenamento.js` avvisa l'app (`mylifeAllenamento`), che mostra il recupero sulla schermata di blocco e manda l'avviso alla fine (`ios/App/Recupero.swift`, `ios/Widget/AttivitaAllenamento.swift`).
 - **Apple Salute** (`ios/App/Salute.swift`): quando la pagina Allenamento lo chiede, l'app legge le ore di sonno e il peso (sola lettura) e li passa al check-in. Serve la capability HealthKit sull'App ID.
+- **Fumo** (`public/fumo.js`, `src/fumo.js`): sigarette del giorno, limite, giorni senza limite, settimana e archivio. Raccolta `fumo`, un documento al giorno; limite e abitudini in `impostazioni/fumo`. Ogni sigaretta si aggiunge o si toglie da sola con `/api/fumo`, così app e widget non si sovrascrivono. Non compare in `/api/widget`, che è pubblico.
