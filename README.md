@@ -5,7 +5,7 @@ https://axed0101.github.io/DailyBriefing/
 
 ## File
 - `sw.js` — service worker per la lettura offline: online la pagina prende sempre il briefing nuovo, senza rete mostra l'ultimo scaricato con le sue foto.
-- `index.html` — l'app a tappe (5 capitoli: Riflessione, Inglese, Notizie, Nautica, Curiosità; pulsante Recap accanto a EN/IT per spuntare a mano i capitoli e vedere le tappe viste; rotta in alto, Indietro/Avanti, allenamento parole con ripasso a intervalli e pronuncia audio (voce inglese del telefono, 🔊 e 🐢 lento), registro dei giorni, calendario). Legge `data/oggi.json`.
+- `index.html` — l'app a tappe (5 capitoli: Riflessione, Inglese, Notizie, Nautica, Curiosità; pulsante Recap accanto a EN/IT per spuntare a mano i capitoli e vedere le tappe viste; riquadro «Il cielo di oggi» nello Spazio con alba, tramonto e fase lunare calcolati per Olbia; meteo marino del Golfo di Olbia in diretta (AROME HD via Open-Meteo); quiz di ascolto; riepilogo della domenica; rotta in alto, Indietro/Avanti, allenamento parole con ripasso a intervalli e pronuncia audio (voce inglese del telefono, 🔊 e 🐢 lento), registro dei giorni, calendario). Legge `data/oggi.json`.
 - `data/oggi.json` — i contenuti del giorno. È l'unico file da riscrivere ogni mattina.
 - `data/parole-usate.json` — storico di parole, termini, grammatica, modi di dire, barche, riflessioni e curiosità già usati.
 - `data/vocabolario-nautico.txt` — vocabolario nautico estratto dal PDF.
