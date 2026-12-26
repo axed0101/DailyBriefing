@@ -70,3 +70,5 @@ Un guscio in Swift che apre il sito a tutto schermo. Si aggiorna solo quando cam
 - **Accesso**: 5 tentativi sbagliati in 15 minuti dallo stesso indirizzo, o 60 in un'ora da tutti, fermano la pagina di accesso (tabella `tentativi`). Chi è già entrato non se ne accorge.
 - **Parole del briefing** (`public/parole.js`): dal telefono alla raccolta `parole` (16 documenti `p0`…`p15`), così passano da un dispositivo all'altro e finiscono nelle copie.
 - **Face ID** (`ios/App/Blocco.swift`): si attiva da Impostazioni dentro l'app, richiesto all'apertura e dopo un minuto fuori.
+- **Widget** (`ios/Widget`, `ios/Comune`): stesse icone e stessi gradienti dell'app. Le icone in `ios/Comune/Icone.xcassets` le crea `strumenti/icone.cjs`; icona, colore e orario di ogni obiettivo arrivano da `/api/riepilogo`.
+- **Allenamento in corso**: `allenamento.js` avvisa l'app (`mylifeAllenamento`), che mostra il recupero sulla schermata di blocco e manda l'avviso alla fine (`ios/App/Recupero.swift`, `ios/Widget/AttivitaAllenamento.swift`).

@@ -41,6 +41,8 @@ struct Riepilogo: Codable {
         var id, e, n: String
         var stato: String?
         var fatti, di, val, obj: Int?
+        /// icona, colore, unità, orario, sessione di allenamento e pagina da aprire: li manda il sito, da ciò che hai scelto nell'app
+        var ic, col, u, ora, titolo, apre: String?
 
         enum Stato { case daFare, fatto, saltato }
         var come: Stato {
@@ -52,14 +54,16 @@ struct Riepilogo: Codable {
             if let val, let obj { return "\(val)/\(obj)" }
             return nil
         }
-        /// la sezione di MyLife che si apre al tocco
-        var apre: String {
-            switch id {
-            case "briefing": "/briefing/"
-            case "yachtmaster": "/#/studio"
-            case "allenamento", "lettura", "diario": "/#/\(id)"
-            default: "/#/obiettivi"
-            }
+        /// quanto ne è stato fatto, da 0 a 1; nil se è solo "fatto o no"
+        var frazione: Double? {
+            if let fatti, let di, di > 0 { return Double(fatti) / Double(di) }
+            if let val, let obj, obj > 0 { return min(1, Double(val) / Double(obj)) }
+            return nil
+        }
+        var dettaglio: String? {
+            if let fatti, let di { return "\(fatti) di \(di) capitoli" }
+            if let val, let obj { return "\(val) di \(obj) \(u ?? "")" }
+            return nil
         }
     }
     struct Giorno: Codable, Identifiable {
@@ -100,6 +104,8 @@ struct Riepilogo: Codable {
             return settimana.first { $0.data == g } ?? Giorno(data: g, pct: nil)
         }
     }
+    /// la prossima cosa da fare, in ordine di orario
+    var prossima: Voce? { voci.first { $0.come == .daFare } }
     var completo: Bool { totale > 0 && fatti >= totale }
 
     static var roma: Calendar = {
@@ -135,15 +141,15 @@ struct Riepilogo: Codable {
     }
 
     static let esempio = Riepilogo(
-        data: "2026-12-23", fatti: 4, totale: 9, pct: 44, serie: 2,
+        data: "2026-12-23", fatti: 2, totale: 6, pct: 48, serie: 4,
         voci: [
-            Voce(id: "briefing", e: "📰", n: "Briefing", fatti: 3, di: 5),
-            Voce(id: "yachtmaster", e: "⛵", n: "Yachtmaster", stato: "saltato", val: 0, obj: 90),
-            Voce(id: "allenamento", e: "🏋️", n: "Allenamento", stato: "fatto"),
-            Voce(id: "lettura", e: "📖", n: "Lettura", stato: "da fare", val: 20, obj: 50),
-            Voce(id: "diario", e: "📓", n: "Diario", stato: "da fare"),
-            Voce(id: "c_1", e: "🎥", n: "Video YouTube", stato: "da fare"),
+            Voce(id: "briefing", e: "📰", n: "Briefing", fatti: 5, di: 5, ic: "newspaper", col: "#F3B52F", ora: "08:00"),
+            Voce(id: "yachtmaster", e: "⛵", n: "Yachtmaster", stato: "da fare", val: 45, obj: 90, ic: "compass", col: "#5CC0E6", u: "min", ora: "10:00"),
+            Voce(id: "c_1", e: "🎥", n: "Video YouTube", stato: "fatto", ic: "video", col: "#5CD0C0", ora: "17:00"),
+            Voce(id: "allenamento", e: "🏋️", n: "Allenamento", stato: "da fare", ic: "dumbbell", col: "#FF8F6B", ora: "18:00", titolo: "Upper Pull"),
+            Voce(id: "lettura", e: "📖", n: "Lettura", stato: "da fare", val: 20, obj: 50, ic: "book-open", col: "#B7A2FF", u: "pagine", ora: "21:00"),
+            Voce(id: "diario", e: "📓", n: "Diario", stato: "da fare", ic: "notebook-pen", col: "#F28DB2", ora: "21:30"),
         ],
-        settimana: zip(17...23, [nil, 60, 80, 45, 100, 100, 44]).map { Giorno(data: "2026-12-\($0)", pct: $1) },
+        settimana: zip(17...23, [nil, 60, 80, 45, 100, 100, 48]).map { Giorno(data: "2026-12-\($0)", pct: $1) },
         libro: "Il vecchio e il mare")
 }

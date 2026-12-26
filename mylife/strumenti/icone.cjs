@@ -11,3 +11,14 @@ for (const n of [...OBIETTIVI, ...APP]) {
 }
 fs.writeFileSync(path.join(__dirname, '../public/icone.js'), `/* MyLife · icone Lucide (lucide.dev, licenza ISC). Creato da strumenti/icone.cjs */\nvar ICONE_OBIETTIVI=${JSON.stringify(OBIETTIVI)};\nvar ICONE=${JSON.stringify(o)};\nfunction ico(n,s,w){return '<svg class="i" width="'+(s||22)+'" height="'+(s||22)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+(w||1.9)+'" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONE[n]||ICONE.star)+'</svg>';}\n`);
 console.log(Object.keys(o).length, 'icone');
+// le stesse icone per i widget dell'iPhone: ios/Comune/Icone.xcassets
+const cat = path.join(__dirname, '../ios/Comune/Icone.xcassets'), info = { info: { author: 'xcode', version: 1 } };
+fs.rmSync(cat, { recursive: true, force: true });
+fs.mkdirSync(cat, { recursive: true });
+fs.writeFileSync(path.join(cat, 'Contents.json'), JSON.stringify(info));
+for (const n of [...OBIETTIVI, 'flame', 'check', 'circle-check-big']) {
+  const d = path.join(cat, `ic-${n}.imageset`);
+  fs.mkdirSync(d);
+  fs.writeFileSync(path.join(d, n + '.svg'), `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${o[n]}</svg>`);
+  fs.writeFileSync(path.join(d, 'Contents.json'), JSON.stringify({ images: [{ filename: n + '.svg', idiom: 'universal' }], ...info, properties: { 'preserves-vector-representation': true, 'template-rendering-intent': 'template' } }));
+}
