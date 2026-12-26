@@ -38,6 +38,19 @@ struct Luce: View {
     }
 }
 
+/// lo sfondo del widget Fumo: grigio, rosso oltre il limite
+struct LuceFumo: View {
+    var oltre: Bool
+    var body: some View {
+        GeometryReader { g in
+            ZStack {
+                Tinta.rgb(0x1A2533)
+                RadialGradient(colors: [Tinta.rgb(oltre ? 0xE46F4C : 0x8FA9C2).opacity(0.62), .clear], center: .topTrailing, startRadius: 0, endRadius: g.size.width * 1.05)
+            }
+        }
+    }
+}
+
 func apri(_ percorso: String) -> URL { URL(string: "mylife://apri" + percorso.replacingOccurrences(of: "/#", with: "/!"))! }
 
 /// l'icona scelta nell'app, nel suo colore; se il sito non la manda, l'emoji

@@ -55,6 +55,27 @@ final class ProvaMyLife: XCTestCase {
         }
     }
 
+    /// il «+» del widget Fumo conta sul server (usa l'accesso fatto nella prova precedente)
+    @MainActor func testFumo() async throws {
+        let app = XCUIApplication()
+        app.launchEnvironment["MYLIFE_URL"] = "\(base)/"
+        app.launchEnvironment["MYLIFE_VETRINA"] = "fumo"
+        app.launch()
+        XCTAssertTrue(app.staticTexts["conto 0"].waitForExistence(timeout: 40))
+        for n in 1...2 {
+            app.buttons["Aggiungi sigaretta"].firstMatch.tap()
+            XCTAssertTrue(app.staticTexts["conto \(n)"].waitForExistence(timeout: 20))
+        }
+        foto("11-fumo")
+        try await rete("spento")
+        app.buttons["Aggiungi sigaretta"].firstMatch.tap()
+        let senza = app.staticTexts["conto 3"].waitForExistence(timeout: 30)
+        try await rete("acceso")
+        XCTAssertTrue(senza, "senza rete non conta")
+        try await Task.sleep(nanoseconds: 4_000_000_000)
+        XCTAssertTrue(app.staticTexts["conto 3"].exists, "tornata la rete il conto cambia")
+    }
+
     /// il recupero fuori dall'app: isola, schermata di blocco, avviso alla fine
     @MainActor func testRecupero() async throws {
         let app = XCUIApplication(), casa = XCUIApplication(bundleIdentifier: "com.apple.springboard")

@@ -100,6 +100,7 @@ struct VistaWidget: View {
 struct TuttiIWidget: WidgetBundle {
     var body: some Widget {
         MyLifeWidget()
+        WidgetFumo()
         AttivitaAllenamento()
     }
 }

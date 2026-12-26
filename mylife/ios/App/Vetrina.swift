@@ -28,6 +28,29 @@ struct Vetrina: View {
     }
 }
 
+/// Solo per le prove: il widget Fumo con i dati del server, dove il «+» funziona davvero, e nei suoi casi.
+struct VetrinaFumo: View {
+    @State private var f: Fumo?
+    private func prova(_ n: Int, _ libero: Bool = false) -> Fumo { Fumo(data: "", n: n, limite: 10, libero: libero) }
+    var body: some View {
+        VStack(spacing: 16) {
+            if let f { riquadro(f).accessibilityElement(children: .contain).accessibilityIdentifier("vero"); Text("conto \(f.n)").font(.caption2) }
+            HStack(spacing: 16) { riquadro(prova(0)); riquadro(prova(8)) }
+            HStack(spacing: 16) { riquadro(prova(12)); riquadro(prova(5, true)) }
+        }
+        .task {
+            while !Task.isCancelled {
+                try? await ContoFumo.unico.allinea()
+                f = await ContoFumo.unico.conto(.now)
+                try? await Task.sleep(nanoseconds: 700_000_000)
+            }
+        }
+    }
+    private func riquadro(_ f: Fumo) -> some View {
+        PiccoloFumo(f: f).padding(16).frame(width: 158, height: 158).background(LuceFumo(oltre: f.oltre)).clipShape(RoundedRectangle(cornerRadius: 24))
+    }
+}
+
 /// Solo per le prove: avvia un allenamento con un recupero di un minuto, per fotografare isola, schermata di blocco e avviso.
 struct VetrinaRecupero: View {
     @State private var avviato = false
