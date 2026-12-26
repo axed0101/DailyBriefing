@@ -51,7 +51,7 @@ struct VistaWidget: View {
 
     var body: some View {
         contenuto
-            .containerBackground(for: .widget) { if misura == .systemSmall, case .dati(let r) = m.cosa { Tinta.gradiente(r) } else { Tinta.fondo } }
+            .containerBackground(for: .widget) { if misura == .systemSmall, case .dati(let r) = m.cosa { Luce(r: r) } else { Tinta.fondo } }
             .widgetURL(apri(meta))
     }
 

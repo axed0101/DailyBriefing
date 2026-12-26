@@ -12,17 +12,29 @@ enum Tinta {
         guard let s, s.hasPrefix("#"), s.count == 7, let v = UInt32(s.dropFirst(), radix: 16) else { return nil }
         return rgb(v)
     }
-    /// i gradienti dell'app, uno per colore (GRAD in public/nuova.js)
-    private static let gradienti: [String: (UInt32, UInt32, UInt32)] = [
-        "#F3B52F": (0x1D3150, 0x5B4A66, 0xBC7840), "#5CC0E6": (0x17293D, 0x17496A, 0x1F7DA6), "#FF8F6B": (0x2A2838, 0x663A3A, 0xA9523C),
-        "#B7A2FF": (0x22263F, 0x453E78, 0x7766BE), "#F28DB2": (0x2A2338, 0x663A5C, 0xA85A80), "#5CD0C0": (0x15293A, 0x1A5058, 0x2A8F88),
-        "#9CCB6B": (0x1B2B30, 0x3A5438, 0x6B8F45), "fatto": (0x152B33, 0x1B5548, 0x2F8F68),
+    /// la luce nell'angolo, una per colore (LUCE in public/nuova.js)
+    static let luci: [String: UInt32] = [
+        "#F3B52F": 0xF0A93A, "#5CC0E6": 0x2F9FD0, "#FF8F6B": 0xE46F4C, "#B7A2FF": 0x8B76E6, "#F28DB2": 0xDB6B9F, "#5CD0C0": 0x35ADA0, "#9CCB6B": 0x7DAA4F, "fatto": 0x2FA673,
     ]
-    static func gradiente(_ r: Riepilogo) -> LinearGradient {
+}
+
+/// lo sfondo del piccolo: scuro, con la luce del colore di ciò che c'è da fare. Il briefing è «Sole»
+struct Luce: View {
+    var r: Riepilogo
+    var body: some View {
         let chiave = r.prossima.map { $0.col ?? "" } ?? (r.completo ? "fatto" : "")
-        guard let g = gradienti[chiave] else { return fondo }
-        return LinearGradient(stops: [.init(color: rgb(g.0), location: 0), .init(color: rgb(g.1), location: 0.57), .init(color: rgb(g.2), location: 1)],
-                              startPoint: .topLeading, endPoint: .bottomTrailing)
+        if let c = Tinta.luci[chiave] {
+            let sole = chiave == "#F3B52F"
+            GeometryReader { g in
+                ZStack {
+                    Tinta.rgb(sole ? 0x18263C : 0x1A2533)
+                    RadialGradient(stops: sole
+                        ? [.init(color: Tinta.rgb(c), location: 0), .init(color: Tinta.rgb(0xA8622F).opacity(0.4), location: 0.53), .init(color: Tinta.rgb(0xA8622F).opacity(0), location: 1)]
+                        : [.init(color: Tinta.rgb(c).opacity(0.67), location: 0), .init(color: Tinta.rgb(c).opacity(0), location: 1)],
+                        center: .topTrailing, startRadius: 0, endRadius: g.size.width * (sole ? 0.85 : 1.05))
+                }
+            }
+        } else { Tinta.fondo }
     }
 }
 
@@ -139,7 +151,7 @@ struct Elenco: View {
     }
 }
 
-/// la prossima cosa da fare, sul gradiente del suo colore
+/// la prossima cosa da fare, con la luce del suo colore
 struct Piccolo: View {
     var r: Riepilogo
     var ora: Date = .now
