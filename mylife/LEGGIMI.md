@@ -7,6 +7,9 @@ L'app personale di Alessio, in cinque sezioni: Oggi, Allenamento, Studio, Progre
   - `index.html`: archivio, funzioni comuni, lettura, diario, notifiche, navigazione;
   - `nuova.js`: Oggi, scheda e modifica degli obiettivi, Studio, Progressi, Lavoro, Impostazioni;
   - `regole.js`: cosa è previsto in un giorno, quanto è fatto, la serie. Lo usano sia l'app sia il server (`src/promemoria.js`): le regole si cambiano solo qui;
+  - `capire.js`: grafici, collegamenti tra i dati, revisione già compilata, sonno e peso da Apple Salute (raccolta `salute`);
+  - `bordo.js`: logbook (raccolta `navigazioni`) e modalità a bordo (`impostazioni/bordo`, campo `dove` degli obiettivi);
+  - `chiedi.js`: comandi e domande a parole;
   - `tema.css`: colori e aspetto; un tema è un blocco di variabili `[data-tema=…]`;
   - `icone.js`: icone Lucide, creato da `strumenti/icone.cjs`.
 - Gli obiettivi sono dati, non codice: raccolta `obiettivi`, un documento ciascuno (campi descritti in `regole.js`). Alla prima apertura si creano da quelli delle vecchie impostazioni.
@@ -62,8 +65,9 @@ Un guscio in Swift che apre il sito a tutto schermo. Si aggiorna solo quando cam
 - `.github/workflows/mylife-ios.yml`: sui branch `claude/**` compila soltanto; con `[prova]` nel messaggio del commit fa anche la prova su un iPhone simulato (foto e registri nell'artefatto `esito-prova`); su main manda l'app a TestFlight, a ogni modifica di `mylife/ios` e ogni due mesi, prima che scadano i 90 giorni.
 - Secret: `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8`, `APPLE_TEAM_ID`. Se il Bundle ID registrato da Apple non è `app.mylife.personale`, va nella variabile `IOS_BUNDLE_ID` (Settings › Secrets and variables › Actions › Variables).
 - Widget (`Widget/`, viste in `Comune/`): piccolo, medio, grande e schermata di blocco. Leggono `GET /api/riepilogo` con l'accesso fatto nell'app, passato nel portachiavi condiviso; si aggiornano uscendo dall'app e ogni 30 minuti circa. Il tocco apre la sezione giusta (`mylife://apri/…`).
-- `GET /api/widget` (pubblico, solo spunte) serve soltanto al widget fatto con Claude: quando non si usa più, va tolto da `src/worker.js`.
-- Le notifiche web non funzionano dentro l'app: servono quelle di Apple (APNs), ancora da fare.
+- Dai widget si spuntano gli obiettivi «fatto o no» (`Comune/Spunte.swift` → `POST /api/spunta`); senza rete la spunta resta in coda.
+- **Notifiche** (`App/Avvisi.swift`): il sito prepara il piano dei prossimi 4 giorni (`src/avvisi.js`, `GET /api/notifiche/piano`), l'app lo programma sul telefono e lì arrivano anche senza rete. Tasti «Fatta», «Tra un'ora», «Salta oggi». Il piano si rinnova aprendo o chiudendo l'app, usando i tasti e, quando iOS lo permette, ad app chiusa. Finché l'app lo chiede con `attive=1` le notifiche web tacciono.
+- **Timer di studio** (`App/Timer.swift`, `Widget/AttivitaStudio.swift`), **Siri** (`App/Siri.swift`), **Chiedi** (`App/Chiedi.swift`: il modello di Apple sul telefono sceglie un comando, lo esegue sempre la pagina).
 
 ## Sicurezza e copie
 - **Copie** (`src/copie.js`): ogni notte dopo le 3 il cron copia tutti i dati nel database separato `mylife-copie` (binding `COPIE`, creato da `mylife.yml`). Restano 30 giorni più il primo di ogni mese per un anno. Da Impostazioni › Copie di sicurezza si fanno a mano e si ripristinano: prima di ogni ripristino si salva lo stato attuale. Fuori dalle copie: `segreti`, `iscrizioni`, `notificati`.
@@ -74,3 +78,5 @@ Un guscio in Swift che apre il sito a tutto schermo. Si aggiorna solo quando cam
 - **Allenamento in corso**: `allenamento.js` avvisa l'app (`mylifeAllenamento`), che mostra il recupero sulla schermata di blocco e manda l'avviso alla fine (`ios/App/Recupero.swift`, `ios/Widget/AttivitaAllenamento.swift`).
 - **Apple Salute** (`ios/App/Salute.swift`): quando la pagina Allenamento lo chiede, l'app legge le ore di sonno e il peso (sola lettura) e li passa al check-in. Serve la capability HealthKit sull'App ID.
 - **Fumo** (`public/fumo.js`, `src/fumo.js`): sigarette del giorno, limite, giorni senza limite, settimana e archivio. Raccolta `fumo`, un documento al giorno; limite e abitudini in `impostazioni/fumo`. Ogni sigaretta si aggiunge o si toglie da sola con `/api/fumo`, così app e widget non si sovrascrivono. Non compare in `/api/widget`, che è pubblico.
+- **Novità** (`src/novita.js`): l'app scarica solo ciò che è cambiato; la tabella `tolti` ricorda i documenti eliminati. Dopo un ripristino i telefoni riscaricano tutto.
+- **Tasse** (Lavoro): stima sull'incassato con le percentuali in `impostazioni/iva`; le fatture senza `incassata: false` contano come incassate.
