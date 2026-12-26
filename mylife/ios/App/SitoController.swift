@@ -157,8 +157,8 @@ private final class MessaggiAllenamento: NSObject, WKScriptMessageHandler {
         case "salute-richiesta":
             let giorno = testo("data"), web = m.webView
             Task { @MainActor in
-                // senza dati o senza permesso non si risponde: il check-in resta manuale
-                guard let d = await Salute.leggi(giorno) else { return }
+                // senza dati o senza permesso la risposta è vuota: il check-in resta manuale
+                let d = await Salute.leggi(giorno) ?? ["data": giorno]
                 _ = try? await web?.callAsyncJavaScript("window.gxSalute && window.gxSalute(d)", arguments: ["d": d], in: nil, contentWorld: .page)
             }
         default: break

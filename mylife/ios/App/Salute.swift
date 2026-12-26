@@ -19,7 +19,7 @@ enum Salute {
         let dormito = fasi.filter { HKCategoryValueSleepAnalysis(rawValue: $0.value).map { HKCategoryValueSleepAnalysis.allAsleepValues.contains($0) } ?? false }
         let ore = unisci(dormito.map { (max($0.startDate, sera), min($0.endDate, dopo)) }) / 3600
         if ore > 0 {
-            esito["sonno"] = (ore * 100).rounded() / 100
+            esito["sonno"] = (ore * 60).rounded() / 60 // al minuto
             esito["fonte"] = dormito.last?.sourceRevision.source.name
         }
         let pesate = (try? await HKSampleQueryDescriptor(predicates: [.quantitySample(type: peso)], sortDescriptors: [SortDescriptor(\.startDate, order: .reverse)], limit: 1).result(for: archivio)) ?? []
