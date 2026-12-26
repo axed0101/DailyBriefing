@@ -305,7 +305,12 @@
   "To toast",
   "To pop by",
   "Festive",
-  "A get-together"
+  "A get-together",
+  "A food coma",
+  "To laze around",
+  "To stretch your legs",
+  "A stroll",
+  "A breather"
  ],
  "nautici": [
   "Leech",
@@ -742,7 +747,17 @@
   "Headroom",
   "Groyne",
   "Breaker",
-  "Beam"
+  "Beam",
+  "Midship section",
+  "To shiver",
+  "Elapsed time",
+  "Rating",
+  "Fore-and-aft sail",
+  "Controllable-pitch propeller",
+  "Towline",
+  "High water",
+  "Abaft",
+  "Spark plug"
  ],
  "grammatica": [
   "Mixed conditionals",
@@ -788,7 +803,8 @@
   "Whoever, whatever, wherever, however: le parole in -ever",
   "Esprimere lo scopo: to, in order to, so that",
   "Preposizione + verbo in -ing (look forward to, before, without)",
-  "Verbi di percezione: see, hear, watch + -ing o infinito"
+  "Verbi di percezione: see, hear, watch + -ing o infinito",
+  "Just, already, yet, still"
  ],
  "modi_di_dire": [
   "To cut corners",
@@ -834,7 +850,8 @@
   "To get the ball rolling",
   "To be in it for the long haul",
   "To be in someone's good books",
-  "The more, the merrier"
+  "The more, the merrier",
+  "To be on cloud nine"
  ],
  "barche_vela": [
   "Outremer 51",
@@ -880,7 +897,8 @@
   "Beneteau First 44",
   "Hanse 418",
   "Solaris 44",
-  "Grand Soleil 42 LC"
+  "Grand Soleil 42 LC",
+  "Jeanneau Sun Odyssey 350"
  ],
  "barche_motore": [
   "Riva Aquarama",
@@ -926,7 +944,8 @@
   "Fairline Phantom 65",
   "Riva 76' Bahamas",
   "Pardo 38",
-  "Sanlorenzo SX76"
+  "Sanlorenzo SX76",
+  "Azimut Seadeck 6"
  ],
  "riflessioni": [
   "Montaigne – Il nostro grande e glorioso capolavoro è vivere a proposito (vita)",
@@ -958,7 +977,8 @@
   "Marco Aurelio – L'anima si tinge dei pensieri (abitudini e pensieri)",
   "Rainer Maria Rilke – Sii paziente verso tutto ciò che è irrisolto nel tuo cuore (pazienza e domande)",
   "Kahlil Gibran – È quando dai di te stesso che dai davvero (generosità e dono)",
-  "Charles Dickens – Onorerò il Natale nel mio cuore (Natale e bontà)"
+  "Charles Dickens – Onorerò il Natale nel mio cuore (Natale e bontà)",
+  "Epitteto – Gli uomini sono turbati non dalle cose, ma dalle opinioni sulle cose (atteggiamento e giudizi)"
  ],
  "curiosita": {
   "ai": [
@@ -984,7 +1004,8 @@
    "Perceptron sul New York Times (1958) e libro «Perceptrons» di Minsky e Papert (1969)",
    "Premio Loebner (1991-2019)",
    "Filtro bayesiano anti-spam di Paul Graham («A Plan for Spam», 2002)",
-   "Illiac Suite, prima musica composta da un computer (Hiller e Isaacson, 1957)"
+   "Illiac Suite, prima musica composta da un computer (Hiller e Isaacson, 1957)",
+   "AARON di Harold Cohen, il programma che dipingeva (1973-2016)"
   ],
   "nautica": [
    "Port e starboard: origine dei nomi (steerboard, larboard)",
@@ -1009,7 +1030,8 @@
    "Carta della Corrente del Golfo di Franklin e Folger (1768-1770)",
    "Triangolo delle Bermuda e le verifiche di Larry Kusche (1975)",
    "Naufragio della Santa María di Colombo, Natale 1492 (La Navidad)",
-   "Perché in inglese le navi sono «she» (Lloyd's List passa a «it» nel 2002)"
+   "Perché in inglese le navi sono «she» (Lloyd's List passa a «it» nel 2002)",
+   "Sydney Hobart del 1998: la tempesta e le nuove regole di sicurezza"
   ],
   "scienza": [
    "DNA: circa due metri in ogni cellula",
@@ -1034,7 +1056,8 @@
    "Colori delle bolle di sapone (interferenza da film sottile)",
    "Riflesso fotico dello starnuto",
    "Perché le conifere restano verdi d'inverno",
-   "Sonnolenza post-prandiale e il mito del triptofano"
+   "Sonnolenza post-prandiale e il mito del triptofano",
+   "Perché il ghiaccio galleggia (densità, 4 °C)"
   ],
   "spazio": [
    "Su Venere il giorno dura più dell'anno",
@@ -1059,7 +1082,8 @@
    "Evento di Tunguska (1908) e Asteroid Day",
    "I 382 kg di campioni lunari Apollo",
    "Earthrise, la foto dell'Apollo 8 (24 dicembre 1968)",
-   "Stella di Betlemme e la congiunzione Giove-Saturno di Keplero (7 a.C.)"
+   "Stella di Betlemme e la congiunzione Giove-Saturno di Keplero (7 a.C.)",
+   "Huygens atterra su Titano (separazione 25 dicembre 2004, atterraggio 14 gennaio 2005)"
   ]
  },
  "fisco": [
@@ -1086,6 +1110,7 @@
   "Azimut Grande 36 Metri (36 m)",
   "Benetti B.Yond 37M (37 m, explorer)",
   "Custom Line 120 (37 m)",
-  "Baglietto DOM133 (41 m)"
+  "Baglietto DOM133 (41 m)",
+  "Sunseeker 100 Yacht (30 m)"
  ]
 }
