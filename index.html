@@ -200,6 +200,24 @@ summary{cursor:pointer;font-weight:600;color:var(--sea);min-height:40px;display:
 .cur .cimg{position:relative;margin:0 0 12px;border-radius:12px;overflow:hidden;background:#1f1a0e;aspect-ratio:16/9}
 .cur .cimg img{display:block;width:100%;height:100%;object-fit:cover}
 .cur .cimg .cr{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.6);color:#fff;font-size:11px;border-radius:6px;padding:2px 7px}
+.wx{background:linear-gradient(160deg,#0d2a3a,#123647);border:1px solid #1f4d63;border-radius:16px;padding:14px 16px;margin:0 0 16px}
+.wx .ck{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#7fd3f0;margin-bottom:8px}
+.wx .now{display:flex;gap:14px;align-items:center;margin-bottom:10px}
+.wx .now .big{font:700 30px/1 Sora,Inter,sans-serif}
+.wx .now small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+.wx .arr{display:inline-block;width:22px;height:22px;vertical-align:middle}
+.wx .arr svg{width:100%;height:100%;fill:currentColor}
+.wx table{width:100%;border-collapse:collapse;font-size:13.5px}
+.wx th{font-weight:600;color:var(--muted);font-size:11.5px;text-align:left;padding:4px 4px;border-bottom:1px solid #1f4d63}
+.wx td{padding:6px 4px;border-bottom:1px solid rgba(255,255,255,.06);white-space:nowrap}
+.wx td.d{color:var(--muted)}
+.wx .k{font-weight:700}.wx .k1{color:#4cc58c}.wx .k2{color:#f3d35a}.wx .k3{color:#f39a3a}.wx .k4{color:#ff6b5e}
+.wx .src{font-size:12px;color:var(--muted);margin-top:8px}
+.wx .src a{color:#7fd3f0}
+.wkd{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:8px 0 14px}
+.wkd div{text-align:center;font-size:12px;color:var(--muted)}
+.wkd i{display:block;width:30px;height:30px;margin:4px auto 0;border-radius:50%;border:2px solid var(--line);font-style:normal;line-height:26px;font-weight:700;color:var(--ink)}
+.wkd i.p{border-color:var(--sea)}.wkd i.d{background:var(--sun);border-color:var(--sun);color:#3d2a00}
 .sky{background:linear-gradient(160deg,#0f1b33,#16243f);border:1px solid #2a3a5e;border-radius:16px;padding:14px 16px;margin:0 0 16px}
 .sky .ck{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#9fb6ff;margin-bottom:8px}
 .sky .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:8px;margin-bottom:6px}
@@ -303,7 +321,9 @@ en:{hello:'Good morning Alessio',loading:'Preparing your briefing…',g_goals:'G
  c_done:'✓ Today\'s briefing completed',c_start:'Start the briefing ›',c_resume:'Resume from «{s}» ›',c_restart:'Start over',
  more:'Read more',ai_sum:'AI-generated summary',sources:'sources',source:'Source',photo:'Photo',story:'Story',
  b_sail:'Sailing boat of the day',b_motor:'Motor boat of the day',b_super:'Superyacht of the day',ext:'Exterior',int:'Interior',price_src:'Price source',more_photos:'More photos on Google',
- cur:'💡 Did you know?',astro:'🌌 Astrophysics & cosmology',sky_h:'🌙 Today\'s sky over Olbia',sunrise:'Sunrise',sunset:'Sunset',daylen:'Daylight',moon:'Moon',sky_ev:'Tonight',
+ cur:'💡 Did you know?',wx_h:'🌬️ Marine weather · Gulf of Olbia',wx_load:'Loading the forecast…',wx_err:'Forecast not available right now.',wx_old:'Saved forecast from {t}',wx_now:'Now',wx_gust:'gusts {g} kn',wx_sea:'sea {h} m',wx_time:'Time',wx_wind:'Wind (kn)',wx_waves:'Waves',wx_src:'Wind: AROME HD model (Météo-France, 1.5 km) via Open-Meteo · Waves: marine model via Open-Meteo',wx_windy:'Open on Windy',
+ wn:['North (tramontana)','North-east (grecale)','East (levante)','South-east (scirocco)','South (ostro)','South-west (libeccio)','West (ponente)','North-west (mistral)'],
+ s_week:'Your week',wk_lead:'Sunday recap: how the week went.',wk_done:'briefings completed',wk_caps:'chapters completed',wk_words:'new words this week',wk_known:'words memorised',wk_news:'The week in the news',p_listen:'Listen and choose',q_listen:'What did you hear',astro:'🌌 Astrophysics & cosmology',sky_h:'🌙 Today\'s sky over Olbia',sunrise:'Sunrise',sunset:'Sunset',daylen:'Daylight',moon:'Moon',sky_ev:'Tonight',
  ph:['New moon','Waxing crescent','First quarter','Waxing gibbous','Full moon','Waning gibbous','Last quarter','Waning crescent'],lit:'{p}% lit',vs_y:'{d} vs yesterday',
  load_rev:'Loading your review…',listen:'Listen',v_label:'Voice',v_sys_gb:'Phone voice · British English',v_sys_us:'Phone voice · American English',listen_slow:'Listen slowly',audio:'Audio',ex:'Example',phase:'Step {a} of {b}',p_learn:'Learn',p_rec:'Recognise',p_write:'Remember and write',
  flip:'Flip it',flip_aria:'Flip the card',tap_flip:'Tap to flip',got_it:'Got it, next',right:'Correct!',wrong:'Not quite',expl:'Explanation',cont:'Continue',
@@ -333,7 +353,9 @@ it:{hello:'Buongiorno Alessio',loading:'Sto preparando il briefing…',g_goals:'
  c_done:'✓ Briefing di oggi completato',c_start:'Inizia il briefing ›',c_resume:'Riprendi da «{s}» ›',c_restart:'Ricomincia dall\'inizio',
  more:'Approfondisci',ai_sum:'Riassunto generato da AI',sources:'fonti',source:'Fonte',photo:'Foto',story:'Notizia',
  b_sail:'Barca a vela del giorno',b_motor:'Barca a motore del giorno',b_super:'Superyacht del giorno',ext:'Esterno',int:'Interni',price_src:'Fonte del prezzo',more_photos:'Altre foto su Google',
- cur:'💡 Curiosità',astro:'🌌 Astrofisica e cosmologia',sky_h:'🌙 Il cielo di oggi su Olbia',sunrise:'Alba',sunset:'Tramonto',daylen:'Luce del giorno',moon:'Luna',sky_ev:'Stasera',
+ cur:'💡 Curiosità',wx_h:'🌬️ Meteo marino · Golfo di Olbia',wx_load:'Carico le previsioni…',wx_err:'Previsioni non disponibili in questo momento.',wx_old:'Previsioni salvate alle {t}',wx_now:'Adesso',wx_gust:'raffiche {g} nodi',wx_sea:'mare {h} m',wx_time:'Ora',wx_wind:'Vento (nodi)',wx_waves:'Onde',wx_src:'Vento: modello AROME HD (Météo-France, 1,5 km) via Open-Meteo · Onde: modello marino via Open-Meteo',wx_windy:'Apri su Windy',
+ wn:['Nord (tramontana)','Nord-est (grecale)','Est (levante)','Sud-est (scirocco)','Sud (ostro)','Sud-ovest (libeccio)','Ovest (ponente)','Nord-ovest (maestrale)'],
+ s_week:'La tua settimana',wk_lead:'Riepilogo della domenica: com\'è andata la settimana.',wk_done:'briefing completati',wk_caps:'capitoli completati',wk_words:'parole nuove questa settimana',wk_known:'parole memorizzate',wk_news:'La settimana nelle notizie',p_listen:'Ascolta e scegli',q_listen:'Cosa hai sentito',astro:'🌌 Astrofisica e cosmologia',sky_h:'🌙 Il cielo di oggi su Olbia',sunrise:'Alba',sunset:'Tramonto',daylen:'Luce del giorno',moon:'Luna',sky_ev:'Stasera',
  ph:['Luna nuova','Luna crescente','Primo quarto','Gibbosa crescente','Luna piena','Gibbosa calante','Ultimo quarto','Luna calante'],lit:'illuminata al {p}%',vs_y:'{d} rispetto a ieri',
  load_rev:'Carico il tuo ripasso…',listen:'Ascolta',v_label:'Voce',v_sys_gb:'Voce del telefono · inglese britannico',v_sys_us:'Voce del telefono · inglese americano',listen_slow:'Ascolta lentamente',audio:'Audio',ex:'Esempio',phase:'Fase {a} di {b}',p_learn:'Impara',p_rec:'Riconosci',p_write:'Ricorda e scrivi',
  flip:'Girala',flip_aria:'Gira la carta',tap_flip:'Tocca per girare',got_it:'Ho capito, avanti',right:'Giusto!',wrong:'Non proprio',expl:'Spiegazione',cont:'Continua',
@@ -518,6 +540,7 @@ async function trainer(el,list,tipo,label,dayKey){
   let phases=[];
   if(learn.length)phases.push({id:'learn',name:'p_learn',q:learn.slice()});
   phases.push({id:'q1',name:'p_rec',q:shuffle(all)});
+  if(Voice.ok())phases.push({id:'qL',name:'p_listen',q:shuffle(all)});
   phases.push({id:'q2',name:'p_write',q:shuffle(all)});
   let pi=0,done=0,total=phases.reduce((a,p)=>a+p.q.length,0);
   const pool=all.length>=4?all:all.concat(Object.values(Store.words).filter(w=>w.tipo===tipo).map(w=>({en:w.en,it:w.it})));
@@ -534,6 +557,16 @@ async function trainer(el,list,tipo,label,dayKey){
       fl.onclick=()=>{if(fl.classList.contains('on'))fl.classList.remove('on');else flip();};
       fl.onkeydown=e=>{if(e.target!==fl)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();fl.click();}};
       b.onclick=flip;Voice.auto(w.en);return;
+    }
+    if(p.id==='qL'){
+      const opts=shuffle([w].concat(shuffle(pool.filter(x=>x.it!==w.it)).slice(0,3)));
+      el.innerHTML=head(p)+'<div class="prompt"><div class="small">'+t('q_listen')+tagR+'</div><div class="big" style="font-size:44px">🎧</div>'+spk(w.en)+'</div><div class="opts">'+opts.map((o,i)=>'<button class="opt" type="button" data-i="'+i+'">'+esc(o.it)+'</button>').join('')+'</div><div id="fb"></div>';
+      el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+        const o=opts[+b.dataset.i],ok=o.it===w.it;
+        el.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(opts[+x.dataset.i].it===w.it)x.classList.add('ok');});
+        if(!ok)b.classList.add('bad');
+        el.querySelector('#fb').innerHTML=fb(ok,w);el.querySelector('#cont').onclick=()=>advance(p,ok,w);el.querySelector('#cont').focus();
+      });setTimeout(()=>Voice.say(w.en),150);return;
     }
     if(p.id==='q1'){
       const opts=shuffle([w].concat(shuffle(pool.filter(x=>x.it!==w.it)).slice(0,3)));
@@ -711,6 +744,39 @@ function boatHtml(b){
     (b.prezzo?'<div class="price">'+esc(L(b,'prezzo'))+'<small>'+esc(L(b,'prezzo_nota'))+(okUrl(b.prezzo_url)?' '+link(b.prezzo_url,t('price_src')):'')+'</small></div>':'')+
     (b.nome?'<a class="chip" target="_blank" rel="noopener" href="https://www.google.com/search?tbm=isch&q='+encodeURIComponent(b.nome)+'">'+t('more_photos')+'</a>':'')+'</div>';
 }
+/* meteo marino del Golfo di Olbia: vento dal modello AROME HD di Météo-France (lo stesso che si sceglie su Windy),
+   onde dal modello marino, tutto via Open-Meteo (gratis, senza chiave), letto in diretta dal telefono */
+const WX={lat:40.923,lon:9.498,seaLat:40.93,seaLon:9.62};
+const WX_URL='https://api.open-meteo.com/v1/forecast?latitude='+WX.lat+'&longitude='+WX.lon+'&hourly=wind_speed_10m,wind_direction_10m,wind_gusts_10m&models=meteofrance_arome_france_hd,meteofrance_seamless&wind_speed_unit=kn&forecast_days=3&timezone=Europe%2FRome';
+const WV_URL='https://marine-api.open-meteo.com/v1/marine?latitude='+WX.seaLat+'&longitude='+WX.seaLon+'&hourly=wave_height,wave_direction,wave_period&forecast_days=3&timezone=Europe%2FRome';
+function wxPick(h,v){const a=h[v+'_meteofrance_arome_france_hd']||[],b=h[v+'_meteofrance_seamless']||h[v]||[];return (h.time||[]).map((_,i)=>a[i]!=null?a[i]:(b[i]!=null?b[i]:null));}
+async function wxLoad(){
+  const [a,b]=await Promise.all([fetch(WX_URL).then(r=>r.json()),fetch(WV_URL).then(r=>r.json()).catch(()=>null)]);
+  if(!a||!a.hourly)throw new Error('wx');const h=a.hourly,wv=b&&b.hourly?b.hourly:{};const wi={};(wv.time||[]).forEach((tt,i)=>{wi[tt]=i;});
+  const sp=wxPick(h,'wind_speed_10m'),dr=wxPick(h,'wind_direction_10m'),gu=wxPick(h,'wind_gusts_10m');
+  const rows=h.time.map((tt,i)=>{const j=wi[tt];return {t:tt,s:sp[i],d:dr[i],g:gu[i],wh:j!=null?wv.wave_height[j]:null,wp:j!=null?wv.wave_period[j]:null};}).filter(x=>x.s!=null);
+  const out={at:Date.now(),rows};try{localStorage.setItem('briefing.wx',JSON.stringify(out));}catch(e){}return out;}
+const wxCls=k=>k==null?'':k<=10?'k1':k<=20?'k2':k<=27?'k3':'k4';
+const wxArr=d=>d==null?'':'<span class="arr" style="transform:rotate('+Math.round(d+180)+'deg)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l6 9h-4v11h-4V11H6z"/></svg></span>';
+const wxName=d=>d==null?'':t('wn')[Math.round(((d%360)+360)%360/45)%8];
+function wxRender(el,w,old){
+  const nowKey=new Date().toLocaleString('sv-SE',{timeZone:'Europe/Rome'}).slice(0,13).replace(' ','T')+':00';
+  let i0=w.rows.findIndex(x=>x.t>=nowKey);if(i0<0)i0=0;const n=w.rows[i0];
+  const list=w.rows.slice(i0).filter((x,k)=>k%3===0).slice(0,16);
+  const day=tt=>{const d=new Date(tt+':00');return d.toLocaleDateString(LANG==='it'?'it-IT':'en-GB',{weekday:'short'});};
+  let prevDay='';
+  const rows=list.map(x=>{const dd=x.t.slice(0,10),lab=dd!==prevDay?day(x.t):'';prevDay=dd;
+    return '<tr><td class="d">'+esc(lab)+'</td><td>'+x.t.slice(11,16)+'</td><td>'+wxArr(x.d)+' <span class="k '+wxCls(x.s)+'">'+Math.round(x.s)+'</span>'+(x.g!=null?' <span style="color:var(--muted)">/ '+Math.round(x.g)+'</span>':'')+'</td><td>'+(x.wh!=null?x.wh.toFixed(1)+' m'+(x.wp!=null?' · '+Math.round(x.wp)+'s':''):'–')+'</td></tr>';}).join('');
+  el.innerHTML='<span class="ck">'+t('wx_h')+'</span>'+
+    '<div class="now">'+wxArr(n.d).replace('class="arr"','class="arr" style="width:44px;height:44px;transform:rotate('+Math.round((n.d||0)+180)+'deg)"')+'<div><div class="big '+wxCls(n.s)+'">'+Math.round(n.s)+' kn</div><small>'+t('wx_now')+' · '+esc(wxName(n.d))+' · '+t('wx_gust',{g:Math.round(n.g||n.s)})+(n.wh!=null?' · '+t('wx_sea',{h:n.wh.toFixed(1)}):'')+'</small></div></div>'+
+    '<table><thead><tr><th></th><th>'+t('wx_time')+'</th><th>'+t('wx_wind')+'</th><th>'+t('wx_waves')+'</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+    '<div class="src">'+(old?esc(t('wx_old',{t:new Date(w.at).toLocaleTimeString(LANG==='it'?'it-IT':'en-GB',{hour:'2-digit',minute:'2-digit'})}))+' · ':'')+esc(t('wx_src'))+' · <a href="https://www.windy.com/'+WX.lat+'/'+WX.lon+'" target="_blank" rel="noopener">'+t('wx_windy')+' ›</a></div>';}
+function wxInit(page){const el=page.querySelector('#wx');if(!el)return;
+  let cache=null;try{cache=JSON.parse(localStorage.getItem('briefing.wx')||'null');}catch(e){}
+  if(cache&&cache.rows&&Date.now()-cache.at<30*60000){wxRender(el,cache,false);return;}
+  if(cache&&cache.rows)wxRender(el,cache,true);
+  wxLoad().then(w=>{if(el.isConnected)wxRender(el,w,false);}).catch(()=>{if(!cache||!cache.rows)el.innerHTML='<span class="ck">'+t('wx_h')+'</span><p class="small" style="margin:0">'+t('wx_err')+' <a href="https://www.windy.com/'+WX.lat+'/'+WX.lon+'" target="_blank" rel="noopener">'+t('wx_windy')+' ›</a></p>';});}
+
 /* cielo del giorno: alba, tramonto e luna calcolati qui per Olbia; gli eventi li scrive il briefing in "cielo" */
 const OLBIA={lat:40.923,lon:9.498};
 function sunTimes(iso,lat,lon){const r=Math.PI/180,[y,m,d]=iso.split('-').map(Number);
@@ -773,12 +839,27 @@ function renderEnd(page){
     }catch(e){msg.textContent=t('ics_err');}};}
 }
 
+/* ---------- riepilogo della settimana (lunedì-domenica che finisce oggi) ---------- */
+function renderWeek(p){
+  const days=[...Array(7)].map((_,i)=>addDays(ISO,i-6));
+  const info=days.map(k=>{const d=k===ISO?day:Store.days[k];const caps=d&&d.capitoli?Object.values(d.capitoli).filter(Boolean).length:0;return {k,done:!!(d&&d.completato),caps};});
+  const dow=t('dow'),wd=k=>{const [y,m,dd]=k.split('-').map(Number);return dow[(new Date(y,m-1,dd).getDay()+6)%7];};
+  const ws=Object.values(Store.words),newW=ws.filter(w=>w.visto&&w.visto>=days[0]&&w.visto<=ISO).length,known=ws.filter(w=>w.box>=4).length;
+  const stat=(n,l)=>'<div class="stat"><b>'+n+'</b><span>'+l+'</span></div>';
+  const S=D.settimana||{},pts=(S.punti||[]).filter(x=>x&&(x.testo||x.testo_it));
+  p.innerHTML='<h1>'+t('s_week')+'</h1><p class="lead">'+t('wk_lead')+'</p>'+
+    '<div class="wkd">'+info.map(x=>'<div>'+wd(x.k)+'<i class="'+(x.done?'d':x.caps?'p':'')+'">'+(x.done?'✓':x.caps||'')+'</i></div>').join('')+'</div>'+
+    '<div class="stats">'+stat(info.filter(x=>x.done).length+'/7',t('wk_done'))+stat(info.reduce((a,x)=>a+x.caps,0),t('wk_caps'))+stat(newW,t('wk_words'))+stat(known,t('wk_known'))+'</div>'+
+    (S.testo||pts.length?'<h2>'+t('wk_news')+'</h2>'+(S.testo?'<p>'+esc(L(S,'testo'))+'</p>':'')+(pts.length?'<div class="panel"><ul style="margin:0;padding-left:20px">'+pts.map(x=>'<li style="margin:8px 0">'+esc(L(x,'testo'))+'</li>').join('')+'</ul></div>':''):'');
+}
+
 /* ---------- costruzione delle tappe ---------- */
 function secBody(s,top){
   let h=(top?(SEC[s.id]||'')+'<h1>':'<h2>')+esc(secTitle(s))+(top?'</h1>':'</h2>')+(s.vuota?'<p class="lead">'+esc(L(s,'vuota'))+'</p>':'')+(s.notizie||[]).map((n,i)=>newsHtml(n,i)).join('');
   (s.gruppi||[]).forEach(g=>{h+='<h2>'+esc(L(g,'campo'))+'</h2>'+(g.notizie||[]).map((n,i)=>newsHtml(n,i)).join('');});
   (s.barche||[]).forEach(b=>{h+=boatHtml(b);});
   if(s.id==='spazio'&&top)h=h.replace(/(<\/h1>)/,'$1'+skyHtml(s));
+  if(s.id==='sardegna'&&top)h=h.replace(/(<\/h1>)/,'$1<div class="wx" id="wx"><span class="ck">'+t('wx_h')+'</span><p class="small" style="margin:0">'+t('wx_load')+'</p></div>');
   return h+curHtml(s.curiosita)+curHtml(s.astrofisica,true);
 }
 /* priorità di vita di questo periodo: fisse, uguali ogni giorno */
@@ -787,12 +868,15 @@ const NAUT_IDS=['nautica'],CUR_IDS=['scienza','spazio'],NEWS_ORDER=['mondo','ita
 function build(){
   const ing=D.inglese||{},parole=ing.parole||D.vocab_generale||[],secs=D.sezioni||[];
   hasQuiz=parole.length>0;
-  const secStep=(s,g)=>({key:'s-'+s.id,group:g,title:plain(secTitle(s)),render:p=>{p.innerHTML=secBody(s,true);}});
+  const secStep=(s,g)=>({key:'s-'+s.id,group:g,title:plain(secTitle(s)),render:p=>{p.innerHTML=secBody(s,true);if(s.id==='sardegna')wxInit(p);}});
   /* ☀️ Riflessione: riflessione, incoraggiamento e priorità del periodo */
   steps=[{key:'intro',group:'rifl',title:t('s_intro'),render:p=>{const r=D.riflessione||{};
     p.innerHTML='<h1>'+esc(fmtDate(ISO))+'</h1><p class="lead">'+t('intro_lead',{n:steps.length})+'</p><div class="panel"><div class="small" style="color:var(--muted)">'+t('thought')+'</div><div class="quote">«'+esc(L(r,'testo'))+'»</div>'+(r.autore?'<div class="who">'+esc(r.autore)+'</div>':'')+'</div>'+(r.commento?'<div class="note">'+esc(L(r,'commento'))+'</div>':'')+
       (D.incoraggiamento?'<div class="ghd">'+t('enc')+'</div><div class="note quote" style="font-size:19px;margin-top:8px">'+esc(L(D,'incoraggiamento'))+'</div>':'')+
       '<div class="ghd">'+t('prio_h')+'</div><div class="panel prio">'+PRIO.map(x=>'<div class="pr"><span class="ic">'+x.e+'</span><b>'+esc(t(x.k))+'</b></div>').join('')+'</div>';}}];
+  /* 📅 la domenica (o quando il briefing porta "settimana"): riepilogo della settimana */
+  const [wy,wm,wd]=ISO.split('-').map(Number);
+  if(new Date(wy,wm-1,wd).getDay()===0||D.settimana)steps.push({key:'week',group:'rifl',title:t('s_week'),render:renderWeek});
   /* 🇬🇧 Inglese */
   if(parole.length)steps.push({key:'parole',group:'english',title:t('s_words'),trainer:true,render:p=>{p.innerHTML='';const b=document.createElement('div');p.appendChild(b);trainer(b,parole,'en','','parole');}});
   if(ing.grammatica)steps.push({key:'grammatica',group:'english',title:t('s_gram'),render:p=>{p.innerHTML='<h1>'+esc(ing.grammatica.titolo)+'</h1><p class="lead">'+t('gram_lead')+'</p><div class="gram">'+cleanHtml(ing.grammatica.testo)+'</div>';}});
