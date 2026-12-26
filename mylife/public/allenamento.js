@@ -592,6 +592,16 @@ body.gx-noscroll .gx-rb,body.gx-noscroll #tabbar{display:none}
 .gx-ex[open]>summary::after{content:'▴'}
 .gx-exb2{flex-direction:row!important;flex-wrap:wrap;gap:8px;margin-top:12px}
 .gx-exb2>*{flex:1 1 auto}
+
+.fs-wul{display:flex;flex-direction:column;margin-top:12px}
+.fs-wul button{display:grid;grid-template-columns:28px 1fr auto 30px;align-items:center;gap:8px;min-height:50px;border:0;border-top:1px solid rgba(var(--v,255,255,255),.07);background:none;color:var(--sec,#9AA9B7);text-align:left;padding:0 4px;cursor:pointer}
+.fs-wul button:first-child{border-top:0}
+.fs-wul button span{font-weight:700;font-size:14px}.fs-wul button b{font-weight:600;font-size:15px;color:var(--ink)}.fs-wul button i{font-style:normal;font-size:13px}
+.fs-wul button::after{content:"";width:24px;height:24px;border-radius:50%;border:2px solid var(--bordo,#435466);box-sizing:border-box}
+.fs-wul button.ok::after{border:0;background:var(--ok)}
+.fs-wul button.ok b{color:var(--sec,#9AA9B7);text-decoration:line-through}
+.fs-wul button.cur b{color:var(--acc,#F3B52F)}
+.fs-dots .fs-dwu{flex:.6!important}
 `;document.head.appendChild(st);})();
 
 /* ---------- lettura del programma ---------- */
@@ -1223,8 +1233,9 @@ async function vAllenamento(){
   app.querySelectorAll('.gchip').forEach(b=>b.onclick=()=>{gymSel={w,gi:+b.dataset.gi};vAllenamento();});
   const gt=$('#goToday');if(gt)gt.onclick=()=>{gymSel=null;vAllenamento();window.scrollTo(0,0);};
   const us=$('#gx-unskip');if(us)us.onclick=()=>{setSkip(iso,'allenamento',false);vAllenamento();};
-  const st=$('#gx-start');if(st)st.onclick=()=>{unlockAudio();avvia();salva();GXFS={id,x:Math.max(0,info.findIndex(y=>y.serie.some(q=>!q.ok)))};vAllenamento();};
-  const fo=$('#gx-fsopen');if(fo)fo.onclick=()=>{GXFS={id,x:Math.max(0,info.findIndex(y=>y.serie.some(q=>!q.ok)))};vAllenamento();};
+  const primo=()=>(log.riscaldamento&&log.riscaldamento.fatto)||info.some(y=>y.serie.some(q=>q.ok))?Math.max(0,info.findIndex(y=>y.serie.some(q=>!q.ok))):-1;
+  const st=$('#gx-start');if(st)st.onclick=()=>{unlockAudio();avvia();salva();GXFS={id,x:primo()};vAllenamento();};
+  const fo=$('#gx-fsopen');if(fo)fo.onclick=()=>{GXFS={id,x:primo()};vAllenamento();};
   const en=$('#gx-end');if(en)en.onclick=termina;
   const ro=$('#gx-reopen');if(ro)ro.onclick=()=>{delete log.fine;salva();setHabit(iso,'allenamento',false);toast('Allenamento riaperto: non è più segnato come fatto');vAllenamento();};
   const sm=$('#gx-sum');if(sm)sm.onclick=()=>{GXSUM=id;vAllenamento();};
@@ -1331,12 +1342,28 @@ async function vAllenamento(){
   }
 
   /* ===== schermo intero: un esercizio alla volta ===== */
+  function fsWu(){const W=WU[wuTipo(sess.titolo)],wr=log.riscaldamento||{voci:[]};wr.voci=wr.voci||[];return {W,wr};}
+  function fsDots(cur){const {wr}=fsWu();
+    return '<button type="button" data-fx="-1" class="fs-dwu '+(cur===-1?'on ':'')+(wr.fatto?'done':wr.voci.some(Boolean)?'part':'')+'" aria-label="Riscaldamento"></button>'+
+      info.map(y=>{const d=y.serie.every(q=>q.ok),p=y.serie.some(q=>q.ok);return '<button type="button" data-fx="'+y.i+'" class="'+(y.i===cur?'on ':'')+(d?'done':p?'part':'')+'" aria-label="'+esc(y.nome)+'"></button>';}).join('');}
+  function fsTop(){return '<div class="fs-top"><button type="button" class="x" id="fs-x" aria-label="Riduci">'+ico('chevron-down',22)+'</button><div class="tx"><b>'+esc(titoloSess(sess))+'</b><span class="gx-clock" data-clock="'+new Date(log.inizio).getTime()+'">0:00</span></div><button type="button" class="btn gx-go" id="fs-end">Termina</button></div>';}
+  function fsWuHtml(){const {W,wr}=fsWu(),guid=WUG&&WUG.id===id,tot=W.v.reduce((a,v)=>a+v[2],0),nf=W.v.filter((_,k)=>wr.voci[k]).length;
+    const lista=W.v.map((v,k)=>{const ok=!!wr.voci[k],n=v[0]?WEX[v[0]][0]:'Serie di avvicinamento';
+      return '<button type="button" class="'+(ok?'ok':'')+(guid&&WUG.k===k?' cur':'')+'" data-wk="'+k+'" aria-pressed="'+ok+'"><span>'+(k+1)+'</span><b>'+esc(n)+'</b><i>'+esc(v[1])+'</i></button>';}).join('');
+    return '<div class="gx-fs" role="dialog" aria-label="Allenamento in corso">'+fsTop()+'<div class="fs-dots">'+fsDots(-1)+'</div>'+
+      '<div class="fs-body" id="fs-body"><div class="fs-exh"><div class="tx"><span>Prima di iniziare · '+nf+' di '+W.v.length+'</span><b>Riscaldamento · '+Math.round(tot/60)+' min</b><span>'+esc(W.t)+'</span></div></div>'+
+        (guid?'<div id="gx-wg"></div>':'<button type="button" class="btn gx-go fs-ok" id="fs-wu-go">'+(nf?'▶ Riprendi il riscaldamento':'▶ Avvia il riscaldamento guidato')+'</button>')+
+        '<div class="fs-wul">'+lista+'</div>'+
+        '<button type="button" class="btn sec full" id="fs-wu-skip" style="margin-top:12px">'+(nf?'Vai agli esercizi ›':'Salta il riscaldamento ›')+'</button></div>'+
+      '<div class="fs-nav"><button type="button" disabled>‹ Precedente</button><button type="button" id="fs-next">Primo esercizio ›</button></div></div>';}
   function fsHtml(){
+    if(GXFS.x===-1&&fsWu().wr.fatto&&!(WUG&&WUG.id===id))GXFS.x=0;
+    if(GXFS.x===-1)return fsWuHtml();
     GXFS.x=Math.max(0,Math.min(info.length-1,GXFS.x|0));const x=info[GXFS.x],ph=proposti(x),rc=records(x);
     let j=GXFS.j!=null&&GXFS.j<x.serie.length?GXFS.j:x.serie.findIndex(q=>!q.ok);const tutte=j<0;if(tutte)j=x.serie.length-1;GXFS.j=null;GXFS.cur=j;
     const sv=x.serie[j],kg=sv.kg!==''?sv.kg:ph[j].kg,rip=sv.rip!==''?sv.rip:String(ph[j].rip||'').split('–').pop(),pv=x.prev&&(x.prev.serie[j]||(x.prev.imp?x.prev.serie[0]:null));
     const resting=REST&&String(REST.key).split('#')[0]!==''&&info[+String(REST.key).split('#')[0]];
-    const dots=info.map(y=>{const d=y.serie.every(q=>q.ok),p=y.serie.some(q=>q.ok);return '<button type="button" data-fx="'+y.i+'" class="'+(y.i===x.i?'on ':'')+(d?'done':p?'part':'')+'" aria-label="'+esc(y.nome)+'"></button>';}).join('');
+    const dots=fsDots(x.i);
     const lastOk=x.serie.reduce((a,s,k)=>s.ok?k:a,-1),fat=lastOk>=0&&!x.serie[lastOk].f?'<div class="gx-fat" data-x="'+x.i+'" data-j="'+lastOk+'"><span>Serie '+(lastOk+1)+': com’era?</span>'+Object.entries(FATICA).map(([k,v])=>'<button type="button" data-fv="'+k+'">'+v[0]+' '+v[1]+'</button>').join('')+'</div>':'';
     const nx=info.find(y=>y.i>x.i);
     return '<div class="gx-fs" role="dialog" aria-label="Allenamento in corso">'+
@@ -1356,9 +1383,17 @@ async function vAllenamento(){
           (x.bil&&num(kg)?'<div class="fs-pl">'+dischiHtml(num(kg))+'</div>':'')+
           '<button type="button" class="btn gx-go fs-ok" id="fs-ok">Serie '+(j+1)+' fatta</button></div>')+
       '</div>'+
-      '<div class="fs-nav"><button type="button" id="fs-prev"'+(x.i===0?' disabled':'')+'>‹ Precedente</button><button type="button" id="fs-next"'+(x.i===info.length-1?' disabled':'')+'>Successivo ›</button></div></div>';
+      '<div class="fs-nav"><button type="button" id="fs-prev">'+(x.i===0?'‹ Riscaldamento':'‹ Precedente')+'</button><button type="button" id="fs-next"'+(x.i===info.length-1?' disabled':'')+'>Successivo ›</button></div></div>';
   }
   function bindFs(){
+    if(GXFS.x===-1){const {W,wr}=fsWu(),go0=()=>{WUG=null;GXFS={id,x:0};vAllenamento();};
+      $('#fs-x').onclick=()=>{GXFS=null;vAllenamento();};$('#fs-end').onclick=termina;
+      const g=$('#fs-wu-go');if(g)g.onclick=()=>{unlockAudio();const k=Math.max(0,W.v.findIndex((_,i)=>!wr.voci[i]));WUG={id,k,end:Date.now()+W.v[k][2]*1000,left:W.v[k][2],paused:false};vAllenamento();};
+      $('#fs-wu-skip').onclick=go0;$('#fs-next').onclick=go0;
+      app.querySelectorAll('.gx-fs [data-fx]').forEach(b=>b.onclick=()=>{const k=+b.dataset.fx;if(k>=0){WUG=null;GXFS={id,x:k};vAllenamento();}});
+      const body=$('#fs-body');let sx=null,sy=0;body.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
+      body.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(dx<-70&&Math.abs(dx)>Math.abs(dy)*1.5)go0();},{passive:true});
+      return;}
     const x=info[GXFS.x],j=GXFS.cur;
     gxAnim($('#fs-fig'),x.inf.anim?scenaDi(x.inf.anim):null,attivazioni(x.inf));
     const go=k=>{GXFS={id,x:k};vAllenamento();};
@@ -1375,7 +1410,7 @@ async function vAllenamento(){
     app.querySelectorAll('.gx-fs [data-rd]').forEach(b=>b.onclick=()=>{if(!REST)return;const d=+b.dataset.rd;REST.end+=d*1000;REST.tot=Math.max(1,REST.tot+d);saveRest();nativo({tipo:'recupero',fine:REST.end,secondi:REST.tot,esercizio:REST.nome,prossimo:REST.prossimo||''});tick();});
     const rs=$('#fs-rs');if(rs)rs.onclick=()=>{stopRest();vAllenamento();};
     const body=$('#fs-body');let sx=null,sy=0;body.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
-    body.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5){if(dx<0&&x.i<info.length-1)go(x.i+1);else if(dx>0&&x.i>0)go(x.i-1);}},{passive:true});
+    body.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5){if(dx<0&&x.i<info.length-1)go(x.i+1);else if(dx>0&&x.i>=0)go(x.i-1);}},{passive:true});
   }
 }
 function muBanner(){const M=muDati(),last=M.test[M.test.length-1];return '<a class="card gx-mub" href="#/allenamento/calendario" data-mu="1"><span style="color:var(--ico)">'+ico('target',22)+'</span><span class="tx"><b>Obiettivo muscle-up</b><span>'+(last?'Ultimo test: '+last.mu+' di '+M.obiettivi.mu+' muscle-up · '+last.traz+' trazioni':'Registra il primo test per vedere i progressi')+'</span></span><span class="go">›</span></a>';}
@@ -1399,8 +1434,9 @@ function wuHtml(sess,log,id){
     if(!v[0]){const av=avvicinamento(sess,gymDate(gymSel.w,gymSel.gi),log);return '<div class="gx-wi'+(ok?' ok':'')+'"><span class="ic">'+ico('dumbbell',22)+'</span><div class="tx"><b>Serie di avvicinamento · '+esc(av?av.st.length+' serie':v[1])+'</b><span>'+(av?esc('Prima di '+av.nome+' ('+kgTxt(av.kg)+' kg): ')+av.st.map(([k,n])=>'<strong style="color:var(--ink)">'+kgTxt(k)+' kg</strong> × '+n).join(' · '):esc(W.av))+'</span></div><button type="button" class="gx-ck" data-wk="'+k+'" aria-pressed="'+ok+'" aria-label="Fatto">'+ico('check',18,3)+'</button></div>';}
     const e=WEX[v[0]];return '<div class="gx-wi'+(ok?' ok':'')+'"><a class="gx-th" href="#/esercizio/wu:'+v[0]+'" aria-label="Esecuzione: '+esc(e[0])+'">'+OM.svg(SCN[v[0]],MACT[v[0]],OM.seqOf(SCN[v[0]])[0].d+OM.seqOf(SCN[v[0]])[1].d-.01)+'</a>'+
       '<div class="tx"><b>'+esc(e[0])+'</b><span>'+esc(v[1])+' · <a href="#/esercizio/wu:'+v[0]+'">Esecuzione</a></span></div><button type="button" class="gx-ck" data-wk="'+k+'" aria-pressed="'+ok+'" aria-label="Fatto">'+ico('check',18,3)+'</button></div>';}).join('');
-  return '<details class="card gx-wu"'+(wr.fatto&&!(WUG&&WUG.id===id)?'':' open')+'><summary><span style="color:var(--ico)">'+ico('flame',22)+'</span><span class="tx"><b>Riscaldamento · '+Math.round(tot/60)+' min</b><span>'+esc(W.t)+(n&&!wr.fatto?' · '+n+' di '+W.v.length:'')+'</span></span>'+(wr.fatto?'<span class="pill ok">fatto</span>':'')+'</summary>'+
-    '<div id="gx-wg"></div>'+righe+
+  const fsWu=GXFS&&GXFS.id===id&&GXFS.x===-1;
+  return '<details class="card gx-wu"'+(WUG&&WUG.id===id&&!fsWu?' open':'')+'><summary><span style="color:var(--ico)">'+ico('flame',22)+'</span><span class="tx"><b>Riscaldamento · '+Math.round(tot/60)+' min</b><span>'+esc(W.t)+(n&&!wr.fatto?' · '+n+' di '+W.v.length:'')+'</span></span>'+(wr.fatto?'<span class="pill ok">fatto</span>':'')+'</summary>'+
+    (fsWu?'':'<div id="gx-wg"></div>')+righe+
     (WUG&&WUG.id===id?'':'<button type="button" class="btn full" id="gx-wustart" style="margin-top:12px">'+(wr.fatto?'Rifai il riscaldamento guidato':'Avvia il riscaldamento guidato')+'</button>')+'</details>';
 }
 function wuBind(sess,log,id,salva){
