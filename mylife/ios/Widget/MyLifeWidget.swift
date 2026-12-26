@@ -20,7 +20,17 @@ struct Fornitore: TimelineProvider {
             let ora = await adesso()
             // a mezzanotte i dati di oggi non valgono più: si passa al giorno nuovo e si richiede il riepilogo
             let mezzanotte = Riepilogo.roma.date(byAdding: .day, value: 1, to: Riepilogo.roma.startOfDay(for: ora.date))!
-            let voci = [ora, Momento(date: mezzanotte, cosa: { if case .accedi = ora.cosa { return .accedi }; return .attesa }())]
+            // il piccolo passa da «Alle 18:00» ad «Adesso» quando arriva l'ora
+            var cambi: [Momento] = []
+            if case .dati(let r) = ora.cosa {
+                let orari = Set(r.voci.filter { $0.come == .daFare }.compactMap(\.ora)).sorted()
+                cambi = orari.compactMap { o in
+                    let p = o.split(separator: ":").compactMap { Int($0) }
+                    guard p.count == 2, let d = Riepilogo.roma.date(bySettingHour: p[0], minute: p[1], second: 0, of: ora.date), d > ora.date else { return nil }
+                    return Momento(date: d, cosa: ora.cosa)
+                }
+            }
+            let voci = [ora] + cambi + [Momento(date: mezzanotte, cosa: { if case .accedi = ora.cosa { return .accedi }; return .attesa }())]
             completion(Timeline(entries: voci, policy: .after(min(ora.date.addingTimeInterval(1800), mezzanotte.addingTimeInterval(60)))))
         }
     }
@@ -41,8 +51,14 @@ struct VistaWidget: View {
 
     var body: some View {
         contenuto
-            .containerBackground(for: .widget) { Tinta.fondo }
-            .widgetURL(apri("/#/"))
+            .containerBackground(for: .widget) { if misura == .systemSmall, case .dati(let r) = m.cosa { Tinta.gradiente(r) } else { Tinta.fondo } }
+            .widgetURL(apri(meta))
+    }
+
+    /// il piccolo mostra una cosa sola: il tocco apre quella
+    private var meta: String {
+        if misura == .systemSmall || misura == .accessoryRectangular, case .dati(let r) = m.cosa { return r.prossima?.apre ?? "/#/" }
+        return "/#/"
     }
 
     @ViewBuilder private var contenuto: some View {
@@ -56,12 +72,14 @@ struct VistaWidget: View {
                     .gaugeStyle(.accessoryCircularCapacity)
             case .accessoryRectangular:
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("MyLife 🔥 \(r.serie)").font(.headline)
-                    Text("\(r.fatti) di \(r.totale) obiettivi")
-                    ProgressView(value: Double(r.fatti), total: Double(max(1, r.totale)))
+                    if let v = r.prossima {
+                        Text(v.titolo ?? v.n).font(.headline).lineLimit(1).widgetAccentable()
+                        Text([v.ora, v.dettaglio].compactMap { $0 }.joined(separator: " · ")).lineLimit(1)
+                    } else { Text(r.completo ? "Tutto fatto" : "MyLife").font(.headline).widgetAccentable() }
+                    ProgressView(value: Double(r.pct), total: 100)
                 }
             case .accessoryInline: Text("MyLife \(r.fatti) di \(r.totale)")
-            default: Piccolo(r: r)
+            default: Piccolo(r: r, ora: m.date)
             }
         case .accedi: vuoto("MyLife", "Apri l'app per accedere")
         case .attesa: vuoto("MyLife", "Dati di oggi in arrivo")
@@ -79,11 +97,18 @@ struct VistaWidget: View {
 }
 
 @main
+struct TuttiIWidget: WidgetBundle {
+    var body: some Widget {
+        MyLifeWidget()
+        AttivitaAllenamento()
+    }
+}
+
 struct MyLifeWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "oggi", provider: Fornitore()) { VistaWidget(m: $0) }
             .configurationDisplayName("MyLife oggi")
-            .description("Gli obiettivi di oggi, la serie e la settimana.")
+            .description("La prossima cosa da fare, gli obiettivi di oggi e la settimana.")
             .supportedFamilies([.systemSmall, .systemMedium, .systemLarge, .accessoryCircular, .accessoryRectangular, .accessoryInline])
     }
 }

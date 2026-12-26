@@ -74,7 +74,7 @@ jobs:
         working-directory: mylife/ios
         run: |
           xcodebuild -version
-          ID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; print([x['udid'] for d in json.load(sys.stdin)['devices'].values() for x in d if x['name'].startswith('iPhone')][-1])")
+          ID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; l=[x for d in json.load(sys.stdin)['devices'].values() for x in d if x['name'].startswith('iPhone')]; print(([x for x in l if x['name'].endswith(' Pro')] or l)[-1]['udid'])")
           xcrun simctl boot "$ID" || true
           set -o pipefail
           O=(-project MyLife.xcodeproj -scheme MyLife -destination "id=$ID" CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual)
@@ -92,7 +92,7 @@ jobs:
           tail -80 "$RUNNER_TEMP/rete.log" || true
           for f in "$RUNNER_TEMP"/esito/*.png; do
             [ -f "$f" ] || continue
-            sips -s format jpeg -s formatOptions 55 -Z 700 "$f" --out "$RUNNER_TEMP/mini.jpg" >/dev/null
+            sips -s format jpeg -s formatOptions 55 -Z 1000 "$f" --out "$RUNNER_TEMP/mini.jpg" >/dev/null
             echo "FOTO $(basename "$f") $(base64 -i "$RUNNER_TEMP/mini.jpg" | tr -d '\n')"
           done
           grep -o '"suggestedHumanReadableName"[^,]*png"\|"exportedFileName"[^,]*png"' "$RUNNER_TEMP/esito/manifest.json" || true
@@ -148,11 +148,14 @@ jobs:
           xcodebuild archive -quiet -project MyLife.xcodeproj -scheme MyLife -destination "generic/platform=iOS" \
             -archivePath build/MyLife.xcarchive CODE_SIGNING_ALLOWED=NO \
             BASE_ID="$BUNDLE_ID" CURRENT_PROJECT_VERSION="${{ github.run_number }}.${{ github.run_attempt }}"
-          # i permessi (portachiavi in comune) vanno scritti ora: la firma vera li riprende da qui
-          sed "s/\$(AppIdentifierPrefix)/$APPLE_TEAM_ID./" App/MyLife.entitlements > build/permessi.plist
+          # i permessi (portachiavi in comune, Salute) vanno scritti ora: la firma vera li riprende da qui
           A=build/MyLife.xcarchive/Products/Applications/MyLife.app
-          codesign --force --sign - --entitlements build/permessi.plist "$A/PlugIns/MyLifeWidget.appex"
-          codesign --force --sign - --entitlements build/permessi.plist "$A"
+          firma() { # firma <file dei permessi> <cosa firmare>
+            sed "s/\$(AppIdentifierPrefix)/$APPLE_TEAM_ID./" "$1" > build/permessi.plist
+            codesign --force --sign - --entitlements build/permessi.plist "$2"
+          }
+          firma Widget/MyLifeWidget.entitlements "$A/PlugIns/MyLifeWidget.appex"
+          firma App/MyLife.entitlements "$A"
       - name: Firma e manda a TestFlight
         working-directory: mylife/ios
         run: |

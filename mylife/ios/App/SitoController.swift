@@ -20,6 +20,8 @@ final class SitoController: UIViewController {
         conf.limitsNavigationsToAppBoundDomains = true // senza questo iOS non attiva la copia offline
         conf.applicationNameForUserAgent = "MyLifeApp"
         conf.allowsInlineMediaPlayback = true
+        conf.userContentController.addScriptMessageHandler(Messaggi(), contentWorld: .page, name: "mylife")
+        conf.userContentController.add(MessaggiAllenamento(), contentWorld: .page, name: "mylifeAllenamento")
         web = WKWebView(frame: .zero, configuration: conf)
         web.isOpaque = false
         web.backgroundColor = fondo
@@ -123,6 +125,44 @@ final class SitoController: UIViewController {
         // riprova da solo finché non torna la rete; il pulsante serve solo ad anticipare
         riprova?.invalidate()
         riprova = Timer.scheduledTimer(withTimeInterval: 4, repeats: false) { [weak self] _ in self?.apri() }
+    }
+}
+
+/// quello che il sito può chiedere all'app: solo il blocco con Face ID
+private final class Messaggi: NSObject, WKScriptMessageHandlerWithReply {
+    func userContentController(_ c: WKUserContentController, didReceive m: WKScriptMessage, replyHandler: @escaping (Any?, String?) -> Void) {
+        let origine = m.frameInfo.securityOrigin
+        guard m.frameInfo.isMainFrame, origine.host == Sito.casa.host,
+              let corpo = m.body as? [String: Any], corpo["tipo"] as? String == "blocco" else { return replyHandler(nil, "richiesta non valida") }
+        let voluto = corpo["attivo"] as? Bool
+        Task { @MainActor in
+            if let voluto { await Blocco.unico.imposta(voluto) }
+            replyHandler(["attivo": Blocco.unico.attivo, "nome": Blocco.unico.nome], nil)
+        }
+    }
+}
+
+/// l'allenamento in corso (nativo() in public/allenamento.js): recupero e cronometro sulla schermata di blocco
+private final class MessaggiAllenamento: NSObject, WKScriptMessageHandler {
+    func userContentController(_ c: WKUserContentController, didReceive m: WKScriptMessage) {
+        let origine = m.frameInfo.securityOrigin
+        guard m.frameInfo.isMainFrame, origine.host == Sito.casa.host, let corpo = m.body as? [String: Any], let tipo = corpo["tipo"] as? String else { return }
+        func data(_ k: String) -> Date? { (corpo[k] as? NSNumber).map { Date(timeIntervalSince1970: $0.doubleValue / 1000) } }
+        func testo(_ k: String) -> String { String((corpo[k] as? String ?? "").prefix(80)) }
+        switch tipo {
+        case "allenamento-inizio": Recupero.unico.inizia(data("inizio") ?? .now, titolo: testo("titolo"))
+        case "recupero": if let fine = data("fine") { Recupero.unico.parte(da: data("inizio"), a: fine, esercizio: testo("esercizio"), prossimo: testo("prossimo")) }
+        case "recupero-stop": Recupero.unico.ferma()
+        case "allenamento-fine": Recupero.unico.termina()
+        case "salute-richiesta":
+            let giorno = testo("data"), web = m.webView
+            Task { @MainActor in
+                // senza dati o senza permesso la risposta è vuota: il check-in resta manuale
+                let d = await Salute.leggi(giorno) ?? ["data": giorno]
+                _ = try? await web?.callAsyncJavaScript("window.gxSalute && window.gxSalute(d)", arguments: ["d": d], in: nil, contentWorld: .page)
+            }
+        default: break
+        }
     }
 }
 

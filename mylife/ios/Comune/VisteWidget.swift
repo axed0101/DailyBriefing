@@ -1,14 +1,44 @@
 import SwiftUI
+import UIKit
 import WidgetKit
 
-// L'aspetto è quello della home di MyLife: blu notte, anello giallo, 🔥, spunte verdi.
+// L'aspetto è quello di Oggi nell'app (progetto/DESIGN.md): stesse icone, stessi colori, stessi gradienti.
 enum Tinta {
     static func rgb(_ v: UInt32) -> Color { Color(red: Double(v >> 16 & 255) / 255, green: Double(v >> 8 & 255) / 255, blue: Double(v & 255) / 255) }
-    static let sole = rgb(0xF3B52F), verde = rgb(0x4CC58C), mare = rgb(0x4FB3D9), testo = rgb(0xE8EEF3), grigio = rgb(0x93A3B1)
-    static let fondo = LinearGradient(colors: [rgb(0x1A2838), rgb(0x0D151D)], startPoint: .topLeading, endPoint: .bottomTrailing)
+    static let sole = rgb(0xF3B52F), verde = rgb(0x4CC58C), testo = rgb(0xF1F5F8), grigio = rgb(0x9AA9B7)
+    static let fondo = LinearGradient(colors: [rgb(0x1B2A39), rgb(0x0C131C)], startPoint: .topLeading, endPoint: .bottomTrailing)
+
+    static func hex(_ s: String?) -> Color? {
+        guard let s, s.hasPrefix("#"), s.count == 7, let v = UInt32(s.dropFirst(), radix: 16) else { return nil }
+        return rgb(v)
+    }
+    /// i gradienti dell'app, uno per colore (GRAD in public/nuova.js)
+    private static let gradienti: [String: (UInt32, UInt32, UInt32)] = [
+        "#F3B52F": (0x1D3150, 0x5B4A66, 0xBC7840), "#5CC0E6": (0x17293D, 0x17496A, 0x1F7DA6), "#FF8F6B": (0x2A2838, 0x663A3A, 0xA9523C),
+        "#B7A2FF": (0x22263F, 0x453E78, 0x7766BE), "#F28DB2": (0x2A2338, 0x663A5C, 0xA85A80), "#5CD0C0": (0x15293A, 0x1A5058, 0x2A8F88),
+        "#9CCB6B": (0x1B2B30, 0x3A5438, 0x6B8F45), "fatto": (0x152B33, 0x1B5548, 0x2F8F68),
+    ]
+    static func gradiente(_ r: Riepilogo) -> LinearGradient {
+        let chiave = r.prossima.map { $0.col ?? "" } ?? (r.completo ? "fatto" : "")
+        guard let g = gradienti[chiave] else { return fondo }
+        return LinearGradient(stops: [.init(color: rgb(g.0), location: 0), .init(color: rgb(g.1), location: 0.57), .init(color: rgb(g.2), location: 1)],
+                              startPoint: .topLeading, endPoint: .bottomTrailing)
+    }
 }
 
 func apri(_ percorso: String) -> URL { URL(string: "mylife://apri" + percorso.replacingOccurrences(of: "/#", with: "/!"))! }
+
+/// l'icona scelta nell'app, nel suo colore; se il sito non la manda, l'emoji
+struct Icona: View {
+    var v: Riepilogo.Voce
+    var lato: CGFloat
+    var colore: Color?
+    var body: some View {
+        if let ic = v.ic, UIImage(named: "ic-" + ic) != nil {
+            Image("ic-" + ic).resizable().frame(width: lato, height: lato).foregroundStyle(colore ?? Tinta.hex(v.col) ?? Tinta.testo)
+        } else { Text(v.e).font(.system(size: lato * 0.85)).frame(width: lato, height: lato) }
+    }
+}
 
 struct Anello: View {
     var r: Riepilogo
@@ -33,10 +63,15 @@ struct Anello: View {
 struct Fiamma: View {
     var r: Riepilogo
     var corta = true
+    var colore: Color?
     var body: some View {
-        Text("🔥 \(r.serie)" + (corta ? "" : r.serie == 1 ? " giorno" : " giorni"))
-            .font(.system(size: 13, weight: .bold)).foregroundStyle(r.serie > 0 ? Tinta.sole : Tinta.grigio)
-            .accessibilityLabel("Giorni di fila: \(r.serie)")
+        HStack(spacing: 3) {
+            Image("ic-flame").resizable().frame(width: 15, height: 15)
+            Text("\(r.serie)" + (corta ? "" : r.serie == 1 ? " giorno" : " giorni")).font(.system(size: 13, weight: .bold))
+        }
+        .foregroundStyle(colore ?? (r.serie > 0 ? Tinta.sole : Tinta.grigio))
+        .accessibilityElement()
+        .accessibilityLabel("Giorni di fila: \(r.serie)")
     }
 }
 
@@ -64,21 +99,21 @@ struct Riga: View {
     var v: Riepilogo.Voce
     var corpo: CGFloat
     var body: some View {
-        Link(destination: apri(v.apre)) {
+        Link(destination: apri(v.apre ?? "/#/")) {
             HStack(spacing: 7) {
-                Text(v.e).font(.system(size: corpo))
+                Icona(v: v, lato: corpo + 3)
                 Text(v.n).font(.system(size: corpo, weight: .semibold)).lineLimit(1)
                     .foregroundStyle(v.come == .daFare ? Tinta.testo : Tinta.grigio)
                 Spacer(minLength: 4)
                 if v.come == .daFare, let a = v.avanzamento {
-                    Text(a).font(.system(size: corpo - 1, weight: .medium)).monospacedDigit().foregroundStyle(Tinta.mare).fixedSize()
+                    Text(a).font(.system(size: corpo - 1, weight: .medium)).monospacedDigit().foregroundStyle(Tinta.grigio).fixedSize()
                 }
                 Image(systemName: v.come == .fatto ? "checkmark.circle.fill" : v.come == .saltato ? "forward.end.circle" : "circle")
                     .font(.system(size: corpo + 2))
                     .foregroundStyle(v.come == .fatto ? Tinta.verde : Tinta.grigio.opacity(v.come == .saltato ? 0.7 : 1))
                     .accessibilityLabel(v.come == .fatto ? "fatto" : v.come == .saltato ? "saltato" : "da fare")
             }
-            .frame(maxHeight: .infinity)
+            .frame(maxHeight: corpo * 2.6) // con pochi obiettivi le righe restano vicine
             .contentShape(Rectangle())
         }
     }
@@ -88,39 +123,64 @@ struct Elenco: View {
     var r: Riepilogo
     var massimo: Int
     var corpo: CGFloat
+    var posto = Alignment.center
     var body: some View {
         let tutte = r.inOrdine, qui = tutte.count > massimo ? Array(tutte.prefix(massimo - 1)) : tutte
         VStack(spacing: 0) {
             ForEach(qui) { Riga(v: $0, corpo: corpo) }
             if qui.count < tutte.count {
-                Link(destination: apri("/#/obiettivi")) {
+                Link(destination: apri("/#/")) {
                     Text("+ altri \(tutte.count - qui.count)").font(.system(size: corpo, weight: .semibold)).foregroundStyle(Tinta.grigio)
-                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+                        .frame(maxWidth: .infinity, maxHeight: corpo * 2.6, alignment: .leading)
                 }
             }
         }
+        .frame(maxHeight: .infinity, alignment: posto)
     }
 }
 
+/// la prossima cosa da fare, sul gradiente del suo colore
 struct Piccolo: View {
     var r: Riepilogo
+    var ora: Date = .now
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             HStack(alignment: .top) {
-                Anello(r: r, lato: 72)
+                segno
                 Spacer(minLength: 0)
-                Fiamma(r: r)
+                Fiamma(r: r, colore: .white)
             }
             Spacer(minLength: 6)
-            Text("\(r.fatti) di \(r.totale)").font(.system(size: 20, weight: .bold)).foregroundStyle(Tinta.testo)
-            Text(prossima).font(.system(size: 13)).foregroundStyle(Tinta.grigio).lineLimit(1)
+            Text(sopra).font(.system(size: 13, weight: .medium)).foregroundStyle(.white.opacity(0.8))
+            Text(titolo).font(.system(size: 18, weight: .bold)).foregroundStyle(.white).lineLimit(2).minimumScaleFactor(0.8)
+            if let sotto { Text(sotto).font(.system(size: 13)).foregroundStyle(.white.opacity(0.8)).lineLimit(1).minimumScaleFactor(0.8) }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
     }
-    var prossima: String {
-        if r.completo { return "Tutto fatto" }
-        return r.inOrdine.first.map { "Ora: \($0.n)" } ?? ""
+
+    @ViewBuilder private var segno: some View {
+        if let v = r.prossima {
+            if let f = v.frazione, v.obj != nil {
+                ZStack {
+                    Circle().stroke(.white.opacity(0.2), lineWidth: 5)
+                    Circle().trim(from: 0, to: f).stroke(Tinta.sole, style: StrokeStyle(lineWidth: 5, lineCap: .round)).rotationEffect(.degrees(-90)).widgetAccentable()
+                    Icona(v: v, lato: 17, colore: .white)
+                }
+                .padding(2.5).frame(width: 42, height: 42)
+            } else { Icona(v: v, lato: 32, colore: .white.opacity(0.85)) }
+        } else { Image("ic-circle-check-big").resizable().frame(width: 32, height: 32).foregroundStyle(.white.opacity(0.85)) }
     }
+    private var sopra: String {
+        guard let v = r.prossima else { return r.completo ? "Per oggi hai finito" : "Oggi" }
+        let c = Riepilogo.roma.dateComponents([.hour, .minute], from: ora)
+        guard let quando = v.ora, quando > String(format: "%02d:%02d", c.hour!, c.minute!), (v.frazione ?? 0) == 0 else { return "Adesso" }
+        return "Alle \(quando)"
+    }
+    private var titolo: String {
+        guard let v = r.prossima else { return !r.completo ? "Niente in programma" : r.serie > 1 ? "\(r.serie) giorni di fila" : "Tutto fatto" }
+        return v.titolo ?? v.n
+    }
+    private var sotto: String? { r.prossima.flatMap { $0.dettaglio ?? ($0.titolo != nil ? $0.n : nil) } }
 }
 
 struct Medio: View {
@@ -159,9 +219,9 @@ struct Grande: View {
                 Settimana(r: r, altezza: 44).frame(width: 112)
             }
             Rectangle().fill(Tinta.testo.opacity(0.08)).frame(height: 1)
-            Elenco(r: r, massimo: 8, corpo: 15)
+            Elenco(r: r, massimo: 8, corpo: 15, posto: .top)
             if let l = r.libro {
-                Link(destination: apri("/#/lettura")) {
+                Link(destination: apri("/#/studio/lettura")) {
                     HStack(spacing: 7) {
                         Text("In lettura").foregroundStyle(Tinta.grigio)
                         Text(l).fontWeight(.semibold).foregroundStyle(Tinta.testo).lineLimit(1)
