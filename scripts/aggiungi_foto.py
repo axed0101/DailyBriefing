@@ -417,8 +417,8 @@ def main():
                         b[key] = p
                     print(f"  {kind}: {b.get(key)}  <- {src}")
 
-    for s in data.get("sezioni", []):
-        c = s.get("curiosita")
+    curs = [s.get(k) for s in data.get("sezioni", []) for k in ("curiosita", "astrofisica")]
+    for c in curs:
         if not isinstance(c, dict):
             continue
         print("Curiosità:", c.get("titolo"))

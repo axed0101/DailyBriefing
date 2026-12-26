@@ -568,6 +568,28 @@
     "testo_it": "Il 25 dicembre 2004 la sonda europea Huygens si separò dalla navicella Cassini della NASA, in orbita attorno a Saturno, e viaggiò per tre settimane verso Titano, la più grande luna di Saturno. Il 14 gennaio 2005 entrò nella densa atmosfera arancione di Titano, scese per circa due ore e mezza con i paracadute e atterrò su una superficie simile a sabbia bagnata. Mandò foto di canali fluviali e ciottoli di ghiaccio d'acqua, modellati da piogge di metano liquido. È ancora l'atterraggio più lontano mai compiuto da una sonda costruita dall'uomo. La missione Dragonfly della NASA dovrebbe tornare su Titano negli anni 2030 con un drone volante.",
     "immagine_pagina": "https://en.wikipedia.org/wiki/Huygens_(spacecraft)",
     "immagine_ricerca": "Huygens Titan surface image"
+   },
+   "cielo": [
+    {
+     "testo": "The Moon, just past full, rises in the early evening and lights up the sky all night: not a good night for faint stars, but perfect for looking at the lunar surface with binoculars.",
+     "testo_it": "La Luna, appena dopo il plenilunio, sorge in prima serata e illumina il cielo tutta la notte: non è una notte per le stelle deboli, ma è perfetta per guardare la superficie lunare con un binocolo."
+    },
+    {
+     "testo": "Tonight is the last of the three nights (24-26 December) when astronomers expected possible activity from a new, still unnamed meteor shower; its strength is unpredictable and the bright Moon will hide the fainter meteors.",
+     "testo_it": "Stanotte è l'ultima delle tre notti (24-26 dicembre) in cui gli astronomi prevedevano una possibile attività di un nuovo sciame di meteore ancora senza nome; l'intensità è imprevedibile e la Luna luminosa nasconderà le meteore più deboli."
+    },
+    {
+     "testo": "After dark, Orion climbs above the eastern horizon; before dawn, Jupiter and Mars are high in the south, with Mars close to Regulus in Leo.",
+     "testo_it": "Dopo il tramonto Orione sale sopra l'orizzonte a est; prima dell'alba Giove e Marte sono alti a sud, con Marte vicino a Regolo nel Leone."
+    }
+   ],
+   "astrofisica": {
+    "titolo": "The Chandrasekhar limit, worked out on a ship",
+    "titolo_it": "Il limite di Chandrasekhar, calcolato su una nave",
+    "testo": "In the summer of 1930 the 19-year-old Subrahmanyan Chandrasekhar sailed from India to England to study at Cambridge. During the voyage he combined relativity and quantum physics and found that a white dwarf, the dense core left by a star like the Sun, cannot be heavier than about 1.4 solar masses: above that limit, nothing can stop gravity from crushing it further. The idea was mocked for years by the famous astronomer Arthur Eddington. Today we know that heavier dead stars collapse into neutron stars or black holes, and that white dwarfs crossing the limit explode as type Ia supernovae, the 'standard candles' used to discover that the universe's expansion is accelerating. Chandrasekhar won the Nobel Prize in 1983.",
+    "testo_it": "Nell'estate del 1930 il diciannovenne Subrahmanyan Chandrasekhar partì in nave dall'India verso l'Inghilterra per studiare a Cambridge. Durante il viaggio unì relatività e fisica quantistica e scoprì che una nana bianca, il nucleo denso che resta di una stella come il Sole, non può superare circa 1,4 masse solari: oltre quel limite niente può impedire alla gravità di schiacciarla ancora. L'idea fu derisa per anni dal famoso astronomo Arthur Eddington. Oggi sappiamo che le stelle morte più pesanti collassano in stelle di neutroni o buchi neri, e che le nane bianche che superano il limite esplodono come supernovae di tipo Ia, le «candele standard» usate per scoprire che l'espansione dell'universo accelera. Chandrasekhar vinse il Nobel nel 1983.",
+    "immagine_pagina": "https://en.wikipedia.org/wiki/Subrahmanyan_Chandrasekhar",
+    "immagine_ricerca": "Subrahmanyan Chandrasekhar"
    }
   }
  ],
