@@ -454,6 +454,13 @@ h1,h2,h3,.v3 h1{font-family:var(--disp)!important;letter-spacing:-.025em}
 .arrow,.arrow.pri{width:44px!important;height:44px!important;background:none!important;box-shadow:none!important;border:0!important}
 .arrow{color:#F1F5F8!important}.arrow.pri{color:#F3B52F!important}
 .arrow svg{width:30px!important;height:30px!important;stroke-width:2.6!important}
+
+/* niente frecce: si scorre */
+.arrow{display:none!important}
+.navin{padding-left:6px!important;padding-right:6px!important}
+#page{will-change:transform;touch-action:pan-y}
+#swh{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;background:#2A3847;color:#F1F5F8;font-size:14px;font-weight:600;padding:10px 16px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.4);white-space:nowrap;transition:opacity .5s;pointer-events:none}
+#swh.off{opacity:0}
 </style>
 </head>
 <body>
@@ -666,6 +673,29 @@ function go(i,silent){
 function fwd(){const st=steps[cur];if(st&&cur===lastOf(st.group)&&!(st.group==='english'&&hasQuiz))autoCap(st.group);go(cur+1);}
 $('#prev').onclick=()=>go(cur-1);
 $('#next').onclick=fwd;
+/* scorri a sinistra / destra per cambiare tappa (al posto delle frecce) */
+(function(){const m=$('#main'),pg=$('#page');let x0=0,y0=0,t0=0,dx=0,on=false,lock=null;
+  const skip=el=>{if(el.closest('input,textarea,select,.flash,[data-noswipe]'))return true;
+    for(let e=el;e&&e!==m;e=e.parentElement){if(e.scrollWidth>e.clientWidth+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowX))return true;}return false;};
+  const reset=a=>{pg.style.transition=a?'transform .2s,opacity .2s':'none';pg.style.transform='';pg.style.opacity='';};
+  m.addEventListener('touchstart',e=>{on=false;if(e.touches.length!==1||!$('#rc').hidden)return;const t=e.touches[0];
+    if(t.clientX<18||t.clientX>innerWidth-18||skip(e.target))return;x0=t.clientX;y0=t.clientY;t0=Date.now();dx=0;lock=null;on=true;},{passive:true});
+  m.addEventListener('touchmove',e=>{if(!on)return;const t=e.touches[0],ddx=t.clientX-x0,ddy=t.clientY-y0;
+    if(lock===null&&(Math.abs(ddx)>10||Math.abs(ddy)>10))lock=Math.abs(ddx)>Math.abs(ddy)*1.3?'x':'y';
+    if(lock!=='x')return;e.preventDefault();dx=ddx;const edge=(dx>0&&cur===0)||(dx<0&&cur===steps.length-1);
+    pg.style.transition='none';pg.style.transform='translateX('+(edge?dx/4:dx)+'px)';pg.style.opacity=String(1-Math.min(.45,Math.abs(dx)/700));},{passive:false});
+  const end=()=>{if(!on)return;on=false;if(lock!=='x')return;
+    const v=Math.abs(dx)/Math.max(1,Date.now()-t0),dir=dx<0?1:-1,ok=(Math.abs(dx)>innerWidth*.22||(Math.abs(dx)>40&&v>.45))&&!((dir<0&&cur===0)||(dir>0&&cur===steps.length-1));
+    if(!ok)return reset(true);
+    pg.style.transition='transform .15s ease-in,opacity .15s';pg.style.transform='translateX('+(-dir*innerWidth*.6)+'px)';pg.style.opacity='0';
+    setTimeout(()=>{dir>0?fwd():go(cur-1);pg.style.transition='none';pg.style.transform='translateX('+(dir*innerWidth*.35)+'px)';pg.style.opacity='0';
+      requestAnimationFrame(()=>requestAnimationFrame(()=>{pg.style.transition='transform .24s cubic-bezier(.2,.8,.2,1),opacity .24s';pg.style.transform='';pg.style.opacity='';}));
+      try{localStorage.setItem('briefing.swipe','1');}catch(e){}const h=$('#swh');if(h)h.remove();},150);};
+  m.addEventListener('touchend',end);m.addEventListener('touchcancel',end);
+})();
+function swipeHint(){try{if(localStorage.getItem('briefing.swipe'))return;}catch(e){}if($('#swh'))return;
+  const h=document.createElement('div');h.id='swh';h.textContent=LANG==='it'?'Scorri a sinistra o a destra per cambiare tappa':'Swipe left or right to change step';document.body.appendChild(h);
+  setTimeout(()=>{h.classList.add('off');setTimeout(()=>h.remove(),600);},5000);}
 document.addEventListener('keydown',e=>{if(/input|textarea/i.test(e.target.tagName)||!$('#rc').hidden)return;if(e.key==='ArrowRight')fwd();if(e.key==='ArrowLeft')go(cur-1);});
 
 /* ---------- pronuncia: voce inglese del telefono (Web Speech API), come le flashcard di Duolingo ---------- */
@@ -1154,7 +1184,7 @@ function showCover(start){
   const c=$('#cover');c.dataset.start=start;c.innerHTML=coverHtml(start);c.classList.remove('off');c.hidden=false;bindCover(c);
 }
 function bindCover(c){
-  c.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{go(+b.dataset.go);c.classList.add('off');setTimeout(()=>{c.hidden=true;},400);});
+  c.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{go(+b.dataset.go);setTimeout(swipeHint,500);c.classList.add('off');setTimeout(()=>{c.hidden=true;},400);});
   const l2=c.querySelector('#lang2');if(l2)l2.onclick=()=>setLang(LANG==='en'?'it':'en');
   const r2=c.querySelector('#recapb2');if(r2)r2.onclick=openRecap;
 }
