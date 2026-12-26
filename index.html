@@ -723,9 +723,9 @@ document.addEventListener('change',e=>{const x=e.target.closest&&e.target.closes
 Voice.init();
 const SPK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
 const SLOW='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16c0-4 3.5-7 8-7s7 3 7 6.5H4z"/><path d="M19 15.5h2.2c.6 0 .8-.5.6-1L20.5 12"/><path d="M7 16v2.5M15 16v2.5"/><circle cx="12" cy="12.5" r="1"/></svg>';
-/* pulsanti 🔊 e 🐢: data-say porta il testo inglese da leggere */
+/* pulsante 🔊: data-say porta il testo inglese da leggere */
 function spk(txt,small,label){if(!Voice.ok()||!txt)return '';const a=esc(txt);
-  return '<span class="spkrow"><button type="button" class="spk'+(small?' sm':'')+'" data-say="'+a+'" aria-label="'+t('listen')+'">'+SPK+'</button>'+(small?'':'<button type="button" class="spk sm" data-say="'+a+'" data-slow="1" aria-label="'+t('listen_slow')+'">'+SLOW+'</button>')+(label?'<span class="small" style="color:var(--muted)">'+esc(label)+'</span>':'')+'</span>';}
+  return '<span class="spkrow"><button type="button" class="spk'+(small?' sm':'')+'" data-say="'+a+'" aria-label="'+t('listen')+'">'+SPK+'</button>'+(label?'<span class="small" style="color:var(--muted)">'+esc(label)+'</span>':'')+'</span>';}
 /* frase d'esempio in inglese dentro la spiegazione, tra «» */
 const exOf=sp=>{const m=String(sp||'').match(/«([^»]{6,160})»/);return m&&/[a-z]{2,}\s+[a-z]{2,}/i.test(m[1])?m[1]:'';};
 document.addEventListener('click',e=>{const v=e.target.closest&&e.target.closest('[data-vtog]');if(v){e.preventDefault();Voice.set(!Voice.on);v.classList.toggle('on',Voice.on);v.setAttribute('aria-pressed',Voice.on);v.textContent=(Voice.on?'🔊':'🔇')+' '+t('audio');return;}});
