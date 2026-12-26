@@ -113,7 +113,7 @@ struct Riga: View {
                     .foregroundStyle(v.come == .fatto ? Tinta.verde : Tinta.grigio.opacity(v.come == .saltato ? 0.7 : 1))
                     .accessibilityLabel(v.come == .fatto ? "fatto" : v.come == .saltato ? "saltato" : "da fare")
             }
-            .frame(maxHeight: .infinity)
+            .frame(maxHeight: corpo * 2.6) // con pochi obiettivi le righe restano vicine
             .contentShape(Rectangle())
         }
     }
@@ -123,6 +123,7 @@ struct Elenco: View {
     var r: Riepilogo
     var massimo: Int
     var corpo: CGFloat
+    var posto = Alignment.center
     var body: some View {
         let tutte = r.inOrdine, qui = tutte.count > massimo ? Array(tutte.prefix(massimo - 1)) : tutte
         VStack(spacing: 0) {
@@ -130,10 +131,11 @@ struct Elenco: View {
             if qui.count < tutte.count {
                 Link(destination: apri("/#/")) {
                     Text("+ altri \(tutte.count - qui.count)").font(.system(size: corpo, weight: .semibold)).foregroundStyle(Tinta.grigio)
-                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+                        .frame(maxWidth: .infinity, maxHeight: corpo * 2.6, alignment: .leading)
                 }
             }
         }
+        .frame(maxHeight: .infinity, alignment: posto)
     }
 }
 
@@ -217,7 +219,7 @@ struct Grande: View {
                 Settimana(r: r, altezza: 44).frame(width: 112)
             }
             Rectangle().fill(Tinta.testo.opacity(0.08)).frame(height: 1)
-            Elenco(r: r, massimo: 8, corpo: 15)
+            Elenco(r: r, massimo: 8, corpo: 15, posto: .top)
             if let l = r.libro {
                 Link(destination: apri("/#/studio/lettura")) {
                     HStack(spacing: 7) {
