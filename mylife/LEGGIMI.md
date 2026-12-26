@@ -1,9 +1,15 @@
 # MyLife
 
-L'app personale di Alessio: pagina iniziale a righe (Briefing, Obiettivi, Allenamento, Altro), obiettivi giornalieri con serie e calendario, studio, lavoro (logbook e partita IVA), diario serale e revisione settimanale.
+L'app personale di Alessio, in cinque sezioni: Oggi, Allenamento, Studio, Progressi, Lavoro. Le impostazioni stanno nell'ingranaggio di Oggi. Il progetto grafico è in `progetto/DESIGN.md`.
 
 ## Come è fatta
-- `public/`: l'app (una sola pagina, `index.html`), con il manifest e le icone per la schermata Home.
+- `public/`: l'app, una sola pagina, con il manifest e le icone per la schermata Home:
+  - `index.html`: archivio, funzioni comuni, lettura, diario, notifiche, navigazione;
+  - `nuova.js`: Oggi, scheda e modifica degli obiettivi, Studio, Progressi, Lavoro, Impostazioni;
+  - `regole.js`: cosa è previsto in un giorno, quanto è fatto, la serie. Lo usano sia l'app sia il server (`src/promemoria.js`): le regole si cambiano solo qui;
+  - `tema.css`: colori e aspetto; un tema è un blocco di variabili `[data-tema=…]`;
+  - `icone.js`: icone Lucide, creato da `strumenti/icone.cjs`.
+- Gli obiettivi sono dati, non codice: raccolta `obiettivi`, un documento ciascuno (campi descritti in `regole.js`). Alla prima apertura si creano da quelli delle vecchie impostazioni.
 - `src/worker.js`: il Worker Cloudflare. Protegge con la password tutto il sito, briefing compreso, e salva i dati nel database D1 (`/api/docs/<raccolta>/<id>`).
 - `schema.sql`: la tabella del database D1 `mylife`.
 - `costruisci.sh`: prepara `dist/` con l'app in `/` e il briefing in `/briefing/` (con le foto e il pulsante ‹ per tornare a MyLife). I sorgenti del briefing non vengono toccati.
@@ -11,7 +17,7 @@ L'app personale di Alessio: pagina iniziale a righe (Briefing, Obiettivi, Allena
 - `.github/workflows/mylife.yml`: a ogni push su `main` crea il database la prima volta, pubblica il Worker e imposta la password presa dal secret `SITE_PASSWORD`.
 
 ## Collegamento con il briefing
-Il briefing è servito dallo stesso indirizzo (`/briefing/`), quindi MyLife legge e scrive i capitoli completati direttamente nel suo `localStorage` (`briefing.v2`). Spuntare un capitolo nel briefing o in Obiettivi è la stessa cosa. MyLife ne tiene anche una copia nel database, per vederli da altri dispositivi.
+Il briefing è servito dallo stesso indirizzo (`/briefing/`), quindi MyLife legge e scrive i capitoli completati direttamente nel suo `localStorage` (`briefing.v2`). Spuntare un capitolo nel briefing o nella scheda del briefing in Oggi è la stessa cosa. MyLife ne tiene anche una copia nel database, per vederli da altri dispositivi.
 
 ## Provarla in locale
     bash mylife/costruisci.sh --senza-foto
@@ -38,7 +44,7 @@ MyLife manda notifiche web proprie (Web Push), senza Promemoria né Comandi Rapi
 
 ## Promemoria Apple (Comandi Rapidi) · dormienti
 Non più visibili nell'app (pagina, pulsanti 🔔 e riquadro a fine briefing tolti dalla vista), ma il server è rimasto com'era: per riattivarli basta rimettere i collegamenti alla pagina `#/promemoria`, che esiste ancora.
-Codice del server in `src/promemoria.js`, pagina in Altro → Promemoria (con la guida passo passo per i due comandi).
+Codice del server in `src/promemoria.js`, pagina `#/promemoria` (non più collegata dai menu) (con la guida passo passo per i due comandi).
 - `GET /api/promemoria/nuovi?chiave=…` restituisce i promemoria da creare e non ancora consegnati: abitudini del giorno non fatte (allenamento secondo il programma, spostamenti compresi), scadenze dei prossimi 3 giorni e promemoria aggiunti con 🔔.
 - `POST /api/promemoria/fatti?chiave=…` riceve il testo con i codici `mylife:<id>` dei promemoria completati e li segna come fatti in MyLife.
 - `GET /api/promemoria/completare?chiave=…` restituisce i codici dei promemoria consegnati negli ultimi 2 giorni che in MyLife risultano già fatti (per esempio il briefing quando sono completati tutti e 5 i capitoli): il comando «MyLife Completati» li spunta in Promemoria.
@@ -58,3 +64,12 @@ Un guscio in Swift che apre il sito a tutto schermo. Si aggiorna solo quando cam
 - Widget (`Widget/`, viste in `Comune/`): piccolo, medio, grande e schermata di blocco. Leggono `GET /api/riepilogo` con l'accesso fatto nell'app, passato nel portachiavi condiviso; si aggiornano uscendo dall'app e ogni 30 minuti circa. Il tocco apre la sezione giusta (`mylife://apri/…`).
 - `GET /api/widget` (pubblico, solo spunte) serve soltanto al widget fatto con Claude: quando non si usa più, va tolto da `src/worker.js`.
 - Le notifiche web non funzionano dentro l'app: servono quelle di Apple (APNs), ancora da fare.
+
+## Sicurezza e copie
+- **Copie** (`src/copie.js`): ogni notte dopo le 3 il cron copia tutti i dati nel database separato `mylife-copie` (binding `COPIE`, creato da `mylife.yml`). Restano 30 giorni più il primo di ogni mese per un anno. Da Impostazioni › Copie di sicurezza si fanno a mano e si ripristinano: prima di ogni ripristino si salva lo stato attuale. Fuori dalle copie: `segreti`, `iscrizioni`, `notificati`.
+- **Accesso**: 5 tentativi sbagliati in 15 minuti dallo stesso indirizzo, o 60 in un'ora da tutti, fermano la pagina di accesso (tabella `tentativi`). Chi è già entrato non se ne accorge.
+- **Parole del briefing** (`public/parole.js`): dal telefono alla raccolta `parole` (16 documenti `p0`…`p15`), così passano da un dispositivo all'altro e finiscono nelle copie.
+- **Face ID** (`ios/App/Blocco.swift`): si attiva da Impostazioni dentro l'app, richiesto all'apertura e dopo un minuto fuori.
+- **Widget** (`ios/Widget`, `ios/Comune`): stesse icone e stessi gradienti dell'app. Le icone in `ios/Comune/Icone.xcassets` le crea `strumenti/icone.cjs`; icona, colore e orario di ogni obiettivo arrivano da `/api/riepilogo`.
+- **Allenamento in corso**: `allenamento.js` avvisa l'app (`mylifeAllenamento`), che mostra il recupero sulla schermata di blocco e manda l'avviso alla fine (`ios/App/Recupero.swift`, `ios/Widget/AttivitaAllenamento.swift`).
+- **Apple Salute** (`ios/App/Salute.swift`): quando la pagina Allenamento lo chiede, l'app legge le ore di sonno e il peso (sola lettura) e li passa al check-in. Serve la capability HealthKit sull'App ID.

@@ -43,18 +43,22 @@ jobs:
         working-directory: mylife
         run: wrangler deploy --dry-run
 
-      - name: Database D1 (lo crea la prima volta)
+      - name: Database D1 (li crea la prima volta)
         if: github.ref == 'refs/heads/main'
         working-directory: mylife
         run: |
-          trova() { wrangler d1 list --json | python3 -c "import json,sys; print(next((d.get('uuid','') for d in json.load(sys.stdin) if d.get('name')=='mylife'), ''))"; }
-          ID="$(trova)"
-          if [ -z "$ID" ]; then
-            wrangler d1 create mylife
-            ID="$(trova)"
-          fi
-          if [ -z "$ID" ]; then echo "Database D1 non trovato né creato"; exit 1; fi
-          sed -i "s/00000000-0000-0000-0000-000000000000/${ID}/" wrangler.toml
+          trova() { wrangler d1 list --json | python3 -c "import json,sys; print(next((d.get('uuid','') for d in json.load(sys.stdin) if d.get('name')==sys.argv[1]), ''))" "$1"; }
+          # mylife: i dati dell'app; mylife-copie: le copie di sicurezza notturne
+          for coppia in mylife:000000000000 mylife-copie:000000000001; do
+            NOME="${coppia%%:*}"
+            ID="$(trova "$NOME")"
+            if [ -z "$ID" ]; then
+              wrangler d1 create "$NOME"
+              ID="$(trova "$NOME")"
+            fi
+            if [ -z "$ID" ]; then echo "Database D1 $NOME non trovato né creato"; exit 1; fi
+            sed -i "s/00000000-0000-0000-0000-${coppia##*:}/${ID}/" wrangler.toml
+          done
           wrangler d1 execute mylife --remote --yes --file=schema.sql
 
       - name: Pubblica il Worker con la password

@@ -8,5 +8,6 @@ node_modules/
 mylife/ios/*.xcodeproj/
 mylife/ios/App/Info.plist
 mylife/ios/App/MyLife.entitlements
+mylife/ios/Widget/MyLifeWidget.entitlements
 mylife/ios/Widget/Info.plist
 mylife/ios/build/

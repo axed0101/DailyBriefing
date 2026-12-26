@@ -1,0 +1,71 @@
+/* MyLife · aspetto della sezione Allenamento (progetto/DESIGN.md).
+   allenamento.js porta con sé la struttura; qui c'è solo lo stile, con «html» davanti per avere la precedenza. */
+html .gx-calbtn{width:40px;height:40px;border:0;background:rgba(var(--v),.08);color:var(--ink)}
+html :is(.gx-prev,.gx-hd,.gx-ext span,.gx-cmp,.gx-wi .tx span,.gx-fat,.gx-lg,.gx-tstep span){font-size:13px}
+html :is(.gx-exec,.gx-sost,.gx-mvl,.fs-links a,.fs-links button){border:0;background:rgba(var(--v),.09);color:var(--ink);font-size:13px;font-weight:600}
+html .gx-exec,html .gx-sost{min-height:34px;border-radius:10px;justify-content:center}
+html :is(.gx-stp,.gx-tstep,.gx-en,.gx-add,.gx-fat,.gx-fs .fs-nav) button{border:0;background:rgba(var(--v),.08)}
+html .gx-en button[aria-pressed=true]{background:color-mix(in srgb,var(--acc) 26%,transparent);box-shadow:inset 0 0 0 2px var(--acc)}
+html .gx-note{margin:12px 0 0;padding:0;background:none;border:0;color:var(--sec);font-weight:500;font-size:14px}
+html .gx-sug{background:color-mix(in srgb,var(--acc) 12%,transparent);font-size:14px}
+html .gx-in,html .gx-n{border-color:transparent;background:rgba(var(--v),.07)}
+html .gx-in:focus{border-color:var(--acc)}
+html .gx-ck{border:0;background:none;display:grid;place-items:center;color:transparent;position:relative}
+html .gx-ck::before{content:"";position:absolute;width:27px;height:27px;border-radius:50%;border:2px solid var(--bordo);box-sizing:border-box}
+html .gx-ck .i{position:relative;width:16px;height:16px}
+html :is(.gx-set,.gx-wi).ok .gx-ck{background:none;color:var(--suok)}
+html :is(.gx-set,.gx-wi).ok .gx-ck::before{background:var(--ok);border-color:var(--ok)}
+html .gx-set.ok{background:none}html .gx-set.ok :is(.gx-n,.gx-in){background:none;color:var(--ink)}
+html .gx-rest,html .gx-rest.done{color:var(--ter);font-weight:500}html .gx-rest i{height:2px;background:rgba(var(--v),.08)}html .gx-rest.on{color:var(--prog);font-weight:700}html .gx-rest i b{background:var(--prog)}
+html .gx-th,html .gx-wi .ic{border:0;background:rgba(var(--v),.06)}html .gx-wi .ic{color:var(--ico)}
+html .gx-wi.ok .tx b{text-decoration:none}
+html .btn.gx-go{background:rgba(var(--v),.1);color:var(--ink)}
+html .gx-del{color:var(--sec);font-weight:600;padding-top:12px}
+html .gx-rb{border:0;background:var(--b3)}html .gx-rb :is(.l,.l b){font-size:13px}html .gx-rb button{border:0;background:rgba(var(--v),.1)}html .gx-rb button.sk{background:var(--acc);color:var(--suacc)}html .gx-rb .t{color:var(--ink)}
+html body:has(#tabbar) .gx-rb{bottom:calc(72px + env(safe-area-inset-bottom))}
+html .gx-wg{border:0;background:rgba(var(--v),.05)}
+html .gx-cal button{border:0;background:rgba(var(--v),.05)}html .gx-cal button.done{background:var(--ok)}html .gx-cal button.part{background:color-mix(in srgb,var(--prog) 26%,transparent);color:var(--ink)}html .gx-cal button.miss{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--red) 45%,transparent)}html .gx-cal button.plan{box-shadow:inset 0 0 0 1.5px rgba(var(--v),.2)}html .gx-cal button.sel{box-shadow:0 0 0 2.5px var(--ink)}
+html .gx-cal button i{font-size:10px;height:10px}html .gx-cal button.plan i{color:var(--sec)}
+html .gx-seg{background:rgba(var(--v),.07)}html .gx-seg button{font-size:13px}html .gx-seg button[aria-selected=true]{background:var(--b3)}
+html .gx-mlist span{background:rgba(var(--v),.07);font-size:13px}
+html .gx-sh-top .x,html .fs-top .x{display:grid;place-items:center;border:0;background:rgba(var(--v),.08);flex:none}
+html .gx-sheet .it .tx b{display:block}html .gx-sheet .it .tx span{display:block;font-size:14px;color:var(--sec)}
+html .gchip i{display:grid;place-items:center;background:var(--ok);color:var(--suok)}
+/* ---- allenamento in corso: un esercizio alla volta ---- */
+html .gx-fs{padding-top:max(12px,env(safe-area-inset-top))}
+html .fs-top{padding:0 20px}html .fs-top .tx{display:flex;flex-direction:column-reverse}html .fs-top .tx b{color:var(--sec);font-weight:500;font-size:14px}html .fs-top .gx-clock{font-size:20px}
+html .fs-top .btn{min-height:40px;padding:8px 14px;font-size:15px;border-radius:20px}
+html .fs-dots{gap:5px;padding:14px 20px 6px;max-width:640px;width:100%;margin:0 auto}
+html .fs-dots button{flex:1;width:auto;height:5px;background:rgba(var(--v),.14);position:relative}html .fs-dots button::after{content:"";position:absolute;inset:-12px 0}
+html .fs-dots button.part{background:linear-gradient(90deg,var(--prog) 50%,rgba(var(--v),.14) 50%)}html .fs-dots button.done{background:var(--ok)}html .fs-dots button.on{outline:0;box-shadow:0 0 0 2px var(--b0),0 0 0 3.5px var(--ink)}
+html .fs-body{display:flex;flex-direction:column;padding:12px 20px 16px}html .fs-body>*{flex:none}
+html .fs-exh{flex-direction:row-reverse}html .fs-exh .tx>span{font-size:14.5px}html .fs-exh .tx b{font-size:23px;letter-spacing:-.025em}html .fs-fig{width:104px;height:88px;background:rgba(var(--v),.06)}
+html .fs-links{margin-top:9px;flex-wrap:nowrap}html .fs-links a,html .fs-links button{padding:7px 10px;white-space:nowrap}
+html .fs-cur,html .fs-rest{border:0;border-radius:24px;padding:18px;background:var(--b2);margin-top:14px}
+:root[data-tema=segnali] .fs-cur{background:linear-gradient(125deg,#2A2838 0%,#663A3A 58%,#A9523C 100%)}:root[data-tema=alba] .fs-cur{background:linear-gradient(135deg,#1D2C45,#3B3350 62%,#6A4350)}
+html .fs-cur .small{font-size:14.5px;color:inherit;opacity:.8}
+html .fs-steps{gap:14px;margin-top:8px}
+html .fs-st{background:none;padding:0}html .fs-st>span{display:block;font-size:14.5px;font-weight:500;letter-spacing:0;text-transform:none;color:inherit;opacity:.8}html .fs-st{display:flex;flex-direction:column-reverse}
+html .fs-st div{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}
+html .fs-st{display:grid}html .fs-st>span{grid-row:2;margin-top:-74px;pointer-events:none}html .fs-st div{grid-row:1}
+html .fs-st b{grid-column:1/3;grid-row:1;font:700 46px/1.1 var(--tit);letter-spacing:-.04em;margin-bottom:26px}
+html .fs-st button{grid-row:2;width:100%;height:46px;border:0;border-radius:14px;background:rgba(var(--v),.16)}
+html .fs-pl{font-size:13px;margin-top:12px;color:inherit}html .fs-pl .muted{color:inherit;opacity:.8}
+html .fs-ok,html #fs-end2{background:var(--acc)!important;color:var(--suacc)!important;border-radius:15px}html .fs-ok{min-height:54px;font-size:17px;margin-top:14px}
+html .fs-rt{font:700 60px/1.1 var(--tit);letter-spacing:-.04em;color:var(--ink)}html .fs-rbar{height:7px;background:rgba(var(--v),.13);margin:10px 0}html .fs-rbar i{background:var(--prog)}
+html .fs-rbtn{margin-top:14px}html .fs-rbtn button{flex:1;height:46px;border:0;border-radius:14px;background:rgba(var(--v),.12)}html .fs-rbtn .sk{background:var(--acc);color:var(--suacc)}
+/* mentre recuperi, la serie dopo resta sotto e in secondo piano */
+:root[data-tema] .fs-rest~.fs-cur{background:rgba(var(--v),.05)}
+html .fs-rest,html .fs-cur,html .fs-done{order:1}html .gx-fs .gx-fat{order:2;padding:14px 0 0;flex-wrap:nowrap}html .fs-sets{order:3}html .fs-rest~.fs-cur .fs-ok{background:rgba(var(--v),.14)!important;color:var(--ink)!important}
+html .gx-fs .gx-fat span{flex:1}html .gx-fs .gx-fat button{padding:8px 10px;white-space:nowrap}
+html .fs-sets{flex-direction:column;gap:0;margin-top:10px;overflow:visible;padding:0}
+html .fs-sets button{flex:none;min-height:50px;display:grid;grid-template-columns:34px 1fr 1fr 30px;align-items:center;text-align:left;border:0;border-radius:0;background:none;padding:0 4px;color:var(--ter)}
+html .fs-sets button+button{border-top:1px solid rgba(var(--v),.07)}
+html .fs-sets button :is(span,b,i){font-size:16px;font-weight:500;color:inherit}html .fs-sets button b::after{content:" kg"}
+html .fs-sets button.cur{background:none;color:var(--ink)}html .fs-sets button.cur :is(span,b,i){font-weight:700}
+html .fs-sets button.ok{background:none;border-color:rgba(var(--v),.07);color:var(--sec)}html .fs-sets button.ok :is(b,i){color:inherit}html .fs-sets button.ok span .i{color:var(--acc)}
+html .fs-sets button::after{content:"";width:26px;height:26px;border-radius:50%;border:2px solid var(--bordo);box-sizing:border-box;grid-column:4;grid-row:1}
+html .fs-sets button.ok::after{border:0;background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2306291a' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/16px no-repeat}
+html .fs-sets button em{position:absolute;right:42px;top:auto;font-size:15px}
+html .fs-done{color:var(--ink);font-size:16px;margin-top:20px}
+html .fs-nav{padding:8px 20px 10px}html .fs-nav button{border-radius:14px}

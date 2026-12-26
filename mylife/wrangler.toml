@@ -21,3 +21,9 @@ not_found_handling = "none"
 binding = "DB"
 database_name = "mylife"
 database_id = "00000000-0000-0000-0000-000000000000"
+
+# copie di sicurezza notturne (src/copie.js): un database separato, creato anche questo da GitHub Actions
+[[d1_databases]]
+binding = "COPIE"
+database_name = "mylife-copie"
+database_id = "00000000-0000-0000-0000-000000000001"
