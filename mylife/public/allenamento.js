@@ -488,9 +488,14 @@ body.gx-resting:has(#tabbar) .wrap{padding-bottom:calc(210px + env(safe-area-ins
 .gx-fat{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px 0 2px;font-size:12px;color:var(--muted)}
 .gx-fat button{border:1.5px solid var(--line);background:var(--page);border-radius:999px;padding:5px 10px;font-size:12px;font-weight:700;cursor:pointer}
 .gx-pl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px;min-height:1px}
-.gx-plates{display:inline-flex;align-items:center;gap:2px;height:44px}
-.gx-plates i{display:block;width:7px;border-radius:2px;border:1px solid rgba(0,0,0,.35)}
-.gx-plates i.bar{width:18px;height:5px;background:#9fb0c0;border:0}
+.gx-plates{display:inline-flex;align-items:center;gap:4px;min-height:40px}
+.gx-plates i{display:inline-flex;align-items:center;justify-content:center;min-width:30px;padding:0 4px;border-radius:6px;font-style:normal;font-size:12px;font-weight:800;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+.gx-plab{font-size:12px;font-weight:700;color:var(--muted,#9AA9B7);margin-right:2px}
+/* scheda della serie in corso: blu "oceano profondo" (scelta di Alessio) */
+:root:not([data-tema=vela]) .gx-fs .fs-cur{background:linear-gradient(160deg,#0A1322 0%,#0F2B47 60%,#14527A 100%)}
+:root:not([data-tema=vela]) .gx-fs .fs-rest~.fs-cur{background:rgba(255,255,255,.05)}
+.gx-fs .fs-cur .fs-pl{margin-top:24px;padding-top:16px;border-top:1px solid rgba(255,255,255,.1)}
+.gx-fs .fs-cur .fs-ok{margin-top:18px}
 .gx-cmp{display:flex;align-items:center;gap:8px}
 .gx-spark{width:64px;height:20px;flex:none}
 .gx-conf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:70}
@@ -931,7 +936,9 @@ function dischiTxt(kg){
 function dischiHtml(kg){
   const x=dischiPer(kg);if(!x)return '<span class="small muted">'+esc(dischiTxt(kg))+'</span>';
   const col={25:'#d9534f',20:'#4fb3d9',15:'#f3b52f',10:'#4cc58c',5:'#e8eef3',2.5:'#93a3b1',1.25:'#6b7a87'};
-  return '<span class="gx-plates" aria-label="'+esc(dischiTxt(kg))+'"><i class="bar"></i>'+x.per.map(d=>'<i style="height:'+(12+Math.min(d,25)*1.3)+'px;background:'+(col[d]||'#93a3b1')+'" title="'+kgTxt(d)+' kg"></i>').join('')+'</span><span class="small muted">'+esc(dischiTxt(kg))+'</span>';
+  const scuro={5:1,2.5:0,15:1,10:1,20:1};
+  return '<span class="gx-plates" role="img" aria-label="'+esc(dischiTxt(kg))+'"><span class="gx-plab">Per lato</span>'+(x.per.length?x.per.map(d=>'<i style="background:'+(col[d]||'#93a3b1')+';color:'+(scuro[d]?'#0b111a':'#fff')+';height:'+(22+Math.min(d,25)*.6).toFixed(0)+'px">'+kgTxt(d)+'</i>').join(''):'<span class="gx-plab">nessun disco</span>')+'</span>'+
+    '<span class="small muted">+ bilanciere '+kgTxt(x.bar)+' kg'+(x.resto>0?' · '+kgTxt(x.resto)+' kg non caricabili':'')+'</span>';
 }
 
 /* ---------- 💡 progressione suggerita ---------- */
