@@ -6,7 +6,7 @@ const COPIA = 'mylife-copia-v1';
 const ATTESA = 3000;
 const CARATTERI = 'mylife-caratteri-v1';
 let reteGiu = 0; // quando la rete non ha risposto: per 20 secondi si apre subito la copia, senza aspettare per ogni file
-const PAGINE = ['/', '/tema.css', '/regole.js', '/icone.js', '/nuova.js', '/allenamento.js', '/parole.js', '/piano-allenamento.json', '/briefing/data/oggi.json', '/manifest.webmanifest?v=2', '/icons/favicon-32.png?v=2', '/icons/apple-touch-icon.png?v=2'];
+const PAGINE = ['/', '/tema.css', '/allenamento.css', '/regole.js', '/icone.js', '/nuova.js', '/allenamento.js', '/parole.js', '/piano-allenamento.json', '/briefing/data/oggi.json', '/manifest.webmanifest?v=2', '/icons/favicon-32.png?v=2', '/icons/apple-touch-icon.png?v=2'];
 
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil((async () => {

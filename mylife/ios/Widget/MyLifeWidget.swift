@@ -79,6 +79,13 @@ struct VistaWidget: View {
 }
 
 @main
+struct TuttiIWidget: WidgetBundle {
+    var body: some Widget {
+        MyLifeWidget()
+        AttivitaAllenamento()
+    }
+}
+
 struct MyLifeWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "oggi", provider: Fornitore()) { VistaWidget(m: $0) }

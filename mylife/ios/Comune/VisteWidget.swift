@@ -4,7 +4,7 @@ import WidgetKit
 // L'aspetto è quello della home di MyLife: blu notte, anello giallo, 🔥, spunte verdi.
 enum Tinta {
     static func rgb(_ v: UInt32) -> Color { Color(red: Double(v >> 16 & 255) / 255, green: Double(v >> 8 & 255) / 255, blue: Double(v & 255) / 255) }
-    static let sole = rgb(0xF3B52F), verde = rgb(0x4CC58C), mare = rgb(0x4FB3D9), testo = rgb(0xE8EEF3), grigio = rgb(0x93A3B1)
+    static let sole = rgb(0xF3B52F), verde = rgb(0x4CC58C), mare = rgb(0x4FB3D9), testo = rgb(0xF1F5F8), grigio = rgb(0x9AA9B7)
     static let fondo = LinearGradient(colors: [rgb(0x1A2838), rgb(0x0D151D)], startPoint: .topLeading, endPoint: .bottomTrailing)
 }
 

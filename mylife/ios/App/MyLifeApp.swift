@@ -1,4 +1,5 @@
 import SwiftUI
+import UserNotifications
 import WidgetKit
 
 // L'app è un guscio: apre MyLife dal sito a tutto schermo. Pagine, dati e password restano sul sito,
@@ -9,6 +10,8 @@ struct MyLifeApp: App {
     @Environment(\.scenePhase) private var fase
     @State private var sito = SitoController()
     @StateObject private var blocco = Blocco.unico
+
+    init() { UNUserNotificationCenter.current().delegate = Recupero.unico }
 
     var body: some Scene {
         WindowGroup {

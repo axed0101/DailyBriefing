@@ -180,6 +180,7 @@ html,body{overflow-x:hidden;max-width:100%}
 .days button.on{background:rgba(79,179,217,.16);border-color:var(--sea);color:var(--sea)}
 </style>
 <link rel="stylesheet" href="/tema.css">
+<link rel="stylesheet" href="/allenamento.css">
 <script>/* il tema prima di disegnare */try{var a=JSON.parse(localStorage.getItem("mylife.aspetto")||"{}");document.documentElement.dataset.tema=(a.segui?(matchMedia("(prefers-color-scheme: light)").matches?a.giorno:a.sera):a.tema)||"segnali";}catch(e){document.documentElement.dataset.tema="segnali";}</script>
 </head>
 <body>
@@ -630,12 +631,12 @@ async function drawCopie(){
 }
 /* dentro l'app per iPhone: blocco con Face ID, gestito dalla parte nativa */
 const APP=/MyLifeApp/.test(navigator.userAgent);
-const nativo=m=>{const h=window.webkit&&webkit.messageHandlers&&webkit.messageHandlers.mylife;return h?h.postMessage(m):Promise.reject(new Error('non disponibile'));};
+const nativoApp=m=>{const h=window.webkit&&webkit.messageHandlers&&webkit.messageHandlers.mylife;return h?h.postMessage(m):Promise.reject(new Error('non disponibile'));};
 async function drawFaceId(){
   const el=$('#faceid');if(!el)return;let s;
-  try{s=await nativo({tipo:'blocco'});}catch(e){el.innerHTML='<div class="small muted">Per bloccare MyLife con Face ID serve la versione più recente dell\'app: aggiornala da TestFlight.</div>';return;}
+  try{s=await nativoApp({tipo:'blocco'});}catch(e){el.innerHTML='<div class="small muted">Per bloccare MyLife con Face ID serve la versione più recente dell\'app: aggiornala da TestFlight.</div>';return;}
   el.innerHTML='<b>'+(s.attivo?'MyLife si apre con '+esc(s.nome):'Blocca MyLife con '+esc(s.nome))+'</b><div class="small muted" style="margin:4px 0 12px">'+(s.attivo?'Lo chiede all\'apertura e quando torni dopo più di un minuto.':'Chi prende in mano il tuo iPhone sbloccato non può aprire MyLife.')+' I widget restano visibili.</div><button class="btn '+(s.attivo?'sec ':'')+'full" id="fi_b" type="button">'+(s.attivo?'Disattiva':'Attiva')+'</button>';
-  $('#fi_b').onclick=async()=>{try{const n=await nativo({tipo:'blocco',attivo:!s.attivo});if(n.attivo===s.attivo)toast('Non è cambiato niente');}catch(e){}drawFaceId();};
+  $('#fi_b').onclick=async()=>{try{const n=await nativoApp({tipo:'blocco',attivo:!s.attivo});if(n.attivo===s.attivo)toast('Non è cambiato niente');}catch(e){}drawFaceId();};
 }
 /* ---------------- navigazione ---------------- */
 /* le rotte vecchie (obiettivi, altro, lettura, modifica, revisione) restano: le usano widget e notifiche già installati */

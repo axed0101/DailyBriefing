@@ -9,6 +9,7 @@
 [data-tema=tramonto]{--b0:#1B1220;--b1:#291C30;--b2:#36233D;--b3:#472F50;--ink:#FBF1F2;--sec:#BFA6B8;--ter:#947C90;--bordo:#634C68;--acc:#FF7D5E;--suacc:#33100A;--ok:#F7C873;--suok:#33220A;--scad:#FF9FB0;--ico:#E3CFDB}
 [data-tema=grafite]{--b0:#0D0D0E;--b1:#1A1A1C;--b2:#232326;--b3:#343438;--ink:#F7F7F8;--sec:#A2A2A8;--ter:#77777E;--bordo:#4A4A50;--acc:#FFFFFF;--suacc:#0D0D0E;--ok:#35D07F;--suok:#052313;--ico:#D2D2D7}
 [data-tema=oltremare]{--b0:#080E24;--b1:#111A38;--b2:#18244C;--b3:#26346A;--ink:#F0F3FF;--sec:#9DA9D2;--ter:#7380AD;--bordo:#42508A;--acc:#6C8CFF;--suacc:#050B22;--ok:#5FE3B0;--suok:#04261A;--ico:#CCD5F5}
+:root{--tit:-apple-system,"SF Pro Display",Inter,system-ui,sans-serif}
 /* nomi usati dalle parti già esistenti (allenamento.js compreso) */
 :root{--page:var(--b0);--bg:var(--b0);--card:var(--b1);--card2:var(--b3);--line:rgba(var(--v),.08);--muted:var(--sec);--sea:var(--ink);--sea2:rgba(var(--v),.08);--sun:var(--acc);--sun2:color-mix(in srgb,var(--acc) 15%,transparent);--okbg:color-mix(in srgb,var(--ok) 16%,var(--b1));--coral:var(--acc);--violet:var(--prog)}
 
@@ -166,6 +167,5 @@ div.r{cursor:default}
 .back .i{margin:0}
 .bk>span.gi{width:100%;height:auto;color:var(--ter)}
 .cv,.bk img,.bk>span,.bcov{background:rgba(var(--v),.08)}.bk small,.cv span{font-size:12.5px}.bk b{font-size:13.5px}
-.gx-calbtn{font-size:0!important}.gx-calbtn::before{content:"";width:21px;height:21px;background:var(--ink);-webkit-mask:var(--ical) center/contain no-repeat;mask:var(--ical) center/contain no-repeat;--ical:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 2v4M16 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01'/%3E%3Crect width='18' height='18' x='3' y='4' rx='2'/%3E%3C/svg%3E")}
 .gx-calbtn{border:0!important;background:rgba(var(--v),.08)!important}
 @media (prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}

@@ -35,6 +35,7 @@ targets:
         # il dominio "dell'app": permette al sito di tenere la copia offline (service worker)
         WKAppBoundDomains: [mylife.alessioderosas01.workers.dev]
         CFBundleURLTypes: [{ CFBundleURLName: mylife, CFBundleURLSchemes: [mylife] }]
+        NSSupportsLiveActivities: true # il recupero sulla schermata di blocco (App/Recupero.swift)
         NSFaceIDUsageDescription: Serve per aprire MyLife solo a te, se attivi il blocco.
         NSCameraUsageDescription: Serve solo se scatti una foto da aggiungere a MyLife.
     entitlements: &condiviso

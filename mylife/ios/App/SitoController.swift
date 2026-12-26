@@ -21,6 +21,7 @@ final class SitoController: UIViewController {
         conf.applicationNameForUserAgent = "MyLifeApp"
         conf.allowsInlineMediaPlayback = true
         conf.userContentController.addScriptMessageHandler(Messaggi(), contentWorld: .page, name: "mylife")
+        conf.userContentController.add(MessaggiAllenamento(), contentWorld: .page, name: "mylifeAllenamento")
         web = WKWebView(frame: .zero, configuration: conf)
         web.isOpaque = false
         web.backgroundColor = fondo
@@ -137,6 +138,23 @@ private final class Messaggi: NSObject, WKScriptMessageHandlerWithReply {
         Task { @MainActor in
             if let voluto { await Blocco.unico.imposta(voluto) }
             replyHandler(["attivo": Blocco.unico.attivo, "nome": Blocco.unico.nome], nil)
+        }
+    }
+}
+
+/// l'allenamento in corso (nativo() in public/allenamento.js): recupero e cronometro sulla schermata di blocco
+private final class MessaggiAllenamento: NSObject, WKScriptMessageHandler {
+    func userContentController(_ c: WKUserContentController, didReceive m: WKScriptMessage) {
+        let origine = m.frameInfo.securityOrigin
+        guard m.frameInfo.isMainFrame, origine.host == Sito.casa.host, let corpo = m.body as? [String: Any], let tipo = corpo["tipo"] as? String else { return }
+        func data(_ k: String) -> Date? { (corpo[k] as? NSNumber).map { Date(timeIntervalSince1970: $0.doubleValue / 1000) } }
+        func testo(_ k: String) -> String { String((corpo[k] as? String ?? "").prefix(80)) }
+        switch tipo {
+        case "allenamento-inizio": Recupero.unico.inizia(data("inizio") ?? .now, titolo: testo("titolo"))
+        case "recupero": if let fine = data("fine") { Recupero.unico.parte(da: data("inizio"), a: fine, esercizio: testo("esercizio"), prossimo: testo("prossimo")) }
+        case "recupero-stop": Recupero.unico.ferma()
+        case "allenamento-fine": Recupero.unico.termina()
+        default: break
         }
     }
 }
