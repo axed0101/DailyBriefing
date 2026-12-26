@@ -495,7 +495,7 @@ document.addEventListener('keydown',e=>{if(/input|textarea/i.test(e.target.tagNa
    oppure una delle voci inglesi installate, scelta dal menu nel quiz */
 const Voice={on:true,pref:'sys:en-GB',list:[],
   ok(){return 'speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;},
-  init(){try{this.on=localStorage.getItem('briefing.voice')!=='off';this.pref=localStorage.getItem('briefing.voicePref')||'sys:en-GB';}catch(e){}
+  init(){try{this.on=localStorage.getItem('briefing.voice')!=='off';}catch(e){}this.pref='sys:en-GB';/* sempre la voce inglese britannica del telefono */
     if(!this.ok())return;const load=()=>{const vs=speechSynthesis.getVoices()||[];this.list=vs.filter(v=>/^en[-_]/i.test(v.lang)).sort((a,b)=>a.lang===b.lang?a.name.localeCompare(b.name):a.lang.localeCompare(b.lang));document.querySelectorAll('select[data-vsel]').forEach(x=>{x.innerHTML=this.options();});};
     load();try{speechSynthesis.addEventListener('voiceschanged',load);}catch(e){speechSynthesis.onvoiceschanged=load;}},
   options(){const o=(v,l)=>'<option value="'+esc(v)+'"'+(v===this.pref?' selected':'')+'>'+esc(l)+'</option>';
@@ -544,7 +544,7 @@ async function trainer(el,list,tipo,label,dayKey){
   phases.push({id:'q2',name:'p_write',q:shuffle(all)});
   let pi=0,done=0,total=phases.reduce((a,p)=>a+p.q.length,0);
   const pool=all.length>=4?all:all.concat(Object.values(Store.words).filter(w=>w.tipo===tipo).map(w=>({en:w.en,it:w.it})));
-  function head(p){return '<div class="phase"><span>'+t('phase',{a:pi+1,b:phases.length})+' · <b>'+t(p.name)+'</b></span><span>'+done+'/'+total+(Voice.ok()?'<button type="button" class="vtog'+(Voice.on?' on':'')+'" data-vtog="1" aria-pressed="'+Voice.on+'">'+(Voice.on?'🔊':'🔇')+' '+t('audio')+'</button>':'')+'</span></div><div class="bar"><i style="width:'+Math.round(100*done/total)+'%"></i></div>'+(Voice.ok()?'<label class="vrow">'+t('v_label')+' <select data-vsel aria-label="'+t('v_label')+'">'+Voice.options()+'</select></label>':'');}
+  function head(p){return '<div class="phase"><span>'+t('phase',{a:pi+1,b:phases.length})+' · <b>'+t(p.name)+'</b></span><span>'+done+'/'+total+(Voice.ok()?'<button type="button" class="vtog'+(Voice.on?' on':'')+'" data-vtog="1" aria-pressed="'+Voice.on+'">'+(Voice.on?'🔊':'🔇')+' '+t('audio')+'</button>':'')+'</span></div><div class="bar"><i style="width:'+Math.round(100*done/total)+'%"></i></div>'+'';}
   function next(){const p=phases[pi];if(!p){return finish();}if(!p.q.length){pi++;return next();}show(p,p.q[0]);}
   function advance(p,ok,w){p.q.shift();done++;if(!ok&&p.id!=='learn'){miss[w.k]=(miss[w.k]||0)+1;p.q.splice(Math.min(3,p.q.length),0,w);total++;}next();}
   function fb(ok,w,extra){return '<div class="fb '+(ok?'ok':'bad')+'"><b class="t">'+(ok?t('right'):t('wrong'))+'</b><b>'+esc(w.en)+'</b> = '+esc(w.it)+spk(w.en,true)+(extra?'<div class="small">'+extra+'</div>':'')+(w.sp?'<details><summary>'+t('expl')+'</summary><div class="deep">'+esc(w.sp)+(exOf(w.sp)?spk(exOf(w.sp),true,t('ex')):'')+'</div></details>':'')+'<button class="btn pri" type="button" id="cont">'+t('cont')+'</button></div>';}
