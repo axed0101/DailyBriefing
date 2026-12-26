@@ -33,6 +33,32 @@ enum Salute {
         return esito
     }
 
+    /// sonno e peso di ogni giorno, per i grafici: {'AAAA-MM-GG': {sonno: ore, peso: kg}}
+    static func storia(giorni: Int) async -> [String: [String: Double]] {
+        guard HKHealthStore.isHealthDataAvailable() else { return [:] }
+        do { try await archivio.requestAuthorization(toShare: [], read: [sonno, peso]) } catch { return [:] }
+        let c = Calendar.current, oggi = c.startOfDay(for: .now)
+        guard let primo = c.date(byAdding: .day, value: 1 - giorni, to: oggi), let sera = c.date(byAdding: .hour, value: -6, to: primo) else { return [:] }
+        func chiave(_ d: Date) -> String { let g = c.dateComponents([.year, .month, .day], from: d); return String(format: "%04d-%02d-%02d", g.year!, g.month!, g.day!) }
+        var esito: [String: [String: Double]] = [:]
+        let fasi = (try? await HKSampleQueryDescriptor(predicates: [.categorySample(type: sonno, predicate: HKQuery.predicateForSamples(withStart: sera, end: .now))],
+                                                      sortDescriptors: [SortDescriptor(\.startDate)]).result(for: archivio)) ?? []
+        let dormito = fasi.filter { HKCategoryValueSleepAnalysis(rawValue: $0.value).map { HKCategoryValueSleepAnalysis.allAsleepValues.contains($0) } ?? false }
+        // una fase dopo le 18 è della notte che finisce il giorno dopo; i riposini del pomeriggio non contano
+        var notti: [Date: [(Date, Date)]] = [:]
+        for f in dormito {
+            let ora = c.component(.hour, from: f.startDate), g = c.startOfDay(for: f.startDate)
+            if ora >= 14 && ora < 18 { continue }
+            guard let notte = ora >= 18 ? c.date(byAdding: .day, value: 1, to: g) : g else { continue }
+            notti[notte, default: []].append((f.startDate, f.endDate))
+        }
+        for (g, l) in notti { let ore = unisci(l) / 3600; if ore > 0 { esito[chiave(g), default: [:]]["sonno"] = (ore * 60).rounded() / 60 } }
+        let pesate = (try? await HKSampleQueryDescriptor(predicates: [.quantitySample(type: peso, predicate: HKQuery.predicateForSamples(withStart: primo, end: .now))],
+                                                        sortDescriptors: [SortDescriptor(\.startDate)]).result(for: archivio)) ?? []
+        for p in pesate { esito[chiave(p.startDate), default: [:]]["peso"] = (p.quantity.doubleValue(for: .gramUnit(with: .kilo)) * 10).rounded() / 10 } // resta l'ultima del giorno
+        return esito
+    }
+
     /// secondi coperti dagli intervalli, già in ordine d'inizio: quelli di Garmin e Apple Watch che si sovrappongono contano una volta
     static func unisci(_ l: [(Date, Date)]) -> TimeInterval {
         var totale: TimeInterval = 0, fin = Date.distantPast

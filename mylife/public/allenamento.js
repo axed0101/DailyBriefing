@@ -641,32 +641,6 @@ function prevSets(nome,iso){
 const topSet=ss=>ss.reduce((b,x)=>{const k=num(x.kg);return k!=null&&(b==null||k>b)?k:b;},null);
 const volume=ss=>ss.reduce((v,x)=>v+(num(x.kg)||0)*(num(x.rip)||0),0);
 
-/* ---------- 📥 ultimi allenamenti fatti con Strong (marzo 2026): migliore serie di ogni esercizio ---------- */
-/* [nome nel programma (o di Strong se non c'è), serie fatte, kg, ripetizioni, nota] */
-const STRONG=[
- {id:'strong-2026-03-09',data:'2026-03-09',sessione:'Monday - Upper Push',durata:72,volume:4623,es:[
-  ['Barbell Bench Press',5,'50','7'],['Incline Dumbbell Press',3,'35','12','Su Strong: Incline Bench Press'],['Overhead Press (barbell)',4,'30','7'],
-  ['Lateral Raise (DB/band)',4,'7,2','15'],['Triceps Pushdown',4,'5','20'],['Skull Crushers (DB/bar)',3,'5','12']]},
- {id:'strong-2026-03-10',data:'2026-03-10',sessione:'Tuesday - Lower + Core',durata:87,volume:11931,es:[
-  ['Back Squat',5,'50','6'],['Romanian Deadlift',4,'60','6'],['Leg Curl (bench attachment)',4,'17,5','15','Su Strong: Lying Leg Curl'],
-  ['Leg Extension',3,'20','15'],['Standing Calf Raise (barbell)',5,'40','15'],['Ab Wheel',5,'','12']]},
- {id:'strong-2026-03-12',data:'2026-03-12',sessione:'Thursday - Upper Pull',durata:86,volume:9601,es:[
-  ['Weighted Pull-Up',6,'0','5','Su Strong: Pull Up a corpo libero'],['Barbell Row',4,'50','8','Su Strong: Pendlay Row'],['Lat Pulldown (cavo)',3,'30','20'],
-  ['Face Pull (band)',3,'15','25','Su Strong: Face Pull al cavo'],['Shrug (bilanciere)',4,'50','12'],['Barbell Curl',3,'20','12'],['Hammer Curl (DB)',3,'7,2','13']]},
- {id:'strong-2026-03-14',data:'2026-03-14',sessione:'Friday - Muscle Up + Arms',durata:91,volume:1917,es:[
-  ['Chest-to-bar pull-up (band if needed)',5,'0','4'],['Straight bar dip (use rack bar)',4,'0','6'],['Muscle-up attempts',7,'','1','Su Strong: Muscle Up'],
-  ['Close-Grip Bench Press',3,'40','10'],['Incline DB Curl',3,'7,2','15'],['Lateral Raise (pump)',2,'7,2','20']]}
-];
-function gymImportaStrong(){
-  try{if(!Object.keys(DB.all('giorni')||{}).length)return;          // dati non ancora caricati
-    const f=DB.get('impostazioni','allenamento-import')||{};if(f.strong)return;
-    STRONG.forEach(x=>{if(DB.get('allenamenti',x.id))return;const fine=new Date(x.data+'T19:00:00'),ini=new Date(fine-x.durata*60000);
-      DB.put('allenamenti',x.id,{importato:'Strong',sessione:x.sessione,data:x.data,inizio:ini.toISOString(),fine:fine.toISOString(),volume:x.volume,riscaldamento:{voci:[],fatto:true},
-        esercizi:Object.fromEntries(x.es.map(e=>[e[0],{serie:[{kg:e[2],rip:e[3],ok:true}],kg:e[2],nserie:e[1],note:'Da Strong: '+e[1]+' serie, qui la migliore.'+(e[4]?' '+e[4]+'.':'')}]))});});
-    DB.put('impostazioni','allenamento-import',Object.assign({},f,{strong:new Date().toISOString()}));
-  }catch(e){}
-}
-
 /* ---------- 🔔 recupero e cronometro della sessione ---------- */
 let REST=null,actx=null;
 try{REST=JSON.parse(localStorage.getItem('mylife.gx.rest')||'null');}catch(e){}
@@ -1114,7 +1088,6 @@ function avviaMetro(){
 /* ---------- 🏋️ pagina Allenamento ---------- */
 let GXFS=null,GXSUM=null,GXSOST=null,GXOPEN=new Set(); // esercizi aperti nella lista (chiusi di base)
 async function vAllenamento(){
-  gymImportaStrong();
   if(/^#\/allenamento\/calendario/.test(location.hash))return vGymCal();
   if(!PIANO){app.innerHTML=bar('Allenamento')+'<div class="card empty">Carico il programma…</div>';await loadPiano();if(lastView!=='allenamento')return;
     if(!PIANO){app.innerHTML=bar('Allenamento')+'<div class="card empty">Non riesco a caricare il programma. Riprova con la rete.</div>';return;}}

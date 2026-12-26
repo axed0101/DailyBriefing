@@ -39,7 +39,7 @@ struct Fornitore: TimelineProvider {
         do { return Momento(date: .now, cosa: .dati(try await Riepilogo.scarica())) }
         catch Riepilogo.Problema.accesso { return Momento(date: .now, cosa: .accedi) }
         catch {
-            if let u = Riepilogo.ultimo(), u.vale(il: .now) { return Momento(date: .now, cosa: .dati(u)) }
+            if let u = Riepilogo.ultimo(), u.vale(il: .now) { return Momento(date: .now, cosa: .dati(await Spunte.unico.applica(u))) }
             return Momento(date: .now, cosa: .attesa)
         }
     }
@@ -102,6 +102,7 @@ struct TuttiIWidget: WidgetBundle {
         MyLifeWidget()
         WidgetFumo()
         AttivitaAllenamento()
+        AttivitaStudio()
     }
 }
 

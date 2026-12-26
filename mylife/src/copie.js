@@ -10,6 +10,7 @@
 //   GET  /api/copie/<id>                scarica
 //   POST /api/copie/<id>/ripristina     torna a quella copia
 
+import { nuovaGenerazione } from './novita.js';
 import { adessoRoma } from './promemoria.js';
 
 const ESCLUSE = ['segreti', 'iscrizioni', 'notificati'];
@@ -87,6 +88,7 @@ export async function apiCopie(req, env, id, azione, json) {
       env.DB.prepare(`DELETE FROM docs WHERE ${FUORI}`),
       ...parti.map(p => env.DB.prepare("INSERT INTO docs (col, id, data, updated) SELECT json_extract(value, '$[0]'), json_extract(value, '$[1]'), json_extract(value, '$[2]'), json_extract(value, '$[3]') FROM json_each(?)").bind(p)),
     ]);
+    await nuovaGenerazione(env.DB).run();
     return json({ ok: true, prima: prima && prima.id });
   }
   return json({ errore: 'metodo non ammesso' }, 405);

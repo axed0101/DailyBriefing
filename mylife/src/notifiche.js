@@ -108,6 +108,9 @@ function doveApre(id) {
 
 /* ---------- controllo programmato: cosa notificare adesso ---------- */
 export async function controllaNotifiche(env) {
+  // l'app per iPhone le programma da sola (src/avvisi.js): se è in uso, quelle web tacciono
+  const nativa = await leggi(env.DB, 'segreti', 'nativa');
+  if (nativa && Date.now() - nativa.t < 4 * 864e5) return { inviate: 0 };
   const iscr = await tutti(env.DB, 'iscrizioni');
   if (!iscr.length) return { inviate: 0 };
   const now = adessoRoma(), da = adessoRoma(-30); // finestra di 30 minuti: niente raffiche se il controllo salta un giro

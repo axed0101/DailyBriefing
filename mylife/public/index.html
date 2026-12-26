@@ -12,7 +12,6 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png?v=2">
 <title>MyLife</title>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 /* MyLife: stessa famiglia visiva del briefing (blu notte, giallo segnale per ciò che è fatto, Sora + Inter) */
 :root{color-scheme:dark;--bg:#16212c;--page:#0d151d;--ink:#e8eef3;--muted:#93a3b1;--line:#253442;--card:#1b2835;--card2:#213140;--sea:#4fb3d9;--sea2:#16364a;--sun:#f3b52f;--sun2:#3a2d0c;--red:#ff7b6c;--ok:#4cc58c;--okbg:#123526}
@@ -20,7 +19,7 @@
 html,body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
 button,input,textarea,select{font:inherit;color:inherit}
 a{color:var(--sea)}
-h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.2;margin:0}
+h1,h2,h3{font-family:-apple-system,"SF Pro Display",Inter,sans-serif;line-height:1.2;margin:0}
 .wrap{max-width:640px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
 .bar{display:flex;align-items:center;gap:10px;margin:4px 0 18px;min-height:44px}
 .bar h1{font-size:22px;flex:1}
@@ -67,7 +66,7 @@ h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.2;margin:0}
 .cal div.d.fut{opacity:.35}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .stat{background:var(--bg);border-radius:14px;padding:10px;text-align:center}
-.stat b{display:block;font:700 22px Sora,Inter,sans-serif}
+.stat b{display:block;font:700 22px -apple-system,"SF Pro Display",Inter,sans-serif}
 .stat span{font-size:12px;color:var(--muted)}
 .hrow{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
 .hrow:first-child{border-top:0}
@@ -107,7 +106,7 @@ textarea.t{min-height:70px;resize:vertical}
 .gchip i{position:absolute;top:-6px;right:-4px;width:18px;height:18px;border-radius:50%;background:var(--sun);color:#3d2a00;font:800 11px/18px Inter,sans-serif;font-style:normal}
 .calh button:disabled{opacity:.3}
 .exh{display:flex;align-items:center;gap:10px}
-.exh b{font:700 16px Sora,Inter,sans-serif}
+.exh b{font:700 16px -apple-system,"SF Pro Display",Inter,sans-serif}
 .num{width:26px;height:26px;flex:none;border-radius:50%;background:var(--sea2);color:var(--sea);font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
 .pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .pills .pill{margin:0}
@@ -193,6 +192,9 @@ html,body{overflow-x:hidden;max-width:100%}
 <script src="/parole.js"></script>
 <script src="/nuova.js"></script>
 <script src="/fumo.js"></script>
+<script src="/capire.js"></script>
+<script src="/bordo.js"></script>
+<script src="/chiedi.js"></script>
 <script>
 'use strict';
 /* =========================================================================
@@ -219,20 +221,21 @@ const weekStart=iso=>{const g=dow(iso);return addDays(iso,-((g+6)%7));}; // lune
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 
 /* ---------------- archivio ---------------- */
-const COLS=['giorni','diario','traguardi','fatture','scadenze','revisioni','impostazioni','allenamenti','promemoria','libri','obiettivi','fumo'];
+const COLS=['giorni','diario','traguardi','fatture','scadenze','revisioni','impostazioni','allenamenti','promemoria','libri','obiettivi','fumo','salute','navigazioni'];
 function applicaVoce(m,id,k,v){const d=Object.assign({s:{}},m[id]);d.s=Object.assign({},d.s);if(k.startsWith('s:')){if(v===null)delete d.s[k.slice(2)];else d.s[k.slice(2)]=v;}else if(v===null)delete d[k];else d[k]=v;m[id]=d;}
 const DB={data:{},queue:[],online:true,
   load(){
-    try{const j=JSON.parse(localStorage.getItem('mylife.cache')||'{}');this.data=j.data||{};this.queue=j.queue||[];}catch(e){}
+    try{const j=JSON.parse(localStorage.getItem('mylife.cache')||'{}');this.data=j.data||{};this.queue=j.queue||[];this.da=j.da||0;this.gen=j.gen||0;this.cols=j.cols;}catch(e){}
     COLS.forEach(c=>{this.data[c]=this.data[c]||{};});
   },
-  save(){try{localStorage.setItem('mylife.cache',JSON.stringify({data:this.data,queue:this.queue}));}catch(e){}},
+  save(){try{localStorage.setItem('mylife.cache',JSON.stringify({data:this.data,queue:this.queue,da:this.da,gen:this.gen,cols:this.cols}));}catch(e){}},
   get(c,id){return this.data[c][id];},
   all(c){return this.data[c];},
-  put(c,id,v){this.data[c][id]=v;this.queue=this.queue.filter(q=>!(q.c===c&&q.id===id));this.queue.push({c,id,v,del:false});this.save();this.flush();},
-  del(c,id){delete this.data[c][id];this.queue=this.queue.filter(q=>!(q.c===c&&q.id===id));this.queue.push({c,id,del:true});this.save();this.flush();},
+  tocchi:new Set(), /* cambiati mentre si scaricano le novità: vince il telefono */
+  put(c,id,v){this.tocchi.add(c+'/'+id);this.data[c][id]=v;this.queue=this.queue.filter(q=>!(q.c===c&&q.id===id));this.queue.push({c,id,v,del:false});this.save();this.flush();},
+  del(c,id){this.tocchi.add(c+'/'+id);delete this.data[c][id];this.queue=this.queue.filter(q=>!(q.c===c&&q.id===id));this.queue.push({c,id,del:true});this.save();this.flush();},
   /* cambia una sola voce dentro un documento (raccolta fumo): in coda va il cambiamento, non il documento */
-  voce(c,id,k,v){applicaVoce(this.data[c],id,k,v);this.queue.push({c,id,voce:{k,v}});this.save();this.flush();},
+  voce(c,id,k,v){this.tocchi.add(c+'/'+id);applicaVoce(this.data[c],id,k,v);this.queue.push({c,id,voce:{k,v}});this.save();this.flush();},
   async flush(){
     if(this.flushing)return;this.flushing=true;
     try{
@@ -247,13 +250,21 @@ const DB={data:{},queue:[],online:true,
     }catch(e){setSync('Non salvato sul server: riprovo appena c\'è rete');}
     finally{this.flushing=false;}
   },
+  /* scarica solo quello che è cambiato dall'ultima volta; tutto la prima volta, dopo un ripristino o se cambiano le raccolte */
   async pull(){
     try{
-      const res=await Promise.all(COLS.map(c=>fetch('/api/docs/'+c).then(r=>{if(r.status===401){location.href='/login';throw new Error('login');}if(!r.ok)throw new Error(r.status);return r.json();})));
-      res.forEach((j,i)=>{const c=COLS[i],m={};j.items.forEach(x=>{m[x.id]=x.data;});
-        // le modifiche locali non ancora inviate hanno la precedenza
-        this.queue.filter(q=>q.c===c).forEach(q=>{if(q.voce)applicaVoce(m,q.id,q.voce.k,q.voce.v);else if(q.del)delete m[q.id];else m[q.id]=q.v;});
-        this.data[c]=m;});
+      const cols=COLS.join(',');if(this.cols!==cols)this.da=0;
+      this.tocchi.clear();
+      const r=await fetch('/api/novita?da='+(this.da||0)+'&gen='+(this.gen||0)+'&cols='+cols,{cache:'no-store'});
+      if(r.status===401){location.href='/login';throw new Error('login');}if(!r.ok)throw new Error(r.status);
+      const j=await r.json();
+      const mio=x=>this.tocchi.has(x.c+'/'+x.id);
+      if(j.tutto)COLS.forEach(c=>{const v=this.data[c]||{};this.data[c]={};Object.keys(v).forEach(id=>{if(mio({c,id}))this.data[c][id]=v[id];});});
+      j.tolti.forEach(x=>{if(this.data[x.c]&&!mio(x))delete this.data[x.c][x.id];});
+      j.items.forEach(x=>{if(this.data[x.c]&&!mio(x))this.data[x.c][x.id]=x.d;});
+      // le modifiche locali non ancora inviate hanno la precedenza
+      this.queue.forEach(q=>{const m=this.data[q.c];if(!m)return;if(q.voce)applicaVoce(m,q.id,q.voce.k,q.voce.v);else if(q.del)delete m[q.id];else m[q.id]=q.v;});
+      this.da=j.ora-120000;this.gen=j.gen;this.cols=cols; /* due minuti di margine: rileggere una modifica non fa danni, perderla sì */
       this.save();setSync('');return true;
     }catch(e){if(String(e.message)!=='login')setSync('Offline: uso i dati salvati sul telefono');return false;}
   }
@@ -586,8 +597,12 @@ async function preparaOffline(){
 async function rinnovaIscrizione(){try{if(pushOk()&&Notification.permission==='granted')await iscrivi();}catch(e){}}
 async function drawNotifiche(){
   const el=$('#notif');if(!el)return;const ps=DB.get('impostazioni','promemoria')||{},scOn=!(ps.spenti||{}).scadenze,scOra=(ps.orari||{}).scadenze||'09:00';
-  let stato,btn='';
-  if(/MyLifeApp/.test(navigator.userAgent))stato='Nell\'app installata le notifiche non ci sono ancora: per riceverle tieni anche MyLife aggiunta da Safari alla schermata Home.';
+  let stato,btn='',nat=null;const av=Object.assign({mattina:'07:30',sera:'22:00'},DB.get('impostazioni','notifiche'));
+  if(APP){try{nat=await nativoApp({tipo:'avvisi'});}catch(e){}
+    if(!nat)stato='Per ricevere le notifiche da questa app serve la versione più recente: aggiornala da TestFlight.';
+    else if(nat.stato==='si'){stato='Attive. Arrivano anche senza rete, con i tasti per segnare, rimandare o saltare.';btn='<button class="btn sec full" id="n_natp" type="button" style="margin-top:10px">Invia una prova</button>';}
+    else if(nat.stato==='no')stato='Bloccate: riattivale in Impostazioni dell\'iPhone › Notifiche › MyLife.';
+    else{stato='Un avviso all\'orario di ogni cosa da fare, anche senza rete.';btn='<button class="btn full" id="n_nat" type="button" style="margin-top:10px">Attiva le notifiche</button>';}}
   else if(!pushOk())stato='Questo browser non supporta le notifiche.';
   else if(!standalone())stato='Apri MyLife dall\'icona sulla schermata Home per attivare le notifiche.';
   else if(Notification.permission==='denied')stato='Notifiche bloccate: riattivale in Impostazioni › Notifiche › MyLife.';
@@ -595,12 +610,18 @@ async function drawNotifiche(){
     if(Notification.permission==='granted'&&sub){stato='Attive su questo telefono.';btn='<div class="two" style="margin-top:10px"><button class="btn sec" id="n_prova" type="button">Invia una prova</button><button class="btn sec" id="n_off" type="button">Disattiva</button></div>';}
     else{stato='Ricevi un avviso all\'orario di ogni obiettivo non ancora fatto.';btn='<button class="btn full" id="n_on" type="button" style="margin-top:10px">Attiva le notifiche</button>';}}
   el.innerHTML='<div class="card"><div>'+stato+'</div>'+btn+'</div>'+
+    (APP&&nat?'<div class="lab">Riepiloghi</div><div class="g">'+[['mattina','sun','La tua giornata','Al mattino, cosa c\'è oggi'],['sera','moon','Cosa manca','La sera, solo se resta qualcosa']].map(([k,i,t,d])=>'<div class="r">'+gi(i)+'<span class="t"><b>'+t+'</b><small>'+d+'</small></span>'+(av[k]?'<input type="time" class="ora" data-av="'+k+'" value="'+esc(av[k])+'" aria-label="'+t+'">':'')+'<input type="checkbox" class="tg" data-avt="'+k+'" aria-label="'+t+'"'+(av[k]?' checked':'')+'></div>').join('')+'</div>':'')+
     '<div class="lab">Obiettivi</div><div class="g">'+OB().filter(g=>!g.archiviato&&!(g.fine&&g.fine<TODAY())).map(g=>riga({ic:icoOb(g),t:esc(g.n),v:(g.promemoria||[]).join(', ')||'No',attr:'data-e="'+esc(g.id)+'"'})).join('')+'</div>'+
-    '<div class="lab">Lavoro</div><div class="g"><div class="r">'+gi('calendar-clock',SABBIA)+'<span class="t"><b>Scadenze</b></span>'+(scOn?'<input type="time" class="ora" id="n_so" value="'+esc(scOra)+'" aria-label="Orario">':'')+'<input type="checkbox" class="tg" id="n_sc" aria-label="Avvisi per le scadenze"'+(scOn?' checked':'')+'></div></div>'+
-    '<p class="hint">Arrivano solo per le cose non ancora fatte né saltate, entro 5 minuti dall\'orario.</p>';
+    '<div class="lab">Lavoro</div><div class="g"><div class="r">'+gi('calendar-clock',SABBIA)+'<span class="t"><b>Scadenze</b>'+(nat?'<small>7, 3 e 1 giorno prima, e il giorno stesso</small>':'')+'</span>'+(scOn?'<input type="time" class="ora" id="n_so" value="'+esc(scOra)+'" aria-label="Orario">':'')+'<input type="checkbox" class="tg" id="n_sc" aria-label="Avvisi per le scadenze"'+(scOn?' checked':'')+'></div></div>'+
+    '<p class="hint">Arrivano solo per le cose non ancora fatte né saltate'+(APP?'.':', entro 5 minuti dall\'orario.')+'</p>';
   el.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>obEditor(b.dataset.e));
   const salvaSc=()=>{DB.put('impostazioni','promemoria',Object.assign({},ps,{orari:Object.assign({},ps.orari,{scadenze:$('#n_so')&&$('#n_so').value||scOra}),spenti:Object.assign({},ps.spenti,{scadenze:!$('#n_sc').checked})}));drawNotifiche();};
   $('#n_sc').onchange=salvaSc;if($('#n_so'))$('#n_so').onchange=salvaSc;
+  const salvaAv=v=>{DB.put('impostazioni','notifiche',Object.assign(av,v));flushNow().then(()=>nativoApp({tipo:'avvisi',aggiorna:true}).catch(()=>{}));drawNotifiche();};
+  el.querySelectorAll('[data-av]').forEach(i=>i.onchange=()=>{if(i.value)salvaAv({[i.dataset.av]:i.value});});
+  el.querySelectorAll('[data-avt]').forEach(i=>i.onchange=()=>salvaAv({[i.dataset.avt]:i.checked?{mattina:'07:30',sera:'22:00'}[i.dataset.avt]:null}));
+  const nn=$('#n_nat');if(nn)nn.onclick=async()=>{try{const r=await nativoApp({tipo:'avvisi',chiedi:true});toast(r.stato==='si'?'Notifiche attive':'Permesso non concesso');}catch(e){}drawNotifiche();};
+  const np=$('#n_natp');if(np)np.onclick=()=>nativoApp({tipo:'avvisi',prova:true}).then(()=>toast('Arriva fra 5 secondi: blocca il telefono')).catch(()=>{});
   const on=$('#n_on');if(on)on.onclick=async()=>{on.disabled=true;on.textContent='Attivo…';
     try{const p=await Notification.requestPermission();if(p!=='granted'){toast('Permesso non concesso');drawNotifiche();return;}await iscrivi();toast('Notifiche attive');}
     catch(e){toast('Non riesco ad attivarle: '+e.message);}drawNotifiche();};
@@ -666,7 +687,7 @@ document.addEventListener('keydown',e=>{const el=e.target.closest&&e.target.clos
 let today0=TODAY();
 document.addEventListener('visibilitychange',async()=>{if(document.visibilityState!=='visible')return;
   if(TODAY()!==today0){today0=TODAY();oggiIso=null;heroId=null;}
-  checkVer();await DB.pull();syncCaps();render(true);if(window.MLParole)MLParole.sync(true);});
+  checkVer();await DB.pull();syncCaps();render(true);saluteAuto();if(window.MLParole)MLParole.sync(true);});
 window.addEventListener('pageshow',e=>{if(e.persisted){syncCaps();render(true);}});
 
 /* aggiornamento automatico: se è uscita una versione nuova dell'app, ricarico */
@@ -687,6 +708,7 @@ async function checkVer(){try{const r=await fetch('/versione.json',{cache:'no-st
   applicaTema();
   syncCaps();DB.flush();render(true);
   if(window.MLParole)MLParole.sync(true).then(n=>{if(n&&lastView==='studio')render(true);});
+  saluteAuto();
   if(navigator.onLine!==false)preparaOffline();
 })();
 </script>
