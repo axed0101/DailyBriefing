@@ -99,7 +99,7 @@ function azione(g,v,iso){
   if(g.legame==='lettura')return {t:'Aggiorna la pagina',href:'#/studio/lettura'};
   if(g.legame==='diario')return {t:'Scrivi',fai:()=>diarioSheet(iso)};
   if(g.tipo==='timer')return P&&P.id===g.id?{t:'Apri il timer',href:rottaTimer(g)}:{t:'Inizia '+POMO().studio+' min',fai:()=>{pomoInizia(g.id);location.hash=rottaTimer(g);}};
-  if(g.tipo==='quantita'){const p=g.passo||1;return {t:'+ '+p+' '+(g.u||''),fai:()=>{const n=REGOLE.valore(g,dayDoc(iso))+p;setMeasure(iso,g.id,n);if(n>=g.obj)toast(g.n+': fatto');render(true);}};}
+  if(g.tipo==='quantita'){const p=g.passo||1;return {t:'Aggiungi '+p,fai:()=>{const n=REGOLE.valore(g,dayDoc(iso))+p;setMeasure(iso,g.id,n);if(n>=g.obj)toast(g.n+': fatto');render(true);}};}
   return {t:'Segna come fatto',fai:()=>{segna(iso,g,true);render(true);}};
 }
 function vHome(){
