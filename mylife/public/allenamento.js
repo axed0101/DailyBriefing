@@ -585,6 +585,13 @@ body.gx-noscroll .gx-rb,body.gx-noscroll #tabbar{display:none}
 .fs-nav{display:flex;gap:8px;padding:8px 16px;max-width:640px;width:100%;margin:0 auto}
 .fs-nav button{flex:1;min-height:46px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);font-weight:700;cursor:pointer}
 .fs-nav button:disabled{opacity:.35}
+
+.gx-ex>summary{list-style:none;cursor:pointer}
+.gx-ex>summary::-webkit-details-marker{display:none}
+.gx-ex>summary::after{content:'▾';color:var(--muted);font-size:18px;flex:none}
+.gx-ex[open]>summary::after{content:'▴'}
+.gx-exb2{flex-direction:row!important;flex-wrap:wrap;gap:8px;margin-top:12px}
+.gx-exb2>*{flex:1 1 auto}
 `;document.head.appendChild(st);})();
 
 /* ---------- lettura del programma ---------- */
@@ -1088,7 +1095,7 @@ function avviaMetro(){
 }
 
 /* ---------- 🏋️ pagina Allenamento ---------- */
-let GXFS=null,GXSUM=null,GXSOST=null; // schermo intero {id,x,j} · riepilogo (id) · sostituzione {id,i}
+let GXFS=null,GXSUM=null,GXSOST=null,GXOPEN=new Set(); // esercizi aperti nella lista (chiusi di base)
 async function vAllenamento(){
   gymImportaStrong();
   if(/^#\/allenamento\/calendario/.test(location.hash))return vGymCal();
@@ -1130,15 +1137,17 @@ async function vAllenamento(){
         (j===last&&s.ok&&!s.f?'<div class="gx-fat" data-x="'+i+'" data-j="'+j+'"><span>Com’era?</span>'+Object.entries(FATICA).map(([k,v])=>'<button type="button" data-fv="'+k+'">'+v[0]+' '+v[1]+'</button>').join('')+'</div>':'')+
         '<button type="button" class="gx-rest" data-key="'+i+'#'+j+'" data-sec="'+rec+'" data-x="'+i+'"><i><b></b></i><span>'+mmss(rec)+'</span><i><b></b></i></button>';}).join('');
     const P=puntiEs([nome]),spk=sparkline(P,P.some(q=>q.top>0)?'top':'rip');
-    return '<div class="card gx-ex" data-x="'+i+'"><div class="gx-exh">'+(link&&inf.anim?'<a class="gx-th" href="'+link+'" aria-label="Esecuzione">'+animThumb({scheda:'',nome,_anim:inf.anim})+'</a>':'<span class="num">'+(i+1)+'</span>')+
-      '<div class="gx-ext"><b>'+esc(nome)+'</b>'+(sost?'<span class="gx-alposto">al posto di '+esc(e.nome)+' · <button type="button" data-ripr="'+i+'">ripristina</button></span>':'')+'<span>'+sub.join(' · ')+'</span></div>'+
-      '<div class="gx-exb">'+(link?'<a class="gx-exec" href="'+link+'">Esecuzione</a>':'')+'<button type="button" class="gx-sost" data-sost="'+i+'" aria-label="Sostituisci esercizio">Cambia</button></div></div>'+
+    const nOk=serie.filter(q=>q.ok).length,aperto=GXOPEN.has(id+'#'+i);
+    return '<details class="card gx-ex" data-x="'+i+'"'+(aperto?' open':'')+'><summary class="gx-exh">'+(inf.anim?'<span class="gx-th" aria-hidden="true">'+animThumb({scheda:'',nome,_anim:inf.anim})+'</span>':'<span class="num">'+(i+1)+'</span>')+
+      '<div class="gx-ext"><b>'+esc(nome)+'</b>'+(sost?'<span class="gx-alposto">al posto di '+esc(e.nome)+'</span>':'')+'<span>'+sub.join(' · ')+'</span></div>'+
+      (nOk?'<span class="pill'+(nOk>=serie.length?' ok':'')+'" style="margin:0;flex:none">'+(nOk>=serie.length?'✓ ':'')+nOk+'/'+serie.length+'</span>':'')+'</summary>'+
+      '<div class="gx-exb gx-exb2">'+(link?'<a class="gx-exec" href="'+link+'">Esecuzione</a>':'')+'<button type="button" class="gx-sost" data-sost="'+i+'" aria-label="Sostituisci esercizio">Cambia</button>'+(sost?'<button type="button" class="gx-sost" data-ripr="'+i+'">Ripristina '+esc(e.nome)+'</button>':'')+'</div>'+
       (e.note?'<div class="gx-note">'+esc(e.note)+'</div>':'')+(x.sug?'<div class="gx-sug">'+esc(x.sug.txt)+'</div>':'')+
       '<div class="gx-tab"><div class="gx-row gx-hd"><span>Serie</span><span>Precedente</span><span>'+(isBW(nome)?'+kg':'kg')+'</span><span>'+(p.sec?'Sec.':'Rip.')+'</span><span>✓</span></div>'+rows+'</div>'+
       (x.bil?'<div class="gx-pl" data-pl="'+i+'"></div>':'')+
       '<div class="gx-add"><button type="button" data-add="'+i+'">+ Aggiungi serie ('+mmss(rec)+')</button>'+(serie.length>p.n?'<button type="button" class="rm" data-rm="'+i+'" aria-label="Togli l’ultima serie">−</button>':'')+'<button type="button" class="rm" data-met="'+i+'" aria-label="Metronomo">'+ico('timer',19)+'</button></div>'+
       '<div class="gx-cmp">'+spk+'<span data-cmp="'+i+'"></span></div>'+
-      '<details'+(x.L.note?' open':'')+'><summary>Note (esecuzione, RIR, sensazioni)</summary><textarea class="t" data-note="'+i+'" placeholder="Scrivi qui…" style="margin-top:8px">'+esc(x.L.note||'')+'</textarea></details></div>';}).join('');
+      '<details'+(x.L.note?' open':'')+'><summary>Note (esecuzione, RIR, sensazioni)</summary><textarea class="t" data-note="'+i+'" placeholder="Scrivi qui…" style="margin-top:8px">'+esc(x.L.note||'')+'</textarea></details></details>';}).join('');
   /* testata della sessione: inizia / cronometro / fatto / saltato */
   const skip=typeof isSkipped==='function'&&isSkipped(iso,'allenamento');
   let head;
@@ -1268,6 +1277,7 @@ async function vAllenamento(){
   const su=app.querySelector('.gx-sum');if(su){$('#gx-sum-x').onclick=()=>{GXSUM=null;vAllenamento();};$('#gx-sum-img').onclick=()=>salvaRiepilogo();}
   /* schermo intero */
   const fs=app.querySelector('.gx-fs');if(fs)bindFs();
+  app.querySelectorAll('details.gx-ex').forEach(d=>d.addEventListener('toggle',()=>{const k=id+'#'+d.dataset.x;if(d.open)GXOPEN.add(k);else GXOPEN.delete(k);}));
   if(iso===t&&!log.fine&&!done&&!(ck.sonno!=null&&!ck.sonnoAuto&&ck.peso&&!ck.pesoAuto))gxChiediSalute(iso);
   $('#g_save').onclick=()=>{const ini=$('#g_ini').value;if(!ini){toast('Scegli la data di inizio');return;}
     const car={};app.querySelectorAll('[data-al]').forEach(i=>{const v=i.value.trim().replace(',','.');if(v!==''&&!isNaN(+v))car[i.dataset.al]=+v;});
