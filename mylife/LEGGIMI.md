@@ -72,3 +72,4 @@ Un guscio in Swift che apre il sito a tutto schermo. Si aggiorna solo quando cam
 - **Face ID** (`ios/App/Blocco.swift`): si attiva da Impostazioni dentro l'app, richiesto all'apertura e dopo un minuto fuori.
 - **Widget** (`ios/Widget`, `ios/Comune`): stesse icone e stessi gradienti dell'app. Le icone in `ios/Comune/Icone.xcassets` le crea `strumenti/icone.cjs`; icona, colore e orario di ogni obiettivo arrivano da `/api/riepilogo`.
 - **Allenamento in corso**: `allenamento.js` avvisa l'app (`mylifeAllenamento`), che mostra il recupero sulla schermata di blocco e manda l'avviso alla fine (`ios/App/Recupero.swift`, `ios/Widget/AttivitaAllenamento.swift`).
+- **Apple Salute** (`ios/App/Salute.swift`): quando la pagina Allenamento lo chiede, l'app legge le ore di sonno e il peso (sola lettura) e li passa al check-in. Serve la capability HealthKit sull'App ID.

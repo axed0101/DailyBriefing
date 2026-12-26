@@ -36,13 +36,16 @@ targets:
         WKAppBoundDomains: [mylife.alessioderosas01.workers.dev]
         CFBundleURLTypes: [{ CFBundleURLName: mylife, CFBundleURLSchemes: [mylife] }]
         NSSupportsLiveActivities: true # il recupero sulla schermata di blocco (App/Recupero.swift)
+        NSHealthShareUsageDescription: MyLife legge le ore di sonno e il peso per compilare da solo il check-in dell'allenamento.
+        NSHealthUpdateUsageDescription: MyLife non scrive niente in Salute. # mai mostrato, ma Apple lo pretende da chi usa HealthKit
         NSFaceIDUsageDescription: Serve per aprire MyLife solo a te, se attivi il blocco.
         NSCameraUsageDescription: Serve solo se scatti una foto da aggiungere a MyLife.
-    entitlements: &condiviso
+    entitlements:
       path: App/MyLife.entitlements
       properties:
         # il portachiavi in comune tra app e widget
         keychain-access-groups: [$(AppIdentifierPrefix)app.mylife.personale]
+        com.apple.developer.healthkit: true
   MyLifeWidget:
     type: app-extension
     platform: iOS
@@ -60,7 +63,10 @@ targets:
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleDevelopmentRegion: it
         NSExtension: { NSExtensionPointIdentifier: com.apple.widgetkit-extension }
-    entitlements: *condiviso
+    entitlements:
+      path: Widget/MyLifeWidget.entitlements
+      properties:
+        keychain-access-groups: [$(AppIdentifierPrefix)app.mylife.personale]
   MyLifeProve:
     type: bundle.ui-testing
     platform: iOS

@@ -154,6 +154,13 @@ private final class MessaggiAllenamento: NSObject, WKScriptMessageHandler {
         case "recupero": if let fine = data("fine") { Recupero.unico.parte(da: data("inizio"), a: fine, esercizio: testo("esercizio"), prossimo: testo("prossimo")) }
         case "recupero-stop": Recupero.unico.ferma()
         case "allenamento-fine": Recupero.unico.termina()
+        case "salute-richiesta":
+            let giorno = testo("data"), web = m.webView
+            Task { @MainActor in
+                // senza dati o senza permesso non si risponde: il check-in resta manuale
+                guard let d = await Salute.leggi(giorno) else { return }
+                _ = try? await web?.callAsyncJavaScript("window.gxSalute && window.gxSalute(d)", arguments: ["d": d], in: nil, contentWorld: .page)
+            }
         default: break
         }
     }

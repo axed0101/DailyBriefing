@@ -148,11 +148,14 @@ jobs:
           xcodebuild archive -quiet -project MyLife.xcodeproj -scheme MyLife -destination "generic/platform=iOS" \
             -archivePath build/MyLife.xcarchive CODE_SIGNING_ALLOWED=NO \
             BASE_ID="$BUNDLE_ID" CURRENT_PROJECT_VERSION="${{ github.run_number }}.${{ github.run_attempt }}"
-          # i permessi (portachiavi in comune) vanno scritti ora: la firma vera li riprende da qui
-          sed "s/\$(AppIdentifierPrefix)/$APPLE_TEAM_ID./" App/MyLife.entitlements > build/permessi.plist
+          # i permessi (portachiavi in comune, Salute) vanno scritti ora: la firma vera li riprende da qui
           A=build/MyLife.xcarchive/Products/Applications/MyLife.app
-          codesign --force --sign - --entitlements build/permessi.plist "$A/PlugIns/MyLifeWidget.appex"
-          codesign --force --sign - --entitlements build/permessi.plist "$A"
+          firma() { # firma <file dei permessi> <cosa firmare>
+            sed "s/\$(AppIdentifierPrefix)/$APPLE_TEAM_ID./" "$1" > build/permessi.plist
+            codesign --force --sign - --entitlements build/permessi.plist "$2"
+          }
+          firma Widget/MyLifeWidget.entitlements "$A/PlugIns/MyLifeWidget.appex"
+          firma App/MyLife.entitlements "$A"
       - name: Firma e manda a TestFlight
         working-directory: mylife/ios
         run: |
