@@ -8,17 +8,20 @@ import WidgetKit
 struct MyLifeApp: App {
     @Environment(\.scenePhase) private var fase
     @State private var sito = SitoController()
+    @StateObject private var blocco = Blocco.unico
 
     var body: some Scene {
         WindowGroup {
             ZStack {
                 Color("Fondo").ignoresSafeArea()
                 contenuto
+                if blocco.coperta { Coperta(blocco: blocco) }
             }
             .preferredColorScheme(.dark)
             .onOpenURL { sito.apri(collegamento: $0) } // tocco su un widget
         }
-        .onChange(of: fase) { _, f in
+        .onChange(of: fase, initial: true) { _, f in
+            blocco.cambia(f)
             // uscendo dall'app i widget si aggiornano con quello che hai appena spuntato
             if f == .background { sito.aggiornaWidget() }
         }

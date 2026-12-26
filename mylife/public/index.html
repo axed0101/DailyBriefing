@@ -300,6 +300,7 @@ details.fold.sec>summary.ghd{margin:22px 0 8px}
 <main class="wrap" id="app"></main>
 <div class="toast" id="toast" role="status"><span id="toastt"></span><button type="button" id="toastu">Annulla</button></div>
 <script src="/allenamento.js"></script>
+<script src="/parole.js"></script>
 <script>
 'use strict';
 /* =========================================================================
@@ -1090,14 +1091,47 @@ async function drawNotifiche(){
 }
 
 /* ---- ⚙️ Impostazioni ---- */
+/* copie di sicurezza: una ogni notte, fatte dal server (src/copie.js) */
+const nomeCopia=c=>{const d=new Date(c.creata),q=d.toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:'short'})+', '+d.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});
+  return {q,t:/^mano/.test(c.id)?'fatta da te':/^prima/.test(c.id)?'prima di un ripristino':'automatica'};};
+let copieTutte=false;
+async function drawCopie(){
+  const el=()=>$('#copie');if(!el())return;let l;
+  try{const r=await fetch('/api/copie');if(!r.ok)throw 0;l=(await r.json()).copie;}catch(e){if(el())el().innerHTML='<div class="small muted">Non riesco a leggere le copie: serve la rete.</div>';return;}
+  if(!el())return;const qui=copieTutte?l:l.slice(0,3);
+  el().innerHTML='<div class="small muted">Ogni notte MyLife copia tutti i tuoi dati in un archivio separato: gli ultimi 30 giorni, più una copia al mese per un anno.</div>'+
+    '<div class="lst" style="margin-top:8px">'+(qui.length?qui.map(c=>{const n=nomeCopia(c);return '<div class="it"><div class="tx"><b>'+n.q+'</b><div class="small muted">'+n.t+' · '+c.documenti+' elementi</div></div><button class="chip" type="button" data-rip="'+c.id+'">Ripristina</button></div>';}).join(''):'<div class="empty">La prima copia automatica arriva stanotte.</div>')+'</div>'+
+    (l.length>3?'<button class="btn sec full" id="c_tutte" type="button" style="margin-top:10px">'+(copieTutte?'Mostra meno':'Mostra tutte ('+l.length+')')+'</button>':'')+
+    '<button class="btn sec full" id="c_ora" type="button" style="margin-top:10px">Fai una copia adesso</button>';
+  const t=$('#c_tutte');if(t)t.onclick=()=>{copieTutte=!copieTutte;drawCopie();};
+  $('#c_ora').onclick=async e=>{e.target.disabled=true;try{await flushNow();const r=await fetch('/api/copie',{method:'POST'});if(!r.ok)throw 0;toast('✓ Copia fatta');}catch(x){toast('Copia non riuscita: riprova con la rete');}drawCopie();};
+  el().querySelectorAll('[data-rip]').forEach(b=>b.onclick=async()=>{const c=l.find(x=>x.id===b.dataset.rip);
+    if(!confirm('Torno ai dati di '+nomeCopia(c).q+'? Quello che hai segnato dopo sparisce dall\'app. Prima salvo una copia di adesso, così puoi tornare indietro.'))return;
+    b.disabled=true;
+    try{await flushNow();if(DB.queue.length)throw 0;const r=await fetch('/api/copie/'+c.id+'/ripristina',{method:'POST'});if(!r.ok)throw 0;}catch(x){toast('Ripristino non riuscito: non è cambiato niente');b.disabled=false;return;}
+    /* i capitoli del briefing stanno anche sul telefono: si allineano a quelli ripristinati. Le parole imparate si uniscono, non si perdono */
+    try{const j=BR.read();Object.values(j.days||{}).forEach(d=>{delete d.capitoli;});BR.write(j);localStorage.removeItem('mylife.parole');}catch(x){}
+    await DB.pull();location.href='/#/';location.reload();});
+}
+/* dentro l'app per iPhone: blocco con Face ID, gestito dalla parte nativa */
+const APP=/MyLifeApp/.test(navigator.userAgent);
+const nativo=m=>{const h=window.webkit&&webkit.messageHandlers&&webkit.messageHandlers.mylife;return h?h.postMessage(m):Promise.reject(new Error('non disponibile'));};
+async function drawFaceId(){
+  const el=$('#faceid');if(!el)return;let s;
+  try{s=await nativo({tipo:'blocco'});}catch(e){el.innerHTML='<div class="small muted">Per bloccare MyLife con Face ID serve la versione più recente dell\'app: aggiornala da TestFlight.</div>';return;}
+  el.innerHTML='<b>'+(s.attivo?'✅ MyLife si apre con '+esc(s.nome):'Blocca MyLife con '+esc(s.nome))+'</b><div class="small muted" style="margin:4px 0 12px">'+(s.attivo?'Lo chiede all\'apertura e quando torni dopo più di un minuto.':'Chi prende in mano il tuo iPhone sbloccato non può aprire MyLife.')+' I widget restano visibili.</div><button class="btn '+(s.attivo?'sec ':'')+'full" id="fi_b" type="button">'+(s.attivo?'Disattiva':'Attiva')+'</button>';
+  $('#fi_b').onclick=async()=>{try{const n=await nativo({tipo:'blocco',attivo:!s.attivo});if(n.attivo===s.attivo)toast('Non è cambiato niente');}catch(e){}drawFaceId();};
+}
 function vImpostazioni(){
   const s=SETT();
   app.innerHTML=bar('Impostazioni','altro')+
     '<div class="card"><label class="f" style="margin-top:0">Limite di fatturato del forfettario (€)</label><input class="t" id="i_lim" type="number" inputmode="numeric" value="'+esc(s.limite)+'"><div style="margin-top:12px"><button class="btn full" id="i_save" type="button">Salva</button></div></div>'+
     '<div class="card"><b>I tuoi dati</b><div class="small muted" style="margin:4px 0 12px">Stanno nel database del tuo Worker Cloudflare, con una copia sul telefono per l\'uso offline.</div><button class="btn sec full" id="i_exp" type="button">Scarica una copia (JSON)</button></div>'+
+    (APP?'<div class="ghd">🔒 Sicurezza</div><div class="card" id="faceid"></div>':'')+
+    '<div class="ghd">🗄️ Copie di sicurezza</div><div class="card" id="copie"><div class="small muted">Leggo le copie…</div></div>'+
     '<div class="ghd">🔔 Notifiche</div><div class="card" id="notif"></div>'+
     '<a class="btn danger full" href="/logout">Esci da MyLife</a>';
-  drawNotifiche();
+  drawNotifiche();drawCopie();drawFaceId();
   $('#i_save').onclick=()=>{const v=Number($('#i_lim').value);if(!v){toast('Inserisci un numero');return;}DB.put('impostazioni','generali',Object.assign({},DB.get('impostazioni','generali'),{limite:v}));toast('✓ Salvato');};
   $('#i_exp').onclick=()=>{const b=new Blob([JSON.stringify({esportato:new Date().toISOString(),dati:DB.data,briefing:BR.read()},null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='mylife-'+TODAY()+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);};
 }
@@ -1124,7 +1158,7 @@ document.addEventListener('keydown',e=>{const el=e.target.closest&&e.target.clos
 let today0=TODAY();
 document.addEventListener('visibilitychange',async()=>{if(document.visibilityState!=='visible')return;
   if(TODAY()!==today0){today0=TODAY();}
-  checkVer();await DB.pull();syncCaps();render(true);});
+  checkVer();await DB.pull();syncCaps();render(true);if(window.MLParole)MLParole.sync(true);});
 window.addEventListener('pageshow',e=>{if(e.persisted){syncCaps();render(true);}});
 
 /* aggiornamento automatico: se è uscita una versione nuova dell'app, ricarico */
@@ -1142,6 +1176,7 @@ async function checkVer(){try{const r=await fetch('/versione.json',{cache:'no-st
   DB.load();render(false);checkVer();rinnovaIscrizione();
   await Promise.all([DB.pull(),BR.today(),loadPiano()]);
   syncCaps();DB.flush();render(true);
+  if(window.MLParole)MLParole.sync(true).then(n=>{if(n&&lastView==='studio')render(true);});
   if(navigator.onLine!==false)preparaOffline();
 })();
 </script>

@@ -20,6 +20,7 @@ final class SitoController: UIViewController {
         conf.limitsNavigationsToAppBoundDomains = true // senza questo iOS non attiva la copia offline
         conf.applicationNameForUserAgent = "MyLifeApp"
         conf.allowsInlineMediaPlayback = true
+        conf.userContentController.addScriptMessageHandler(Messaggi(), contentWorld: .page, name: "mylife")
         web = WKWebView(frame: .zero, configuration: conf)
         web.isOpaque = false
         web.backgroundColor = fondo
@@ -123,6 +124,20 @@ final class SitoController: UIViewController {
         // riprova da solo finché non torna la rete; il pulsante serve solo ad anticipare
         riprova?.invalidate()
         riprova = Timer.scheduledTimer(withTimeInterval: 4, repeats: false) { [weak self] _ in self?.apri() }
+    }
+}
+
+/// quello che il sito può chiedere all'app: solo il blocco con Face ID
+private final class Messaggi: NSObject, WKScriptMessageHandlerWithReply {
+    func userContentController(_ c: WKUserContentController, didReceive m: WKScriptMessage, replyHandler: @escaping (Any?, String?) -> Void) {
+        let origine = m.frameInfo.securityOrigin
+        guard m.frameInfo.isMainFrame, origine.host == Sito.casa.host,
+              let corpo = m.body as? [String: Any], corpo["tipo"] as? String == "blocco" else { return replyHandler(nil, "richiesta non valida") }
+        let voluto = corpo["attivo"] as? Bool
+        Task { @MainActor in
+            if let voluto { await Blocco.unico.imposta(voluto) }
+            replyHandler(["attivo": Blocco.unico.attivo, "nome": Blocco.unico.nome], nil)
+        }
     }
 }
 

@@ -3,6 +3,7 @@
 #ml-cov{position:fixed;top:calc(10px + env(safe-area-inset-top));left:12px;z-index:30;display:none;background:rgba(13,21,29,.7)}
 #cover:not(.off):not([hidden]) ~ #ml-cov{display:inline-flex}
 </style>
+<script src="/parole.js"></script>
 <a class="ml-back" id="ml-cov" href="/" aria-label="Torna a MyLife">&#8249;</a>
 <script>
 (function(){
@@ -45,8 +46,9 @@
     else if(++prove>100)clearInterval(t2);},80);}
   /* tocco su una notifica di MyLife mentre è aperto il briefing: vado alla pagina indicata */
   if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',function(e){var d=e.data||{};if(d.tipo==='apri'&&d.url){var u=new URL(d.url,location.origin);if(u.origin===location.origin&&u.href!==location.href)location.href=u.href;}});
-  setInterval(sync,4000);
-  document.addEventListener('visibilitychange',sync);
-  window.addEventListener('pagehide',sync);
+  function parole(){if(window.MLParole)MLParole.sync(false);}
+  setInterval(sync,4000);setInterval(parole,10000);
+  document.addEventListener('visibilitychange',function(){sync();parole();});
+  window.addEventListener('pagehide',function(){sync();parole();});
 })();
 </script>

@@ -6,6 +6,7 @@
 
 import { promemoriaPubblico, nuovaChiave, rimanda, riepilogoWidget } from './promemoria.js';
 import { apiNotifiche, controllaNotifiche } from './notifiche.js';
+import { apiCopie, copiaNotturna } from './copie.js';
 
 const COOKIE = 'mylife';
 const ANNO = 400 * 24 * 3600; // il massimo che i browser accettano per un cookie
@@ -79,15 +80,34 @@ button{width:100%;font:inherit;font-weight:700;padding:13px;border:0;border-radi
 </style></head><body>
 <form method="post" action="/login">
 <h1>MyLife</h1><p>Inserisci la password per entrare.</p>
-${errore ? '<div class="err">Password non corretta.</div>' : ''}
+${errore ? `<div class="err">${errore === true ? 'Password non corretta.' : errore}</div>` : ''}
 <input type="password" name="password" autocomplete="current-password" placeholder="Password" required autofocus>
 <input type="hidden" name="dopo" value="${String(dopo || '/').replace(/[^A-Za-z0-9_\-./?=&%#]/g, '')}">
 <button type="submit">Entra</button>
 </form></body></html>`;
   return new Response(html, {
-    status: errore ? 401 : 200,
+    status: errore === true ? 401 : errore ? 429 : 200,
     headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', ...SICUREZZA },
   });
+}
+
+// troppi tentativi sbagliati: 5 dallo stesso indirizzo in 15 minuti, o 60 in un'ora da tutti insieme.
+// Chi è già entrato non se ne accorge: il suo cookie resta valido.
+const LIMITI = [{ quanti: 5, ogni: 15 * 60e3 }, { quanti: 60, ogni: 3600e3 }];
+
+/* conta il tentativo prima di guardare la password; restituisce i minuti da aspettare, o 0 */
+async function contaTentativo(env, chi) {
+  const ora = Date.now();
+  let attesa = 0;
+  for (let i = 0; i < 2; i++) {
+    const { quanti, ogni } = LIMITI[i];
+    const r = await env.DB.prepare(`INSERT INTO tentativi (chi, quanti, dal) VALUES (?1, 1, ?2)
+      ON CONFLICT(chi) DO UPDATE SET quanti = CASE WHEN dal < ?3 THEN 1 ELSE quanti + 1 END, dal = CASE WHEN dal < ?3 THEN ?2 ELSE dal END
+      RETURNING quanti, dal`).bind(chi[i], ora, ora - ogni).first();
+    if (r.quanti > quanti) attesa = Math.max(attesa, Math.ceil((r.dal + ogni - ora) / 60e3), 1);
+    if (attesa) break; // chi è già fermo non consuma il limite di tutti
+  }
+  return attesa;
 }
 
 async function login(req, env) {
@@ -99,10 +119,17 @@ async function login(req, env) {
   const pw = String(form.get('password') || '');
   let dopo = String(form.get('dopo') || '/');
   if (!dopo.startsWith('/') || dopo.startsWith('//')) dopo = '/';
+  const chi = ['ip-' + (await hmac(env.PASSWORD, 'ip:' + (req.headers.get('CF-Connecting-IP') || '?'))).slice(0, 22), 'tutti'];
+  let attesa = 0;
+  try { attesa = await contaTentativo(env, chi); } catch (e) { console.log('tentativi:', e && e.message); }
+  if (attesa) return paginaLogin(`Troppi tentativi. Riprova tra ${attesa} ${attesa === 1 ? 'minuto' : 'minuti'}.`, dopo);
   if (!(await uguali(pw, env.PASSWORD))) {
     await new Promise(r => setTimeout(r, 800)); // rallenta i tentativi
     return paginaLogin(true, dopo);
   }
+  try {
+    await env.DB.batch([env.DB.prepare('DELETE FROM tentativi WHERE chi = ?').bind(chi[0]), env.DB.prepare('UPDATE tentativi SET quanti = max(quanti - 1, 0) WHERE chi = ?').bind(chi[1])]);
+  } catch (e) { /* il conteggio non deve impedire l'accesso */ }
   return new Response(null, {
     status: 303,
     headers: {
@@ -117,6 +144,7 @@ async function api(req, env, url) {
   const parti = url.pathname.split('/').filter(Boolean); // ['api', 'docs', col, id?]
   if (parti[1] === 'stato') return json({ ok: true, ora: Date.now() });
   if (parti[1] === 'riepilogo' && req.method === 'GET') return json(await riepilogoWidget(env, url)); // widget dell'app iPhone, con l'accesso
+  if (parti[1] === 'copie') return apiCopie(req, env, parti[2], parti[3], json);
   if (parti[1] === 'notifiche') return apiNotifiche(req, env, url, parti[2]);
   if (parti[1] === 'promemoria' && req.method === 'POST') {
     if (parti[2] === 'chiave') return nuovaChiave(env);
@@ -163,6 +191,7 @@ async function api(req, env, url) {
 export default {
   // ogni 5 minuti: notifiche delle cose in programma adesso
   async scheduled(evento, env, ctx) {
+    ctx.waitUntil(copiaNotturna(env).catch(e => console.log('copie:', e && e.message)));
     ctx.waitUntil(controllaNotifiche(env).catch(e => console.log('notifiche:', e && e.message)));
   },
   async fetch(req, env) {

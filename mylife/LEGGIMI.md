@@ -58,3 +58,9 @@ Un guscio in Swift che apre il sito a tutto schermo. Si aggiorna solo quando cam
 - Widget (`Widget/`, viste in `Comune/`): piccolo, medio, grande e schermata di blocco. Leggono `GET /api/riepilogo` con l'accesso fatto nell'app, passato nel portachiavi condiviso; si aggiornano uscendo dall'app e ogni 30 minuti circa. Il tocco apre la sezione giusta (`mylife://apri/…`).
 - `GET /api/widget` (pubblico, solo spunte) serve soltanto al widget fatto con Claude: quando non si usa più, va tolto da `src/worker.js`.
 - Le notifiche web non funzionano dentro l'app: servono quelle di Apple (APNs), ancora da fare.
+
+## Sicurezza e copie
+- **Copie** (`src/copie.js`): ogni notte dopo le 3 il cron copia tutti i dati nel database separato `mylife-copie` (binding `COPIE`, creato da `mylife.yml`). Restano 30 giorni più il primo di ogni mese per un anno. Da Impostazioni › Copie di sicurezza si fanno a mano e si ripristinano: prima di ogni ripristino si salva lo stato attuale. Fuori dalle copie: `segreti`, `iscrizioni`, `notificati`.
+- **Accesso**: 5 tentativi sbagliati in 15 minuti dallo stesso indirizzo, o 60 in un'ora da tutti, fermano la pagina di accesso (tabella `tentativi`). Chi è già entrato non se ne accorge.
+- **Parole del briefing** (`public/parole.js`): dal telefono alla raccolta `parole` (16 documenti `p0`…`p15`), così passano da un dispositivo all'altro e finiscono nelle copie.
+- **Face ID** (`ios/App/Blocco.swift`): si attiva da Impostazioni dentro l'app, richiesto all'apertura e dopo un minuto fuori.
