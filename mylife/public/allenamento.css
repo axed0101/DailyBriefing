@@ -47,7 +47,7 @@ html .fs-cur .small{font-size:14.5px;color:inherit;opacity:.8}
 html .fs-steps{gap:14px;margin-top:8px}
 html .fs-st{background:none;padding:0}html .fs-st>span{display:block;font-size:14.5px;font-weight:500;letter-spacing:0;text-transform:none;color:inherit;opacity:.8}html .fs-st{display:flex;flex-direction:column-reverse}
 html .fs-st div{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}
-html .fs-st{display:grid}html .fs-st>span{grid-row:2;margin-top:-66px;pointer-events:none}html .fs-st div{grid-row:1}
+html .fs-st{display:grid}html .fs-st>span{grid-row:2;margin-top:-74px;pointer-events:none}html .fs-st div{grid-row:1}
 html .fs-st b{grid-column:1/3;grid-row:1;font:700 46px/1.1 var(--tit);letter-spacing:-.04em;margin-bottom:26px}
 html .fs-st button{grid-row:2;width:100%;height:46px;border:0;border-radius:14px;background:rgba(var(--v),.16)}
 html .fs-pl{font-size:13px;margin-top:12px;color:inherit}html .fs-pl .muted{color:inherit;opacity:.8}
