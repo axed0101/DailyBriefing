@@ -48,7 +48,7 @@ const giorniTxt=g=>{const s=LUNDOM.filter(x=>g.includes(x));if(s.length===7)retu
 const icoOb=(g,s)=>'<span class="gi" style="--c:'+esc(g.col||REGOLE.COLORI[0])+'">'+(g.ic&&ICONE[g.ic]?ico(g.ic,s||22):esc(g.e||'✅'))+'</span>';
 const gi=(n,c)=>'<span class="gi"'+(c?' style="--c:'+c+'"':'')+'>'+ico(n)+'</span>';
 /* lo sfondo di ogni colore: fondo scuro uguale per tutti e una luce nell'angolo (progetto/DESIGN.md). Il giallo del briefing è «Sole» */
-const LUCE={'#5CC0E6':'#2F9FD0AA','#FF8F6B':'#E46F4CAA','#B7A2FF':'#8B76E6AA','#F28DB2':'#DB6B9FAA','#5CD0C0':'#35ADA0AA','#9CCB6B':'#7DAA4FAA',verde:'#2FA673BB'};
+const LUCE={'#5CC0E6':'#2F9FD0AA','#FF8F6B':'#E46F4CAA','#B7A2FF':'#8B76E6AA','#F28DB2':'#DB6B9FAA','#5CD0C0':'#35ADA0AA','#9CCB6B':'#7DAA4FAA','#8FA3B5':'#8FA9C299',verde:'#2FA673BB'};
 const tinta=c=>'--c:'+esc(c)+';--gr:'+(c==='#F3B52F'?'radial-gradient(75% 130% at 100% 0%,#F0A93A 0%,#A8622F66 38%,transparent 72%),#18263C':'radial-gradient(120% 150% at 100% 0%,'+(LUCE[c]||LUCE['#5CC0E6'])+' 0%,transparent 62%),#1A2533');
 const SABBIA='#D9C3A0';
 const fatIco=()=>'<span class="okk">'+ico('check',16,3)+'</span>';
@@ -446,7 +446,7 @@ const giorniA=d=>Math.round((dateOf(d)-dateOf(TODAY()))/864e5);
 const traQuanto=d=>{const n=giorniA(d);return n<0?'Scaduta':n===0?'Oggi':n===1?'Domani':n<60?n+' giorni':Math.round(n/30.4)+' mesi';};
 let fattureTutte=false;
 function vLavoro(){
-  const log=arg(1)==='logbook',testa=testata('Lavoro',log?'':'<button type="button" class="ib pri" id="l_piu" aria-label="Aggiungi">'+ico('plus',22,2.4)+'</button>')+segmenti([['#/lavoro','Partita IVA'],['#/lavoro/logbook','Logbook']],log?'#/lavoro/logbook':'#/lavoro');
+  const log=arg(1)==='logbook',testa=bar('Lavoro','altro').replace(/<\/div>$/,'')+(log?'':'<button type="button" class="ib pri" id="l_piu" aria-label="Aggiungi">'+ico('plus',22,2.4)+'</button>')+'</div>'+segmenti([['#/lavoro','Partita IVA'],['#/lavoro/logbook','Logbook']],log?'#/lavoro/logbook':'#/lavoro');
   if(log){app.innerHTML=testa+'<div class="card" style="text-align:center;padding:34px 24px"><span class="gi" style="--c:'+SABBIA+';margin:0 auto 12px;width:34px;height:34px">'+ico('ship',34)+'</span><b style="font-size:18px">In pausa finché sei a terra</b><p class="muted" style="margin:6px 0 0;font-size:15px">Quando torni a bordo registrerà barca, tratta, miglia, ore e ruolo, e li confronterà con i requisiti Yachtmaster.</p></div>';return;}
   const t=TODAY(),y=t.slice(0,4),lim=SETT().limite,fat=Object.entries(DB.all('fatture')).filter(([,f])=>f.data).sort((a,b)=>b[1].data.localeCompare(a[1].data)),anno=fat.filter(([,f])=>f.data.startsWith(y)),tot=anno.reduce((s,[,f])=>s+(+f.importo||0),0),p=lim?tot*100/lim:0;
   const sc=Object.entries(DB.all('scadenze')).sort((a,b)=>a[1].data.localeCompare(b[1].data)),ap=sc.filter(([,s])=>!s.fatto),fatte=sc.filter(([,s])=>s.fatto).reverse().slice(0,10),mostra=fattureTutte?fat:anno.slice(0,4);

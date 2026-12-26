@@ -169,3 +169,7 @@ div.r{cursor:default}
 .cv,.bk img,.bk>span,.bcov{background:rgba(var(--v),.08)}.bk small,.cv span{font-size:12.5px}.bk b{font-size:13.5px}
 .gx-calbtn{border:0!important;background:rgba(var(--v),.08)!important}
 @media (prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}
+/* Fumo */
+.funo{font-size:44px!important;letter-spacing:-.04em;line-height:1.05}.funo small{font-size:22px;font-weight:600;opacity:.75;letter-spacing:-.02em}
+.fubar{display:flex;gap:6px}.fubar button{flex:1;border:0;background:none;padding:0;color:inherit;font:inherit;cursor:pointer;text-align:center}.fubar b{display:block;height:20px;font-size:14px}.fubar em{display:block;font-style:normal;font-size:12px;font-weight:600;color:var(--ter);margin-top:7px}.fubar em.on{color:var(--ink)}
+.fb{position:relative;display:block;height:104px}.fb i{position:absolute;bottom:0;left:18%;right:18%;border-radius:6px}.fb s{position:absolute;left:4%;right:4%;border-top:2px dashed rgba(var(--v),.38)}

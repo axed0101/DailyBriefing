@@ -4,6 +4,7 @@
 // Segreti (impostati da GitHub Actions, mai nel repository):
 //   PASSWORD  la password di accesso (dal secret GitHub SITE_PASSWORD)
 
+import { apiFumo } from './fumo.js';
 import { promemoriaPubblico, nuovaChiave, rimanda, riepilogoWidget } from './promemoria.js';
 import { apiNotifiche, controllaNotifiche } from './notifiche.js';
 import { apiCopie, copiaNotturna } from './copie.js';
@@ -144,6 +145,7 @@ async function api(req, env, url) {
   const parti = url.pathname.split('/').filter(Boolean); // ['api', 'docs', col, id?]
   if (parti[1] === 'stato') return json({ ok: true, ora: Date.now() });
   if (parti[1] === 'riepilogo' && req.method === 'GET') return json(await riepilogoWidget(env, url)); // widget dell'app iPhone, con l'accesso
+  if (parti[1] === 'fumo') return apiFumo(req, env, json); // sigarette: dall'app e dal «+» del widget
   if (parti[1] === 'copie') return apiCopie(req, env, parti[2], parti[3], json);
   if (parti[1] === 'notifiche') return apiNotifiche(req, env, url, parti[2]);
   if (parti[1] === 'promemoria' && req.method === 'POST') {

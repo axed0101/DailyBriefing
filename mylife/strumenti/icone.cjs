@@ -3,7 +3,7 @@
 //   node mylife/strumenti/icone.cjs <cartella>/node_modules/lucide-static
 const fs = require('fs'), path = require('path');
 const OBIETTIVI = ['star', 'newspaper', 'compass', 'dumbbell', 'book-open', 'notebook-pen', 'languages', 'video', 'droplets', 'footprints', 'flower', 'guitar', 'music', 'house', 'pill', 'apple', 'moon', 'smartphone', 'pencil', 'laptop', 'sailboat', 'camera', 'heart', 'phone', 'piggy-bank', 'leaf', 'coffee', 'bike', 'waves', 'brain', 'palette', 'dog'];
-const APP = ['sun', 'chart-no-axes-column', 'briefcase', 'settings', 'settings-2', 'flame', 'check', 'plus', 'minus', 'x', 'chevron-right', 'chevron-left', 'chevron-down', 'chevron-up', 'calendar-days', 'calendar-clock', 'calendar-range', 'bell', 'target', 'clock', 'flag', 'skip-forward', 'library', 'clipboard-check', 'notebook-text', 'receipt-euro', 'play', 'pause', 'square', 'circle-check-big', 'sun-moon', 'archive', 'lock', 'database-backup', 'download', 'log-out', 'search', 'list-checks', 'timer', 'ship', 'layers', 'ellipsis', 'rotate-ccw', 'trash-2', 'trophy', 'volume-2'];
+const APP = ['sun', 'chart-no-axes-column', 'briefcase', 'settings', 'settings-2', 'flame', 'check', 'plus', 'minus', 'x', 'chevron-right', 'chevron-left', 'chevron-down', 'chevron-up', 'calendar-days', 'calendar-clock', 'calendar-range', 'bell', 'target', 'clock', 'flag', 'skip-forward', 'library', 'clipboard-check', 'notebook-text', 'receipt-euro', 'play', 'pause', 'square', 'circle-check-big', 'sun-moon', 'archive', 'lock', 'database-backup', 'download', 'log-out', 'search', 'list-checks', 'timer', 'ship', 'layers', 'ellipsis', 'rotate-ccw', 'trash-2', 'trophy', 'volume-2', 'cigarette', 'layout-grid'];
 const dir = path.join(process.argv[2], 'icons'), o = {};
 for (const n of [...OBIETTIVI, ...APP]) {
   const s = fs.readFileSync(path.join(dir, n + '.svg'), 'utf8');
@@ -16,7 +16,7 @@ const cat = path.join(__dirname, '../ios/Comune/Icone.xcassets'), info = { info:
 fs.rmSync(cat, { recursive: true, force: true });
 fs.mkdirSync(cat, { recursive: true });
 fs.writeFileSync(path.join(cat, 'Contents.json'), JSON.stringify(info));
-for (const n of [...OBIETTIVI, 'flame', 'check', 'circle-check-big']) {
+for (const n of [...OBIETTIVI, 'flame', 'check', 'circle-check-big', 'cigarette', 'plus']) {
   const d = path.join(cat, `ic-${n}.imageset`);
   fs.mkdirSync(d);
   fs.writeFileSync(path.join(d, n + '.svg'), `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${o[n]}</svg>`);
