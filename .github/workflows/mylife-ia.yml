@@ -1,0 +1,36 @@
+name: MyLife prova AI
+
+# Prova l'assistente «Chiedi» con frasi inventate sui modelli di Cloudflare Workers AI. Non pubblica niente e non legge dati veri.
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["mylife/strumenti/prova-ia/**", "mylife/public/comandi.js", "mylife/src/pensa.js", ".github/workflows/mylife-ia.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mylife-ia
+  cancel-in-progress: true
+
+jobs:
+  prova:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Prova
+        working-directory: mylife/strumenti/prova-ia
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: "false"
+        run: |
+          npm install --global --silent wrangler@4.170.0
+          nohup wrangler dev --port 8799 > "$RUNNER_TEMP/w.log" 2>&1 &
+          for i in $(seq 30); do grep -q "Ready on" "$RUNNER_TEMP/w.log" && break; sleep 1; done
+          node prova.mjs $(cat modelli.txt) || true
+          echo "--- registro"; grep -v "Total Upload" "$RUNNER_TEMP/w.log" | tail -25

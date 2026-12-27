@@ -113,7 +113,7 @@ export async function controllaNotifiche(env) {
   if (nativa && Date.now() - nativa.t < 4 * 864e5) return { inviate: 0 };
   const iscr = await tutti(env.DB, 'iscrizioni');
   if (!iscr.length) return { inviate: 0 };
-  const now = adessoRoma(), da = adessoRoma(-30); // finestra di 30 minuti: niente raffiche se il controllo salta un giro
+  const now = adessoRoma(0, env.FUSO), da = adessoRoma(-30, env.FUSO); // finestra di 30 minuti: niente raffiche se il controllo salta un giro
   const voci = await daRicordare(env, new URL(ORIGINE(env)), now.iso, false);
   const gia = new Set((await tutti(env.DB, 'notificati')).map(([id]) => id));
   let n = 0;

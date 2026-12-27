@@ -7,7 +7,8 @@
 import { apiFumo } from './fumo.js';
 import { apiNovita } from './novita.js';
 import { pianoAvvisi, spunta } from './avvisi.js';
-import { promemoriaPubblico, nuovaChiave, rimanda, riepilogoWidget } from './promemoria.js';
+import { apiChiedi } from './chiedi.js';
+import { fusoBuono, ritocca, leggi, promemoriaPubblico, nuovaChiave, rimanda, riepilogoWidget } from './promemoria.js';
 import { apiNotifiche, controllaNotifiche } from './notifiche.js';
 import { apiCopie, copiaNotturna } from './copie.js';
 
@@ -148,6 +149,7 @@ async function api(req, env, url) {
   if (parti[1] === 'stato') return json({ ok: true, ora: Date.now() });
   if (parti[1] === 'riepilogo' && req.method === 'GET') return json(await riepilogoWidget(env, url)); // widget dell'app iPhone, con l'accesso
   if (parti[1] === 'fumo') return apiFumo(req, env, json); // sigarette: dall'app e dal «+» del widget
+  if (parti[1] === 'chiedi' && req.method === 'POST') return apiChiedi(req, env, url, json); // comandi e domande a parole, dall'app e da Siri
   if (parti[1] === 'copie') return apiCopie(req, env, parti[2], parti[3], json);
   if (parti[1] === 'novita' && req.method === 'GET') return apiNovita(url, env, json);
   if (parti[1] === 'spunta' && req.method === 'POST') return spunta(req, env, json);
@@ -188,6 +190,15 @@ async function api(req, env, url) {
       .bind(col, id, JSON.stringify(dati), ora).run();
     return json({ ok: true, updated: ora });
   }
+  // solo le voci cambiate: due telefoni, i widget e le notifiche non si cancellano a vicenda
+  if (req.method === 'PATCH') {
+    const testo = await req.text();
+    let patch;
+    try { patch = JSON.parse(testo.length > MAX_BODY ? '' : testo); } catch { return json({ errore: 'JSON non valido' }, 400); }
+    if (!patch || typeof patch !== 'object' || Array.isArray(patch)) return json({ errore: 'modifica non valida' }, 400);
+    await ritocca(db, col, id, patch);
+    return json({ ok: true });
+  }
   if (req.method === 'DELETE') {
     await db.batch([
       db.prepare('DELETE FROM docs WHERE col = ? AND id = ?').bind(col, id),
@@ -202,6 +213,8 @@ export default {
   // ogni 5 minuti: notifiche delle cose in programma adesso
   async scheduled(evento, env, ctx) {
     ctx.waitUntil(copiaNotturna(env).catch(e => console.log('copie:', e && e.message)));
+    const f = await leggi(env.DB, 'impostazioni', 'fuso').catch(() => null);
+    if (f && fusoBuono(f.tz)) env = { ...env, FUSO: f.tz };
     ctx.waitUntil(controllaNotifiche(env).catch(e => console.log('notifiche:', e && e.message)));
   },
   async fetch(req, env) {
@@ -229,7 +242,9 @@ export default {
     }
 
     if (url.pathname.startsWith('/api/')) {
-      try { return await api(req, env, url); } catch (e) { return json({ errore: 'errore del server' }, 500); }
+      const fuso = req.headers.get('X-Fuso');
+      if (fusoBuono(fuso)) env = { ...env, FUSO: fuso };
+      try { return await api(req, env, url); } catch (e) { console.log('api:', url.pathname, e && e.message); return json({ errore: 'errore del server' }, 500); }
     }
 
     const r = await env.ASSETS.fetch(req);

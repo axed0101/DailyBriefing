@@ -7,6 +7,11 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 rm -rf dist && mkdir -p dist/briefing/data
 cp -r mylife/public/. dist/
+# i soli titoli delle sessioni di allenamento, per il server: il programma intero è troppo pesante da leggere a ogni richiesta
+python3 -c "
+import json
+p=json.load(open('dist/piano-allenamento.json',encoding='utf-8'))
+json.dump({'settimane':[{'giorni':[{'titolo':g['titolo']} if g else None for g in s['giorni']]} for s in p['settimane']]},open('dist/sessioni.json','w',encoding='utf-8'),ensure_ascii=False)"
 # versione dell'app: quando cambia, MyLife si ricarica da sola
 printf '{"v":"%s"}
 ' "$(find mylife/public mylife/src mylife/ritorno-briefing.html -type f | sort | xargs cat | sha1sum | cut -c1-12)" > dist/versione.json

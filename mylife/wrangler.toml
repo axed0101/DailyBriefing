@@ -27,3 +27,8 @@ database_id = "00000000-0000-0000-0000-000000000000"
 binding = "COPIE"
 database_name = "mylife-copie"
 database_id = "00000000-0000-0000-0000-000000000001"
+
+# l'assistente «Chiedi» (src/chiedi.js): modelli di Workers AI, quota gratuita di 10.000 neuroni al giorno.
+# In locale non risponde e si usa il riconoscimento semplice; le prove dei modelli stanno in strumenti/prova-ia
+[ai]
+binding = "AI"

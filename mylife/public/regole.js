@@ -7,7 +7,7 @@
      giorni [0 = domenica … 6 = sabato] · prima [{fino, giorni}] i giorni validi in passato
      ora 'HH:MM' · promemoria ['HH:MM', …] · salta si può saltare · sezione 'studio' | ''
      dal, fine, archiviato date 'AAAA-MM-GG' · ordine
-     dove 'terra' | 'bordo' (manca = sempre) · legame 'briefing' | 'allenamento' | 'lettura' | 'diario': a che parte dell'app è collegato
+     dove 'terra' | 'bordo' (manca = sempre) · primaDove [{fino, dove}] com'era prima · legame 'briefing' | 'allenamento' | 'lettura' | 'diario': a che parte dell'app è collegato
    Quello che si fa sta in giorni/<data>: abitudini, misure, saltati, capitoli. */
 var REGOLE=(function(){
   var INIZIO='2026-12-21'; /* MyLife conta da qui */
@@ -35,9 +35,11 @@ var REGOLE=(function(){
   }
   function dow(iso){return new Date(iso+'T00:00:00Z').getUTCDay();}
   function giorniAl(g,iso){var p=(g.prima||[]).filter(function(x){return iso<=x.fino;}).sort(function(a,b){return a.fino<b.fino?-1:1;})[0];return (p||g).giorni||[];}
+  /* dove valeva quel giorno: come per i giorni della settimana, un cambio non tocca il passato */
+  function doveAl(g,iso){var p=(g.primaDove||[]).filter(function(x){return iso<=x.fino;}).sort(function(a,b){return a.fino<b.fino?-1:1;})[0];return p?p.dove:g.dove;}
   /* previsto quel giorno? palestra: true/false se il programma decide, undefined se non è iniziato */
   function previsto(g,iso,palestra,bordo){
-    if(g.dove&&g.dove!==(bordo?'bordo':'terra'))return false;
+    var dv=doveAl(g,iso);if(dv&&dv!==(bordo?'bordo':'terra'))return false;
     if(iso<INIZIO||iso<(g.dal||INIZIO)||(g.fine&&iso>g.fine)||(g.archiviato&&iso>=g.archiviato))return false;
     var gg=giorniAl(g,iso);
     if(g.legame==='allenamento'&&palestra!==undefined)return !!palestra&&gg.length>0;
@@ -86,7 +88,7 @@ var REGOLE=(function(){
     quante:function(g){return Object.keys((g&&g.s)||{}).length;},
     /* calo {dal, da, ogni, fino}: il limite scende di 1 ogni tot giorni, da un numero fino a un altro */
     limite:function(imp,iso){var x=fumoAl(imp,iso),l=x.limite==null?FUMO.LIMITE:x.limite,c=x.calo;
-      if(c&&iso>=c.dal)l=Math.max(c.fino,c.da-Math.floor(Math.round((Date.parse(iso)-Date.parse(c.dal))/864e5)/c.ogni));return l;},
+      if(c&&iso>=c.dal)l=Math.max(Math.min(c.fino,c.da),c.da-Math.floor(Math.round((Date.parse(iso)-Date.parse(c.dal))/864e5)/c.ogni));return l;},
     /* senza limite quel giorno: la scelta del giorno vince sull'abitudine della settimana */
     libero:function(imp,g,iso){return g&&g.libero!=null?!!g.libero:(fumoAl(imp,iso).liberi||[]).indexOf(dow(iso))>=0;}
   };

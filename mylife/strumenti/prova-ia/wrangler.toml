@@ -1,0 +1,7 @@
+# Solo per le prove in GitHub Actions (wrangler dev): non viene mai pubblicato.
+name = "mylife-prova-ia"
+main = "worker.js"
+compatibility_date = "2025-09-01"
+[ai]
+binding = "AI"
+remote = true

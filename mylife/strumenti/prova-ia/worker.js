@@ -1,0 +1,1 @@
+export default { async fetch(req, env) { const { m, i } = await req.json(); const t = Date.now(); try { return Response.json({ ok: true, ms: Date.now() - t, r: await env.AI.run(m, i) }); } catch (e) { return Response.json({ ok: false, e: String(e && e.message) }); } } };

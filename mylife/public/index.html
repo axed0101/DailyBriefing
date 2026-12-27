@@ -194,6 +194,8 @@ html,body{overflow-x:hidden;max-width:100%}
 <script src="/fumo.js"></script>
 <script src="/capire.js"></script>
 <script src="/bordo.js"></script>
+<script src="/percorso.js"></script>
+<script src="/comandi.js"></script>
 <script src="/chiedi.js"></script>
 <script>
 'use strict';
@@ -223,6 +225,11 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 /* ---------------- archivio ---------------- */
 const COLS=['giorni','diario','traguardi','fatture','scadenze','revisioni','impostazioni','allenamenti','promemoria','libri','obiettivi','fumo','salute','navigazioni'];
 function applicaVoce(m,id,k,v){const d=Object.assign({s:{}},m[id]);d.s=Object.assign({},d.s);if(k.startsWith('s:')){if(v===null)delete d.s[k.slice(2)];else d.s[k.slice(2)]=v;}else if(v===null)delete d[k];else d[k]=v;m[id]=d;}
+/* differenza tra due documenti: solo le voci cambiate (null = tolta). applicaPatch la rimette in un altro */
+const eOgg=x=>x&&typeof x==='object'&&!Array.isArray(x);
+function patchDi(a,b){const p={};a=a||{};Object.keys(b).forEach(k=>{if(JSON.stringify(a[k])===JSON.stringify(b[k]))return;if(eOgg(a[k])&&eOgg(b[k]))p[k]=patchDi(a[k],b[k]);else p[k]=b[k]===undefined?null:b[k];});Object.keys(a).forEach(k=>{if(!(k in b))p[k]=null;});return p;}
+function applicaPatch(a,p){const r=Object.assign({},a);Object.keys(p).forEach(k=>{if(p[k]===null)delete r[k];else if(eOgg(p[k]))r[k]=applicaPatch(eOgg(r[k])?r[k]:{},p[k]);else r[k]=p[k];});return r;}
+const unisciPatch=(a,b)=>{const r=Object.assign({},a);Object.keys(b).forEach(k=>{r[k]=eOgg(r[k])&&eOgg(b[k])?unisciPatch(r[k],b[k]):b[k];});return r;};
 const DB={data:{},queue:[],online:true,
   load(){
     try{const j=JSON.parse(localStorage.getItem('mylife.cache')||'{}');this.data=j.data||{};this.queue=j.queue||[];this.da=j.da||0;this.gen=j.gen||0;this.cols=j.cols;}catch(e){}
@@ -232,18 +239,25 @@ const DB={data:{},queue:[],online:true,
   get(c,id){return this.data[c][id];},
   all(c){return this.data[c];},
   tocchi:new Set(), /* cambiati mentre si scaricano le novità: vince il telefono */
-  put(c,id,v){this.tocchi.add(c+'/'+id);this.data[c][id]=v;this.queue=this.queue.filter(q=>!(q.c===c&&q.id===id));this.queue.push({c,id,v,del:false});this.save();this.flush();},
+  corso:[], /* voci singole cambiate mentre si scarica: si riapplicano su ciò che arriva */
+  put(c,id,v){
+    /* le giornate le cambiano anche widget, notifiche, Siri e altri telefoni: si manda solo la voce cambiata */
+    if(c==='giorni'){const p=patchDi(this.data[c][id],v);if(!Object.keys(p).length)return;const q={c,id,patch:p},u=this.queue[this.queue.length-1];this.data[c][id]=v;this.corso.push(q);
+      if(u&&u.patch&&u.c===c&&u.id===id&&!(this.flushing&&this.queue.length===1))u.patch=unisciPatch(u.patch,p);else this.queue.push(q);this.save();return this.flush();}
+    this.tocchi.add(c+'/'+id);this.data[c][id]=v;this.queue=this.queue.filter(q=>!(q.c===c&&q.id===id));this.queue.push({c,id,v,del:false});this.save();this.flush();},
   del(c,id){this.tocchi.add(c+'/'+id);delete this.data[c][id];this.queue=this.queue.filter(q=>!(q.c===c&&q.id===id));this.queue.push({c,id,del:true});this.save();this.flush();},
   /* cambia una sola voce dentro un documento (raccolta fumo): in coda va il cambiamento, non il documento */
-  voce(c,id,k,v){this.tocchi.add(c+'/'+id);applicaVoce(this.data[c],id,k,v);this.queue.push({c,id,voce:{k,v}});this.save();this.flush();},
+  voce(c,id,k,v){applicaVoce(this.data[c],id,k,v);const q={c,id,voce:{k,v}};this.corso.push(q);this.queue.push(q);this.save();this.flush();},
   async flush(){
     if(this.flushing)return;this.flushing=true;
     try{
       while(this.queue.length){
         const q=this.queue[0];
-        const r=q.voce?await fetch('/api/'+q.c,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({data:q.id,k:q.voce.k,v:q.voce.v})}):await fetch('/api/docs/'+q.c+'/'+encodeURIComponent(q.id),q.del?{method:'DELETE'}:{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(q.v)});
+        const r=q.patch?await fetch('/api/docs/'+q.c+'/'+encodeURIComponent(q.id),{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(q.patch)}):q.voce?await fetch('/api/'+q.c,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({data:q.id,k:q.voce.k,v:q.voce.v})}):await fetch('/api/docs/'+q.c+'/'+encodeURIComponent(q.id),q.del?{method:'DELETE'}:{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(q.v)});
         if(r.status===401){location.href='/login';return;}
-        if(!r.ok)throw new Error(r.status);
+        /* rifiutata per com'è fatta: riprovare non serve e bloccherebbe tutte le altre. Si mette da parte */
+        if([400,403,404,405,413].includes(r.status)){try{const s=JSON.parse(localStorage.getItem('mylife.scartate')||'[]');s.push(q);localStorage.setItem('mylife.scartate',JSON.stringify(s.slice(-20)));}catch(e){}toast('Una modifica non è stata accettata dal sito');}
+        else if(!r.ok)throw new Error(r.status);
         if(this.queue[0]===q)this.queue.shift();this.save();
       }
       setSync('');
@@ -254,7 +268,7 @@ const DB={data:{},queue:[],online:true,
   async pull(){
     try{
       const cols=COLS.join(',');if(this.cols!==cols)this.da=0;
-      this.tocchi.clear();
+      this.tocchi.clear();this.corso=[];
       const r=await fetch('/api/novita?da='+(this.da||0)+'&gen='+(this.gen||0)+'&cols='+cols,{cache:'no-store'});
       if(r.status===401){location.href='/login';throw new Error('login');}if(!r.ok)throw new Error(r.status);
       const j=await r.json();
@@ -262,8 +276,9 @@ const DB={data:{},queue:[],online:true,
       if(j.tutto)COLS.forEach(c=>{const v=this.data[c]||{};this.data[c]={};Object.keys(v).forEach(id=>{if(mio({c,id}))this.data[c][id]=v[id];});});
       j.tolti.forEach(x=>{if(this.data[x.c]&&!mio(x))delete this.data[x.c][x.id];});
       j.items.forEach(x=>{if(this.data[x.c]&&!mio(x))this.data[x.c][x.id]=x.d;});
+      this.corso.forEach(q=>{const m=this.data[q.c];if(q.patch)m[q.id]=applicaPatch(m[q.id],q.patch);else applicaVoce(m,q.id,q.voce.k,q.voce.v);});
       // le modifiche locali non ancora inviate hanno la precedenza
-      this.queue.forEach(q=>{const m=this.data[q.c];if(!m)return;if(q.voce)applicaVoce(m,q.id,q.voce.k,q.voce.v);else if(q.del)delete m[q.id];else m[q.id]=q.v;});
+      this.queue.forEach(q=>{const m=this.data[q.c];if(!m)return;if(q.patch)m[q.id]=applicaPatch(m[q.id],q.patch);else if(q.voce)applicaVoce(m,q.id,q.voce.k,q.voce.v);else if(q.del)delete m[q.id];else m[q.id]=q.v;});
       this.da=j.ora-120000;this.gen=j.gen;this.cols=cols; /* due minuti di margine: rileggere una modifica non fa danni, perderla sì */
       this.save();setSync('');return true;
     }catch(e){if(String(e.message)!=='login')setSync('Offline: uso i dati salvati sul telefono');return false;}
@@ -272,14 +287,19 @@ const DB={data:{},queue:[],online:true,
 let syncT;
 function setSync(t){const el=$('#sync');el.textContent=t;el.classList.toggle('on',!!t);clearTimeout(syncT);if(t)syncT=setTimeout(()=>el.classList.remove('on'),5000);}
 window.addEventListener('online',()=>DB.flush());
+setInterval(()=>{if(DB.queue.length&&document.visibilityState==='visible')DB.flush();},20000);
+
+/* in viaggio: widget, notifiche e Siri seguono l'ora del telefono */
+function fusoOra(){try{const tz=Intl.DateTimeFormat().resolvedOptions().timeZone;if(tz&&(DB.get('impostazioni','fuso')||{tz:'Europe/Rome'}).tz!==tz)DB.put('impostazioni','fuso',{tz});}catch(e){}}
 
 const SETT=()=>Object.assign({limite:85000},DB.get('impostazioni','generali')||{});
 
 /* ---------------- briefing (stessa origine) ---------------- */
 const CAPS=[{g:'rifl',e:'☀️',n:'Riflessione'},{g:'english',e:'🇬🇧',n:'Inglese',s:'si completa con il quiz di ripasso'},{g:'news',e:'📰',n:'Notizie'},{g:'nautica',e:'⛵',n:'Nautica'},{g:'curiosita',e:'🔭',n:'Curiosità'}];
 const BR={iso:null,
-  read(){try{return JSON.parse(localStorage.getItem('briefing.v2')||'{}');}catch(e){return {};}},
-  write(j){try{localStorage.setItem('briefing.v2',JSON.stringify(j));}catch(e){}},
+  /* le schermate lo leggono centinaia di volte: si rilegge solo se è cambiato */
+  read(){let s=null;try{s=localStorage.getItem('briefing.v2')||'{}';}catch(e){return {};}if(s!==this._s){try{this._j=JSON.parse(s);}catch(e){this._j={};}this._s=s;}return this._j;},
+  write(j){this._s=null;try{localStorage.setItem('briefing.v2',JSON.stringify(j));}catch(e){}},
   caps(iso){const d=(this.read().days||{})[iso];return d&&d.capitoli?d.capitoli:null;},
   setCap(iso,g,v){
     const j=this.read();j.days=j.days||{};j.words=j.words||{};
@@ -300,19 +320,23 @@ const BR={iso:null,
     return this.iso;
   }
 };
-/* allinea capitoli del briefing <-> D1: sul telefono vince il briefing, su un altro dispositivo arrivano da D1 */
+/* allinea i capitoli del briefing tra questo telefono e il sito. Si confronta con l'ultima volta che erano uguali:
+   ciò che è cambiato qui va al sito, il resto arriva dal sito. Due telefoni così si sommano invece di cancellarsi */
+const CAPS_K='mylife.caps';
 function syncCaps(){
-  const j=BR.read(),days=j.days||{},from=addDays(TODAY(),-60);let changed=false;
-  Object.keys(days).filter(k=>k>=from).forEach(k=>{
-    const c=days[k].capitoli||{};if(!Object.keys(c).length)return;
-    const g=DB.get('giorni',k)||{};
-    if(JSON.stringify(g.capitoli||{})!==JSON.stringify(c)){DB.put('giorni',k,Object.assign({},g,{capitoli:c}));changed=true;}
+  const days=BR.read().days||{},from=addDays(TODAY(),-60);let changed=false,base={};try{base=JSON.parse(localStorage.getItem(CAPS_K)||'{}');}catch(e){}
+  const nuova={};
+  new Set(Object.keys(days).concat(Object.keys(DB.all('giorni')))).forEach(k=>{
+    if(k<from)return;const l=(days[k]||{}).capitoli||{},g=DB.get('giorni',k)||{},r=g.capitoli||{},b=base[k]||{},c=Object.assign({},r);
+    CAPS.forEach(({g:x})=>{const qui=!!l[x],la=!!r[x];if(qui===la)return;if(k in base?qui!==!!b[x]:qui)c[x]=qui;else BR.setCap(k,x,la);});
+    if(JSON.stringify(c)!==JSON.stringify(r)){DB.put('giorni',k,Object.assign({},g,{capitoli:c}));changed=true;}
+    if(Object.values(c).some(Boolean)||k in base)nuova[k]=c;
   });
-  Object.entries(DB.all('giorni')).filter(([k,g])=>k>=from&&g.capitoli&&!(days[k]&&days[k].capitoli&&Object.keys(days[k].capitoli).length)).forEach(([k,g])=>{
-    Object.entries(g.capitoli).forEach(([cg,v])=>{if(v)BR.setCap(k,cg,true);});
-  });
+  try{localStorage.setItem(CAPS_K,JSON.stringify(nuova));}catch(e){}
   return changed;
 }
+/* ridisegna, ma non mentre stai scrivendo: il testo non salvato sparirebbe */
+function disegnaSeLibero(){const a=document.activeElement;if(a&&a.closest&&a.closest('#app')&&/^(TEXTAREA|INPUT)$/.test(a.tagName)&&!/checkbox|radio/.test(a.type))return;render(true);}
 
 /* ---------------- abitudini ---------------- */
 // giorni: 0 = domenica … 6 = sabato
@@ -346,24 +370,31 @@ function hideToast(){$('#toast').classList.remove('on');}
 const ringSvg=(p,size,stroke,col)=>{const r=(size-stroke)/2,c=2*Math.PI*r;p=Math.max(0,Math.min(1,p||0));
   return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 '+size+' '+size+'" style="flex:none" aria-hidden="true"><circle class="ring0" cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" fill="none" stroke-width="'+stroke+'"/>'+(p?'<circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" fill="none" style="stroke:'+col+'" stroke-width="'+stroke+'" stroke-linecap="round" stroke-dasharray="'+(c*p)+' '+c+'" transform="rotate(-90 '+size/2+' '+size/2+')"/>':'')+'</svg>';};
 const libroAttuale=()=>{const l=Object.entries(DB.all('libri')).filter(([,b])=>b.stato==='lettura').sort((a,b)=>(b[1].agg||0)-(a[1].agg||0));return l.length?{id:l[0][0],b:l[0][1]}:null;};
+/* bozze: ciò che scrivi resta sul telefono finché non lo salvi, anche se il foglio si chiude o cambi app */
+const BOZZE={k:'mylife.bozze',leggi(){try{return JSON.parse(localStorage.getItem(this.k)||'{}');}catch(e){return {};}},
+  get(id){return (this.leggi()[id]||{}).v;},set(id,v){const b=this.leggi();if(v)b[id]={t:Date.now(),v};else delete b[id];Object.keys(b).forEach(x=>{if(Date.now()-b[x].t>14*864e5)delete b[x];});try{localStorage.setItem(this.k,JSON.stringify(b));}catch(e){}}};
 /* foglio rapido del diario (dalla home) */
 function diarioSheet(iso){
-  const e=DB.get('diario',iso)||{},faces=['😞','😕','😐','🙂','😄'],en=['🪫','😴','⚖️','⚡','🚀'],st={umore:e.umore,energia:e.energia};
+  const bz=BOZZE.get('diario/'+iso),e=bz||DB.get('diario',iso)||{},faces=['😞','😕','😐','🙂','😄'],en=['🪫','😴','⚖️','⚡','🚀'],st={umore:e.umore,energia:e.energia};
   const scale=(id,arr,v)=>'<div class="scale" data-sc="'+id+'">'+arr.map((f,i)=>'<button type="button" data-v="'+(i+1)+'" class="'+(v===i+1?'on':'')+'" aria-label="'+(i+1)+' su 5">'+f+'</button>').join('')+'</div>';
   const el=document.createElement('div');el.className='sheet';
-  el.innerHTML='<div class="sheetin" role="dialog" aria-label="Diario"><h2>Diario</h2><div class="muted">'+esc(fmtLong(iso))+'</div>'+
+  el.innerHTML='<div class="sheetin" role="dialog" aria-label="Diario"><h2>Diario</h2><div class="muted">'+esc(fmtLong(iso))+(bz?' · bozza non salvata':'')+'</div>'+
     '<label class="f">Umore</label>'+scale('umore',faces,e.umore)+'<label class="f">Energia</label>'+scale('energia',en,e.energia)+
     '<label class="f">Tre righe sulla giornata</label><input class="t" id="ds_1" value="'+esc((e.righe||[])[0])+'" placeholder="Cosa è successo"><input class="t" id="ds_2" style="margin-top:6px" value="'+esc((e.righe||[])[1])+'" placeholder="Cosa ho imparato"><input class="t" id="ds_3" style="margin-top:6px" value="'+esc((e.righe||[])[2])+'" placeholder="Cosa farò domani">'+
     '<label class="f">Gratitudine</label><input class="t" id="ds_g" value="'+esc(e.gratitudine)+'" placeholder="Oggi sono grato per…">'+
     '<div class="two" style="margin-top:14px"><button class="btn sec" type="button" id="ds_no">Chiudi</button><button class="btn" type="button" id="ds_ok">'+(DB.get('diario',iso)?'Aggiorna':'Salva')+'</button></div></div>';
   document.body.appendChild(el);requestAnimationFrame(()=>el.classList.add('on'));
-  const close=()=>{el.classList.remove('on');setTimeout(()=>el.remove(),200);};
-  el.onclick=ev=>{if(ev.target===el)close();};el.querySelector('#ds_no').onclick=close;
-  el.querySelectorAll('[data-sc] button').forEach(b=>b.onclick=()=>{const k=b.parentNode.dataset.sc;st[k]=+b.dataset.v;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));});
+  let salvato=false,mosso=false;const close=()=>{el.classList.remove('on');setTimeout(()=>el.remove(),200);if(mosso&&!salvato)toast('Bozza conservata: riapri il diario per finirla');};
+  const dati=()=>({umore:st.umore||null,energia:st.energia||null,righe:[el.querySelector('#ds_1').value.trim(),el.querySelector('#ds_2').value.trim(),el.querySelector('#ds_3').value.trim()],gratitudine:el.querySelector('#ds_g').value.trim()});
+  const bozza=()=>{mosso=true;BOZZE.set('diario/'+iso,dati());};el.addEventListener('input',bozza);
+  /* il primo tocco fuori chiude solo la tastiera */
+  let scriveva=false;el.addEventListener('pointerdown',ev=>{scriveva=ev.target===el&&el.contains(document.activeElement)&&document.activeElement.tagName==='INPUT';});
+  el.onclick=ev=>{if(ev.target!==el)return;if(scriveva){document.activeElement.blur();scriveva=false;return;}close();};el.querySelector('#ds_no').onclick=close;
+  el.querySelectorAll('[data-sc] button').forEach(b=>b.onclick=()=>{const k=b.parentNode.dataset.sc;st[k]=+b.dataset.v;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));bozza();});
   el.querySelector('#ds_ok').onclick=()=>{
-    const v={umore:st.umore||null,energia:st.energia||null,righe:[el.querySelector('#ds_1').value.trim(),el.querySelector('#ds_2').value.trim(),el.querySelector('#ds_3').value.trim()],gratitudine:el.querySelector('#ds_g').value.trim()};
+    const v=dati();
     if(!v.umore&&!v.energia&&!v.righe.some(Boolean)&&!v.gratitudine){toast('Scrivi almeno qualcosa');return;}
-    DB.put('diario',iso,v);close();toast('Diario salvato');render(true);};
+    DB.put('diario',iso,v);BOZZE.set('diario/'+iso,null);salvato=true;close();toast('Diario salvato');render(true);};
 }
 
 /* ---- calendario e traguardi (dentro Progressi) ---- */
@@ -597,7 +628,7 @@ async function preparaOffline(){
 async function rinnovaIscrizione(){try{if(pushOk()&&Notification.permission==='granted')await iscrivi();}catch(e){}}
 async function drawNotifiche(){
   const el=$('#notif');if(!el)return;const ps=DB.get('impostazioni','promemoria')||{},scOn=!(ps.spenti||{}).scadenze,scOra=(ps.orari||{}).scadenze||'09:00';
-  let stato,btn='',nat=null;const av=Object.assign({mattina:'07:30',sera:'22:00'},DB.get('impostazioni','notifiche'));
+  let stato,btn='',nat=null;const av=Object.assign({mattina:'07:30',sera:'21:30'},DB.get('impostazioni','notifiche'));
   if(APP){try{nat=await nativoApp({tipo:'avvisi'});}catch(e){}
     if(!nat)stato='Per ricevere le notifiche da questa app serve la versione più recente: aggiornala da TestFlight.';
     else if(nat.stato==='si'){stato='Attive. Arrivano anche senza rete, con i tasti per segnare, rimandare o saltare.';btn='<button class="btn sec full" id="n_natp" type="button" style="margin-top:10px">Invia una prova</button>';}
@@ -619,7 +650,7 @@ async function drawNotifiche(){
   $('#n_sc').onchange=salvaSc;if($('#n_so'))$('#n_so').onchange=salvaSc;
   const salvaAv=v=>{DB.put('impostazioni','notifiche',Object.assign(av,v));flushNow().then(()=>nativoApp({tipo:'avvisi',aggiorna:true}).catch(()=>{}));drawNotifiche();};
   el.querySelectorAll('[data-av]').forEach(i=>i.onchange=()=>{if(i.value)salvaAv({[i.dataset.av]:i.value});});
-  el.querySelectorAll('[data-avt]').forEach(i=>i.onchange=()=>salvaAv({[i.dataset.avt]:i.checked?{mattina:'07:30',sera:'22:00'}[i.dataset.avt]:null}));
+  el.querySelectorAll('[data-avt]').forEach(i=>i.onchange=()=>salvaAv({[i.dataset.avt]:i.checked?{mattina:'07:30',sera:'21:30'}[i.dataset.avt]:null}));
   const nn=$('#n_nat');if(nn)nn.onclick=async()=>{try{const r=await nativoApp({tipo:'avvisi',chiedi:true});toast(r.stato==='si'?'Notifiche attive':'Permesso non concesso');}catch(e){}drawNotifiche();};
   const np=$('#n_natp');if(np)np.onclick=()=>nativoApp({tipo:'avvisi',prova:true}).then(()=>toast('Arriva fra 5 secondi: blocca il telefono')).catch(()=>{});
   const on=$('#n_on');if(on)on.onclick=async()=>{on.disabled=true;on.textContent='Attivo…';
@@ -651,7 +682,7 @@ async function drawCopie(){
     b.disabled=true;
     try{await flushNow();if(DB.queue.length)throw 0;const r=await fetch('/api/copie/'+c.id+'/ripristina',{method:'POST'});if(!r.ok)throw 0;}catch(x){toast('Ripristino non riuscito: non è cambiato niente');b.disabled=false;return;}
     /* i capitoli del briefing stanno anche sul telefono: si allineano a quelli ripristinati. Le parole imparate si uniscono, non si perdono */
-    try{const j=BR.read();Object.values(j.days||{}).forEach(d=>{delete d.capitoli;});BR.write(j);localStorage.removeItem('mylife.parole');}catch(x){}
+    try{const j=BR.read();Object.values(j.days||{}).forEach(d=>{delete d.capitoli;});BR.write(j);localStorage.removeItem(CAPS_K);localStorage.removeItem('mylife.parole');}catch(x){}
     await DB.pull();location.href='/#/';location.reload();});
 }
 /* dentro l'app per iPhone: blocco con Face ID, gestito dalla parte nativa */
@@ -687,7 +718,7 @@ document.addEventListener('keydown',e=>{const el=e.target.closest&&e.target.clos
 let today0=TODAY();
 document.addEventListener('visibilitychange',async()=>{if(document.visibilityState!=='visible')return;
   if(TODAY()!==today0){today0=TODAY();oggiIso=null;heroId=null;}
-  checkVer();await DB.pull();syncCaps();render(true);saluteAuto();if(window.MLParole)MLParole.sync(true);});
+  checkVer();fusoOra();if(DB.queue.length)await DB.flush();await DB.pull();syncCaps();disegnaSeLibero();saluteAuto();if(window.MLParole)MLParole.sync(true);});
 window.addEventListener('pageshow',e=>{if(e.persisted){syncCaps();render(true);}});
 
 /* aggiornamento automatico: se è uscita una versione nuova dell'app, ricarico */
