@@ -3,6 +3,7 @@ name: MyLife
 options:
   deploymentTarget: { iOS: "17.0" }
   createIntermediateGroups: true
+  developmentLanguage: it # senza, le frasi di Siri risultano in inglese e Siri in italiano non le riconosce
 settings:
   base:
     SWIFT_VERSION: "5.0"
@@ -27,7 +28,12 @@ targets:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleDevelopmentRegion: it
+        CFBundleLocalizations: [it]
         LSRequiresIPhoneOS: true
+        # altri modi in cui Siri può trascrivere il nome
+        INAlternativeAppNames:
+          - { INAlternativeAppName: My Life }
+          - { INAlternativeAppName: Mai Laif }
         ITSAppUsesNonExemptEncryption: false
         UILaunchScreen: { UIColorName: Fondo }
         UIUserInterfaceStyle: Dark
@@ -64,6 +70,7 @@ targets:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleDevelopmentRegion: it
+        CFBundleLocalizations: [it]
         NSExtension: { NSExtensionPointIdentifier: com.apple.widgetkit-extension }
     entitlements:
       path: Widget/MyLifeWidget.entitlements

@@ -21,7 +21,7 @@ struct Fumo: Codable, Equatable {
     var colore: Color { oltre ? Tinta.rgb(0xFF8B7E) : Double(n) >= Double(limite) * 0.8 ? Tinta.rgb(0xFFB067) : Tinta.verde }
 
     static func giorno(_ d: Date) -> (data: String, ora: String) {
-        let c = Riepilogo.roma.dateComponents([.year, .month, .day, .hour, .minute], from: d)
+        let c = Riepilogo.qui.dateComponents([.year, .month, .day, .hour, .minute], from: d)
         return (String(format: "%04d-%02d-%02d", c.year!, c.month!, c.day!), String(format: "%02d:%02d", c.hour!, c.minute!))
     }
 }
@@ -33,8 +33,8 @@ actor ContoFumo {
     private struct Voce: Codable { var id, data, ora: String }
     private let ricordi = UserDefaults.standard
     private var coda: [Voce] {
-        get { ricordi.data(forKey: "fumo-coda").flatMap { try? JSONDecoder().decode([Voce].self, from: $0) } ?? [] }
-        set { ricordi.set(try? JSONEncoder().encode(newValue), forKey: "fumo-coda") }
+        get { Cassetto.leggi("fumo-coda").flatMap { try? JSONDecoder().decode([Voce].self, from: $0) } ?? [] } // la stessa per app, widget e Siri
+        set { Cassetto.salva("fumo-coda", newValue.isEmpty ? nil : try? JSONEncoder().encode(newValue)) }
     }
     private var ultimo: Fumo? {
         get { ricordi.data(forKey: "fumo").flatMap { try? JSONDecoder().decode(Fumo.self, from: $0) } }

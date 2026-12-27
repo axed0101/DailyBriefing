@@ -103,6 +103,21 @@ final class ProvaMyLife: XCTestCase {
         XCTAssertTrue(app.staticTexts["allenamento segnato"].waitForExistence(timeout: 30), "il tasto Fatta non segna")
     }
 
+    /// Siri in italiano, dove il simulatore lo permette: la foto dice se riconosce la frase
+    @MainActor func testSiri() async throws {
+        let app = XCUIApplication()
+        app.launchEnvironment["MYLIFE_URL"] = "\(base)/"
+        app.launch()
+        try await Task.sleep(nanoseconds: 6_000_000_000)
+        for (i, frase) in ["Aggiungi una sigaretta su MyLife", "Cosa mi manca su MyLife", "Chiedi a MyLife"].enumerated() {
+            XCUIDevice.shared.siriService.activate(voiceRecognitionText: frase)
+            try await Task.sleep(nanoseconds: 9_000_000_000)
+            foto("14-siri-\(i + 1)")
+            XCUIDevice.shared.press(.home)
+            try await Task.sleep(nanoseconds: 1_500_000_000)
+        }
+    }
+
     /// il recupero fuori dall'app: isola, schermata di blocco, avviso alla fine
     @MainActor func testRecupero() async throws {
         let app = XCUIApplication(), casa = XCUIApplication(bundleIdentifier: "com.apple.springboard")

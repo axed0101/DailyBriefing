@@ -19,7 +19,7 @@ private struct FornitoreFumo: TimelineProvider {
     func getTimeline(in context: Context, completion: @escaping (Timeline<MomentoFumo>) -> Void) {
         Task {
             var voci = [await adesso()]
-            let mezzanotte = Riepilogo.roma.date(byAdding: .day, value: 1, to: Riepilogo.roma.startOfDay(for: .now))!
+            let mezzanotte = Riepilogo.qui.date(byAdding: .day, value: 1, to: Riepilogo.qui.startOfDay(for: .now))!
             if case .conto = voci[0].cosa, let f = await ContoFumo.unico.conto(mezzanotte.addingTimeInterval(1)) { voci.append(MomentoFumo(date: mezzanotte, cosa: .conto(f))) }
             completion(Timeline(entries: voci, policy: .after(min(Date.now.addingTimeInterval(1800), mezzanotte.addingTimeInterval(60)))))
         }
