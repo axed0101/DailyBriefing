@@ -187,6 +187,7 @@ html,body{overflow-x:hidden;max-width:100%}
 <main class="wrap" id="app"></main>
 <div class="toast" id="toast" role="status"><span id="toastt"></span><button type="button" id="toastu">Annulla</button></div>
 <script src="/regole.js"></script>
+<script src="/stagione.js"></script>
 <script src="/icone.js"></script>
 <script src="/allenamento.js"></script>
 <script src="/parole.js"></script>
@@ -195,6 +196,7 @@ html,body{overflow-x:hidden;max-width:100%}
 <script src="/capire.js"></script>
 <script src="/bordo.js"></script>
 <script src="/percorso.js"></script>
+<script src="/lavoro.js"></script>
 <script src="/comandi.js"></script>
 <script src="/chiedi.js"></script>
 <script>
@@ -223,7 +225,7 @@ const weekStart=iso=>{const g=dow(iso);return addDays(iso,-((g+6)%7));}; // lune
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 
 /* ---------------- archivio ---------------- */
-const COLS=['giorni','diario','traguardi','fatture','scadenze','revisioni','impostazioni','allenamenti','promemoria','libri','obiettivi','fumo','salute','navigazioni'];
+const COLS=['giorni','diario','traguardi','fatture','scadenze','revisioni','impostazioni','allenamenti','promemoria','libri','obiettivi','fumo','salute','navigazioni','uscite','provvigioni','stagioni'];
 function applicaVoce(m,id,k,v){const d=Object.assign({s:{}},m[id]);d.s=Object.assign({},d.s);if(k.startsWith('s:')){if(v===null)delete d.s[k.slice(2)];else d.s[k.slice(2)]=v;}else if(v===null)delete d[k];else d[k]=v;m[id]=d;}
 /* differenza tra due documenti: solo le voci cambiate (null = tolta). applicaPatch la rimette in un altro */
 const eOgg=x=>x&&typeof x==='object'&&!Array.isArray(x);
