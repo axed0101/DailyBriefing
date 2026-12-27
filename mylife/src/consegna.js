@@ -6,7 +6,7 @@ import { leggi, scrivi } from './promemoria.js';
 
 const b64 = b => btoa(String.fromCharCode(...new Uint8Array(b))), da64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 const EC = { name: 'ECDH', namedCurve: 'P-256' };
-export const CONSEGNE = ['stagione-2026'];
+export const CONSEGNE = ['stagione-2026', 'proposta-2027'];
 
 async function chiave(env) {
   let k = await leggi(env.DB, 'segreti', 'consegna');
