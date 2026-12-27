@@ -25,7 +25,7 @@ var COMANDI=(function(){
     var cal=[];for(i=-7;i<=14;i++){k=piu(t,i);cal.push((i===0?'OGGI ':i===1?'domani ':i===-1?'ieri ':'')+GIO[dow(k)].slice(0,3)+' '+k);}r.push('Calendario: '+cal.join(', ')+'.');
     var ws=piu(t,-((dow(t)+6)%7)),m1=t.slice(0,8)+'01',mp=piu(m1,-1);r.push('Periodi: questa settimana '+ws+' / '+t+'; settimana scorsa '+piu(ws,-7)+' / '+piu(ws,-1)+'; questo mese '+m1+' / '+t+'; mese scorso '+mp.slice(0,8)+'01 / '+mp+'; quest\'anno '+t.slice(0,4)+'-01-01 / '+t+'.');
     r.push('Obiettivi (id | nome | misura | oggi):');
-    obiettivi(A).forEach(function(g){var v=G.voci.find(function(x){return x.id===g.id;});r.push('- '+g.id+' | '+g.n+' | '+(g.obj?g.obj+' '+(g.u||'')+' al giorno':'fatto o no')+' | '+(!v?'non previsto oggi':v.saltato?'saltato':v.fatto?'fatto':'da fare'+(g.ora?', alle '+g.ora:''))+(g.obj?', '+valore(A,g,t)+' '+(g.u||''):''));});
+    obiettivi(A).forEach(function(g){var v=G.voci.find(function(x){return x.id===g.id;});r.push('- '+g.id+' | '+g.n+' | '+(g.obj?g.obj+' '+(g.u||'')+' al giorno':'fatto o no')+' | '+(!v?'NON previsto oggi, non manca':v.saltato?'saltato':v.fatto?'fatto':'da fare'+(g.ora?', alle '+g.ora:''))+(g.obj?', '+valore(A,g,t)+' '+(g.u||''):''));});
     var s=A.sessione(t);if(s)r.push('Allenamento di oggi: '+s.n+'.');for(i=1;i<8;i++){s=A.sessione(piu(t,i));if(s){r.push('Prossimo allenamento: '+s.n+', '+piu(t,i)+'.');break;}}
     r.push('Sigarette: oggi '+fumoN(A,t)+(fumoLib(A,t)?', giorno senza limite':' su un limite di '+fumoLim(A,t))+'; ieri '+fumoN(A,piu(t,-1))+'.');
     var b=libro(A);if(b)r.push('Libro in lettura: «'+b[1].titolo+'», pagina '+(b[1].pagina||0)+(b[1].pagine?' di '+b[1].pagine:'')+'.');
@@ -67,6 +67,8 @@ var COMANDI=(function(){
     'Esempi:\n'+
     '"ho studiato due ore e letto 20 pagine ieri" → {"azioni":[{"fai":"quantita","obiettivo":"yachtmaster","numero":120,"modo":"aggiungi","giorno":"<ieri>"},{"fai":"quantita","obiettivo":"lettura","numero":20,"modo":"aggiungi","giorno":"<ieri>"}],"risposta":""}\n'+
     '"quanto ho fumato la settimana scorsa?" → {"azioni":[{"fai":"dato","cosa":"sigarette","giorno":"<lunedì scorso>","al":"<domenica scorsa>"}],"risposta":""}\n'+
+    '"cosa mi manca oggi?" → {"azioni":[{"fai":"dato","cosa":"manca","giorno":"<oggi>"}],"risposta":""}   "quanti giorni di fila?" → {"azioni":[{"fai":"dato","cosa":"serie"}],"risposta":""}\n'+
+    '"oggi non ho studiato" → {"azioni":[],"risposta":"Va bene, non segno niente."}\n'+
     '"ricordami di chiamare il cantiere domani alle 10" → {"azioni":[{"fai":"promemoria","testo":"Chiamare il cantiere","giorno":"<domani>","ora":"10:00"}],"risposta":""}';
 
   /* il testo del modello → {azioni, risposta}; null se non è utilizzabile */
@@ -91,6 +93,7 @@ var COMANDI=(function(){
   function una(A,x){
     var t=A.oggi,k=data_(x.giorno)?x.giorno:t,n=x.numero==null||x.numero===''?null:+x.numero,q=quando(A,k),pas=k<=t,nid=function(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7);};
     if(n!=null&&!isFinite(n))n=null;
+    if(x.fai==='quantita'&&/^sigarett/i.test(x.obiettivo||x.cosa||''))x=Object.assign({},x,{fai:'sigarette'}); /* il modello a volte le crede un obiettivo */
     var no=function(s){return {t:s,no:true};},testo=String(x.testo||'').trim().slice(0,300),l=obiettivi(A),g=l.find(function(o){return o.id===x.obiettivo;})||(x.obiettivo?(function(){var c=cerca(l.map(function(o){return [o.id,o];}),x.obiettivo,function(o){return o.n;});return c&&c[1];})():null);
     switch(x.fai){
     case 'segna':{
@@ -98,6 +101,7 @@ var COMANDI=(function(){
       if(x.modo==='salta'){if(!g.salta)return no(g.n+' non si può saltare. Puoi cambiarlo nelle sue impostazioni.');var s1={};s1[g.id]=true;A.patch(k,{saltati:s1});return {t:g.n+' saltato '+q+'. La serie continua.',c:1};}
       if(g.legame==='briefing')return no('Il briefing si segna leggendo i capitoli.');
       if(g.legame==='diario'&&x.modo!=='da_fare')return A.get('diario',k)?{t:'Il diario di '+q+' c\'è già.'}:{t:'Dimmi com\'è andata e lo scrivo io, oppure aprilo.',vai:'#/diario'};
+      if(x.modo==='da_fare'&&!valore(A,g,k)&&!((A.get('giorni',k)||{}).abitudini||{})[g.id])return {t:'Va bene, '+g.n+' resta da fare.'};
       var v=x.modo!=='da_fare',p={abitudini:{},saltati:{}};p.abitudini[g.id]=v;p.saltati[g.id]=null;if(g.obj){p.misure={};p.misure[g.id]=v?Math.max(valore(A,g,k),g.obj):0;}A.patch(k,p);return {t:g.n+(v?': fatto ':': da fare ')+q+'.',c:1};}
     case 'quantita':{
       if(!g)return no('Non trovo quell\'obiettivo.');if(!pas)return no(maiusc(q)+' deve ancora arrivare.');if(!g.obj)return una(A,Object.assign({},x,{fai:'segna',modo:'fatto'}));if(n==null||n<0)return no('Quanto? Dimmi un numero.');

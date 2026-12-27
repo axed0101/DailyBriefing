@@ -1,1 +1,1 @@
-@cf/openai/gpt-oss-120b @cf/openai/gpt-oss-20b
+@cf/openai/gpt-oss-120b

@@ -47,7 +47,7 @@ class H(BaseHTTPRequestHandler):
         if self.command != "HEAD":
             self.wfile.write(dati)
 
-    do_GET = do_POST = do_PUT = do_DELETE = do_HEAD = tutto
+    do_GET = do_POST = do_PUT = do_PATCH = do_DELETE = do_HEAD = tutto
 
 
 ThreadingHTTPServer(("127.0.0.1", PORTA), H).serve_forever()
