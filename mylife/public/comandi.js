@@ -164,6 +164,45 @@ var COMANDI=(function(){
     var ff=0,nn=0;gg.forEach(function(z){if(z<R.INIZIO)return;var v=A.giornata(z).voci.find(function(w){return w.id===g.id;});if(v&&!v.saltato){nn++;if(v.fatto)ff++;}});
     return {t:g.n+', '+P.charAt(0).toLowerCase()+P.slice(1)+': '+(uno?(ff?'fatto':nn?'non ancora':'non previsto'):ff+' volte su '+nn)+'.'};
   }
-  return {contesto:contesto,ISTRUZIONI:ISTRUZIONI,leggi:leggi,esegui:esegui,bordo:bordo,incasso:incasso,piu:piu};
+  /* ---- le frasi più comuni, senza intelligenza artificiale: subito, senza rete e senza consumare la quota. Nel dubbio null ---- */
+  var NUM={un:1,uno:1,una:1,due:2,tre:3,quattro:4,cinque:5,sei:6,sette:7,otto:8,nove:9,dieci:10,quindici:15,venti:20,trenta:30,quaranta:40,quarantacinque:45,cinquanta:50,sessanta:60};
+  var piatto=function(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’'`]/g,' ').replace(/[^a-z0-9%,. ]/g,' ').replace(/\s+/g,' ').trim().replace(/[ .,]+$/,'');};
+  function semplice(A,frase){
+    var t=piatto(frase),w=t.split(' '),nn=w.map(function(x){return /^\d+([.,]\d+)?$/.test(x)?parseFloat(x.replace(',','.')):NUM[x];}).filter(function(x){return x!=null;}),o=A.oggi,ws=piu(o,-((dow(o)+6)%7)),m1=o.slice(0,8)+'01',mp=piu(m1,-1);
+    if(!t)return null;
+    if(/^(che ora e|che ore sono)$/.test(t))return {azioni:[],risposta:'Sono le '+A.ora+'.'};
+    if(/^(cosa|che cosa|quanto)?( mi)? ?(manca|resta)( da fare)?( per)?( oggi)?$/.test(t)||/^(cosa|che cosa) (devo|mi resta da) fare( oggi)?$/.test(t))return {azioni:[{fai:'dato',cosa:'manca',giorno:o}],risposta:''};
+    if(/^annulla( tutto)?$/.test(t))return {azioni:[{fai:'annulla'}],risposta:''};
+    var ap=/^(apri|aprimi|vai a|vai al|vai alla|mostrami)( il| la| lo| l| i| le| gli)? (allenamento|studio|percorso|schede|lettura|inglese|progressi|andamento|calendario|lavoro|logbook|fumo|diario|briefing|impostazioni)$/.exec(t);if(ap)return {azioni:[{fai:'apri',pagina:ap[3]}],risposta:''};
+    /* domande su un periodo chiaro */
+    if(/^(quant|qual e|quale)/.test(t)){
+      var p=/\bieri$/.test(t)?[piu(o,-1),piu(o,-1)]:/\bquesta settimana$/.test(t)?[ws,o]:/\b(la )?(settimana scorsa|scorsa settimana)$/.test(t)?[piu(ws,-7),piu(ws,-1)]:/\b(questo mese)$/.test(t)?[m1,o]:/\b(il )?(mese scorso|scorso mese)$/.test(t)?[mp.slice(0,8)+'01',mp]:/\b(quest anno)$/.test(t)?[o.slice(0,4)+'-01-01',o]:/\boggi$/.test(t)?[o,o]:null;
+      var q=t.replace(/ (ieri|oggi|(in media )?(questa settimana|questo mese|quest anno|(la |il )?(settimana scorsa|scorsa settimana|mese scorso|scorso mese)))$/,'').replace(/ in media$/,'').replace(/^in media /,''),c=null;
+      if(/^(quanto ho fumato|quante( sigarette)?( ho fumato| ho fatto)?|quante sigarette)$/.test(q)&&/fumat|sigarett/.test(q))c='sigarette';
+      else if(/^quant[oe]( ore)? ho dormito$/.test(q))c='sonno';else if(/^(quanto peso|qual e il mio peso)$/.test(q))c='peso';
+      else if(/^quanto ho fatturato$/.test(q))c='fatturato';else if(/^quanto ho (incassato|guadagnato)$/.test(q))c='incassato';else if(/^quanto devo (ancora )?incassare$/.test(q))c='da_incassare';
+      else if(/^quant[oe]( ore| minuti)? ho studiato$/.test(q))c='yachtmaster';else if(/^(quanto ho letto|quante pagine ho letto)$/.test(q)){var gl=obiettivi(A).find(function(z){return z.legame==='lettura';});c=gl&&gl.id;}
+      else if(/^quant[ie] giorni di fila( ho fatto)?$/.test(q))c='serie';
+      if(!c)return null;if(!p)p=c==='fatturato'||c==='incassato'?[o.slice(0,4)+'-01-01',o]:[o,o];return {azioni:[{fai:'dato',cosa:c,giorno:p[0],al:p[1]}],risposta:''};
+    }
+    /* cose da segnare: una sola, oggi o ieri, senza negazioni né giri di parole */
+    if(nn.length>2||/\b(non|no|niente|nessun|nessuna|fa|fino|ultima|ultimo|quando|perche|come|anzi|tranne|forse|quasi|circa|dopo|prima|se|che|domani|settimana|mese|anno|ricorda\w*|lunedi|martedi|mercoledi|giovedi|venerdi|sabato|domenica)\b/.test(t))return null;
+    var g=/\bieri\b/.test(t)?piu(o,-1):o;t=t.replace(/ ?\b(oggi|ieri|adesso)\b/g,'').trim();
+    var sg=/^(aggiungi|segna|metti|togli|ho fumato|fumat[ae])( altre| altra)?( (?!sigarett)[a-z]+| \d+)?( sigarett[ae])?$/.exec(t);
+    if(sg&&/sigarett|fumat/.test(t)&&nn.length<=1&&(!sg[3]||NUM[sg[3].trim()]||/\d/.test(sg[3])))return {azioni:[{fai:'sigarette',numero:nn[0]||1,modo:/^togli/.test(t)?'togli':'aggiungi',giorno:g}],risposta:''};
+    var l=obiettivi(A),st=/^ho studiato (.+)$/.exec(t),le=/^ho letto (.+?) pagin[ae]$/.exec(t);
+    if(st){var z=st[1],mi=null,ho=/^(un ora|1 ora|(\w+) ore)( e mezza| e mezzo)?$/.exec(z),mn=/^(\w+) minuti$/.exec(z),nu=function(x){return /^\d+$/.test(x)?+x:NUM[x];};if(ho){var h=ho[2]?nu(ho[2]):1;if(h)mi=h*60+(ho[3]?30:0);}else if(/^mezz ora$/.test(z))mi=30;else if(mn)mi=nu(mn[1]);if(mi&&l.some(function(y){return y.id==='yachtmaster';}))return {azioni:[{fai:'quantita',obiettivo:'yachtmaster',numero:mi,modo:'aggiungi',giorno:g}],risposta:''};return null;}
+    if(le){var np=/^\d+$/.test(le[1])?+le[1]:NUM[le[1]],ol=l.find(function(y){return y.legame==='lettura';});return np&&ol?{azioni:[{fai:'quantita',obiettivo:ol.id,numero:np,modo:'aggiungi',giorno:g}],risposta:''}:null;}
+    if(/^mi sono allenato$/.test(t)&&l.some(function(y){return y.legame==='allenamento';}))return {azioni:[{fai:'segna',obiettivo:'allenamento',modo:'fatto',giorno:g}],risposta:''};
+    var fa=/^(?:ho fatto|segna|fatto|fatta) (?:il |la |lo |l |un |una )?(.+?)(?: come fatt[oa])?$/.exec(t),of=fa&&l.find(function(y){return piatto(y.n)===fa[1];});
+    if(of&&!of.obj)return {azioni:[{fai:'segna',obiettivo:of.id,modo:'fatto',giorno:g}],risposta:''};
+    return null;
+  }
+  /* perché non risponde. La quota gratuita riparte a mezzanotte di Greenwich */
+  function scusa(perche,fuso){
+    var o='';if(perche==='quota'){try{var d=new Date();d.setUTCHours(24,0,0,0);o=d.toLocaleTimeString('it-IT',Object.assign({hour:'2-digit',minute:'2-digit'},fuso?{timeZone:fuso}:{}));}catch(e){}}
+    return (perche==='quota'?'Per oggi l\'assistente ha finito le richieste gratuite'+(o?': torna alle '+o:'')+'.':perche==='rete'?'Senza rete l\'assistente non c\'è.':'L\'assistente adesso non risponde, riprova tra poco.')+' Intanto capisco frasi semplici, come «ho fumato due sigarette», «ho studiato un\'ora» o «quanto ho letto questa settimana».';
+  }
+  return {semplice:semplice,scusa:scusa,contesto:contesto,ISTRUZIONI:ISTRUZIONI,leggi:leggi,esegui:esegui,bordo:bordo,incasso:incasso,piu:piu};
 })();
 if(typeof module==='object'&&module.exports)module.exports=COMANDI;
