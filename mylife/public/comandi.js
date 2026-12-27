@@ -6,7 +6,7 @@ var COMANDI=(function(){
   var MESI=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'],GIO=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'];
   var ms=function(k){return Date.parse(k+'T00:00:00Z');},piu=function(k,n){return new Date(ms(k)+n*864e5).toISOString().slice(0,10);},dow=function(k){return new Date(ms(k)).getUTCDay();};
   var data_=function(k){return typeof k==='string'&&/^\d{4}-\d\d-\d\d$/.test(k)&&!isNaN(ms(k))&&new Date(ms(k)).toISOString().slice(0,10)===k;};
-  var num=function(x,d){return (+x).toLocaleString('it-IT',{maximumFractionDigits:d==null?1:d});},euro=function(x){return num(x,x%1?2:0)+' €';},maiusc=function(s){return s.charAt(0).toUpperCase()+s.slice(1);};
+  var num=function(x,d){return (+x).toLocaleString('it-IT',{maximumFractionDigits:d==null?1:d,useGrouping:'always'});},euro=function(x){return num(x,x%1?2:0)+' €';},maiusc=function(s){return s.charAt(0).toUpperCase()+s.slice(1);};
   var ore=function(h){var m=Math.round(h*60);return Math.floor(m/60)+' h'+(m%60?' '+(m%60)+' min':'');},minuti=function(m){return m<60?m+' min':ore(m/60);};
   var sig=function(n){return n+(n===1?' sigaretta':' sigarette');};
   function quando(A,k){var d=Math.round((ms(k)-ms(A.oggi))/864e5);if(d===0)return 'oggi';if(d===1)return 'domani';if(d===-1)return 'ieri';if(d===-2)return 'l\'altro ieri';
@@ -23,6 +23,7 @@ var COMANDI=(function(){
     var t=A.oggi,r=[],G=A.giornata(t),i,k;
     r.push('Adesso: '+GIO[dow(t)]+' '+t+', ore '+A.ora+'.');
     var cal=[];for(i=-7;i<=14;i++){k=piu(t,i);cal.push((i===0?'OGGI ':i===1?'domani ':i===-1?'ieri ':'')+GIO[dow(k)].slice(0,3)+' '+k);}r.push('Calendario: '+cal.join(', ')+'.');
+    var ws=piu(t,-((dow(t)+6)%7)),m1=t.slice(0,8)+'01',mp=piu(m1,-1);r.push('Periodi: questa settimana '+ws+' / '+t+'; settimana scorsa '+piu(ws,-7)+' / '+piu(ws,-1)+'; questo mese '+m1+' / '+t+'; mese scorso '+mp.slice(0,8)+'01 / '+mp+'; quest\'anno '+t.slice(0,4)+'-01-01 / '+t+'.');
     r.push('Obiettivi (id | nome | misura | oggi):');
     obiettivi(A).forEach(function(g){var v=G.voci.find(function(x){return x.id===g.id;});r.push('- '+g.id+' | '+g.n+' | '+(g.obj?g.obj+' '+(g.u||'')+' al giorno':'fatto o no')+' | '+(!v?'non previsto oggi':v.saltato?'saltato':v.fatto?'fatto':'da fare'+(g.ora?', alle '+g.ora:''))+(g.obj?', '+valore(A,g,t)+' '+(g.u||''):''));});
     var s=A.sessione(t);if(s)r.push('Allenamento di oggi: '+s.n+'.');for(i=1;i<8;i++){s=A.sessione(piu(t,i));if(s){r.push('Prossimo allenamento: '+s.n+', '+piu(t,i)+'.');break;}}
@@ -33,7 +34,7 @@ var COMANDI=(function(){
     var fa=Object.values(A.all('fatture')).filter(function(f){return f.incassata===false;}).slice(0,8);if(fa.length)r.push('Fatture da incassare: '+fa.map(function(f){return (f.nota||f.cliente||'senza nome')+' '+f.importo+' €';}).join('; ')+'.');
     var tr=Object.values(A.all('traguardi')).slice(0,6);if(tr.length)r.push('Traguardi: '+tr.map(function(x){return x.titolo+' '+x.attuale+' di '+x.obiettivo+' '+(x.unita||'');}).join('; ')+'.');
     var w=[];for(i=7;i>=1;i--){k=piu(t,-i);if(k<R.INIZIO)continue;var g=A.giornata(k),sa=A.get('salute',k)||{},di=A.get('diario',k)||{};w.push(k+': '+(g.totale?g.pct+'% ('+g.voci.map(function(v){return v.g.n+' '+(v.g.obj?v.val+(v.g.u||''):v.saltato?'saltato':v.fatto?'sì':'no');}).join(', ')+')':'niente in programma')+', sigarette '+fumoN(A,k)+(sa.sonno?', sonno '+ore(sa.sonno):'')+(sa.peso?', peso '+sa.peso:'')+(di.umore?', umore '+di.umore+'/5':''));}
-    if(w.length)r.push('Ultimi giorni:\n'+w.join('\n'));
+    if(w.length)r.push('Ultimi sette giorni (l\'archivio completo ce l\'ha l\'app, azione dato):\n'+w.join('\n'));
     r.push(R.aBordo(A.get('impostazioni','bordo'),t)?'Alessio è a bordo di una barca.':'Alessio è a terra.');
     return r.join('\n');
   }
@@ -43,7 +44,7 @@ var COMANDI=(function(){
     '- segna: obiettivo (id), giorno, modo "fatto" | "da_fare" | "salta". Per obiettivi fatti o non fatti.\n'+
     '- quantita: obiettivo (id), numero, modo "aggiungi" | "togli" | "imposta", giorno. Per obiettivi con una misura; i tempi sempre in minuti (due ore = 120, un\'ora e mezza = 90).\n'+
     '- pagina: numero. È arrivato A QUELLA pagina del libro (non quante ne ha lette).\n'+
-    '- sigarette: numero, modo "aggiungi" | "togli" | "imposta", giorno.\n'+
+    '- sigarette: numero, modo "aggiungi" | "togli" | "imposta" | "azzera", giorno.\n'+
     '- limite_sigarette: numero. | giorno_senza_limite: giorno, attivo.\n'+
     '- sposta_allenamento: giorno (da quale giorno, se detto), a_giorno.\n'+
     '- scadenza: testo, giorno (cosa da pagare o consegnare entro una data). | scadenza_fatta: testo.\n'+
@@ -52,17 +53,17 @@ var COMANDI=(function(){
     '- diario: testo e/o umore da 1 a 5, giorno.\n'+
     '- navigazione: da, verso, miglia, ore, ore_notte, giorno, al, ruolo "skipper"|"equipaggio", barca.\n'+
     '- a_bordo: attivo true|false. | traguardo: testo, numero, modo "imposta"|"aggiungi".\n'+
-    '- timer: obiettivo (id). | apri: pagina una tra oggi, allenamento, studio, percorso, schede, lettura, inglese, progressi, andamento, calendario, lavoro, logbook, fumo, diario, briefing, impostazioni.\n'+
-    '- dato: cosa (id obiettivo oppure sigarette, sonno, peso, umore, energia, fatturato, incassato, da_incassare, miglia, completamento, serie, manca), giorno (inizio), al (fine). Per qualunque domanda che chiede un numero o un elenco: il conto lo fa l\'app.\n'+
+    '- timer: obiettivo (id); avvia il cronometro ("inizia a studiare", "parti con lo studio"). | apri: pagina una tra oggi, allenamento, studio, percorso, schede, lettura, inglese, progressi, andamento, calendario, lavoro, logbook, fumo, diario, briefing, impostazioni.\n'+
+    '- dato: cosa (id obiettivo oppure sigarette, sonno, peso, umore, energia, fatturato, incassato, da_incassare, miglia, completamento, serie, manca, traguardi), giorno (inizio), al (fine). OBBLIGATORIA per ogni domanda su quantità, medie, totali, soldi, peso, sonno, cosa manca o cosa resta: tu non fare conti e non scrivere numeri, perché vedi solo una parte dei dati.\n'+
     '- annulla: annulla l\'ultima cosa fatta.\n'+
     'Regole:\n'+
     '1. I giorni sempre nel formato AAAA-MM-GG, presi dal calendario che ti do. Un verbo al passato con un giorno della settimana indica l\'ultimo già passato; al futuro il prossimo. Senza giorno è oggi.\n'+
-    '2. Nega e correggi bene: "non ho fumato" o "non ho studiato" NON aggiunge niente; "togli", "ho sbagliato", "erano di meno" riducono o impostano. "Ho fumato l\'ultima due ore fa" è un\'informazione: nessuna azione, a meno che chieda di aggiungerla.\n'+
+    '2. Nega e correggi bene: "non ho fumato" o "non ho studiato" non aggiunge e non toglie niente (azioni vuote, risposta breve); "azzera" solo se lo chiede chiaramente; "togli", "ho sbagliato", "erano di meno" riducono o impostano. "Ho fumato l\'ultima due ore fa" è un\'informazione: nessuna azione, a meno che chieda di aggiungerla.\n'+
     '3. Una frase può contenere più cose: metti tutte le azioni, in ordine.\n'+
     '4. Usa la conversazione precedente per capire "anche ieri", "no, tre", "e il mese scorso?".\n'+
     '5. Se manca qualcosa di indispensabile o la frase è ambigua, azioni vuote e in "risposta" UNA domanda breve. Non indovinare importi o quantità.\n'+
     '6. Per consigli o domande aperte rispondi in "risposta" con al massimo tre frasi, usando solo i dati che vedi; se un dato non c\'è, dillo. Non dare consigli medici o fiscali.\n'+
-    '7. Quando ci sono azioni lascia "risposta" vuota: scrive l\'app cosa ha fatto. Non dire mai di aver fatto qualcosa senza la sua azione. Dai del tu.\n'+
+    '7. Quando ci sono azioni lascia "risposta" vuota: scrive l\'app cosa ha fatto. Non dire mai di aver fatto qualcosa senza la sua azione. Se invece non ci sono azioni, "risposta" non è mai vuota. Dai del tu.\n'+
     'Esempi:\n'+
     '"ho studiato due ore e letto 20 pagine ieri" → {"azioni":[{"fai":"quantita","obiettivo":"yachtmaster","numero":120,"modo":"aggiungi","giorno":"<ieri>"},{"fai":"quantita","obiettivo":"lettura","numero":20,"modo":"aggiungi","giorno":"<ieri>"}],"risposta":""}\n'+
     '"quanto ho fumato la settimana scorsa?" → {"azioni":[{"fai":"dato","cosa":"sigarette","giorno":"<lunedì scorso>","al":"<domenica scorsa>"}],"risposta":""}\n'+
@@ -72,7 +73,7 @@ var COMANDI=(function(){
   function leggi(t){
     if(t&&typeof t==='object')var j=t;else{t=String(t||'');var a=t.indexOf('{'),b=t.lastIndexOf('}');if(a<0||b<a)return null;try{j=JSON.parse(t.slice(a,b+1));}catch(e){return null;}}
     var l=Array.isArray(j.azioni)?j.azioni.filter(function(x){return x&&typeof x.fai==='string';}).slice(0,12):[];var r=typeof j.risposta==='string'?j.risposta.trim().slice(0,900):'';
-    return l.length||r?{azioni:l,risposta:r}:null;
+    return l.length||r?{azioni:l,risposta:r}:Array.isArray(j.azioni)?{azioni:[],risposta:'Va bene, non cambio niente.'}:null;
   }
 
   /* ---------- esecuzione ---------- */
@@ -100,14 +101,14 @@ var COMANDI=(function(){
       var v=x.modo!=='da_fare',p={abitudini:{},saltati:{}};p.abitudini[g.id]=v;p.saltati[g.id]=null;if(g.obj){p.misure={};p.misure[g.id]=v?Math.max(valore(A,g,k),g.obj):0;}A.patch(k,p);return {t:g.n+(v?': fatto ':': da fare ')+q+'.',c:1};}
     case 'quantita':{
       if(!g)return no('Non trovo quell\'obiettivo.');if(!pas)return no(maiusc(q)+' deve ancora arrivare.');if(!g.obj)return una(A,Object.assign({},x,{fai:'segna',modo:'fatto'}));if(n==null||n<0)return no('Quanto? Dimmi un numero.');
-      var ora=valore(A,g,k),nu=Math.max(0,Math.round(x.modo==='imposta'?n:x.modo==='togli'?ora-n:ora+n));if(g.u==='min'&&nu>1440)return no('Sono più di 24 ore: ricontrolla il numero.');
+      var ora=valore(A,g,k),nu=Math.max(0,Math.round(x.modo==='imposta'?n:x.modo==='togli'?ora-n:ora+n));if(nu===ora)return {t:g.n+' '+q+': resta a '+(g.u==='min'?minuti(ora):num(ora)+' '+(g.u||''))+'.'};if(g.u==='min'&&nu>1440)return no('Sono più di 24 ore: ricontrolla il numero.');
       var p2={misure:{},abitudini:{}};p2.misure[g.id]=nu;p2.abitudini[g.id]=nu>=g.obj;A.patch(k,p2);
       if(g.legame==='lettura'&&k===t&&x.modo!=='imposta'){var lb=libro(A);if(lb)A.put('libri',lb[0],Object.assign({},lb[1],{pagina:Math.max(0,Math.min(lb[1].pagine||99999,(lb[1].pagina||0)+nu-ora)),agg:Date.now()}));}
       return {t:g.n+' '+q+': '+(g.u==='min'?minuti(nu)+' su '+minuti(g.obj):num(nu)+' di '+g.obj+' '+(g.u||''))+(nu>=g.obj&&ora<g.obj?'. Obiettivo raggiunto!':'.'),c:1};}
     case 'pagina':{var b=libro(A);if(!b)return no('Non hai un libro in lettura. Aggiungilo in Studio.');if(n==null)return no('A che pagina sei?');var vec=b[1].pagina||0,pg=Math.max(0,Math.min(b[1].pagine||99999,Math.round(n)));A.put('libri',b[0],Object.assign({},b[1],{pagina:pg,agg:Date.now()}));
       var le=l.find(function(o){return o.legame==='lettura';});if(le&&le.obj&&pg!==vec){var to=Math.max(0,valore(A,le,t)+pg-vec),p3={misure:{},abitudini:{}};p3.misure[le.id]=to;p3.abitudini[le.id]=to>=le.obj;A.patch(t,p3);}
       return {t:'«'+b[1].titolo+'»: pagina '+pg+(pg>vec?', '+(pg-vec)+' in più.':'.'),c:1};}
-    case 'sigarette':{if(!pas)return no(maiusc(q)+' deve ancora arrivare.');if(n==null)n=1;n=Math.round(n);if(n<0||n>AL_MASSIMO.sigarette)return no('Mi sembra un numero strano: quante sigarette?');
+    case 'sigarette':{if(!pas)return no(maiusc(q)+' deve ancora arrivare.');if(x.modo==='azzera'){n=0;x=Object.assign({},x,{modo:'imposta'});}else if(x.modo==='imposta'&&n===0&&fumoN(A,k))return no(maiusc(q)+' hai segnato '+sig(fumoN(A,k))+'. Se vuoi toglierle tutte dimmi «azzera le sigarette di '+q+'».');if(n==null)n=1;n=Math.round(n);if(n<0||n>AL_MASSIMO.sigarette)return no('Mi sembra un numero strano: quante sigarette?');
       var voci=R.FUMO.voci(A.get('fumo',k)),c0=voci.length,diff=x.modo==='imposta'?n-c0:x.modo==='togli'?-Math.min(n,c0):n,i;
       if(diff>0)for(i=0;i<diff;i++)A.fumo(k,'s:'+nid()+i,k===t?A.ora:'12:00');else for(i=0;i<-diff;i++)A.fumo(k,'s:'+voci[voci.length-1-i][0],null);
       var tot=c0+diff;if(!diff)return {t:maiusc(q)+' sei a '+sig(tot)+': non cambio niente.'};return {t:(diff>0?'Segnate '+diff:'Tolte '+-diff).replace(/^Segnate 1$/,'Segnata una').replace(/^Tolte 1$/,'Tolta una')+': '+q+' '+sig(tot)+(fumoLib(A,k)?'.':' su '+fumoLim(A,k)+'.'),c:1};}
@@ -143,6 +144,7 @@ var COMANDI=(function(){
     var P=maiusc(periodo(A,da,a)),fin=a>t?t:a,gg=[],k;if(da>t)return {t:'Quel periodo deve ancora arrivare.'};for(k=da;k<=fin&&gg.length<800;k=piu(k,1))gg.push(k);var uno=gg.length===1;
     var nel=function(z){return z&&z>=da&&z<=a;},som=function(l){return l.reduce(function(p,q){return p+q;},0);};
     if(c==='manca'){var m=A.giornata(da).voci.filter(function(v){return !v.fatto&&!v.saltato;}).map(function(v){return v.g.n+(v.g.ora?' alle '+v.g.ora:'');});return {t:m.length?(da===t?'Ti '+(m.length===1?'manca ':'mancano '):P+': ')+m.join(', ')+'.':P+' è tutto fatto.'};}
+    if(c==='traguardi'){var tg=Object.values(A.all('traguardi'));return {t:tg.length?tg.map(function(z){var m=(+z.obiettivo||0)-(+z.attuale||0);return z.titolo+': '+num(z.attuale)+' di '+num(z.obiettivo)+' '+(z.unita||'')+(m>0?', ne mancano '+num(m):', raggiunto');}).join('\n')+'.':'Non hai ancora traguardi.'};}
     if(c==='serie'){var se=R.serie(function(d){return A.giornata(d);},t);return {t:se===1?'Un giorno di fila.':se+' giorni di fila.'};}
     if(c==='sigarette'){var prim=Object.keys(A.all('fumo')).filter(function(z){return R.FUMO.quante(A.get('fumo',z));}).sort()[0];var fg=gg.filter(function(z){return prim&&z>=prim;});if(!fg.length)return {t:'Non ci sono sigarette segnate in quel periodo.'};var tot=som(fg.map(function(z){return fumoN(A,z);})),ult=uno&&R.FUMO.orari(A.get('fumo',da)).pop();return {t:P+': '+sig(tot)+(uno?(fumoLib(A,da)?'':' su '+fumoLim(A,da))+(ult&&tot?', l\'ultima alle '+ult:''):', in media '+num(tot/fg.length)+' al giorno')+'.'};}
     if(['sonno','peso'].indexOf(c)>=0||['umore','energia'].indexOf(c)>=0){var col=c==='sonno'||c==='peso'?'salute':'diario',F={sonno:ore,peso:function(z){return num(z)+' kg';},umore:function(z){return num(z)+' su 5';},energia:function(z){return num(z)+' su 5';}}[c],l=gg.map(function(z){return [z,(A.get(col,z)||{})[c]];}).filter(function(z){return z[1];});

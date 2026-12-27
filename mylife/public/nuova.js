@@ -134,13 +134,13 @@ function vHome(){
   const voce=v=>{const s=[v.fatto?'':v.g.ora,dettaglio(v,iso)].filter(Boolean);
     return '<div class="r'+(v.fatto?' fatta bassa':'')+'"><button type="button" class="corpo" data-ob="'+esc(v.id)+'">'+icoOb(v.g)+'<span class="t"><b>'+esc(v.g.n)+'</b>'+(v.fatto||!s.length?'':'<small>'+esc(s.join(' · '))+'</small>')+'</span>'+(v.fatto&&s.length?'<span class="v">'+esc(v.g.legame==='allenamento'?titoloSess(sessioneIl(iso)||{titolo:''}):s[0])+'</span>':'')+'</button>'+
       '<button type="button" class="sp" data-tic="'+esc(v.id)+'" aria-label="'+esc(v.g.n)+(v.fatto?': fatto, togli la spunta':': segna come fatto')+'">'+pallino(v)+'</button></div>';};
-  const resto=fare.filter(v=>v!==h);
+  const resto=fare.filter(v=>v!==h),focus=oggi?((DB.get('revisioni',addDays(weekStart(t),-7))||{}).focus||''):''; /* scritto nella revisione di domenica */
   /* scadenze vicine e revisione della domenica */
   const lim=addDays(t,7),scad=oggi?Object.entries(DB.all('scadenze')).filter(([,s])=>!s.fatto&&s.data<=lim).sort((a,b)=>a[1].data.localeCompare(b[1].data)):[];
   const extra=scad.map(([,s])=>riga({ic:gi('calendar-clock',SABBIA),t:esc(s.titolo),s:'Scadenza',v:'<span style="color:var(--scad)">'+traQuanto(s.data)+'</span>',href:'#/lavoro',dx:''})).join('')+
     (oggi&&dow(t)===0&&!DB.get('revisioni',ws)?riga({ic:gi('clipboard-check','#4CC58C'),t:'Revisione settimanale',s:'Com\'è andata la settimana',href:'#/progressi/revisione'}):'');
   app.innerHTML='<header class="testa"><div><p>'+(oggi?esc(fmtLong(iso)):'<a href="#/" id="h_oggi">Torna a oggi</a>')+'</p><h1>'+(oggi?'Oggi':iso===addDays(t,-1)?'Ieri':esc(maiusc(GNOMI[dow(iso)])+' '+dateOf(iso).getDate()))+'</h1></div><div class="dx"><span class="fuoco'+(st?'':' zero')+'" aria-label="'+st+' giorni di fila">'+ico('flame',21)+st+'</span><button type="button" class="ib" id="h_chiedi" aria-label="Chiedi">'+ico('sparkles',20)+'</button><a class="ib" href="#/impostazioni" aria-label="Impostazioni">'+ico('settings',21)+'</a></div></header>'+
-    sett+hero+
+    sett+(focus?'<a class="focus" href="#/progressi/revisione">'+ico('target',17)+'<span>'+esc(focus)+'</span></a>':'')+hero+
     (resto.length?'<div class="lab">'+(h?'Più tardi':'Non fatto')+'<span>'+resto.length+(resto.length===1?' cosa':' cose')+'</span></div><div class="g">'+resto.map(voce).join('')+'</div>':'')+
     (extra?'<div class="lab">Da ricordare</div><div class="g">'+extra+'</div>':'')+
     (fatti.length?'<div class="lab">Fatto<button type="button" id="h_fatto" aria-expanded="'+aperto+'">'+fatti.length+' '+ico(aperto?'chevron-up':'chevron-down',18)+'</button></div>'+(aperto?'<div class="g">'+fatti.map(voce).join('')+'</div>':''):'')+
@@ -207,7 +207,7 @@ function obSheet(id,iso){
 function obEditor(id){
   const nuovo=!id,l=OB(),t=TODAY();
   const g=nuovo?{id:'c_'+uid(),n:'',ic:'star',col:REGOLE.COLORI[l.length%7],tipo:'spunta',giorni:[0,1,2,3,4,5,6],ora:'09:00',promemoria:[],salta:true,dal:t,ordine:Math.max(0,...l.map(x=>x.ordine||0))+1}:JSON.parse(JSON.stringify(obDi(id)));
-  const vecchi=(g.giorni||[]).slice(),fisso=!!g.legame,gym=g.legame==='allenamento'&&palestraIl(t)!==undefined;let icone=nuovo;
+  const vecchi=(g.giorni||[]).slice(),doveV=g.dove||'',fisso=!!g.legame,gym=g.legame==='allenamento'&&palestraIl(t)!==undefined;let icone=nuovo;
   g.promemoria=g.promemoria||[];
   foglio(nuovo?'Nuovo obiettivo':'Modifica '+g.n,f=>{
     const tog=(k,v)=>'<input type="checkbox" class="tg" data-t="'+k+'"'+(v?' checked':'')+'>';
@@ -254,6 +254,7 @@ function obEditor(id){
       /* i giorni nuovi valgono da oggi: per il passato restano quelli di prima */
       const ieri=addDays(t,-1);
       if(!nuovo&&vecchi.slice().sort().join()!==g.giorni.slice().sort().join()&&ieri>=(g.dal||REGOLE.INIZIO)&&!(g.prima||[]).some(p=>p.fino===ieri))g.prima=(g.prima||[]).concat({fino:ieri,giorni:vecchi});
+      if(!nuovo){const nd=g.dove||'';if(doveV)g.dove=doveV;else delete g.dove;obDove(g,nd);}
       obSalva(g);f.chiudi();render(true);toast(nuovo?g.n+' aggiunto':'Salvato');};
     const ar=f.q('[data-arch]');if(ar)ar.onclick=()=>{const old=obDi(id);obSalva(Object.assign({},old,{archiviato:t}));f.chiudi();render(true);toast(old.n+' archiviato',()=>{obSalva(old);render(true);});};
   });
@@ -289,8 +290,9 @@ const sessioniDi=(iso,id)=>{const d=dayDoc(iso);return (d.sessioni||{})[id]||(id
 let audioCtx=null;
 function beep(n){try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();for(let i=0;i<(n||0);i++){const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.frequency.value=880;o.connect(g);g.connect(audioCtx.destination);const t=audioCtx.currentTime+i*.35;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.3,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.25);o.start(t);o.stop(t+.3);}}catch(e){}if(n&&navigator.vibrate)navigator.vibrate([200,100,200]);}
 function pomoInizia(id){const o=POMO();beep(0);pomoSave({id,fase:'studio',fine:Date.now()+o.studio*60000,durata:o.studio,pausa:null});}
-function pomoAccredita(id,min){
-  const iso=TODAY(),g=obDi(id);if(!g||!g.obj)return;const p=REGOLE.valore(g,dayDoc(iso));setMeasure(iso,id,p+min);
+/* i minuti vanno al giorno in cui è finita la sessione, anche se riapri l'app la mattina dopo */
+function pomoAccredita(id,min,fine){
+  const iso=fine?isoOf(new Date(fine)):TODAY(),g=obDi(id);if(!g||!g.obj)return;const p=REGOLE.valore(g,dayDoc(iso));setMeasure(iso,id,p+min);percMinuti(id,min);
   DB.put('giorni',iso,Object.assign({},dayDoc(iso),{sessioni:Object.assign({},dayDoc(iso).sessioni,{[id]:sessioniDi(iso,id)+1})}));
   if(p<g.obj&&p+min>=g.obj)setTimeout(()=>toast(g.n+': fatto'),1500);
 }
@@ -298,7 +300,7 @@ function pomoTick(){
   const P=pomoState();if(!P||P.pausa)return;
   if(Date.now()<P.fine){document.querySelectorAll('[data-mm]').forEach(t=>{t.textContent=mmssP(P);});const r=$('#pomo_r');if(r)r.innerHTML=ringSvg(1-pomoLeft(P)/(P.durata*60000),226,11,'var(--prog)');return;}
   const o=POMO();
-  if(P.fase==='studio'){pomoAccredita(P.id,P.durata);beep(3);const fineP=P.fine+o.pausa*60000;
+  if(P.fase==='studio'){pomoAccredita(P.id,P.durata,P.fine);beep(3);const fineP=P.fine+o.pausa*60000;
     if(Date.now()<fineP){pomoSave({id:P.id,fase:'pausa',fine:fineP,durata:o.pausa,pausa:null});toast('Sessione completata: '+o.pausa+' minuti di pausa');}
     else{pomoSave(null);toast('Sessione completata');}
   }else{pomoSave(null);beep(2);toast('Pausa finita');}
@@ -320,7 +322,7 @@ function legaTimer(g){
   on('#po_go',()=>pomoInizia(g.id));on('#po_skip',()=>pomoSave(null));
   on('#po_pau',()=>{const p=pomoState();p.pausa={resta:pomoLeft(p)};pomoSave(p);});
   on('#po_res',()=>{const p=pomoState();p.fine=Date.now()+p.pausa.resta;p.pausa=null;pomoSave(p);});
-  on('#po_stop',()=>{const p=pomoState(),m=Math.floor((p.durata*60000-pomoLeft(p))/60000);if(!confirm(m>=1?'Termino e conto '+m+(m===1?' minuto':' minuti')+'?':'Termino la sessione?'))return;pomoSave(null);if(m>=1)setMeasure(TODAY(),g.id,REGOLE.valore(g,dayDoc(TODAY()))+m);});
+  on('#po_stop',()=>{const p=pomoState(),m=Math.floor((p.durata*60000-pomoLeft(p))/60000);if(!confirm(m>=1?'Termino e conto '+m+(m===1?' minuto':' minuti')+'?':'Termino la sessione?'))return;pomoSave(null);if(m>=1)setMeasure(TODAY(),g.id,REGOLE.valore(g,dayDoc(TODAY()))+m);if(m>=1)percMinuti(g.id,m);});
   const c=$('#po_cor');if(c)c.onclick=()=>obSheet(g.id,TODAY());
 }
 function vTimer(){const g=obDi(arg(1));if(!g||!g.obj){location.replace('#/');return;}app.innerHTML=bar(g.n,'')+pannelloTimer(g);legaTimer(g);}
@@ -331,7 +333,9 @@ const studioTesta=k=>{const v=studioOb().map(g=>['#/studio/'+g.id,g.n]).concat([
   return testata('Studio','<button type="button" class="ib" id="st_imp" aria-label="Impostazioni di Studio">'+ico('settings-2',21)+'</button>')+segmenti(v,'#/studio/'+k);};
 function vStudio(){
   const l=studioOb(),k=arg(1)||(l[0]?l[0].id:'lettura'),g=l.find(x=>x.id===k);
-  if(g){app.innerHTML=studioTesta(k)+pannelloTimer(g);legaTimer(g);}
+  if(k==='percorso')return vPercorso();if(k==='schede')return vSchede();
+  if(k==='logbook'){app.innerHTML=bar('Logbook','studio').replace(/<\/div>$/,'<button type="button" class="ib pri" id="l_nav" aria-label="Nuova navigazione">'+ico('plus',22,2.4)+'</button></div>')+logbookHtml();return legaLogbook();}
+  if(g){const y=g.id==='yachtmaster'||!l.some(x=>x.id==='yachtmaster');app.innerHTML=studioTesta(k)+pannelloTimer(g)+(y?versoEsame(g.id==='yachtmaster'):'');legaTimer(g);if(y)legaVerso();}
   else if(k==='inglese')vInglese();else vLettura();
   const b=$('#st_imp');if(b)b.onclick=studioImp;
 }
@@ -437,17 +441,19 @@ function vRevisione(){
   if(!revWeek){const w=weekStart(t);revWeek=dow(t)>=1&&dow(t)<=3&&addDays(w,-1)>=REGOLE.INIZIO?addDays(w,-7):w;}
   const ws=revWeek,we=addDays(ws,6),gg=[];for(let k=ws<REGOLE.INIZIO?REGOLE.INIZIO:ws;k<=we&&k<=t;k=addDays(k,1))gg.push([k,giornataDi(k,l)]);
   const piene=gg.filter(([,G])=>G.piena).length,di=gg.map(([k])=>DB.get('diario',k)).filter(Boolean),um=di.map(d=>d.umore).filter(Boolean),p=media(ws,we,null,l);
-  const manca=gg.filter(([k])=>k<t).map(([k,G])=>[k,G.voci.filter(v=>!v.fatto)]).filter(x=>x[1].length),r=DB.get('revisioni',ws)||{};
+  const manca=gg.filter(([k])=>k<t).map(([k,G])=>[k,G.voci.filter(v=>!v.fatto)]).filter(x=>x[1].length),bz=BOZZE.get('rev/'+ws),r=bz||DB.get('revisioni',ws)||{};
   const breve=inBreve(ws);
   const campo=(id,n,v)=>'<label class="f" for="'+id+'">'+n+'</label><textarea class="t" id="'+id+'">'+esc(v)+'</textarea>';
   app.innerHTML=bar('Revisione','progressi')+'<div class="periodo" style="margin-top:0"><button type="button" class="ib" id="rp" aria-label="Settimana precedente"'+(ws<=REGOLE.INIZIO?' disabled':'')+'>'+ico('chevron-left',19)+'</button><span>'+intervallo(ws,we)+'</span><button type="button" class="ib" id="rn" aria-label="Settimana successiva"'+(addDays(ws,7)>t?' disabled':'')+'>'+ico('chevron-right',19)+'</button></div>'+
     '<div class="stats" style="margin-top:16px"><div class="stat"><b>'+(p===null?'–':p+'%')+'</b><span>fatto</span></div><div class="stat"><b>'+piene+' su '+gg.length+'</b><span>giorni completi</span></div><div class="stat"><b>'+(um.length?FACCE[Math.round(um.reduce((a,b)=>a+b,0)/um.length)-1]:'–')+'</b><span>umore medio</span></div></div>'+
     (breve.length?'<div class="lab">In breve</div><div class="g">'+breve.map(([i,c,x])=>'<div class="r bassa">'+gi(i,c)+'<span class="t"><b style="font-weight:500">'+esc(x)+'</b></span></div>').join('')+'</div>':'')+
-    '<div class="lab">Rimasto indietro</div>'+(manca.length?'<div class="g">'+manca.map(([k,v])=>'<button type="button" class="r bassa" data-vai="'+k+'"><span class="t"><b>'+esc(maiusc(fmtShort(k)))+'</b><small>'+esc(v.map(x=>x.g.n+(x.saltato?' (saltato)':'')).join(', '))+'</small></span><span class="go">'+ico('chevron-right',18)+'</span></button>').join('')+'</div>':vuoto('Niente: settimana piena.'))+
-    '<div class="lab">Le tue note</div><div class="card">'+campo('r_1','Cosa è andato bene',r.bene).replace('class="f"','class="f" style="margin-top:0"')+(r.migliorare?campo('r_2','Cosa migliorare',r.migliorare):'')+campo('r_3','Focus della prossima settimana',r.focus)+'<button class="btn full" id="r_save" type="button" style="margin-top:14px">Salva</button></div>';
+    (manca.length?'<details class="more"><summary>Rimasto indietro, '+manca.length+(manca.length===1?' giorno':' giorni')+'</summary><div class="g" style="margin-top:10px">'+manca.map(([k,v])=>'<button type="button" class="r bassa" data-vai="'+k+'"><span class="t"><b>'+esc(maiusc(fmtShort(k)))+'</b><small>'+esc(v.map(x=>x.g.n+(x.saltato?' (saltato)':'')).join(', '))+'</small></span><span class="go">'+ico('chevron-right',18)+'</span></button>').join('')+'</div></details>':'')+
+    '<div class="lab">Le tue note'+(bz?'<span>bozza non salvata</span>':'')+'</div><div class="card">'+campo('r_1','Cosa è andato bene',r.bene).replace('class="f"','class="f" style="margin-top:0"')+(r.migliorare?campo('r_2','Cosa migliorare',r.migliorare):'')+campo('r_3','Focus della prossima settimana',r.focus)+'<button class="btn full" id="r_save" type="button" style="margin-top:14px">Salva</button></div>';
   $('#rp').onclick=()=>{revWeek=addDays(ws,-7);render(true);};$('#rn').onclick=()=>{revWeek=addDays(ws,7);render(true);};
   app.querySelectorAll('[data-vai]').forEach(b=>b.onclick=()=>{oggiIso=b.dataset.vai;location.hash='#/';});
-  $('#r_save').onclick=()=>{DB.put('revisioni',ws,{bene:$('#r_1').value.trim(),migliorare:$('#r_2')?$('#r_2').value.trim():'',focus:$('#r_3').value.trim()});toast('Revisione salvata');};
+  const note=()=>({bene:$('#r_1').value.trim(),migliorare:$('#r_2')?$('#r_2').value.trim():'',focus:$('#r_3').value.trim()});
+  ['#r_1','#r_2','#r_3'].forEach(s=>{const e=$(s);if(e)e.oninput=()=>BOZZE.set('rev/'+ws,note());});
+  $('#r_save').onclick=()=>{DB.put('revisioni',ws,note());BOZZE.set('rev/'+ws,null);document.activeElement&&document.activeElement.blur();toast('Revisione salvata');render(true);};
 }
 
 /* ================= Lavoro ================= */
@@ -455,21 +461,21 @@ const giorniA=d=>Math.round((dateOf(d)-dateOf(TODAY()))/864e5);
 const traQuanto=d=>{const n=giorniA(d);return n<0?'Scaduta':n===0?'Oggi':n===1?'Domani':n<60?n+' giorni':Math.round(n/30.4)+' mesi';};
 let fattureTutte=false;
 function vLavoro(){
-  const log=arg(1)==='logbook',testa=bar('Lavoro','altro').replace(/<\/div>$/,'')+(log?'<button type="button" class="ib pri" id="l_nav" aria-label="Nuova navigazione">'+ico('plus',22,2.4)+'</button>':'<button type="button" class="ib pri" id="l_piu" aria-label="Aggiungi">'+ico('plus',22,2.4)+'</button>')+'</div>'+segmenti([['#/lavoro','Partita IVA'],['#/lavoro/logbook','Logbook']],log?'#/lavoro/logbook':'#/lavoro');
-  if(log){app.innerHTML=testa+logbookHtml();legaLogbook();return;}
-  const t=TODAY(),y=t.slice(0,4),lim=SETT().limite,fat=Object.entries(DB.all('fatture')).filter(([,f])=>f.data).sort((a,b)=>b[1].data.localeCompare(a[1].data)),anno=fat.filter(([,f])=>f.data.startsWith(y)),tot=anno.reduce((s,[,f])=>s+(+f.importo||0),0),p=lim?tot*100/lim:0;
-  const sc=Object.entries(DB.all('scadenze')).sort((a,b)=>a[1].data.localeCompare(b[1].data)),ap=sc.filter(([,s])=>!s.fatto),fatte=sc.filter(([,s])=>s.fatto).reverse().slice(0,10),mostra=fattureTutte?fat:anno.slice(0,4);
+  if(arg(1)==='logbook'){location.replace('#/studio/logbook');return;} /* prima stava qui */
+  const testa=bar('Lavoro','altro').replace(/<\/div>$/,'')+('<button type="button" class="ib pri" id="l_piu" aria-label="Aggiungi">'+ico('plus',22,2.4)+'</button>')+'</div>';
+  const t=TODAY(),y=t.slice(0,4),lim=SETT().limite,fat=Object.entries(DB.all('fatture')).filter(([,f])=>f.data).sort((a,b)=>b[1].data.localeCompare(a[1].data)),anno=fat.filter(([,f])=>f.data.startsWith(y)),fatt=anno.reduce((s,[,f])=>s+(+f.importo||0),0),tot=incassatoNel(y),p=lim?tot*100/lim:0;
+  const sc=Object.entries(DB.all('scadenze')).sort((a,b)=>a[1].data.localeCompare(b[1].data)),ap=sc.filter(([,s])=>!s.fatto),aperte=fat.filter(([,f])=>f.incassata===false),fatte=sc.filter(([,s])=>s.fatto).reverse().slice(0,10),mostra=fattureTutte?fat:aperte.concat(anno.filter(x=>!aperte.includes(x))).slice(0,Math.max(4,aperte.length));
   const rs=([id,s])=>{const n=giorniA(s.data);return '<div class="r'+(s.fatto?' fatta bassa':'')+'"><button type="button" class="corpo" data-sc="'+id+'">'+gi('calendar-clock',SABBIA)+'<span class="t"><b>'+esc(s.titolo)+'</b><small>'+dataLunga(s.data)+'</small></span>'+(s.fatto?'':'<span class="v" style="'+(n<0?'color:var(--red);font-weight:600':n<=30?'color:var(--scad);font-weight:600':'')+'">'+traQuanto(s.data)+'</span>')+'</button><button type="button" class="sp" data-sf="'+id+'" aria-label="'+esc(s.titolo)+(s.fatto?': fatta':': segna come fatta')+'">'+(s.fatto?fatIco():'<span class="o"></span>')+'</button></div>';};
-  app.innerHTML=testa+'<div style="padding:0 4px"><span class="muted" style="font-size:15px">Fatturato '+y+'</span><div style="font:700 42px/1.15 -apple-system,\'SF Pro Display\',Inter,sans-serif;letter-spacing:-.045em">'+eur(tot)+'</div><div class="meter" style="margin:12px 0 9px"><i style="width:'+Math.min(100,p)+'%'+(p>=90?';background:var(--scad)':'')+'"></i></div><button type="button" id="l_lim" class="limite"><span>'+Math.round(p)+'% del limite</span><span>'+(tot<=lim?'Restano '+eur(lim-tot):'Limite superato di '+eur(tot-lim))+'</span></button></div>'+
-    ivaHtml(anno)+
+  app.innerHTML=testa+'<div style="padding:0 4px"><span class="muted" style="font-size:15px">Incassato '+y+'</span><div style="font:700 42px/1.15 -apple-system,\'SF Pro Display\',Inter,sans-serif;letter-spacing:-.045em">'+eur(tot)+'</div><div class="meter" style="margin:12px 0 9px"><i style="width:'+Math.min(100,p)+'%'+(p>=90?';background:var(--scad)':'')+'"></i></div><button type="button" id="l_lim" class="limite"><span>'+Math.round(p)+'% del limite</span><span>'+(tot<=lim?'Restano '+eur(lim-tot):'Limite superato di '+eur(tot-lim))+'</span></button></div>'+
+    ivaHtml(y,fatt)+
     '<div class="lab">Prossime scadenze</div>'+(ap.length?'<div class="g">'+ap.map(rs).join('')+'</div>':vuoto('Nessuna scadenza in vista.'))+
-    '<div class="lab">Fatture'+(fat.length>4||fat.length>anno.length?'<button type="button" id="l_tutte">'+(fattureTutte?'Mostra meno':'Tutte')+'</button>':'')+'</div>'+(mostra.length?'<div class="g">'+mostra.map(([id,f])=>riga({ic:gi('receipt-euro',SABBIA),t:esc(f.nota||f.cliente||'Fattura'),s:dataLunga(f.data)+(f.incassata===false?' · <span style="color:var(--scad)">da incassare</span>':''),v:'<span style="color:var(--ink);font-weight:600">'+eur(f.importo)+'</span>',attr:'data-fa="'+id+'"',dx:''})).join('')+'</div>':vuoto('Nessuna fattura registrata quest\'anno.'))+
+    '<div class="lab">Fatture'+(fat.length>mostra.length||fattureTutte?'<button type="button" id="l_tutte">'+(fattureTutte?'Mostra meno':'Tutte')+'</button>':'')+'</div>'+(mostra.length?'<div class="g">'+mostra.map(([id,f])=>riga({ic:gi('receipt-euro',SABBIA),t:esc(f.nota||f.cliente||'Fattura'),s:dataLunga(f.data)+(f.incassata===false?' · <span style="color:var(--scad)">'+(ritardo(f)?'non pagata da '+ritardo(f)+' giorni':'da incassare')+'</span>':f.incasso&&f.incasso!==f.data?' · incassata '+dataLunga(f.incasso):''),v:'<span style="color:var(--ink);font-weight:600">'+eur(f.importo)+'</span>',attr:'data-fa="'+id+'"',dx:''})).join('')+'</div>':vuoto('Nessuna fattura registrata quest\'anno.'))+
     (fatte.length?'<div class="lab">Scadenze fatte</div><div class="g">'+fatte.map(rs).join('')+'</div>':'');
   $('#l_piu').onclick=()=>foglio('Aggiungi',f=>{f.el.innerHTML='<div class="man"></div><div class="shh"><h2>Aggiungi</h2>'+chiudiX+'</div><div class="g" style="margin-top:16px">'+riga({ic:gi('receipt-euro',SABBIA),t:'Fattura',attr:'data-a="f"'})+riga({ic:gi('calendar-clock',SABBIA),t:'Scadenza',attr:'data-a="s"'})+riga({ic:gi('list-checks',SABBIA),t:'Scadenze del forfettario',s:'Imposta sostitutiva, fine giugno e fine novembre',attr:'data-a="std"'})+'</div><p class="hint">Le date dei contributi INPS dipendono dalla tua gestione: chiedile al commercialista.</p>';
     f.qq('[data-a]').forEach(b=>b.onclick=()=>{f.chiudi();({f:()=>vocelavoro('fatture'),s:()=>vocelavoro('scadenze'),std:scadenzeTipiche})[b.dataset.a]();});});
-  $('#l_lim').onclick=()=>foglio('Limite',f=>{f.el.innerHTML='<div class="man"></div><div class="shh"><h2>Limite di fatturato</h2>'+chiudiX+'</div><label class="f" for="l_v">Limite annuo del forfettario, in euro</label><input class="t" id="l_v" type="number" inputmode="numeric" value="'+esc(lim)+'"><button type="button" class="btn full" style="margin-top:16px" data-ok>Salva</button>';
+  $('#l_lim').onclick=()=>foglio('Limite',f=>{f.el.innerHTML='<div class="man"></div><div class="shh"><h2>Limite del forfettario</h2>'+chiudiX+'</div><label class="f" for="l_v">Quanto puoi incassare in un anno, in euro</label><input class="t" id="l_v" type="number" inputmode="numeric" value="'+esc(lim)+'"><button type="button" class="btn full" style="margin-top:16px" data-ok>Salva</button>';
     f.q('[data-ok]').onclick=()=>{const v=+f.q('#l_v').value;if(!v){toast('Scrivi un numero');return;}DB.put('impostazioni','generali',Object.assign({},DB.get('impostazioni','generali'),{limite:v}));f.chiudi();render(true);};});
-  const iv=$('#l_iva');if(iv)iv.onclick=ivaSheet;
+  app.querySelectorAll('[data-iva]').forEach(b=>b.onclick=()=>ivaSheet(b.dataset.iva));
   const tt=$('#l_tutte');if(tt)tt.onclick=()=>{fattureTutte=!fattureTutte;render(true);};
   app.querySelectorAll('[data-sf]').forEach(b=>b.onclick=()=>{const id=b.dataset.sf,s=DB.get('scadenze',id);DB.put('scadenze',id,Object.assign({},s,{fatto:!s.fatto}));render(true);toast(s.titolo+(s.fatto?': da fare':': fatta'),()=>{DB.put('scadenze',id,s);render(true);});});
   app.querySelectorAll('[data-sc]').forEach(b=>b.onclick=()=>vocelavoro('scadenze',b.dataset.sc));app.querySelectorAll('[data-fa]').forEach(b=>b.onclick=()=>vocelavoro('fatture',b.dataset.fa));
@@ -481,24 +487,33 @@ function vocelavoro(col,id){
   foglio(nome,f=>{f.el.innerHTML='<div class="man"></div><div class="shh"><h2>'+(id?'Modifica '+nome:'Nuova '+nome)+'</h2>'+chiudiX+'</div>'+
       '<label class="f" for="v_t">'+(F?'Cliente o nota':'Che cosa scade')+'</label><input class="t" id="v_t" value="'+esc(F?x.nota||x.cliente:x.titolo)+'" placeholder="'+(F?'Es. charter luglio':'Es. Contributi INPS')+'">'+
       '<div class="'+(F?'two':'')+'"><div><label class="f" for="v_d">Data</label><input class="t" type="date" id="v_d" value="'+esc(x.data)+'"></div>'+(F?'<div><label class="f" for="v_i">Importo (€)</label><input class="t" id="v_i" type="number" inputmode="decimal" value="'+esc(x.importo)+'"></div>':'')+'</div>'+
-      (F?'<div class="g" style="margin-top:14px"><label class="r">'+gi('euro',SABBIA)+'<span class="t"><b>Incassata</b></span><input type="checkbox" class="tg" id="v_inc"'+(id?(x.incassata===false?'':' checked'):'')+'></label></div>':'')+
+      (F?'<div class="g" style="margin-top:14px"><label class="r">'+gi('euro',SABBIA)+'<span class="t"><b>Incassata</b></span><input type="checkbox" class="tg" id="v_inc"'+(id?(x.incassata===false?'':' checked'):'')+'></label><label class="r" id="v_ir"'+(id&&x.incassata!==false?'':' hidden')+'><span class="gi"></span><span class="t"><b style="font-weight:500">Il giorno</b><small>Conta per il limite e per le tasse dell\'anno</small></span><input type="date" class="ora" id="v_id" value="'+esc(x.incasso||(id&&x.incassata!==false?x.data:TODAY()))+'"></label></div>':'')+
       '<button type="button" class="btn full" data-ok style="margin-top:18px">'+(id?'Salva':'Aggiungi')+'</button>'+(id?'<button type="button" class="testo" data-via style="color:var(--red)">Elimina</button>':'');
+    if(F)f.q('#v_inc').onchange=e=>{f.q('#v_ir').hidden=!e.target.checked;};
     f.q('[data-ok]').onclick=()=>{const t=f.q('#v_t').value.trim(),d=f.q('#v_d').value,i=F?+f.q('#v_i').value:1;if(!d||!i||(!F&&!t)){toast(F?'Servono data e importo':'Servono nome e data');return;}
-      DB.put(col,id||uid(),Object.assign({},x,F?{data:d,importo:i,nota:t,incassata:f.q('#v_inc').checked}:{titolo:t,data:d,fatto:!!x.fatto}));f.chiudi();render(true);};
+      DB.put(col,id||uid(),Object.assign({},x,F?{data:d,importo:i,nota:t,incassata:f.q('#v_inc').checked,incasso:f.q('#v_inc').checked?f.q('#v_id').value||d:undefined}:{titolo:t,data:d,fatto:!!x.fatto}));f.chiudi();render(true);};
     const v=f.q('[data-via]');if(v)v.onclick=()=>{DB.del(col,id);f.chiudi();render(true);toast(maiusc(nome)+' eliminata',()=>{DB.put(col,id,x);render(true);});};});
 }
+/* per il forfettario conta l'anno in cui i soldi arrivano, non quello della fattura */
+const incassatoNel=y=>Object.values(DB.all('fatture')).reduce((s,f)=>{const d=COMANDI.incasso(f);return s+(d&&d.slice(0,4)===String(y)?+f.importo||0:0);},0);
+const ritardo=f=>{const g=f.incassata===false?-giorniA(f.data):0;return g>30?g:0;};
 /* quanto mettere da parte: una stima, con i numeri che imposti tu */
-const IVA=()=>Object.assign({coeff:null,imposta:15,contributi:null},DB.get('impostazioni','iva'));
-function ivaHtml(anno){
-  const s=IVA(),inc=anno.filter(([,f])=>f.incassata!==false).reduce((a,[,f])=>a+(+f.importo||0),0),da=anno.filter(([,f])=>f.incassata===false).reduce((a,[,f])=>a+(+f.importo||0),0);
-  const ok=s.coeff!=null&&s.contributi!=null,imp=inc*(s.coeff||0)/100,co=imp*(s.contributi||0)/100,tx=(imp-co)*s.imposta/100;
-  return '<div class="lab">Incassi e tasse</div><div class="g"><div class="r bassa">'+gi('check','#4CC58C')+'<span class="t"><b>Incassato</b></span><span class="v">'+eur(inc)+'</span></div>'+(da?'<div class="r bassa">'+gi('clock',SABBIA)+'<span class="t"><b>Da incassare</b></span><span class="v" style="color:var(--scad)">'+eur(da)+'</span></div>':'')+
-    riga({ic:gi('piggy-bank',SABBIA),t:'Da mettere da parte',s:ok?'Stima: contributi '+eur(co)+', imposta '+eur(tx):'Imposta le tue percentuali',v:ok?'<span style="color:var(--ink);font-weight:700">'+eur(co+tx)+'</span>':null,attr:'id="l_iva"'})+'</div>';
+const IVA=()=>Object.assign({coeff:null,imposta:15,contributi:null,parte:{}},DB.get('impostazioni','iva'));
+function tasseDi(y){const s=IVA(),ok=s.coeff!=null&&s.contributi!=null,imp=incassatoNel(y)*(s.coeff||0)/100,co=imp*(s.contributi||0)/100,tx=(imp-co)*s.imposta/100;return {ok,co,tx,tot:co+tx,parte:+(s.parte||{})[y]||0};}
+function ivaHtml(y,fatt){
+  const da=Object.values(DB.all('fatture')).filter(f=>f.incassata===false),tot=da.reduce((a,f)=>a+(+f.importo||0),0),tardi=da.filter(ritardo).length;
+  /* le tasse di un anno si pagano in quello dopo: fino a fine novembre restano visibili tutte e due */
+  const anni=[+y];if(TODAY().slice(5)<='11-30'&&incassatoNel(y-1))anni.push(y-1);
+  return '<div class="lab">Soldi e tasse</div><div class="g"><div class="r bassa">'+gi('receipt-euro',SABBIA)+'<span class="t"><b>Fatturato '+y+'</b></span><span class="v">'+eur(fatt)+'</span></div>'+(tot?'<div class="r bassa">'+gi('clock',SABBIA)+'<span class="t"><b>Da incassare</b>'+(tardi?'<small>'+(tardi===1?'Una fattura non pagata':tardi+' fatture non pagate')+' da oltre 30 giorni</small>':'')+'</span><span class="v" style="color:var(--scad)">'+eur(tot)+'</span></div>':'')+
+    anni.map(a=>{const x=tasseDi(a),m=x.tot-x.parte;return riga({ic:gi('piggy-bank',SABBIA),t:'Tasse '+a,s:!x.ok?'Imposta le tue percentuali':m>0.5?'Accantonati '+eur(x.parte)+', '+(m<1?'quasi tutto':'mancano '+eur(m)):'Accantonato tutto',v:x.ok?'<span style="color:var(--ink);font-weight:700">'+eur(x.tot)+'</span>':null,attr:'data-iva="'+a+'"'});}).join('')+'</div>';
 }
-function ivaSheet(){
-  foglio('Tasse',f=>{const s=IVA(),c=(k,n,h)=>'<label class="r">'+gi({coeff:'scale',imposta:'euro',contributi:'piggy-bank'}[k])+'<span class="t"><b>'+n+'</b><small>'+h+'</small></span><input class="num2" type="number" inputmode="decimal" step="any" min="0" max="100" id="i_'+k+'" value="'+(s[k]==null?'':s[k])+'" aria-label="'+n+'"><span class="v">%</span></label>';
-    f.el.innerHTML='<div class="man"></div><div class="shh"><h2>Le tue percentuali</h2>'+chiudiX+'</div><div class="g" style="margin-top:16px">'+c('coeff','Coefficiente','Dipende dal codice ATECO')+c('contributi','Contributi','La percentuale della tua gestione INPS')+c('imposta','Imposta sostitutiva','15%, oppure 5% nei primi cinque anni')+'</div><p class="hint">È una stima sull\'incassato: non considera minimi, saldi e acconti. I numeri giusti li ha il commercialista.</p><button type="button" class="btn full" data-ok style="margin-top:16px">Salva</button>';
-    f.q('[data-ok]').onclick=()=>{const v=k=>{const x=f.q('#i_'+k).value;return x===''?null:Math.max(0,Math.min(100,+x));};DB.put('impostazioni','iva',{coeff:v('coeff'),contributi:v('contributi'),imposta:v('imposta')==null?15:v('imposta')});f.chiudi();render(true);};});
+function ivaSheet(anno){
+  foglio('Tasse',f=>{const s=IVA(),x=tasseDi(anno),c=(k,n,h)=>'<label class="r">'+gi({coeff:'scale',imposta:'euro',contributi:'piggy-bank'}[k])+'<span class="t"><b>'+n+'</b><small>'+h+'</small></span><input class="num2" type="number" inputmode="decimal" step="any" min="0" max="100" id="i_'+k+'" value="'+(s[k]==null?'':s[k])+'" aria-label="'+n+'"><span class="v">%</span></label>';
+    f.el.innerHTML='<div class="man"></div><div class="shh"><div><h2>Tasse '+anno+'</h2><p class="muted">Sull\'incassato di '+eur(incassatoNel(anno))+'</p></div>'+chiudiX+'</div>'+
+      (x.ok?'<div class="g" style="margin-top:16px"><div class="r bassa"><span class="t"><b>Contributi</b></span><span class="v">'+eur(x.co)+'</span></div><div class="r bassa"><span class="t"><b>Imposta sostitutiva</b></span><span class="v">'+eur(x.tx)+'</span></div></div>':'')+
+      '<div class="g" style="margin-top:16px"><label class="r">'+gi('piggy-bank',SABBIA)+'<span class="t"><b>Accantonato finora</b><small>Quanto hai già messo da parte</small></span><input class="num2" style="width:92px" type="number" inputmode="decimal" step="any" min="0" id="i_parte" value="'+(x.parte||'')+'" placeholder="0" aria-label="Accantonato"><span class="v">€</span></label></div>'+
+      '<div class="lab">Le tue percentuali</div><div class="g">'+c('coeff','Coefficiente','Dipende dal codice ATECO')+c('contributi','Contributi','La percentuale della tua gestione INPS')+c('imposta','Imposta sostitutiva','15%, oppure 5% nei primi cinque anni')+'</div><p class="hint">È una stima: non considera minimi, contributi già versati, saldi e acconti. I numeri giusti li ha il commercialista.</p><button type="button" class="btn full" data-ok style="margin-top:16px">Salva</button>';
+    f.q('[data-ok]').onclick=()=>{const v=k=>{const z=f.q('#i_'+k).value;return z===''?null:Math.max(0,Math.min(100,+z));};DB.put('impostazioni','iva',{coeff:v('coeff'),contributi:v('contributi'),imposta:v('imposta')==null?15:v('imposta'),parte:Object.assign({},s.parte,{[anno]:Math.max(0,+f.q('#i_parte').value||0)})});f.chiudi();render(true);};});
 }
 function scadenzeTipiche(){const t=TODAY(),y=+t.slice(0,4),gia=Object.values(DB.all('scadenze')).map(s=>s.titolo+s.data);let n=0;
   [y,y+1].forEach(a=>[['Imposta sostitutiva: saldo e 1° acconto','-06-30'],['Imposta sostitutiva: 2° acconto','-11-30']].forEach(([titolo,g])=>{const data=a+g;if(data>=t&&!gia.includes(titolo+data)){DB.put('scadenze',uid(),{titolo,data,fatto:false});n++;}}));
@@ -514,8 +529,9 @@ function vImpostazioni(){
   const n=OB().filter(g=>!g.archiviato).length;
   app.innerHTML=bar('Impostazioni','')+
     '<div class="g">'+riga({ic:gi('target'),t:'Obiettivi',v:n,href:'#/elenco'})+riga({ic:gi('bell'),t:'Notifiche',href:'#/impostazioni/notifiche'})+riga({ic:gi('sun-moon'),t:'Aspetto',v:ora[1],href:'#/impostazioni/aspetto'})+'</div>'+
-    '<div class="g" style="margin-top:14px">'+(APP?riga({ic:gi('lock'),t:'Blocco con Face ID',href:'#/impostazioni/sicurezza'}):'')+riga({ic:gi('database-backup'),t:'Copie di sicurezza',href:'#/impostazioni/copie'})+riga({ic:gi('download'),t:'Scarica i tuoi dati',attr:'id="i_exp"',dx:''})+'</div>'+
+    '<div class="g" style="margin-top:14px">'+(APP?riga({ic:gi('lock'),t:'Blocco con Face ID',href:'#/impostazioni/sicurezza'}):'')+riga({ic:gi('check'),t:'Salvataggio',v:DB.queue.length?DB.queue.length+(DB.queue.length===1?' modifica in attesa':' modifiche in attesa'):'Tutto salvato',attr:'id="i_sal"',dx:''})+riga({ic:gi('database-backup'),t:'Copie di sicurezza',href:'#/impostazioni/copie'})+riga({ic:gi('download'),t:'Scarica i tuoi dati',attr:'id="i_exp"',dx:''})+'</div>'+
     '<div class="g" style="margin-top:14px">'+riga({ic:gi('log-out'),t:'Esci da MyLife',href:'/logout',dx:''})+'</div>';
+  $('#i_sal').onclick=async()=>{const ok=await flushNow();toast(ok?'Tutto salvato':'Riprovo appena c\'è rete');render(true);};
   $('#i_exp').onclick=()=>{const b=new Blob([JSON.stringify({esportato:new Date().toISOString(),dati:DB.data,briefing:BR.read()},null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='mylife-'+TODAY()+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);};
 }
 /* ---- temi: i colori stanno in tema.css. Scelta in impostazioni/aspetto, copia in localStorage per applicarla prima di disegnare ---- */

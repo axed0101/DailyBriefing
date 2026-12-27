@@ -194,6 +194,8 @@ html,body{overflow-x:hidden;max-width:100%}
 <script src="/fumo.js"></script>
 <script src="/capire.js"></script>
 <script src="/bordo.js"></script>
+<script src="/percorso.js"></script>
+<script src="/comandi.js"></script>
 <script src="/chiedi.js"></script>
 <script>
 'use strict';
@@ -295,8 +297,9 @@ const SETT=()=>Object.assign({limite:85000},DB.get('impostazioni','generali')||{
 /* ---------------- briefing (stessa origine) ---------------- */
 const CAPS=[{g:'rifl',e:'☀️',n:'Riflessione'},{g:'english',e:'🇬🇧',n:'Inglese',s:'si completa con il quiz di ripasso'},{g:'news',e:'📰',n:'Notizie'},{g:'nautica',e:'⛵',n:'Nautica'},{g:'curiosita',e:'🔭',n:'Curiosità'}];
 const BR={iso:null,
-  read(){try{return JSON.parse(localStorage.getItem('briefing.v2')||'{}');}catch(e){return {};}},
-  write(j){try{localStorage.setItem('briefing.v2',JSON.stringify(j));}catch(e){}},
+  /* le schermate lo leggono centinaia di volte: si rilegge solo se è cambiato */
+  read(){let s=null;try{s=localStorage.getItem('briefing.v2')||'{}';}catch(e){return {};}if(s!==this._s){try{this._j=JSON.parse(s);}catch(e){this._j={};}this._s=s;}return this._j;},
+  write(j){this._s=null;try{localStorage.setItem('briefing.v2',JSON.stringify(j));}catch(e){}},
   caps(iso){const d=(this.read().days||{})[iso];return d&&d.capitoli?d.capitoli:null;},
   setCap(iso,g,v){
     const j=this.read();j.days=j.days||{};j.words=j.words||{};
@@ -367,24 +370,31 @@ function hideToast(){$('#toast').classList.remove('on');}
 const ringSvg=(p,size,stroke,col)=>{const r=(size-stroke)/2,c=2*Math.PI*r;p=Math.max(0,Math.min(1,p||0));
   return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 '+size+' '+size+'" style="flex:none" aria-hidden="true"><circle class="ring0" cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" fill="none" stroke-width="'+stroke+'"/>'+(p?'<circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" fill="none" style="stroke:'+col+'" stroke-width="'+stroke+'" stroke-linecap="round" stroke-dasharray="'+(c*p)+' '+c+'" transform="rotate(-90 '+size/2+' '+size/2+')"/>':'')+'</svg>';};
 const libroAttuale=()=>{const l=Object.entries(DB.all('libri')).filter(([,b])=>b.stato==='lettura').sort((a,b)=>(b[1].agg||0)-(a[1].agg||0));return l.length?{id:l[0][0],b:l[0][1]}:null;};
+/* bozze: ciò che scrivi resta sul telefono finché non lo salvi, anche se il foglio si chiude o cambi app */
+const BOZZE={k:'mylife.bozze',leggi(){try{return JSON.parse(localStorage.getItem(this.k)||'{}');}catch(e){return {};}},
+  get(id){return (this.leggi()[id]||{}).v;},set(id,v){const b=this.leggi();if(v)b[id]={t:Date.now(),v};else delete b[id];Object.keys(b).forEach(x=>{if(Date.now()-b[x].t>14*864e5)delete b[x];});try{localStorage.setItem(this.k,JSON.stringify(b));}catch(e){}}};
 /* foglio rapido del diario (dalla home) */
 function diarioSheet(iso){
-  const e=DB.get('diario',iso)||{},faces=['😞','😕','😐','🙂','😄'],en=['🪫','😴','⚖️','⚡','🚀'],st={umore:e.umore,energia:e.energia};
+  const bz=BOZZE.get('diario/'+iso),e=bz||DB.get('diario',iso)||{},faces=['😞','😕','😐','🙂','😄'],en=['🪫','😴','⚖️','⚡','🚀'],st={umore:e.umore,energia:e.energia};
   const scale=(id,arr,v)=>'<div class="scale" data-sc="'+id+'">'+arr.map((f,i)=>'<button type="button" data-v="'+(i+1)+'" class="'+(v===i+1?'on':'')+'" aria-label="'+(i+1)+' su 5">'+f+'</button>').join('')+'</div>';
   const el=document.createElement('div');el.className='sheet';
-  el.innerHTML='<div class="sheetin" role="dialog" aria-label="Diario"><h2>Diario</h2><div class="muted">'+esc(fmtLong(iso))+'</div>'+
+  el.innerHTML='<div class="sheetin" role="dialog" aria-label="Diario"><h2>Diario</h2><div class="muted">'+esc(fmtLong(iso))+(bz?' · bozza non salvata':'')+'</div>'+
     '<label class="f">Umore</label>'+scale('umore',faces,e.umore)+'<label class="f">Energia</label>'+scale('energia',en,e.energia)+
     '<label class="f">Tre righe sulla giornata</label><input class="t" id="ds_1" value="'+esc((e.righe||[])[0])+'" placeholder="Cosa è successo"><input class="t" id="ds_2" style="margin-top:6px" value="'+esc((e.righe||[])[1])+'" placeholder="Cosa ho imparato"><input class="t" id="ds_3" style="margin-top:6px" value="'+esc((e.righe||[])[2])+'" placeholder="Cosa farò domani">'+
     '<label class="f">Gratitudine</label><input class="t" id="ds_g" value="'+esc(e.gratitudine)+'" placeholder="Oggi sono grato per…">'+
     '<div class="two" style="margin-top:14px"><button class="btn sec" type="button" id="ds_no">Chiudi</button><button class="btn" type="button" id="ds_ok">'+(DB.get('diario',iso)?'Aggiorna':'Salva')+'</button></div></div>';
   document.body.appendChild(el);requestAnimationFrame(()=>el.classList.add('on'));
-  const close=()=>{el.classList.remove('on');setTimeout(()=>el.remove(),200);};
-  el.onclick=ev=>{if(ev.target===el)close();};el.querySelector('#ds_no').onclick=close;
-  el.querySelectorAll('[data-sc] button').forEach(b=>b.onclick=()=>{const k=b.parentNode.dataset.sc;st[k]=+b.dataset.v;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));});
+  let salvato=false,mosso=false;const close=()=>{el.classList.remove('on');setTimeout(()=>el.remove(),200);if(mosso&&!salvato)toast('Bozza conservata: riapri il diario per finirla');};
+  const dati=()=>({umore:st.umore||null,energia:st.energia||null,righe:[el.querySelector('#ds_1').value.trim(),el.querySelector('#ds_2').value.trim(),el.querySelector('#ds_3').value.trim()],gratitudine:el.querySelector('#ds_g').value.trim()});
+  const bozza=()=>{mosso=true;BOZZE.set('diario/'+iso,dati());};el.addEventListener('input',bozza);
+  /* il primo tocco fuori chiude solo la tastiera */
+  let scriveva=false;el.addEventListener('pointerdown',ev=>{scriveva=ev.target===el&&el.contains(document.activeElement)&&document.activeElement.tagName==='INPUT';});
+  el.onclick=ev=>{if(ev.target!==el)return;if(scriveva){document.activeElement.blur();scriveva=false;return;}close();};el.querySelector('#ds_no').onclick=close;
+  el.querySelectorAll('[data-sc] button').forEach(b=>b.onclick=()=>{const k=b.parentNode.dataset.sc;st[k]=+b.dataset.v;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));bozza();});
   el.querySelector('#ds_ok').onclick=()=>{
-    const v={umore:st.umore||null,energia:st.energia||null,righe:[el.querySelector('#ds_1').value.trim(),el.querySelector('#ds_2').value.trim(),el.querySelector('#ds_3').value.trim()],gratitudine:el.querySelector('#ds_g').value.trim()};
+    const v=dati();
     if(!v.umore&&!v.energia&&!v.righe.some(Boolean)&&!v.gratitudine){toast('Scrivi almeno qualcosa');return;}
-    DB.put('diario',iso,v);close();toast('Diario salvato');render(true);};
+    DB.put('diario',iso,v);BOZZE.set('diario/'+iso,null);salvato=true;close();toast('Diario salvato');render(true);};
 }
 
 /* ---- calendario e traguardi (dentro Progressi) ---- */

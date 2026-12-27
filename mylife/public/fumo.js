@@ -91,7 +91,7 @@ function fumoOpzioni(){
       '<p class="hint">Per un giorno solo usa «Oggi senza limite», o tocca il giorno nella settimana.</p>';
     const metti=n=>{const l=Math.max(0,Math.min(99,Math.round(n)||0));salva({limite:l,calo:calo?{dal:t,da:l,ogni:calo.ogni,fino:Math.min(calo.fino,l)}:undefined});};
     f.q('#fu_ca').onchange=e=>salva(e.target.checked?{calo:{dal:t,da:lim,ogni:7,fino:0}}:{limite:lim,calo:undefined});
-    const cn=(s,k,a,b)=>{const i=f.q(s);if(i)i.onchange=()=>salva({calo:{dal:t,da:lim,ogni:calo.ogni,fino:calo.fino,[k]:Math.max(a,Math.min(b,Math.round(+i.value)||a))}});};cn('#fu_og','ogni',1,90);cn('#fu_fi','fino',0,99);
+    const cn=(s,k,a,b)=>{const i=f.q(s);if(i)i.onchange=()=>salva({calo:{dal:t,da:lim,ogni:calo.ogni,fino:Math.min(calo.fino,lim),[k]:Math.max(a,Math.min(b,Math.round(+i.value)||a))}});};cn('#fu_og','ogni',1,90);cn('#fu_fi','fino',0,lim);
     f.q('#fu_pr').onchange=e=>salva({prezzo:+e.target.value||null});
     f.qq('[data-d]').forEach(b=>b.onclick=()=>metti(lim+(+b.dataset.d)));
     const i=f.q('.pas input');i.onfocus=()=>i.select();i.onchange=()=>metti(+i.value);i.onkeydown=e=>{if(e.key==='Enter')i.blur();};
@@ -100,11 +100,10 @@ function fumoOpzioni(){
 
 /* ---- Altro: il resto dell'app ---- */
 function vAltro(){
-  const t=TODAY(),sc=Object.values(DB.all('scadenze')).filter(s=>!s.fatto).sort((a,b)=>a.data.localeCompare(b.data))[0],n=fumoN(t),di=Object.keys(DB.all('diario')).length,tr=Object.keys(DB.all('traguardi')).length;
+  const t=TODAY(),sc=Object.values(DB.all('scadenze')).filter(s=>!s.fatto).sort((a,b)=>a.data.localeCompare(b.data))[0],n=fumoN(t);
   app.innerHTML=testata('Altro')+
-    '<div class="g">'+riga({ic:gi('briefcase',SABBIA),t:'Lavoro',s:sc?esc(sc.titolo)+' · '+traQuanto(sc.data).toLowerCase():'Partita IVA e logbook',href:'#/lavoro'})+
+    '<div class="g">'+riga({ic:gi('briefcase',SABBIA),t:'Lavoro',s:sc?esc(sc.titolo)+' · '+traQuanto(sc.data).toLowerCase():'Partita IVA',href:'#/lavoro'})+
       riga({ic:gi('cigarette',FUMO_COL),t:'Fumo',s:n||fumoDal()?'Oggi '+n+(fumoLibero(t)?', senza limite':' di '+fumoLim(t)):'Conta le sigarette e tieni un limite',href:'#/fumo'})+riga({ic:gi('anchor',NAV_COL),t:'A bordo',s:navOggi()?'Attiva: valgono gli obiettivi di bordo':'Obiettivi diversi quando sei in barca',attr:'id="al_b"'})+'</div>'+
-    '<div class="g" style="margin-top:14px">'+riga({ic:gi('notebook-text','#F28DB2'),t:'Diario',s:di?di+(di===1?' giorno scritto':' giorni scritti'):'',href:'#/progressi/diario'})+riga({ic:gi('flag','#FF8F6B'),t:'Traguardi',s:tr?tr+' in corso':'',href:'#/progressi/traguardi'})+riga({ic:gi('clipboard-check','#4CC58C'),t:'Revisione settimanale',href:'#/progressi/revisione'})+'</div>'+
     '<div class="g" style="margin-top:14px">'+riga({ic:gi('sparkles','#F3B52F'),t:'Chiedi',s:'Comandi e domande a parole',attr:'id="al_c"'})+riga({ic:gi('target'),t:'Obiettivi',href:'#/elenco'})+riga({ic:gi('settings'),t:'Impostazioni',href:'#/impostazioni'})+'</div>';
   $('#al_b').onclick=bordoSheet;$('#al_c').onclick=()=>chiediSheet();
 }

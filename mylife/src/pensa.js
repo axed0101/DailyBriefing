@@ -2,7 +2,7 @@
 // Il primo modello è il migliore nelle prove (strumenti/prova-ia); se non risponde o risponde male si passa al secondo.
 import COMANDI from '../public/comandi.js';
 
-export const MODELLI = ['@cf/openai/gpt-oss-120b', '@cf/meta/llama-3.3-70b-instruct-fp8-fast'];
+export const MODELLI = ['@cf/openai/gpt-oss-120b', '@cf/openai/gpt-oss-20b'];
 
 export function messaggi({ contesto, storia, testo }) {
   return [

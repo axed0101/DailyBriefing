@@ -71,7 +71,7 @@ function collegamenti(){
     {t:'Nei giorni in cui ti alleni',no:'negli altri giorni',f:k=>k<REGOLE.INIZIO?null:gym(k),su:['sigarette','umore','energia','sonnoDopo']},
     {t:'Quando completi la giornata',no:'negli altri giorni',f:k=>{const p=M_GIORNO.fatto(k);return p==null?null:p===100;},su:['umore','sigarette','energia']},
     {t:'Nel fine settimana',no:'negli altri giorni',f:we,su:['sigarette','umore','sonno','fatto']},
-    {t:'Quando scrivi il diario',no:'negli altri giorni',f:k=>k<REGOLE.INIZIO?null:!!DB.get('diario',k),su:['sigarette','fatto']}];
+    {t:'Quando scrivi il diario',no:'negli altri giorni',f:k=>k<REGOLE.INIZIO?null:!!DB.get('diario',k),su:['sigarette']}];
   const CHE={sigarette:x=>'fumi '+nIt(x)+' sigarette',umore:x=>'l\'umore è '+nIt(x)+' su 5',energia:x=>'l\'energia è '+nIt(x)+' su 5',fatto:x=>'completi il '+Math.round(x)+'% degli obiettivi',sonno:x=>'dormi '+oreTxt(x),sonnoDopo:x=>'la notte dopo dormi '+oreTxt(x)};
   const val={...M_GIORNO,sonnoDopo:k=>M_GIORNO.sonno(addDays(k,1))},corto={sigarette:nIt,umore:nIt,energia:nIt,fatto:x=>Math.round(x)+'%',sonno:oreTxt,sonnoDopo:oreTxt},out=[];
   SE.forEach(s=>s.su.forEach(m=>{const a=[],b=[];gg.forEach(k=>{const c=s.f(k),v=val[m](k);if(c==null||v==null)return;(c?a:b).push(v);});
