@@ -19,30 +19,17 @@ function annullaChiedi(){
     else if(c==='giorni')DB.put(c,id,v||{});else if(v===null)DB.del(c,id);else DB.put(c,id,v);});
   return true;
 }
-/* ---- senza rete: solo frasi semplici e sicure. Nel dubbio non si fa niente ---- */
-const piatto=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,' ').replace(/[^a-z0-9%,. ]/g,' ').replace(/\s+/g,' ').trim();
-const NUMERI={un:1,uno:1,una:1,due:2,tre:3,quattro:4,cinque:5,sei:6,sette:7,otto:8,nove:9,dieci:10,quindici:15,venti:20,trenta:30,quaranta:40,quarantacinque:45,cinquanta:50,sessanta:60};
-function semplice(testo){
-  const t=piatto(testo),w=t.split(' '),nn=w.map(x=>/^\d+([.,]\d+)?$/.test(x)?parseFloat(x.replace(',','.')):NUMERI[x]).filter(x=>x!=null);
-  if(!t||/\b(non|no|niente|nessun|nessuna|fa|fino|ultima|quando|perche|come|anzi|tranne)\b/.test(t)||nn.length>1||/(lunedi|martedi|mercoledi|giovedi|venerdi|sabato|domenica|domani|settimana|mese|anno|ricorda)/.test(t))return null;
-  const giorno=/\bieri\b/.test(t)?addDays(TODAY(),-1):TODAY();
-  if(/\bmanca\b/.test(t))return [{fai:'dato',cosa:'manca'}];
-  if(/^quant/.test(t)&&/sigarett|fumat/.test(t))return [{fai:'dato',cosa:'sigarette',giorno}];if(/^(quant|qual|chi|cosa|che)\b/.test(t))return null;
-  if(/^(aggiungi|segna|togli|ho fumato|fumat[ae])\b/.test(t)&&/sigarett|fumat/.test(t))return [{fai:'sigarette',numero:nn[0]||1,modo:/^togli/.test(t)?'togli':'aggiungi',giorno}];
-  const g=OB().filter(x=>!x.archiviato).find(x=>t.includes(piatto(x.n)))||(/\bstudiato\b/.test(t)&&OB().find(x=>x.id==='yachtmaster'))||(/\b(letto|pagine)\b/.test(t)&&OB().find(x=>x.legame==='lettura'))||(/\ballenat/.test(t)&&OB().find(x=>x.legame==='allenamento'));
-  if(!g||!/^(ho|mi sono|aggiungi|segna|fatto|fatta)\b/.test(t))return null;
-  if(g.obj)return nn.length?[{fai:'quantita',obiettivo:g.id,numero:/\bor[ae]\b/.test(t)?nn[0]*60+(/mezz/.test(t)?30:0):nn[0],modo:'aggiungi',giorno}]:null;
-  return [{fai:'segna',obiettivo:g.id,modo:'fatto',giorno}];
-}
-/* → {azioni, risposta} */
+/* → {azioni, risposta}. Le frasi comuni le capisce il telefono, subito; le altre l'assistente sul sito */
 async function capisciFrase(testo,storia){
-  if(!navigator.onLine)return {azioni:semplice(testo),fuori:true};
-  try{
+  const qui=COMANDI.semplice(archivioQui(),testo);if(qui)return qui;
+  let perche='guasto';
+  if(!navigator.onLine)perche='rete';
+  else try{
     const c=new AbortController(),t=setTimeout(()=>c.abort(),20000);
     const r=await fetch('/api/chiedi',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({testo,storia,contesto:COMANDI.contesto(archivioQui())}),signal:c.signal});clearTimeout(t);
-    if(r.ok)return await r.json();
-  }catch(e){}
-  return {azioni:semplice(testo),fuori:true};
+    if(r.ok)return await r.json();perche=((await r.json().catch(()=>null))||{}).perche||'guasto';
+  }catch(e){if(e.name!=='AbortError')perche='rete';}
+  return {azioni:[],risposta:COMANDI.scusa(perche)};
 }
 const ESEMPI=['Cosa mi manca oggi?','Ieri ho letto 20 pagine e studiato un\'ora','Quanto ho fumato questa settimana?','Domani alle 10 ricordami di chiamare il cantiere','Come sto andando?'];
 let dialogo=[];
@@ -59,8 +46,7 @@ function chiediSheet(){
   const giu=()=>{const d=f.q('.dial');d.scrollTop=d.scrollHeight;};
   const manda=async x=>{x=x.trim().slice(0,500);if(!x||pensa)return;const storia=dialogo.slice(-8).map(m=>[m.io?'io':'lei',m.t]);dialogo.push({io:true,t:x});pensa=true;f.ridisegna();giu();
     const r=await capisciFrase(x,storia);pensa=false;
-    if(!r.azioni&&!r.risposta){dialogo.push({t:r.fuori?'Adesso l\'assistente non risponde. Da solo capisco frasi semplici, come «aggiungi una sigaretta» o «ho letto 20 pagine».':'Non ho capito, prova a dirlo in un altro modo.'});}
-    else{
+    {
       const A=archivioQui(),e=COMANDI.esegui(A,r.azioni||[]);if(A.prima.size)ultimaChiedi=A.prima;
       if(e.vai){f.chiudi();if(e.testo)dialogo.push({t:e.testo});if(e.vai.startsWith('timer:')){const g=obDi(e.vai.slice(6));if(g){pomoInizia(g.id);location.hash=rottaTimer(g);}}else if(e.vai[0]==='/')location.href=e.vai;else location.hash=e.vai;return;}
       dialogo.push({t:e.testo||r.risposta||'Non ho capito, prova a dirlo in un altro modo.',annulla:A.prima.size>0});

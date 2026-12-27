@@ -37,10 +37,10 @@ export async function apiChiedi(req, env, url, json) {
   const testo = String((q && q.testo) || '').trim().slice(0, 500);
   if (!testo) return json({ errore: 'manca il testo' }, 400);
   const storia = Array.isArray(q.storia) ? q.storia.filter(x => Array.isArray(x) && typeof x[1] === 'string').slice(-8) : [];
-  if (!env.AI) return json({ errore: 'assistente non disponibile' }, 503);
+  const esito = {}, chiedi = async contesto => env.AI ? pensa(env.AI, { contesto, storia, testo }, undefined, esito) : null;
   if (!q.esegui) {
-    const r = await pensa(env.AI, { contesto: String(q.contesto || '').slice(0, 12000), storia, testo });
-    return r ? json({ azioni: r.azioni, risposta: r.risposta }) : json({ errore: 'assistente non disponibile' }, 503);
+    const r = await chiedi(String(q.contesto || '').slice(0, 12000));
+    return r ? json({ azioni: r.azioni, risposta: r.risposta }) : json({ errore: 'assistente non disponibile', perche: esito.perche || 'guasto' }, 503);
   }
   const A = await apriArchivio(env, url), ultimo = await leggi(env.DB, 'segreti', 'annulla');
   A.annulla = () => {
@@ -49,8 +49,8 @@ export async function apiChiedi(req, env, url, json) {
     A.annullato = true;
     return true;
   };
-  const r = await pensa(env.AI, { contesto: COMANDI.contesto(A), storia, testo });
-  if (!r) return json({ errore: 'assistente non disponibile' }, 503);
+  const r = COMANDI.semplice(A, testo) || await chiedi(COMANDI.contesto(A));
+  if (!r) return json({ testo: COMANDI.scusa(esito.perche || 'guasto', env.FUSO || 'Europe/Rome'), domanda: false, cambiato: false }); // Siri lo legge così com'è
   const e = COMANDI.esegui(A, r.azioni.filter(x => !['apri', 'timer'].includes(x.fai)));
   await salva(env, A);
   if (A.annullato) await scrivi(env.DB, 'segreti', 'annulla', { t: 0 });

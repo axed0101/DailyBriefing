@@ -18,7 +18,7 @@ const testoDi = r => typeof r === 'string' ? r : r && r.choices ? r.choices[0].m
 const promette = c => !c.azioni.length && /\b(ho|hai|è stat[oa]|sono stat[ei]|fatto)\b[^?]*\b(registrat|segnat|aggiunt|annotat|salvat|tolt|rimoss|impostat|spostat|cancellat|aggiornat)[oaie]\b/i.test(c.risposta) && !/\bnon\b/i.test(c.risposta);
 
 /* → {azioni, risposta, modello} oppure null */
-export async function pensa(AI, domanda, modelli = MODELLI) {
+export async function pensa(AI, domanda, modelli = MODELLI, esito = {}) {
   for (const m of modelli) {
     try {
       const chiama = altri => AI.run(m, { messages: [...messaggi(domanda), ...altri], max_tokens: 1200, temperature: 0, response_format: { type: 'json_object' }, ...(m.includes('gpt-oss') ? { reasoning_effort: 'low' } : {}) });
@@ -30,7 +30,11 @@ export async function pensa(AI, domanda, modelli = MODELLI) {
       }
       if (c) return { ...c, modello: m, neuroni: r.usage && r.usage.neurons };
       console.log('chiedi: risposta non valida', m);
-    } catch (e) { console.log('chiedi:', m, String(e && e.message).slice(0, 160)); }
+    } catch (e) {
+      // quota gratuita del giorno finita (errore 4006): è di tutto l'account, inutile provare con un altro modello
+      if (/4006|daily free allocation/.test(String(e && e.message))) { esito.perche = 'quota'; return null; }
+      console.log('chiedi:', m, String(e && e.message).slice(0, 160));
+    }
   }
   return null;
 }
