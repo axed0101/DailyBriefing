@@ -1,5 +1,3 @@
-const B=`https://api.cloudflare.com/client/v4/accounts/${process.env.CF_CONTO}/ai`,H={Authorization:`Bearer ${process.env.CF_TOKEN}`,'Content-Type':'application/json'};
-const r=await fetch(B+'/models/search?per_page=100&task=Text%20Generation',{headers:H}),j=await r.json();
-console.log('elenco',r.status,JSON.stringify(j.errors));
-for(const m of j.result||[])console.log(m.name,JSON.stringify((m.properties||[]).filter(p=>!/terms|info|lora/.test(p.property_id)).map(p=>[p.property_id,p.value])).slice(0,420));
-for(const m of ['@cf/openai/gpt-oss-120b','@cf/meta/llama-3.3-70b-instruct-fp8-fast']){const t=Date.now(),x=await fetch(B+'/run/'+m,{method:'POST',headers:H,body:JSON.stringify({messages:[{role:'user',content:'Rispondi solo: ciao'}],max_tokens:200})});console.log(m,x.status,Date.now()-t,'ms',(await x.text()).slice(0,700));}
+const ai=async(m,i)=>{const t=Date.now(),r=await fetch('http://localhost:8799/',{method:'POST',body:JSON.stringify({m,i})}).then(r=>r.json()).catch(e=>({e:String(e)}));r.ms=Date.now()-t;return r;};
+for(const m of ['@cf/openai/gpt-oss-120b','@cf/openai/gpt-oss-20b','@cf/meta/llama-3.3-70b-instruct-fp8-fast','@cf/google/gemma-4-26b-a4b-it','@cf/zai-org/glm-5.3-flash','@cf/qwen/qwen3-30b-a3b-fp8','@cf/mistralai/mistral-small-3.1-24b-instruct'])
+  console.log(m,JSON.stringify(await ai(m,{messages:[{role:'user',content:'Rispondi solo: ciao'}],max_tokens:300})).slice(0,600));
