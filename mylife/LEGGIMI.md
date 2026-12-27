@@ -5,7 +5,7 @@ L'app personale di Alessio, in cinque sezioni: Oggi, Allenamento, Studio, Progre
 ## Come è fatta
 - `public/`: l'app, una sola pagina, con il manifest e le icone per la schermata Home:
   - `index.html`: archivio, funzioni comuni, lettura, diario, notifiche, navigazione;
-  - `nuova.js`: Oggi, scheda e modifica degli obiettivi, Studio, Progressi, Lavoro, Impostazioni;
+  - `nuova.js`: Oggi, scheda e modifica degli obiettivi, Studio, Progressi, Impostazioni;
   - `regole.js`: cosa è previsto in un giorno, quanto è fatto, la serie. Lo usano sia l'app sia il server (`src/promemoria.js`): le regole si cambiano solo qui;
   - `capire.js`: grafici, collegamenti tra i dati, revisione già compilata, sonno e peso da Apple Salute (raccolta `salute`);
   - `bordo.js`: logbook (raccolta `navigazioni`) e modalità a bordo (`impostazioni/bordo`, campo `dove` degli obiettivi);
@@ -39,6 +39,15 @@ Il programma viene dal repository `axed0101/GymApp` (`data.json`, il foglio Exce
 Lo script scrive `mylife/public/piano-allenamento.json` (13 settimane, 4 sessioni a settimana, 43 schede tecniche). In MyLife le sessioni cadono di lunedì, martedì, giovedì e venerdì, contando dalla data di inizio scelta in Allenamento → Impostazioni del programma. I carichi usati e le note finiscono nella raccolta `allenamenti` del database.
 
 Il codice della sezione sta in `mylife/public/allenamento.js`, separato da `index.html`: la sezione Allenamento si sviluppa in una chat dedicata, che modifica solo `allenamento.js`, `piano-allenamento.json` e `strumenti/converti_gymapp.py`.
+
+## Lavoro (per stagioni)
+
+La sezione Lavoro si sviluppa in una chat dedicata, che modifica `mylife/public/lavoro.js` (pagine), `mylife/public/stagione.js` (calcoli, usati anche dal server) e il blocco «Lavoro» in fondo a `mylife/public/tema.css`.
+
+- Raccolte: `uscite` (l'uscita con clienti, mance, sunset, orari), `provvigioni` (collegate con `uscita`), `fatture`, `stagioni` (contratto, tasse e incassi di ogni anno). I campi sono descritti in testa a `stagione.js`.
+- Le mance si leggono sempre con `STAGIONE.mance(u)`: le uscite più vecchie ne hanno una sola, nel campo `mancia`.
+- La pagina si apre sull'anno in corso; da ottobre si può preparare quello dopo.
+- I dati personali non vanno mai nel repository, che è pubblico: `src/consegna.js` li porta nel database da un file cifrato in `public/consegne/`, una volta sola. `/consegna.pub` dice quali sono arrivati.
 
 ## Notifiche (attive)
 MyLife manda notifiche web proprie (Web Push), senza Promemoria né Comandi Rapidi.
