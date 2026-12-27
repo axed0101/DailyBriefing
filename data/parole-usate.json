@@ -310,7 +310,12 @@
   "To laze around",
   "To stretch your legs",
   "A stroll",
-  "A breather"
+  "A breather",
+  "A lie-in",
+  "To binge-watch",
+  "To put your feet up",
+  "A couch potato",
+  "Snug"
  ],
  "nautici": [
   "Leech",
@@ -757,7 +762,17 @@
   "Towline",
   "High water",
   "Abaft",
-  "Spark plug"
+  "Spark plug",
+  "Falling tide",
+  "Anchor bend",
+  "Hoist",
+  "Whaler",
+  "To row",
+  "Engine log",
+  "Grappling hook",
+  "Amidships",
+  "Multihull",
+  "Fitting-out basin"
  ],
  "grammatica": [
   "Mixed conditionals",
@@ -804,7 +819,8 @@
   "Esprimere lo scopo: to, in order to, so that",
   "Preposizione + verbo in -ing (look forward to, before, without)",
   "Verbi di percezione: see, hear, watch + -ing o infinito",
-  "Just, already, yet, still"
+  "Just, already, yet, still",
+  "Nomi non numerabili: advice, information, luggage, news"
  ],
  "modi_di_dire": [
   "To cut corners",
@@ -851,7 +867,8 @@
   "To be in it for the long haul",
   "To be in someone's good books",
   "The more, the merrier",
-  "To be on cloud nine"
+  "To be on cloud nine",
+  "To be at a loose end"
  ],
  "barche_vela": [
   "Outremer 51",
@@ -898,7 +915,8 @@
   "Hanse 418",
   "Solaris 44",
   "Grand Soleil 42 LC",
-  "Jeanneau Sun Odyssey 350"
+  "Jeanneau Sun Odyssey 350",
+  "Bali 4.4"
  ],
  "barche_motore": [
   "Riva Aquarama",
@@ -945,7 +963,8 @@
   "Riva 76' Bahamas",
   "Pardo 38",
   "Sanlorenzo SX76",
-  "Azimut Seadeck 6"
+  "Azimut Seadeck 6",
+  "Cranchi A46 Luxury Tender"
  ],
  "riflessioni": [
   "Montaigne – Il nostro grande e glorioso capolavoro è vivere a proposito (vita)",
@@ -978,7 +997,8 @@
   "Rainer Maria Rilke – Sii paziente verso tutto ciò che è irrisolto nel tuo cuore (pazienza e domande)",
   "Kahlil Gibran – È quando dai di te stesso che dai davvero (generosità e dono)",
   "Charles Dickens – Onorerò il Natale nel mio cuore (Natale e bontà)",
-  "Epitteto – Gli uomini sono turbati non dalle cose, ma dalle opinioni sulle cose (atteggiamento e giudizi)"
+  "Epitteto – Gli uomini sono turbati non dalle cose, ma dalle opinioni sulle cose (atteggiamento e giudizi)",
+  "Jacques-Yves Cousteau – Il mare, una volta che ha lanciato il suo incantesimo (il mare e la meraviglia)"
  ],
  "curiosita": {
   "ai": [
@@ -1005,7 +1025,8 @@
    "Premio Loebner (1991-2019)",
    "Filtro bayesiano anti-spam di Paul Graham («A Plan for Spam», 2002)",
    "Illiac Suite, prima musica composta da un computer (Hiller e Isaacson, 1957)",
-   "AARON di Harold Cohen, il programma che dipingeva (1973-2016)"
+   "AARON di Harold Cohen, il programma che dipingeva (1973-2016)",
+   "Backpropagation di Rumelhart, Hinton e Williams (Nature 1986)"
   ],
   "nautica": [
    "Port e starboard: origine dei nomi (steerboard, larboard)",
@@ -1031,7 +1052,8 @@
    "Triangolo delle Bermuda e le verifiche di Larry Kusche (1975)",
    "Naufragio della Santa María di Colombo, Natale 1492 (La Navidad)",
    "Perché in inglese le navi sono «she» (Lloyd's List passa a «it» nel 2002)",
-   "Sydney Hobart del 1998: la tempesta e le nuove regole di sicurezza"
+   "Sydney Hobart del 1998: la tempesta e le nuove regole di sicurezza",
+   "Grande corsa del tè del 1866 (Ariel e Taeping, 99 giorni)"
   ],
   "scienza": [
    "DNA: circa due metri in ogni cellula",
@@ -1057,7 +1079,8 @@
    "Riflesso fotico dello starnuto",
    "Perché le conifere restano verdi d'inverno",
    "Sonnolenza post-prandiale e il mito del triptofano",
-   "Perché il ghiaccio galleggia (densità, 4 °C)"
+   "Perché il ghiaccio galleggia (densità, 4 °C)",
+   "Perché il mare è salato (sali dai fiumi e dalle sorgenti idrotermali, 35 g/l)"
   ],
   "spazio": [
    "Su Venere il giorno dura più dell'anno",
@@ -1083,10 +1106,12 @@
    "I 382 kg di campioni lunari Apollo",
    "Earthrise, la foto dell'Apollo 8 (24 dicembre 1968)",
    "Stella di Betlemme e la congiunzione Giove-Saturno di Keplero (7 a.C.)",
-   "Huygens atterra su Titano (separazione 25 dicembre 2004, atterraggio 14 gennaio 2005)"
+   "Huygens atterra su Titano (separazione 25 dicembre 2004, atterraggio 14 gennaio 2005)",
+   "Sputnik, effetto Doppler e il sistema Transit, antenato del GPS (APL 1957-1964)"
   ],
   "astrofisica": [
-   "Limite di Chandrasekhar, calcolato in nave verso l'Inghilterra (1930)"
+   "Limite di Chandrasekhar, calcolato in nave verso l'Inghilterra (1930)",
+   "Eclissi del 1919 ed esperimento di Eddington: la luce piegata dal Sole"
   ]
  },
  "fisco": [
@@ -1114,7 +1139,8 @@
   "Benetti B.Yond 37M (37 m, explorer)",
   "Custom Line 120 (37 m)",
   "Baglietto DOM133 (41 m)",
-  "Sunseeker 100 Yacht (30 m)"
+  "Sunseeker 100 Yacht (30 m)",
+  "Nautor Swan Alloy 44 (43,5 m, alluminio, in allestimento)"
  ],
  "notizie": [
   "2026-12-20 – Naufragio a Lampedusa, 19 morti",
@@ -1135,6 +1161,29 @@
   "2026-12-25 – Hormuz: altre petroliere colpite da mine",
   "2026-12-26 – Fine della tregua di Natale, leva russa 2027",
   "2026-12-26 – Urbi et Orbi di Leone XIV",
-  "2026-12-26 – Partenza della Sydney Hobart 2026"
+  "2026-12-26 – Partenza della Sydney Hobart 2026",
+  "2026-12-27 – Attacchi russi su Kiev dopo la tregua, senza riscaldamento",
+  "2026-12-27 – Finlandia e Polonia: nuove violazioni dello spazio aereo",
+  "2026-12-27 – Giappone paga il 57% in più per le truppe USA",
+  "2026-12-27 – Cipro del Nord: governo pro-riunificazione",
+  "2026-12-27 – Decreto aiuti Ucraina, la Lega chiede stop alle armi",
+  "2026-12-27 – Primarie del centrosinistra: filtro per i candidati",
+  "2026-12-27 – Pericolo valanghe grado 4 sulle Alpi",
+  "2026-12-27 – Sardegna paga le tasse universitarie",
+  "2026-12-27 – Distretto del cibo Nord Sardegna: 11 milioni",
+  "2026-12-27 – Bolide nel cielo della Sardegna a Natale",
+  "2026-12-27 – macOS 27 su Raspberry Pi 5",
+  "2026-12-27 – Cina: multe sulle terre rare",
+  "2026-12-27 – Neutrino-2, modello AI da 4,8 GB",
+  "2026-12-27 – Things con ChatGPT e Claude",
+  "2026-12-27 – Euro verso l'anno peggiore dal 2015",
+  "2026-12-27 – Wall Street e il rally di Natale",
+  "2026-12-27 – Sydney Hobart giorno 2: Tribeca Loyal verso Bass",
+  "2026-12-27 – Barca a vela Emma salva 19 persone nel Golfo di Aden",
+  "2026-12-27 – FIV: 160.000 tesserati nel 2026",
+  "2026-12-27 – Babbuini e il piacere di imparare",
+  "2026-12-27 – Statine prima dei 40 anni",
+  "2026-12-27 – ISS: passeggiata spaziale rinviata al 27",
+  "2026-12-27 – Vega-C VV31 con IRIDE il 28 dicembre"
  ]
 }
