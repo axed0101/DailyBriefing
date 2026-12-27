@@ -1,0 +1,28 @@
+name: MyLife prova AI
+
+# Prova l'assistente «Chiedi» con frasi inventate sui modelli di Cloudflare Workers AI. Non pubblica niente e non legge dati veri.
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["mylife/strumenti/prova-ia/**", ".github/workflows/mylife-ia.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mylife-ia
+  cancel-in-progress: true
+
+jobs:
+  prova:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_CONTO: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: node mylife/strumenti/prova-ia/prova.mjs
