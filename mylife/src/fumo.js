@@ -11,8 +11,8 @@ import { oggiRoma } from './promemoria.js';
 
 const { FUMO } = REGOLE;
 
-async function stato(db) {
-  const oggi = oggiRoma(), domani = new Date(Date.parse(oggi + 'T00:00:00Z') + 864e5).toISOString().slice(0, 10);
+async function stato({ DB: db, FUSO }) {
+  const oggi = oggiRoma(FUSO), domani = new Date(Date.parse(oggi + 'T00:00:00Z') + 864e5).toISOString().slice(0, 10);
   const r = await db.prepare("SELECT col, id, data FROM docs WHERE (col = 'fumo' AND id IN (?1, ?2)) OR (col = 'impostazioni' AND id = 'fumo')").bind(oggi, domani).all();
   const di = (col, id) => { const x = r.results.find(y => y.col === col && y.id === id); return x ? JSON.parse(x.data) : null; };
   const imp = di('impostazioni', 'fumo'), g = di('fumo', oggi);
@@ -21,7 +21,7 @@ async function stato(db) {
 }
 
 export async function apiFumo(req, env, json) {
-  if (req.method === 'GET') return json(await stato(env.DB));
+  if (req.method === 'GET') return json(await stato(env));
   if (req.method !== 'POST') return json({ errore: 'metodo non ammesso' }, 405);
   let q;
   try { q = JSON.parse((await req.text()).slice(0, 500)); } catch { return json({ errore: 'JSON non valido' }, 400); }
@@ -32,5 +32,5 @@ export async function apiFumo(req, env, json) {
   if (v === null) await env.DB.prepare("UPDATE docs SET data = json_remove(data, ?2), updated = ?3 WHERE col = 'fumo' AND id = ?1").bind(data, dove, ora).run();
   else await env.DB.prepare(`INSERT INTO docs (col, id, data, updated) VALUES ('fumo', ?1, json_set('{"s":{}}', ?2, json(?3)), ?4)
     ON CONFLICT(col, id) DO UPDATE SET data = json_set(docs.data, ?2, json(?3)), updated = excluded.updated`).bind(data, dove, JSON.stringify(v), ora).run();
-  return json(await stato(env.DB));
+  return json(await stato(env));
 }

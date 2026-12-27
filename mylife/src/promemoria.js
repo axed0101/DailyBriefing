@@ -21,7 +21,8 @@
 import REGOLE from '../public/regole.js';
 
 const enc = new TextEncoder();
-const FUSO = 'Europe/Rome';
+const FUSO = 'Europe/Rome'; // quello di casa; in viaggio vale quello del telefono (env.FUSO, messo da src/worker.js)
+export const fusoBuono = f => { try { return typeof f === 'string' && f.length < 50 && !!new Intl.DateTimeFormat('en-GB', { timeZone: f }); } catch { return false; } };
 const GYM_OFF = [0, 1, 3, 4]; // sessioni del programma: lunedì, martedì, giovedì, venerdì
 
 const ORA_SCADENZE = '09:00';
@@ -33,13 +34,13 @@ async function sha256(t) {
 
 // ---- date in formato AAAA-MM-GG, calcolate in UTC per non avere sorprese con l'ora legale
 // data e ora attuali a Roma: { iso: 'AAAA-MM-GG', hm: 'HH:MM' }
-function adessoRoma(piu = 0) {
-  const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: FUSO, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+function adessoRoma(piu = 0, fuso = FUSO) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: fuso || FUSO, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
     .formatToParts(new Date(Date.now() + piu * 60000)).map(x => [x.type, x.value]));
   return { iso: `${p.year}-${p.month}-${p.day}`, hm: `${p.hour}:${p.minute}` };
 }
 export { adessoRoma };
-export const oggiRoma = () => new Intl.DateTimeFormat('en-CA', { timeZone: FUSO, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+export const oggiRoma = fuso => new Intl.DateTimeFormat('en-CA', { timeZone: fuso || FUSO, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 const utc = iso => { const [y, m, d] = iso.split('-').map(Number); return Date.UTC(y, m - 1, d); };
 const isoDi = ms => new Date(ms).toISOString().slice(0, 10);
 export const addGiorni = (iso, n) => isoDi(utc(iso) + n * 864e5);
@@ -56,13 +57,19 @@ export async function scrivi(db, col, id, dati) {
   await db.prepare('INSERT INTO docs (col, id, data, updated) VALUES (?, ?, ?, ?) ON CONFLICT(col, id) DO UPDATE SET data = excluded.data, updated = excluded.updated')
     .bind(col, id, JSON.stringify(dati), Date.now()).run();
 }
+/* cambia solo le voci indicate dentro un documento (merge patch: null toglie la voce), senza riscrivere il resto */
+export async function ritocca(db, col, id, patch) {
+  const p = JSON.stringify(patch);
+  await db.prepare(`INSERT INTO docs (col, id, data, updated) VALUES (?1, ?2, json_patch('{}', ?3), ?4)
+    ON CONFLICT(col, id) DO UPDATE SET data = json_patch(docs.data, ?3), updated = excluded.updated`).bind(col, id, p, Date.now()).run();
+}
 export async function tutti(db, col) {
   const r = await db.prepare('SELECT id, data FROM docs WHERE col = ?').bind(col).all();
   return r.results.map(x => [x.id, JSON.parse(x.data)]);
 }
 
 // ---- sessione di allenamento di un giorno (stessa regola di allenamento.js, spostamenti compresi)
-function sessioneDi(iso, piano, imp) {
+export function sessioneDi(iso, piano, imp) {
   if (!piano) return null;
   const inizio = imp.inizio || '2026-12-21', mv = imp.spostamenti || {};
   let w, gi;
@@ -75,13 +82,13 @@ function sessioneDi(iso, piano, imp) {
   }
   if (w < 0) return undefined; // programma non ancora iniziato: si usano i giorni fissi
   const s = piano.settimane[w];
-  return s && s.giorni[gi] ? s.giorni[gi] : null;
+  return s && s.giorni[gi] ? { titolo: s.giorni[gi].titolo, k: `s${w + 1}-g${gi + 1}` } : null;
 }
-const titoloSess = s => s.titolo.replace(/^(Day\s*\d+|Session\s*\w+)\s*[–-]\s*/i, '').replace(/^Session\s*(\w+)\s*\((.*)\)$/i, '$2');
+export const titoloSess = s => s.titolo.replace(/^(Day\s*\d+|Session\s*\w+)\s*[–-]\s*/i, '').replace(/^Session\s*(\w+)\s*\((.*)\)$/i, '$2');
 
-async function caricaPiano(env, url) {
+export async function caricaPiano(env, url) {
   try {
-    const r = await env.ASSETS.fetch(new Request(new URL('/piano-allenamento.json', url)));
+    const r = await env.ASSETS.fetch(new Request(new URL('/sessioni.json', url)));
     return r.ok ? await r.json() : null;
   } catch { return null; }
 }
@@ -97,25 +104,30 @@ export async function caricaObiettivi(db) {
 const dovePorta = g => ({ briefing: '/briefing/', allenamento: '/#/allenamento', lettura: '/#/studio/lettura', diario: '/#/diario' })[g.legame] || `/#/obiettivo/${g.id}`;
 const FRASI = { briefing: 'Il briefing di oggi ti aspetta.', allenamento: 'È ora di allenarsi.', diario: 'Due minuti per chiudere la giornata.' };
 
-/* la giornata di oggi o di un altro giorno, con tutto ciò che decide cosa è previsto */
-export async function giornataDi(env, url, iso) {
-  const db = env.DB;
-  const [impAll, giorno, lista, diario, piano, bordo] = await Promise.all([
-    leggi(db, 'impostazioni', 'allenamento'), leggi(db, 'giorni', iso), caricaObiettivi(db), leggi(db, 'diario', iso), caricaPiano(env, url), leggi(db, 'impostazioni', 'bordo')]);
-  const s = sessioneDi(iso, piano, impAll || {});
-  return { giornata: REGOLE.giornata(lista, iso, { giorno, diario: !!diario, palestra: s === undefined ? undefined : !!s, bordo: REGOLE.aBordo(bordo, iso) }), sess: s ? { nome: titoloSess(s) } : null };
+/* tutto ciò che decide le giornate da un giorno a un altro, letto con una sola richiesta al database */
+export async function carica(env, url, da, a) {
+  const [r, piano] = await Promise.all([env.DB.prepare(`SELECT col, id, data FROM docs WHERE col IN ('impostazioni', 'obiettivi', 'scadenze', 'promemoria')
+    OR (col = 'giorni' AND id BETWEEN ?1 AND ?2) OR (col = 'diario' AND id BETWEEN ?1 AND ?2)`).bind(da, a).all(), caricaPiano(env, url)]);
+  const c = { impostazioni: {}, obiettivi: {}, scadenze: {}, promemoria: {}, giorni: {}, diario: {} };
+  for (const x of r.results) c[x.col][x.id] = x.col === 'diario' ? true : JSON.parse(x.data);
+  const ob = Object.entries(c.obiettivi).map(([id, g]) => ({ ...g, id }));
+  return { ...c, piano, lista: ob.length ? ob : REGOLE.daVecchie(c.impostazioni.obiettivi, c.impostazioni.promemoria) };
+}
+export function giornataDa(c, iso) {
+  const s = sessioneDi(iso, c.piano, c.impostazioni.allenamento || {});
+  return { giornata: REGOLE.giornata(c.lista, iso, { giorno: c.giorni[iso], diario: !!c.diario[iso], palestra: s === undefined ? undefined : !!s, bordo: REGOLE.aBordo(c.impostazioni.bordo, iso) }), sess: s ? { nome: titoloSess(s) } : null };
 }
 
-export async function daRicordare(env, url, iso, adatta = true) {
-  const db = env.DB;
-  const [imp, scadenze, manuali, { giornata: oggi, sess }] = await Promise.all([leggi(db, 'impostazioni', 'promemoria'), tutti(db, 'scadenze'), tutti(db, 'promemoria'), giornataDi(env, url, iso)]);
+export async function daRicordare(env, url, iso, adatta = true) { return daRicordareDa(await carica(env, url, iso, iso), iso, adatta, env.FUSO); }
+export function daRicordareDa(c, iso, adatta, fuso) {
+  const imp = c.impostazioni.promemoria, scadenze = Object.entries(c.scadenze), manuali = Object.entries(c.promemoria), { giornata: oggi, sess } = giornataDa(c, iso);
   const orari = (imp && imp.orari) || {}, spenti = (imp && imp.spenti) || {};
   const out = [];
   // "quando" in italiano naturale ("20 dicembre 2026 alle 21:30"): Comandi Rapidi lo legge come un'unica data con l'ora;
   // con "20/12/2026 21:30" riconosceva la data senza l'ora. "quando_iso" per altri usi.
   const MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
   // iOS rifiuta un avviso nel passato: se l'orario è già passato, l'avviso arriva fra 5 minuti
-  const ora0 = adessoRoma(), fra5 = adessoRoma(5);
+  const ora0 = adessoRoma(0, fuso), fra5 = adessoRoma(5, fuso);
   const voce = (id, titolo, data, ora, altro = {}) => {
     if (adatta && (data < ora0.iso || (data === ora0.iso && ora <= ora0.hm))) { data = fra5.iso; ora = fra5.hm; }
     const [y, m, d] = data.split('-');
@@ -170,10 +182,9 @@ export async function segnaFatto(db, id) {
   if (m) {
     const [, iso, h] = m, ob = (await caricaObiettivi(db)).find(x => x.id === h);
     if (!ob || ob.legame === 'briefing') return false;
-    const g = (await leggi(db, 'giorni', iso)) || {};
-    g.abitudini = Object.assign({}, g.abitudini, { [h]: true });
-    if (ob.obj) g.misure = Object.assign({}, g.misure, { [h]: Math.max((g.misure || {})[h] || 0, ob.obj) });
-    await scrivi(db, 'giorni', iso, g);
+    const patch = { abitudini: { [h]: true }, saltati: { [h]: null } };
+    if (ob.obj) patch.misure = { [h]: Math.max((((await leggi(db, 'giorni', iso)) || {}).misure || {})[h] || 0, ob.obj) };
+    await ritocca(db, 'giorni', iso, patch);
     return true;
   }
   if ((m = id.match(/^scad\.(.+)$/))) {
@@ -242,7 +253,7 @@ export async function rimanda(env, iso) {
 
 // ---- riepilogo per i widget: solo lo stato delle spunte, niente testo del diario, note o soldi.
 export async function riepilogoWidget(env, url) {
-  const db = env.DB, oggi = oggiRoma();
+  const db = env.DB, oggi = oggiRoma(env.FUSO);
   const [giorni, diari, lista, impAll, piano, libri, bordo] = await Promise.all([
     tutti(db, 'giorni'), db.prepare('SELECT id FROM docs WHERE col = ?').bind('diario').all(), caricaObiettivi(db),
     leggi(db, 'impostazioni', 'allenamento'), caricaPiano(env, url), tutti(db, 'libri'), leggi(db, 'impostazioni', 'bordo'),

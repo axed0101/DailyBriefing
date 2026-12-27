@@ -27,14 +27,14 @@
   function mostra(iso){} /* il riquadro «Spunta il promemoria» è spento: MyLife non usa più Promemoria */
   async function sync(){
     var iso=giorno();if(!iso)return;
-    var c=capitoli(iso),k=JSON.stringify(c);if(k===ultimo)return;ultimo=k;
-    if(!Object.keys(c).length)return; /* niente su questo telefono: non cancellare quelli salvati altrove */
+    var c=capitoli(iso),k=JSON.stringify(c);if(k===ultimo)return;
+    /* solo i capitoli cambiati da qui: quelli segnati su un altro telefono restano */
+    var prima=ultimo?JSON.parse(ultimo):{},d={};CAPS.forEach(function(x){if(!!c[x]!==!!prima[x])d[x]=!!c[x];});ultimo=k;
+    if(!Object.keys(d).length)return;
     try{
-      var r=await fetch('/api/docs/giorni/'+iso,{cache:'no-store'});
-      var g=r.ok?((await r.json()).data||{}):{};
-      g.capitoli=c;
-      await fetch('/api/docs/giorni/'+iso,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(g),keepalive:true});
-    }catch(e){ultimo='';return;}
+      var r=await fetch('/api/docs/giorni/'+iso,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({capitoli:d}),keepalive:true});
+      if(!r.ok)throw 0;
+    }catch(e){ultimo=JSON.stringify(prima);return;}
     if(CAPS.every(function(x){return c[x];})){
       if(attivo===null){try{attivo=(await fetch('/api/docs/impostazioni/promemoria_attivo')).ok;}catch(e){attivo=false;}}
       if(attivo)mostra(iso);

@@ -39,7 +39,7 @@ function segna(iso,g,v,zitto){
   if(v&&isSkipped(iso,g.id))setSkip(iso,g.id,false);
   if(!zitto)toast(v?g.n+': fatto':g.n+': da fare',()=>{if(g.legame==='briefing')CAPS.forEach(c=>BR.setCap(iso,c.g,!!caps[c.g]));DB.put('giorni',iso,old);render(true);});
 }
-function setCaps(iso,quali,v){quali.forEach(c=>BR.setCap(iso,c,v));DB.put('giorni',iso,Object.assign({},dayDoc(iso),{capitoli:Object.assign({},BR.caps(iso))}));}
+function setCaps(iso,quali,v){quali.forEach(c=>BR.setCap(iso,c,v));syncCaps();}
 
 /* ================= pezzi comuni ================= */
 const GNOMI=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'],LUNDOM=[1,2,3,4,5,6,0],INIZ=['D','L','M','M','G','V','S'];
