@@ -9,7 +9,9 @@ L'app personale di Alessio, in cinque sezioni: Oggi, Allenamento, Studio, Progre
   - `regole.js`: cosa è previsto in un giorno, quanto è fatto, la serie. Lo usano sia l'app sia il server (`src/promemoria.js`): le regole si cambiano solo qui;
   - `capire.js`: grafici, collegamenti tra i dati, revisione già compilata, sonno e peso da Apple Salute (raccolta `salute`);
   - `bordo.js`: logbook (raccolta `navigazioni`) e modalità a bordo (`impostazioni/bordo`, campo `dove` degli obiettivi);
-  - `chiedi.js`: comandi e domande a parole;
+  - `comandi.js`: cosa si può chiedere all'assistente e come si esegue, uguale per app e server;
+  - `chiedi.js`: la finestra «Chiedi» e il riconoscimento semplice senza rete;
+  - `percorso.js`: argomenti dello Yachtmaster e ripasso a schede;
   - `tema.css`: colori e aspetto; un tema è un blocco di variabili `[data-tema=…]`;
   - `icone.js`: icone Lucide, creato da `strumenti/icone.cjs`.
 - Gli obiettivi sono dati, non codice: raccolta `obiettivi`, un documento ciascuno (campi descritti in `regole.js`). Alla prima apertura si creano da quelli delle vecchie impostazioni.
@@ -66,8 +68,8 @@ Un guscio in Swift che apre il sito a tutto schermo. Si aggiorna solo quando cam
 - Secret: `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8`, `APPLE_TEAM_ID`. Se il Bundle ID registrato da Apple non è `app.mylife.personale`, va nella variabile `IOS_BUNDLE_ID` (Settings › Secrets and variables › Actions › Variables).
 - Widget (`Widget/`, viste in `Comune/`): piccolo, medio, grande e schermata di blocco. Leggono `GET /api/riepilogo` con l'accesso fatto nell'app, passato nel portachiavi condiviso; si aggiornano uscendo dall'app e ogni 30 minuti circa. Il tocco apre la sezione giusta (`mylife://apri/…`).
 - Dai widget si spuntano gli obiettivi «fatto o no» (`Comune/Spunte.swift` → `POST /api/spunta`); senza rete la spunta resta in coda.
-- **Notifiche** (`App/Avvisi.swift`): il sito prepara il piano dei prossimi 4 giorni (`src/avvisi.js`, `GET /api/notifiche/piano`), l'app lo programma sul telefono e lì arrivano anche senza rete. Tasti «Fatta», «Tra un'ora», «Salta oggi». Il piano si rinnova aprendo o chiudendo l'app, usando i tasti e, quando iOS lo permette, ad app chiusa. Finché l'app lo chiede con `attive=1` le notifiche web tacciono.
-- **Timer di studio** (`App/Timer.swift`, `Widget/AttivitaStudio.swift`), **Siri** (`App/Siri.swift`), **Chiedi** (`App/Chiedi.swift`: il modello di Apple sul telefono sceglie un comando, lo esegue sempre la pagina).
+- **Notifiche** (`App/Avvisi.swift`): il sito prepara il piano di 7 giorni (`src/avvisi.js`, `GET /api/notifiche/piano`), l'app lo programma sul telefono e lì arrivano anche senza rete. Tasti «Fatta», «Tra un'ora», «Salta oggi». Il piano si rinnova aprendo o chiudendo l'app, usando i tasti e, quando iOS lo permette, ad app chiusa. Finché l'app lo chiede con `attive=1` le notifiche web tacciono.
+- **Timer di studio** (`App/Timer.swift`, `Widget/AttivitaStudio.swift`), **Siri** (`App/Siri.swift`): «Chiedi a MyLife», «Aggiungi una sigaretta su MyLife», «Cosa mi manca su MyLife». Il progetto deve restare in italiano (`developmentLanguage: it`), altrimenti Siri in italiano non riconosce le frasi.
 
 ## Sicurezza e copie
 - **Copie** (`src/copie.js`): ogni notte dopo le 3 il cron copia tutti i dati nel database separato `mylife-copie` (binding `COPIE`, creato da `mylife.yml`). Restano 30 giorni più il primo di ogni mese per un anno. Da Impostazioni › Copie di sicurezza si fanno a mano e si ripristinano: prima di ogni ripristino si salva lo stato attuale. Fuori dalle copie: `segreti`, `iscrizioni`, `notificati`.
@@ -80,3 +82,6 @@ Un guscio in Swift che apre il sito a tutto schermo. Si aggiorna solo quando cam
 - **Fumo** (`public/fumo.js`, `src/fumo.js`): sigarette del giorno, limite, giorni senza limite, settimana e archivio. Raccolta `fumo`, un documento al giorno; limite e abitudini in `impostazioni/fumo`. Ogni sigaretta si aggiunge o si toglie da sola con `/api/fumo`, così app e widget non si sovrascrivono. Non compare in `/api/widget`, che è pubblico.
 - **Novità** (`src/novita.js`): l'app scarica solo ciò che è cambiato; la tabella `tolti` ricorda i documenti eliminati. Dopo un ripristino i telefoni riscaricano tutto.
 - **Tasse** (Lavoro): stima sull'incassato con le percentuali in `impostazioni/iva`; le fatture senza `incassata: false` contano come incassate.
+- **Assistente** (`src/chiedi.js`, `src/pensa.js`): capisce le frasi con Workers AI (binding `AI`, quota gratuita di 10.000 neuroni al giorno, circa 80 a frase). Il modello sceglie solo le azioni; conti e modifiche li fa `comandi.js`. Dall'app le azioni si eseguono sul telefono, da Siri sul server (`esegui: true`). Le prove con frasi inventate stanno in `strumenti/prova-ia` e girano con `mylife-ia.yml`: aggiungere lì ogni frase capita male.
+- **Salvataggio per voce**: le giornate si cambiano con `PATCH /api/docs/giorni/<data>` (solo le voci cambiate), così app, widget, Siri e altri telefoni non si cancellano a vicenda.
+- **Fuso**: app e widget mandano `X-Fuso`; `impostazioni/fuso` serve alle notifiche web.
