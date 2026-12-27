@@ -31,7 +31,7 @@ async function capisciFrase(testo,storia){
   }catch(e){if(e.name!=='AbortError')perche='rete';}
   return {azioni:[],risposta:COMANDI.scusa(perche)};
 }
-const ESEMPI=['Cosa mi manca oggi?','Ieri ho letto 20 pagine e studiato un\'ora','Quanto ho fumato questa settimana?','Domani alle 10 ricordami di chiamare il cantiere','Come sto andando?'];
+const ESEMPI=['Cosa mi manca oggi?','Ieri ho letto 20 pagine e studiato un\'ora','Quanto ho fumato questa settimana?','Domani alle 10 ricordami di chiamare il cantiere','Oggi daily esclusiva con i belgi, 50 euro di mancia','Come sto andando?'];
 let dialogo=[];
 function chiediSheet(){
   let pensa=false;

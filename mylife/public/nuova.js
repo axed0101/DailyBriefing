@@ -138,6 +138,7 @@ function vHome(){
   /* scadenze vicine e revisione della domenica */
   const lim=addDays(t,7),scad=oggi?Object.entries(DB.all('scadenze')).filter(([,s])=>!s.fatto&&s.data<=lim).sort((a,b)=>a[1].data.localeCompare(b[1].data)):[];
   const extra=scad.map(([,s])=>riga({ic:gi('calendar-clock',SABBIA),t:esc(s.titolo),s:'Scadenza',v:'<span style="color:var(--scad)">'+traQuanto(s.data)+'</span>',href:'#/lavoro',dx:''})).join('')+
+    (oggi&&ora>='17:00'&&inStagione(t)&&!diOggi()?riga({ic:gi('sailboat','#5CC0E6'),t:'Com\'è andata in barca?',s:'Segna l\'uscita o il giorno libero',href:'#/lavoro'}):'')+
     (oggi&&dow(t)===0&&!DB.get('revisioni',ws)?riga({ic:gi('clipboard-check','#4CC58C'),t:'Revisione settimanale',s:'Com\'è andata la settimana',href:'#/progressi/revisione'}):'');
   app.innerHTML='<header class="testa"><div><p>'+(oggi?esc(fmtLong(iso)):'<a href="#/" id="h_oggi">Torna a oggi</a>')+'</p><h1>'+(oggi?'Oggi':iso===addDays(t,-1)?'Ieri':esc(maiusc(GNOMI[dow(iso)])+' '+dateOf(iso).getDate()))+'</h1></div><div class="dx"><span class="fuoco'+(st?'':' zero')+'" aria-label="'+st+' giorni di fila">'+ico('flame',21)+st+'</span><button type="button" class="ib" id="h_chiedi" aria-label="Chiedi">'+ico('sparkles',20)+'</button><a class="ib" href="#/impostazioni" aria-label="Impostazioni">'+ico('settings',21)+'</a></div></header>'+
     sett+(focus?'<a class="focus" href="#/progressi/revisione">'+ico('target',17)+'<span>'+esc(focus)+'</span></a>':'')+hero+
@@ -459,61 +460,15 @@ function vRevisione(){
 /* ================= Lavoro ================= */
 const giorniA=d=>Math.round((dateOf(d)-dateOf(TODAY()))/864e5);
 const traQuanto=d=>{const n=giorniA(d);return n<0?'Scaduta':n===0?'Oggi':n===1?'Domani':n<60?n+' giorni':Math.round(n/30.4)+' mesi';};
-let fattureTutte=false;
-function vLavoro(){
-  if(arg(1)==='logbook'){location.replace('#/studio/logbook');return;} /* prima stava qui */
-  const testa=bar('Lavoro','altro').replace(/<\/div>$/,'')+('<button type="button" class="ib pri" id="l_piu" aria-label="Aggiungi">'+ico('plus',22,2.4)+'</button>')+'</div>';
-  const t=TODAY(),y=t.slice(0,4),lim=SETT().limite,fat=Object.entries(DB.all('fatture')).filter(([,f])=>f.data).sort((a,b)=>b[1].data.localeCompare(a[1].data)),anno=fat.filter(([,f])=>f.data.startsWith(y)),fatt=anno.reduce((s,[,f])=>s+(+f.importo||0),0),tot=incassatoNel(y),p=lim?tot*100/lim:0;
-  const sc=Object.entries(DB.all('scadenze')).sort((a,b)=>a[1].data.localeCompare(b[1].data)),ap=sc.filter(([,s])=>!s.fatto),aperte=fat.filter(([,f])=>f.incassata===false),fatte=sc.filter(([,s])=>s.fatto).reverse().slice(0,10),mostra=fattureTutte?fat:aperte.concat(anno.filter(x=>!aperte.includes(x))).slice(0,Math.max(4,aperte.length));
-  const rs=([id,s])=>{const n=giorniA(s.data);return '<div class="r'+(s.fatto?' fatta bassa':'')+'"><button type="button" class="corpo" data-sc="'+id+'">'+gi('calendar-clock',SABBIA)+'<span class="t"><b>'+esc(s.titolo)+'</b><small>'+dataLunga(s.data)+'</small></span>'+(s.fatto?'':'<span class="v" style="'+(n<0?'color:var(--red);font-weight:600':n<=30?'color:var(--scad);font-weight:600':'')+'">'+traQuanto(s.data)+'</span>')+'</button><button type="button" class="sp" data-sf="'+id+'" aria-label="'+esc(s.titolo)+(s.fatto?': fatta':': segna come fatta')+'">'+(s.fatto?fatIco():'<span class="o"></span>')+'</button></div>';};
-  app.innerHTML=testa+'<div style="padding:0 4px"><span class="muted" style="font-size:15px">Incassato '+y+'</span><div style="font:700 42px/1.15 -apple-system,\'SF Pro Display\',Inter,sans-serif;letter-spacing:-.045em">'+eur(tot)+'</div><div class="meter" style="margin:12px 0 9px"><i style="width:'+Math.min(100,p)+'%'+(p>=90?';background:var(--scad)':'')+'"></i></div><button type="button" id="l_lim" class="limite"><span>'+Math.round(p)+'% del limite</span><span>'+(tot<=lim?'Restano '+eur(lim-tot):'Limite superato di '+eur(tot-lim))+'</span></button></div>'+
-    ivaHtml(y,fatt)+
-    '<div class="lab">Prossime scadenze</div>'+(ap.length?'<div class="g">'+ap.map(rs).join('')+'</div>':vuoto('Nessuna scadenza in vista.'))+
-    '<div class="lab">Fatture'+(fat.length>mostra.length||fattureTutte?'<button type="button" id="l_tutte">'+(fattureTutte?'Mostra meno':'Tutte')+'</button>':'')+'</div>'+(mostra.length?'<div class="g">'+mostra.map(([id,f])=>riga({ic:gi('receipt-euro',SABBIA),t:esc(f.nota||f.cliente||'Fattura'),s:dataLunga(f.data)+(f.incassata===false?' · <span style="color:var(--scad)">'+(ritardo(f)?'non pagata da '+ritardo(f)+' giorni':'da incassare')+'</span>':f.incasso&&f.incasso!==f.data?' · incassata '+dataLunga(f.incasso):''),v:'<span style="color:var(--ink);font-weight:600">'+eur(f.importo)+'</span>',attr:'data-fa="'+id+'"',dx:''})).join('')+'</div>':vuoto('Nessuna fattura registrata quest\'anno.'))+
-    (fatte.length?'<div class="lab">Scadenze fatte</div><div class="g">'+fatte.map(rs).join('')+'</div>':'');
-  $('#l_piu').onclick=()=>foglio('Aggiungi',f=>{f.el.innerHTML='<div class="man"></div><div class="shh"><h2>Aggiungi</h2>'+chiudiX+'</div><div class="g" style="margin-top:16px">'+riga({ic:gi('receipt-euro',SABBIA),t:'Fattura',attr:'data-a="f"'})+riga({ic:gi('calendar-clock',SABBIA),t:'Scadenza',attr:'data-a="s"'})+riga({ic:gi('list-checks',SABBIA),t:'Scadenze del forfettario',s:'Imposta sostitutiva, fine giugno e fine novembre',attr:'data-a="std"'})+'</div><p class="hint">Le date dei contributi INPS dipendono dalla tua gestione: chiedile al commercialista.</p>';
-    f.qq('[data-a]').forEach(b=>b.onclick=()=>{f.chiudi();({f:()=>vocelavoro('fatture'),s:()=>vocelavoro('scadenze'),std:scadenzeTipiche})[b.dataset.a]();});});
-  $('#l_lim').onclick=()=>foglio('Limite',f=>{f.el.innerHTML='<div class="man"></div><div class="shh"><h2>Limite del forfettario</h2>'+chiudiX+'</div><label class="f" for="l_v">Quanto puoi incassare in un anno, in euro</label><input class="t" id="l_v" type="number" inputmode="numeric" value="'+esc(lim)+'"><button type="button" class="btn full" style="margin-top:16px" data-ok>Salva</button>';
-    f.q('[data-ok]').onclick=()=>{const v=+f.q('#l_v').value;if(!v){toast('Scrivi un numero');return;}DB.put('impostazioni','generali',Object.assign({},DB.get('impostazioni','generali'),{limite:v}));f.chiudi();render(true);};});
-  app.querySelectorAll('[data-iva]').forEach(b=>b.onclick=()=>ivaSheet(b.dataset.iva));
-  const tt=$('#l_tutte');if(tt)tt.onclick=()=>{fattureTutte=!fattureTutte;render(true);};
-  app.querySelectorAll('[data-sf]').forEach(b=>b.onclick=()=>{const id=b.dataset.sf,s=DB.get('scadenze',id);DB.put('scadenze',id,Object.assign({},s,{fatto:!s.fatto}));render(true);toast(s.titolo+(s.fatto?': da fare':': fatta'),()=>{DB.put('scadenze',id,s);render(true);});});
-  app.querySelectorAll('[data-sc]').forEach(b=>b.onclick=()=>vocelavoro('scadenze',b.dataset.sc));app.querySelectorAll('[data-fa]').forEach(b=>b.onclick=()=>vocelavoro('fatture',b.dataset.fa));
-}
 const dataLunga=iso=>{const d=dateOf(iso);return d.getDate()+' '+MESI[d.getMonth()]+(iso.slice(0,4)!==TODAY().slice(0,4)?' '+d.getFullYear():'');};
-/* fattura o scadenza: aggiungere, correggere, eliminare */
+/* una scadenza: aggiungere, correggere, eliminare */
 function vocelavoro(col,id){
-  const F=col==='fatture',x=id?DB.get(col,id):{data:F?TODAY():''},nome=F?'fattura':'scadenza';
-  foglio(nome,f=>{f.el.innerHTML='<div class="man"></div><div class="shh"><h2>'+(id?'Modifica '+nome:'Nuova '+nome)+'</h2>'+chiudiX+'</div>'+
-      '<label class="f" for="v_t">'+(F?'Cliente o nota':'Che cosa scade')+'</label><input class="t" id="v_t" value="'+esc(F?x.nota||x.cliente:x.titolo)+'" placeholder="'+(F?'Es. charter luglio':'Es. Contributi INPS')+'">'+
-      '<div class="'+(F?'two':'')+'"><div><label class="f" for="v_d">Data</label><input class="t" type="date" id="v_d" value="'+esc(x.data)+'"></div>'+(F?'<div><label class="f" for="v_i">Importo (€)</label><input class="t" id="v_i" type="number" inputmode="decimal" value="'+esc(x.importo)+'"></div>':'')+'</div>'+
-      (F?'<div class="g" style="margin-top:14px"><label class="r">'+gi('euro',SABBIA)+'<span class="t"><b>Incassata</b></span><input type="checkbox" class="tg" id="v_inc"'+(id?(x.incassata===false?'':' checked'):'')+'></label><label class="r" id="v_ir"'+(id&&x.incassata!==false?'':' hidden')+'><span class="gi"></span><span class="t"><b style="font-weight:500">Il giorno</b><small>Conta per il limite e per le tasse dell\'anno</small></span><input type="date" class="ora" id="v_id" value="'+esc(x.incasso||(id&&x.incassata!==false?x.data:TODAY()))+'"></label></div>':'')+
-      '<button type="button" class="btn full" data-ok style="margin-top:18px">'+(id?'Salva':'Aggiungi')+'</button>'+(id?'<button type="button" class="testo" data-via style="color:var(--red)">Elimina</button>':'');
-    if(F)f.q('#v_inc').onchange=e=>{f.q('#v_ir').hidden=!e.target.checked;};
-    f.q('[data-ok]').onclick=()=>{const t=f.q('#v_t').value.trim(),d=f.q('#v_d').value,i=F?+f.q('#v_i').value:1;if(!d||!i||(!F&&!t)){toast(F?'Servono data e importo':'Servono nome e data');return;}
-      DB.put(col,id||uid(),Object.assign({},x,F?{data:d,importo:i,nota:t,incassata:f.q('#v_inc').checked,incasso:f.q('#v_inc').checked?f.q('#v_id').value||d:undefined}:{titolo:t,data:d,fatto:!!x.fatto}));f.chiudi();render(true);};
-    const v=f.q('[data-via]');if(v)v.onclick=()=>{DB.del(col,id);f.chiudi();render(true);toast(maiusc(nome)+' eliminata',()=>{DB.put(col,id,x);render(true);});};});
-}
-/* per il forfettario conta l'anno in cui i soldi arrivano, non quello della fattura */
-const incassatoNel=y=>Object.values(DB.all('fatture')).reduce((s,f)=>{const d=COMANDI.incasso(f);return s+(d&&d.slice(0,4)===String(y)?+f.importo||0:0);},0);
-const ritardo=f=>{const g=f.incassata===false?-giorniA(f.data):0;return g>30?g:0;};
-/* quanto mettere da parte: una stima, con i numeri che imposti tu */
-const IVA=()=>Object.assign({coeff:null,imposta:15,contributi:null,parte:{}},DB.get('impostazioni','iva'));
-function tasseDi(y){const s=IVA(),ok=s.coeff!=null&&s.contributi!=null,imp=incassatoNel(y)*(s.coeff||0)/100,co=imp*(s.contributi||0)/100,tx=(imp-co)*s.imposta/100;return {ok,co,tx,tot:co+tx,parte:+(s.parte||{})[y]||0};}
-function ivaHtml(y,fatt){
-  const da=Object.values(DB.all('fatture')).filter(f=>f.incassata===false),tot=da.reduce((a,f)=>a+(+f.importo||0),0),tardi=da.filter(ritardo).length;
-  /* le tasse di un anno si pagano in quello dopo: fino a fine novembre restano visibili tutte e due */
-  const anni=[+y];if(TODAY().slice(5)<='11-30'&&incassatoNel(y-1))anni.push(y-1);
-  return '<div class="lab">Soldi e tasse</div><div class="g"><div class="r bassa">'+gi('receipt-euro',SABBIA)+'<span class="t"><b>Fatturato '+y+'</b></span><span class="v">'+eur(fatt)+'</span></div>'+(tot?'<div class="r bassa">'+gi('clock',SABBIA)+'<span class="t"><b>Da incassare</b>'+(tardi?'<small>'+(tardi===1?'Una fattura non pagata':tardi+' fatture non pagate')+' da oltre 30 giorni</small>':'')+'</span><span class="v" style="color:var(--scad)">'+eur(tot)+'</span></div>':'')+
-    anni.map(a=>{const x=tasseDi(a),m=x.tot-x.parte;return riga({ic:gi('piggy-bank',SABBIA),t:'Tasse '+a,s:!x.ok?'Imposta le tue percentuali':m>0.5?(x.parte?'Accantonati '+eur(x.parte)+', mancano '+eur(m):'Stima di quanto mettere da parte'):'Accantonato tutto',v:x.ok?'<span style="color:var(--ink);font-weight:700">'+eur(x.tot)+'</span>':null,attr:'data-iva="'+a+'"'});}).join('')+'</div>';
-}
-function ivaSheet(anno){
-  foglio('Tasse',f=>{const s=IVA(),x=tasseDi(anno),c=(k,n,h)=>'<label class="r">'+gi({coeff:'scale',imposta:'euro',contributi:'piggy-bank'}[k])+'<span class="t"><b>'+n+'</b><small>'+h+'</small></span><input class="num2" type="number" inputmode="decimal" step="any" min="0" max="100" id="i_'+k+'" value="'+(s[k]==null?'':s[k])+'" aria-label="'+n+'"><span class="v">%</span></label>';
-    f.el.innerHTML='<div class="man"></div><div class="shh"><div><h2>Tasse '+anno+'</h2><p class="muted">Sull\'incassato di '+eur(incassatoNel(anno))+'</p></div>'+chiudiX+'</div>'+
-      (x.ok?'<div class="g" style="margin-top:16px"><div class="r bassa"><span class="t"><b>Contributi</b></span><span class="v">'+eur(x.co)+'</span></div><div class="r bassa"><span class="t"><b>Imposta sostitutiva</b></span><span class="v">'+eur(x.tx)+'</span></div></div>':'')+
-      '<div class="g" style="margin-top:16px"><label class="r">'+gi('piggy-bank',SABBIA)+'<span class="t"><b>Accantonato finora</b><small>Quanto hai già messo da parte</small></span><input class="num2" style="width:92px" type="number" inputmode="decimal" step="any" min="0" id="i_parte" value="'+(x.parte||'')+'" placeholder="0" aria-label="Accantonato"><span class="v">€</span></label></div>'+
-      '<div class="lab">Le tue percentuali</div><div class="g">'+c('coeff','Coefficiente','Dipende dal codice ATECO')+c('contributi','Contributi','La percentuale della tua gestione INPS')+c('imposta','Imposta sostitutiva','15%, oppure 5% nei primi cinque anni')+'</div><p class="hint">È una stima: non considera minimi, contributi già versati, saldi e acconti. I numeri giusti li ha il commercialista.</p><button type="button" class="btn full" data-ok style="margin-top:16px">Salva</button>';
-    f.q('[data-ok]').onclick=()=>{const v=k=>{const z=f.q('#i_'+k).value;return z===''?null:Math.max(0,Math.min(100,+z));};DB.put('impostazioni','iva',{coeff:v('coeff'),contributi:v('contributi'),imposta:v('imposta')==null?15:v('imposta'),parte:Object.assign({},s.parte,{[anno]:Math.max(0,+f.q('#i_parte').value||0)})});f.chiudi();render(true);};});
+  const x=id?DB.get('scadenze',id):{data:''};
+  foglio('Scadenza',f=>{f.el.innerHTML='<div class="man"></div><div class="shh"><h2>'+(id?'Scadenza':'Nuova scadenza')+'</h2>'+chiudiX+'</div><label class="f" for="v_t">Che cosa scade</label><input class="t" id="v_t" value="'+esc(x.titolo)+'" placeholder="Es. Contributi INPS"><label class="f" for="v_d">Data</label><input class="t" type="date" id="v_d" value="'+esc(x.data)+'">'+
+      '<button type="button" class="btn full" data-ok style="margin-top:18px">'+(id?'Salva':'Aggiungi')+'</button>'+(id?'<button type="button" class="testo" data-via style="color:var(--red)">Elimina</button>':'<button type="button" class="testo" data-std>Aggiungi quelle del forfettario</button>');
+    f.q('[data-ok]').onclick=()=>{const t=f.q('#v_t').value.trim(),d=f.q('#v_d').value;if(!d||!t){toast('Servono nome e data');return;}DB.put('scadenze',id||uid(),Object.assign({},x,{titolo:t,data:d,fatto:!!x.fatto}));f.chiudi();render(true);};
+    const st=f.q('[data-std]');if(st)st.onclick=()=>{f.chiudi();scadenzeTipiche();};
+    const v=f.q('[data-via]');if(v)v.onclick=()=>{DB.del('scadenze',id);f.chiudi();render(true);toast('Scadenza eliminata',()=>{DB.put('scadenze',id,x);render(true);});};});
 }
 function scadenzeTipiche(){const t=TODAY(),y=+t.slice(0,4),gia=Object.values(DB.all('scadenze')).map(s=>s.titolo+s.data);let n=0;
   [y,y+1].forEach(a=>[['Imposta sostitutiva: saldo e 1° acconto','-06-30'],['Imposta sostitutiva: 2° acconto','-11-30']].forEach(([titolo,g])=>{const data=a+g;if(data>=t&&!gia.includes(titolo+data)){DB.put('scadenze',uid(),{titolo,data,fatto:false});n++;}}));

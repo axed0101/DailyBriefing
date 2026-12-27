@@ -7,7 +7,7 @@ import { archivio } from './archivio.js';
 import { pensa } from './pensa.js';
 import { adessoRoma, addGiorni, caricaPiano, leggi, scrivi } from './promemoria.js';
 
-const FERME = ['obiettivi', 'impostazioni', 'scadenze', 'promemoria', 'fatture', 'traguardi', 'libri', 'navigazioni'], AL_GIORNO = ['giorni', 'fumo', 'salute', 'diario'];
+const FERME = ['obiettivi', 'impostazioni', 'scadenze', 'promemoria', 'fatture', 'traguardi', 'libri', 'navigazioni', 'uscite', 'provvigioni', 'stagioni'], AL_GIORNO = ['giorni', 'fumo', 'salute', 'diario'];
 const MINUTI_ANNULLA = 30;
 
 async function apriArchivio(env, url) {

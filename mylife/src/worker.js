@@ -5,6 +5,7 @@
 //   PASSWORD  la password di accesso (dal secret GitHub SITE_PASSWORD)
 
 import { apiFumo } from './fumo.js';
+import { consegna, chiaveConsegna } from './consegna.js';
 import { apiNovita } from './novita.js';
 import { pianoAvvisi, spunta } from './avvisi.js';
 import { apiChiedi } from './chiedi.js';
@@ -212,6 +213,7 @@ async function api(req, env, url) {
 export default {
   // ogni 5 minuti: notifiche delle cose in programma adesso
   async scheduled(evento, env, ctx) {
+    ctx.waitUntil(consegna(env).catch(e => console.log('consegna:', e && e.message)));
     ctx.waitUntil(copiaNotturna(env).catch(e => console.log('copie:', e && e.message)));
     const f = await leggi(env.DB, 'impostazioni', 'fuso').catch(() => null);
     if (f && fusoBuono(f.tz)) env = { ...env, FUSO: f.tz };
@@ -226,6 +228,7 @@ export default {
     if (['/api/promemoria/nuovi', '/api/promemoria/fatti', '/api/promemoria/completare'].includes(url.pathname)) {
       try { return await promemoriaPubblico(req, env, url); } catch (e) { return json({ errore: 'errore del server' }, 500); }
     }
+    if (url.pathname === '/consegna.pub' && req.method === 'GET') return json(await chiaveConsegna(env)); // pubblica per natura: serve solo a cifrare
     if (url.pathname === '/logout') {
       return new Response(null, { status: 303, headers: { Location: '/login', 'Set-Cookie': `${COOKIE}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax` } });
     }

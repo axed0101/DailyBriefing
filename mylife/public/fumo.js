@@ -59,7 +59,7 @@ function fumoCapire(){
   return '<div class="lab">Ultimi '+gg.length+' giorni</div><div class="card"><b>Fumi di più tra le '+i*3+' e le '+(i*3+3)+'</b><div class="muted small" style="margin:2px 0 12px">'+Math.round(mx*100/tot)+'% delle sigarette</div><div class="fasce" role="img" aria-label="'+f.map((n,j)=>'dalle '+j*3+' alle '+(j*3+3)+': '+n).join(', ')+'">'+f.map((n,j)=>'<div><b>'+(n||'')+'</b><i style="height:'+Math.max(2,Math.round(n/mx*58))+'px'+(j===i?';background:var(--scad)':'')+'"></i><em>'+j*3+'</em></div>').join('')+'</div>'+
     (pr?'<div class="hrow" style="margin-top:14px"><span class="muted">Spesi</span><b>'+eur2(tot*pr/20)+'</b></div><div class="hrow"><span class="muted">In un anno, a questo ritmo</span><b>'+eur(g*365*pr/20)+'</b></div>':'')+'</div>';
 }
-const eur2=n=>n.toLocaleString('it-IT',{style:'currency',currency:'EUR'});
+const eur2=n=>n.toLocaleString('it-IT',{style:'currency',currency:'EUR',useGrouping:'always'});
 /* se la scelta coincide con l'abitudine della settimana non serve ricordarla */
 function fumoSegnaLibero(iso,v){DB.voce('fumo',iso,'libero',v===REGOLE.FUMO.libero(fumoImp(),null,iso)?null:v);}
 
@@ -102,7 +102,7 @@ function fumoOpzioni(){
 function vAltro(){
   const t=TODAY(),sc=Object.values(DB.all('scadenze')).filter(s=>!s.fatto).sort((a,b)=>a.data.localeCompare(b.data))[0],n=fumoN(t);
   app.innerHTML=testata('Altro')+
-    '<div class="g">'+riga({ic:gi('briefcase',SABBIA),t:'Lavoro',s:sc?esc(sc.titolo)+' · '+traQuanto(sc.data).toLowerCase():'Partita IVA',href:'#/lavoro'})+
+    '<div class="g">'+riga({ic:gi('briefcase',SABBIA),t:'Lavoro',s:sc?esc(sc.titolo)+' · '+traQuanto(sc.data).toLowerCase():'Stagione, uscite e soldi',href:'#/lavoro'})+
       riga({ic:gi('cigarette',FUMO_COL),t:'Fumo',s:n||fumoDal()?'Oggi '+n+(fumoLibero(t)?', senza limite':' di '+fumoLim(t)):'Conta le sigarette e tieni un limite',href:'#/fumo'})+riga({ic:gi('anchor',NAV_COL),t:'A bordo',s:navOggi()?'Attiva: valgono gli obiettivi di bordo':'Obiettivi diversi quando sei in barca',attr:'id="al_b"'})+'</div>'+
     '<div class="g" style="margin-top:14px">'+riga({ic:gi('sparkles','#F3B52F'),t:'Chiedi',s:'Comandi e domande a parole',attr:'id="al_c"'})+riga({ic:gi('target'),t:'Obiettivi',href:'#/elenco'})+riga({ic:gi('settings'),t:'Impostazioni',href:'#/impostazioni'})+'</div>';
   $('#al_b').onclick=bordoSheet;$('#al_c').onclick=()=>chiediSheet();
