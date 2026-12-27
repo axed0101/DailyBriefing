@@ -38,6 +38,11 @@ jobs:
           xcodebuild build -quiet -project MyLife.xcodeproj -scheme MyLife -configuration Release \
             -destination "generic/platform=iOS" -derivedDataPath build CODE_SIGNING_ALLOWED=NO
           ls build/Build/Products/Release-iphoneos/MyLife.app/PlugIns
+          # le frasi registrate per Siri e la loro lingua
+          M=build/Build/Products/Release-iphoneos/MyLife.app/Metadata.appintents; find "$M" -type f
+          python3 -c "import json;d=json.load(open('$M/extract.actionsdata'));print(json.dumps(d.get('autoShortcuts'),ensure_ascii=False)[:3000])" || true
+          find build/Build/Products/Release-iphoneos/MyLife.app -name '*.lproj' -o -name 'nlu*'
+          plutil -extract CFBundleDevelopmentRegion raw build/Build/Products/Release-iphoneos/MyLife.app/Info.plist
 
   prova:
     if: github.ref != 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[prova]'))
@@ -80,6 +85,12 @@ jobs:
           O=(-project MyLife.xcodeproj -scheme MyLife -destination "id=$ID" CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual)
           xcodebuild build-for-testing -quiet "${O[@]}" 2>&1 | tee build.log | grep -E "error:|warning: .*swift" || true
           xcrun simctl bootstatus "$ID" -b
+          # iPhone in italiano, Siri compresa
+          xcrun simctl spawn "$ID" defaults write -g AppleLanguages -array it-IT
+          xcrun simctl spawn "$ID" defaults write -g AppleLocale it_IT
+          xcrun simctl spawn "$ID" defaults write com.apple.assistant.backedup "Session Language" it-IT
+          xcrun simctl spawn "$ID" defaults write com.apple.assistant.support "Assistant Enabled" -bool true
+          xcrun simctl shutdown "$ID"; xcrun simctl boot "$ID"; xcrun simctl bootstatus "$ID" -b
           open -a Simulator || true
           xcodebuild test-without-building "${O[@]}" \
             -resultBundlePath build/prova.xcresult 2>&1 | tee -a build.log | grep -E "error:|warning: .*swift|Test Case|TEST|failed" || { tail -150 build.log; exit 1; }

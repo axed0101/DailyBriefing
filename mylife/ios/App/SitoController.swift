@@ -117,7 +117,7 @@ final class SitoController: UIViewController {
     private func delSito(_ u: URL) -> Bool { u.host == Self.casa.host && u.port == Self.casa.port }
 
     private func fuori(_ u: URL) {
-        if ["http", "https", "mailto", "tel"].contains(u.scheme?.lowercased() ?? "") { UIApplication.shared.open(u) }
+        if ["http", "https", "mailto", "tel", "shortcuts"].contains(u.scheme?.lowercased() ?? "") { UIApplication.shared.open(u) }
     }
 
     private func fallita(_ errore: Error) {
@@ -131,7 +131,7 @@ final class SitoController: UIViewController {
     }
 }
 
-/// quello che il sito può chiedere all'app (nativoApp in public/index.html): blocco, notifiche, Salute, timer di studio, «Chiedi»
+/// quello che il sito può chiedere all'app (nativoApp in public/index.html): blocco, notifiche, Salute, timer di studio, Siri
 private final class Messaggi: NSObject, WKScriptMessageHandlerWithReply {
     func userContentController(_ c: WKUserContentController, didReceive m: WKScriptMessage, replyHandler: @escaping (Any?, String?) -> Void) {
         let origine = m.frameInfo.securityOrigin
@@ -149,7 +149,7 @@ private final class Messaggi: NSObject, WKScriptMessageHandlerWithReply {
             case "studio":
                 if let fine = data("fine") { TimerStudio.unico.parte(nome: testo("nome"), pausa: testo("fase") == "pausa", da: data("inizio") ?? .now, a: fine) } else { TimerStudio.unico.ferma() }
                 replyHandler(nil, nil)
-            case "chiedi": replyHandler(await Chiedi.interpreta(testo("testo", 300), obiettivi: (corpo["obiettivi"] as? [String] ?? []).map { String($0.prefix(60)) }), nil)
+            case "siri": replyHandler(["ok": true], nil)
             default: replyHandler(nil, "richiesta non valida")
             }
         }
@@ -185,7 +185,7 @@ extension SitoController: WKNavigationDelegate {
         guard let u = azione.request.url else { return decisionHandler(.cancel) }
         if azione.shouldPerformDownload { return decisionHandler(.download) }
         // i link verso altri siti si aprono in Safari
-        if azione.targetFrame?.isMainFrame ?? true, ["http", "https", "mailto", "tel"].contains(u.scheme ?? ""), !delSito(u) {
+        if azione.targetFrame?.isMainFrame ?? true, ["http", "https", "mailto", "tel", "shortcuts"].contains(u.scheme ?? ""), !delSito(u) {
             fuori(u)
             return decisionHandler(.cancel)
         }

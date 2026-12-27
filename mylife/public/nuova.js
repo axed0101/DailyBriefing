@@ -505,7 +505,7 @@ function ivaHtml(y,fatt){
   /* le tasse di un anno si pagano in quello dopo: fino a fine novembre restano visibili tutte e due */
   const anni=[+y];if(TODAY().slice(5)<='11-30'&&incassatoNel(y-1))anni.push(y-1);
   return '<div class="lab">Soldi e tasse</div><div class="g"><div class="r bassa">'+gi('receipt-euro',SABBIA)+'<span class="t"><b>Fatturato '+y+'</b></span><span class="v">'+eur(fatt)+'</span></div>'+(tot?'<div class="r bassa">'+gi('clock',SABBIA)+'<span class="t"><b>Da incassare</b>'+(tardi?'<small>'+(tardi===1?'Una fattura non pagata':tardi+' fatture non pagate')+' da oltre 30 giorni</small>':'')+'</span><span class="v" style="color:var(--scad)">'+eur(tot)+'</span></div>':'')+
-    anni.map(a=>{const x=tasseDi(a),m=x.tot-x.parte;return riga({ic:gi('piggy-bank',SABBIA),t:'Tasse '+a,s:!x.ok?'Imposta le tue percentuali':m>0.5?'Accantonati '+eur(x.parte)+', '+(m<1?'quasi tutto':'mancano '+eur(m)):'Accantonato tutto',v:x.ok?'<span style="color:var(--ink);font-weight:700">'+eur(x.tot)+'</span>':null,attr:'data-iva="'+a+'"'});}).join('')+'</div>';
+    anni.map(a=>{const x=tasseDi(a),m=x.tot-x.parte;return riga({ic:gi('piggy-bank',SABBIA),t:'Tasse '+a,s:!x.ok?'Imposta le tue percentuali':m>0.5?(x.parte?'Accantonati '+eur(x.parte)+', mancano '+eur(m):'Stima di quanto mettere da parte'):'Accantonato tutto',v:x.ok?'<span style="color:var(--ink);font-weight:700">'+eur(x.tot)+'</span>':null,attr:'data-iva="'+a+'"'});}).join('')+'</div>';
 }
 function ivaSheet(anno){
   foglio('Tasse',f=>{const s=IVA(),x=tasseDi(anno),c=(k,n,h)=>'<label class="r">'+gi({coeff:'scale',imposta:'euro',contributi:'piggy-bank'}[k])+'<span class="t"><b>'+n+'</b><small>'+h+'</small></span><input class="num2" type="number" inputmode="decimal" step="any" min="0" max="100" id="i_'+k+'" value="'+(s[k]==null?'':s[k])+'" aria-label="'+n+'"><span class="v">%</span></label>';
@@ -525,14 +525,24 @@ function vImpostazioni(){
   if(s==='aspetto')return vAspetto();
   if(s==='notifiche'){app.innerHTML=bar('Notifiche','impostazioni')+'<div id="notif"></div>';return drawNotifiche();}
   if(s==='copie'){app.innerHTML=bar('Copie di sicurezza','impostazioni')+'<div class="card" id="copie"><div class="muted">Leggo le copie…</div></div>';return drawCopie();}
+  if(s==='siri')return vSiri();
   if(s==='sicurezza'){app.innerHTML=bar('Sicurezza','impostazioni')+'<div class="card" id="faceid"></div>';return drawFaceId();}
   const n=OB().filter(g=>!g.archiviato).length;
   app.innerHTML=bar('Impostazioni','')+
-    '<div class="g">'+riga({ic:gi('target'),t:'Obiettivi',v:n,href:'#/elenco'})+riga({ic:gi('bell'),t:'Notifiche',href:'#/impostazioni/notifiche'})+riga({ic:gi('sun-moon'),t:'Aspetto',v:ora[1],href:'#/impostazioni/aspetto'})+'</div>'+
+    '<div class="g">'+riga({ic:gi('target'),t:'Obiettivi',v:n,href:'#/elenco'})+riga({ic:gi('bell'),t:'Notifiche',href:'#/impostazioni/notifiche'})+riga({ic:gi('sparkles'),t:'Siri',href:'#/impostazioni/siri'})+riga({ic:gi('sun-moon'),t:'Aspetto',v:ora[1],href:'#/impostazioni/aspetto'})+'</div>'+
     '<div class="g" style="margin-top:14px">'+(APP?riga({ic:gi('lock'),t:'Blocco con Face ID',href:'#/impostazioni/sicurezza'}):'')+riga({ic:gi('check'),t:'Salvataggio',v:DB.queue.length?DB.queue.length+(DB.queue.length===1?' modifica in attesa':' modifiche in attesa'):'Tutto salvato',attr:'id="i_sal"',dx:''})+riga({ic:gi('database-backup'),t:'Copie di sicurezza',href:'#/impostazioni/copie'})+riga({ic:gi('download'),t:'Scarica i tuoi dati',attr:'id="i_exp"',dx:''})+'</div>'+
     '<div class="g" style="margin-top:14px">'+riga({ic:gi('log-out'),t:'Esci da MyLife',href:'/logout',dx:''})+'</div>';
   $('#i_sal').onclick=async()=>{const ok=await flushNow();toast(ok?'Tutto salvato':'Riprovo appena c\'è rete');render(true);};
   $('#i_exp').onclick=()=>{const b=new Blob([JSON.stringify({esportato:new Date().toISOString(),dati:DB.data,briefing:BR.read()},null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='mylife-'+TODAY()+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);};
+}
+/* cosa dire a Siri. Le frasi sono in ios/App/Siri.swift */
+async function vSiri(){
+  const f=(t,s)=>'<div class="r"><span class="t"><b>«'+t+'»</b><small>'+s+'</small></span></div>';
+  app.innerHTML=bar('Siri','impostazioni')+'<div id="si_s"></div><div class="lab" style="margin-top:0">Cosa dire</div><div class="g">'+f('Chiedi a MyLife','Siri risponde «Dimmi»: poi parla come vuoi, per esempio «ho studiato due ore e fumato una sigaretta»')+f('Aggiungi una sigaretta su MyLife','La segna subito, anche a telefono bloccato')+f('Cosa mi manca su MyLife','Ti legge cosa resta da fare oggi')+'</div>'+
+    '<p class="hint">Siri deve essere in italiano, e il nome MyLife va sempre detto: senza, risponde un\'altra app. Se non le riconosce subito dopo un aggiornamento, apri MyLife una volta.</p><div class="lab">Una frase tutta tua</div><div class="g"><div class="r"><span class="t"><b style="font-weight:500">In Comandi Rapidi crea un comando con l\'azione «Aggiungi una sigaretta» di MyLife e chiamalo «Sigaretta». Poi basta dire «Ehi Siri, sigaretta».</b></span></div>'+(APP?riga({ic:gi('link'),t:'Apri Comandi Rapidi',href:'shortcuts://'}):'')+'</div>';
+  if(!APP){$('#si_s').innerHTML='<p class="hint" style="margin-top:0">Funziona con l\'app per iPhone installata da TestFlight.</p>';return;}
+  let r=null;try{r=await nativoApp({tipo:'siri'});}catch(e){}const e=$('#si_s');if(!e)return;
+  if(!r)e.innerHTML='<div class="card">Aggiorna l\'app da TestFlight per usare Siri.</div><div style="height:16px"></div>';
 }
 /* ---- temi: i colori stanno in tema.css. Scelta in impostazioni/aspetto, copia in localStorage per applicarla prima di disegnare ---- */
 const TEMI=[['segnali','Segnali'],['notte','Notte'],['ottone','Ottone'],['rotta','Rotta'],['alba','Alba'],['mare','Mare aperto'],['vela','Vela'],['tramonto','Tramonto'],['grafite','Grafite'],['oltremare','Oltremare']];

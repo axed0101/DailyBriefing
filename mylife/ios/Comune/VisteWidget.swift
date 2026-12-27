@@ -215,7 +215,7 @@ struct Piccolo: View {
     }
     private var sopra: String {
         guard let v = r.prossima else { return r.completo ? "Per oggi hai finito" : "Oggi" }
-        let c = Riepilogo.roma.dateComponents([.hour, .minute], from: ora)
+        let c = Riepilogo.qui.dateComponents([.hour, .minute], from: ora)
         guard let quando = v.ora, quando > String(format: "%02d:%02d", c.hour!, c.minute!), (v.frazione ?? 0) == 0 else { return "Adesso" }
         return "Alle \(quando)"
     }

@@ -58,7 +58,7 @@ var COMANDI=(function(){
     '- annulla: annulla l\'ultima cosa fatta.\n'+
     'Regole:\n'+
     '1. I giorni sempre nel formato AAAA-MM-GG, presi dal calendario che ti do. Un verbo al passato con un giorno della settimana indica l\'ultimo già passato; al futuro il prossimo. Senza giorno è oggi.\n'+
-    '2. Nega e correggi bene: "non ho fumato" o "non ho studiato" non aggiunge e non toglie niente (azioni vuote, risposta breve); "azzera" solo se lo chiede chiaramente; "togli", "ho sbagliato", "erano di meno" riducono o impostano. "Ho fumato l\'ultima due ore fa" è un\'informazione: nessuna azione, a meno che chieda di aggiungerla.\n'+
+    '2. Nega e correggi bene: "non ho fumato" o "non ho studiato" non aggiunge e non toglie niente (azioni vuote, risposta breve); "azzera" solo se lo chiede chiaramente; "togli", "ho sbagliato", "erano di meno" riducono o impostano. "Ho fumato due sigarette ieri" invece è da segnare. "Ho fumato l\'ultima due ore fa" è un\'informazione: nessuna azione, a meno che chieda di aggiungerla.\n'+
     '3. Una frase può contenere più cose: metti tutte le azioni, in ordine.\n'+
     '4. Usa la conversazione precedente per capire "anche ieri", "no, tre", "e il mese scorso?".\n'+
     '5. Se manca qualcosa di indispensabile o la frase è ambigua, azioni vuote e in "risposta" UNA domanda breve. Non indovinare importi o quantità.\n'+

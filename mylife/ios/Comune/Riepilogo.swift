@@ -14,23 +14,29 @@ enum Sito {
 /// L'accesso a MyLife, condiviso tra l'app e i suoi widget nel portachiavi dell'iPhone.
 /// Non è la password: è il gettone che il sito dà dopo l'accesso.
 enum Accesso {
-    private static let base: [String: Any] = [
-        kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: "mylife", kSecAttrAccount as String: "accesso",
-    ]
+    static func leggi() -> String? { Cassetto.leggi("accesso").flatMap { String(data: $0, encoding: .utf8) } }
+    @discardableResult static func salva(_ gettone: String?) -> OSStatus { Cassetto.salva("accesso", gettone.map { Data($0.utf8) }) }
+}
 
-    static func leggi() -> String? {
-        var q = base
+/// Piccole cose condivise tra app e widget, nel portachiavi: l'accesso e ciò che aspetta la rete.
+enum Cassetto {
+    private static func base(_ nome: String) -> [String: Any] {
+        [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: "mylife", kSecAttrAccount as String: nome]
+    }
+
+    static func leggi(_ nome: String) -> Data? {
+        var q = base(nome)
         q[kSecReturnData as String] = true
         var r: CFTypeRef?
         guard SecItemCopyMatching(q as CFDictionary, &r) == errSecSuccess, let d = r as? Data else { return nil }
-        return String(data: d, encoding: .utf8)
+        return d
     }
 
-    @discardableResult static func salva(_ gettone: String?) -> OSStatus {
-        SecItemDelete(base as CFDictionary)
-        guard let gettone else { return errSecSuccess }
-        var q = base
-        q[kSecValueData as String] = Data(gettone.utf8)
+    @discardableResult static func salva(_ nome: String, _ dati: Data?) -> OSStatus {
+        SecItemDelete(base(nome) as CFDictionary)
+        guard let dati else { return errSecSuccess }
+        var q = base(nome)
+        q[kSecValueData as String] = dati
         q[kSecAttrAccessible as String] = kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly // leggibile anche dal widget a telefono bloccato
         return SecItemAdd(q as CFDictionary, nil)
     }
@@ -111,13 +117,14 @@ struct Riepilogo: Codable {
     var prossima: Voce? { voci.first { $0.come == .daFare } }
     var completo: Bool { totale > 0 && fatti >= totale }
 
-    static var roma: Calendar = {
+    /// il calendario del telefono: in viaggio il giorno è quello del posto, e il sito lo sa dall'intestazione X-Fuso
+    static var qui: Calendar {
         var c = Calendar(identifier: .gregorian)
-        c.timeZone = TimeZone(identifier: "Europe/Rome")!
+        c.timeZone = .autoupdatingCurrent
         return c
-    }()
+    }
     func vale(il giorno: Date) -> Bool {
-        let c = Self.roma.dateComponents([.year, .month, .day], from: giorno)
+        let c = Self.qui.dateComponents([.year, .month, .day], from: giorno)
         return data == String(format: "%04d-%02d-%02d", c.year!, c.month!, c.day!)
     }
 

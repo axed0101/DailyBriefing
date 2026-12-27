@@ -13,7 +13,10 @@ struct MyLifeApp: App {
 
     @StateObject private var avvisi = Avvisi.unico
 
-    init() { Avvisi.unico.prepara() }
+    init() {
+        Avvisi.unico.prepara()
+        Scorciatoie.updateAppShortcutParameters() // registra subito le frasi di Siri
+    }
 
     var body: some Scene {
         WindowGroup {

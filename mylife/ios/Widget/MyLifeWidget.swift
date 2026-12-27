@@ -19,14 +19,14 @@ struct Fornitore: TimelineProvider {
         Task {
             let ora = await adesso()
             // a mezzanotte i dati di oggi non valgono più: si passa al giorno nuovo e si richiede il riepilogo
-            let mezzanotte = Riepilogo.roma.date(byAdding: .day, value: 1, to: Riepilogo.roma.startOfDay(for: ora.date))!
+            let mezzanotte = Riepilogo.qui.date(byAdding: .day, value: 1, to: Riepilogo.qui.startOfDay(for: ora.date))!
             // il piccolo passa da «Alle 18:00» ad «Adesso» quando arriva l'ora
             var cambi: [Momento] = []
             if case .dati(let r) = ora.cosa {
                 let orari = Set(r.voci.filter { $0.come == .daFare }.compactMap(\.ora)).sorted()
                 cambi = orari.compactMap { o in
                     let p = o.split(separator: ":").compactMap { Int($0) }
-                    guard p.count == 2, let d = Riepilogo.roma.date(bySettingHour: p[0], minute: p[1], second: 0, of: ora.date), d > ora.date else { return nil }
+                    guard p.count == 2, let d = Riepilogo.qui.date(bySettingHour: p[0], minute: p[1], second: 0, of: ora.date), d > ora.date else { return nil }
                     return Momento(date: d, cosa: ora.cosa)
                 }
             }

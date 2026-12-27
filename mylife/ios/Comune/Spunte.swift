@@ -2,14 +2,15 @@ import AppIntents
 import Foundation
 
 /// Le spunte date fuori dall'app, dai tasti delle notifiche e dai widget: POST /api/spunta (src/avvisi.js).
-/// Senza rete restano in coda, nell'ordine in cui le hai date. App e widget hanno ciascuno la sua coda.
+/// Senza rete restano in coda, nell'ordine in cui le hai date. La coda è una sola, condivisa tra app e widget.
 actor Spunte {
     static let unico = Spunte()
     struct Azione: Codable { var id, azione: String } // id = '<AAAA-MM-GG>.<obiettivo>'
-    private let ricordi = UserDefaults.standard
+    /// cosa fare dopo una spunta data fuori dall'app: la imposta l'app, per rinnovare i promemoria (App/Avvisi.swift)
+    nonisolated(unsafe) static var dopo: (() async -> Void)?
     private(set) var coda: [Azione] {
-        get { ricordi.data(forKey: "spunte").flatMap { try? JSONDecoder().decode([Azione].self, from: $0) } ?? [] }
-        set { ricordi.set(try? JSONEncoder().encode(newValue), forKey: "spunte") }
+        get { Cassetto.leggi("spunte").flatMap { try? JSONDecoder().decode([Azione].self, from: $0) } ?? [] }
+        set { Cassetto.salva("spunte", newValue.isEmpty ? nil : try? JSONEncoder().encode(newValue)) }
     }
     private var inInvio = false
 
@@ -48,11 +49,12 @@ actor Spunte {
 
 extension Sito {
     /// una richiesta al sito con l'accesso di MyLife: GET, oppure POST se c'è un corpo
-    static func chiama(_ percorso: String, corpo: Data? = nil) async throws -> (Int, Data) {
+    static func chiama(_ percorso: String, corpo: Data? = nil, attesa: TimeInterval = 8) async throws -> (Int, Data) {
         guard let gettone = Accesso.leggi(), let u = URL(string: percorso, relativeTo: casa) else { throw Riepilogo.Problema.accesso }
-        var r = URLRequest(url: u, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 8)
+        var r = URLRequest(url: u, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: attesa)
         r.httpShouldHandleCookies = false
         r.setValue("mylife=\(gettone)", forHTTPHeaderField: "Cookie")
+        r.setValue(TimeZone.autoupdatingCurrent.identifier, forHTTPHeaderField: "X-Fuso")
         if let corpo {
             r.httpMethod = "POST"
             r.setValue("application/json", forHTTPHeaderField: "Content-Type")
@@ -65,8 +67,9 @@ extension Sito {
     }
 }
 
-/// il cerchio nei widget: segna come fatto, o toglie la spunta, senza aprire l'app
-struct SpuntaObiettivo: AppIntent {
+/// il cerchio nei widget: segna come fatto, o toglie la spunta, senza aprire l'app.
+/// È un LiveActivityIntent solo perché così iOS lo esegue nel processo dell'app, l'unico che può togliere i promemoria già programmati.
+struct SpuntaObiettivo: LiveActivityIntent {
     static var title: LocalizedStringResource = "Spunta obiettivo"
     static var isDiscoverable: Bool { false }
     @Parameter(title: "Obiettivo") var id: String
@@ -76,6 +79,7 @@ struct SpuntaObiettivo: AppIntent {
     func perform() async throws -> some IntentResult {
         await Spunte.unico.aggiungi(id, fatto ? "fatta" : "togli")
         await Spunte.unico.invia()
+        await Spunte.dopo?()
         return .result()
     }
 }

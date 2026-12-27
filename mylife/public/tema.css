@@ -186,3 +186,4 @@ div.r{cursor:default}
 .pensa{display:flex;gap:5px;padding:15px 16px!important}.pensa i{width:7px;height:7px;border-radius:50%;background:var(--sec);animation:pensa 1s infinite}.pensa i:nth-child(2){animation-delay:.15s}.pensa i:nth-child(3){animation-delay:.3s}@keyframes pensa{0%,60%,100%{opacity:.3}30%{opacity:1}}@media (prefers-reduced-motion:reduce){.pensa i{animation:none}}
 .focus{display:flex;gap:9px;align-items:center;margin:0 4px 14px;color:var(--sec);text-decoration:none;font-size:15px}.focus svg{flex:none;color:var(--prog)}
 .scheda{min-height:250px;white-space:normal}.scheda b{font-size:21px!important;line-height:1.3;text-wrap:balance}.risp{font-size:17px;line-height:1.45;text-wrap:pretty}
+.scheda svg{margin:0 auto 6px;display:block}

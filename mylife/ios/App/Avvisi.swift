@@ -8,7 +8,7 @@ import WidgetKit
 @MainActor
 final class Avvisi: NSObject, ObservableObject {
     static let unico = Avvisi()
-    static let compito = "app.mylife.personale.avvisi"
+    nonisolated static let compito = "app.mylife.personale.avvisi"
     private static let prefisso = "piano.", dopo = "dopo."
     nonisolated private static var centro: UNUserNotificationCenter { .current() }
 
@@ -26,6 +26,7 @@ final class Avvisi: NSObject, ObservableObject {
 
     func prepara() {
         Self.centro.delegate = self
+        Spunte.dopo = { await Avvisi.unico.aggiorna(); await MainActor.run { Avvisi.unico.cambiato() } }
         let fatta = UNNotificationAction(identifier: "fatta", title: "Fatta", icon: .init(systemImageName: "checkmark")),
             tra = UNNotificationAction(identifier: "dopo", title: "Tra un'ora", icon: .init(systemImageName: "clock")),
             salta = UNNotificationAction(identifier: "salta", title: "Salta oggi", icon: .init(systemImageName: "forward.end"))
