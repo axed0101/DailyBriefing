@@ -18,7 +18,7 @@ async function chiave(env) {
   }
   return k;
 }
-export const chiaveConsegna = async env => ({ pub: (await chiave(env)).pub });
+export const chiaveConsegna = async env => ({ pub: (await chiave(env)).pub, arrivate: Object.keys((await leggi(env.DB, 'segreti', 'consegnate')) || {}) });
 
 export async function apri(priv, m) {
   const mia = await crypto.subtle.importKey('jwk', priv, EC, false, ['deriveBits']), sua = await crypto.subtle.importKey('raw', da64(m.pub), EC, false, []);

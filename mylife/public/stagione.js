@@ -1,17 +1,19 @@
 /* MyLife · Lavoro: i conti di una stagione in barca. Senza dipendenze: li usano l'app (lavoro.js), l'assistente (comandi.js) e il server.
    Raccolte:
-     uscite/<id>       {data, tipo 'uscita'|'libero'|'altro', giorni, sunset, cliente, formula 'esclusiva'|'condivisa'|'trasferimento'|'', barca, partenza, rientro 'HH:MM', mancia, nota}
+     uscite/<id>       l'uscita con tutto ciò che la riguarda: {data, tipo 'uscita'|'libero'|'altro', giorni, sunset, cliente (descrizione), clienti [{id, n, parte}],
+                       mance [{id, importo, da, parte 'daily'|'sunset'|'', giorno 1…n}], formula 'esclusiva'|'condivisa'|'trasferimento', barca, partenza, rientro 'HH:MM', nota}
+                       le più vecchie hanno una mancia sola, senza dire di chi: {mancia}. Si legge sempre con mance(u)
                        giorni = uscite che contano per il contratto; un solo sunset ha giorni 0 e sunset 1
-     provvigioni/<id>  {data, cliente, prezzo, costi, dettaglio, effettiva (solo se diversa dal calcolo), modo 'fattura'|'cash'}
+     provvigioni/<id>  {uscita (id dell'uscita), data, cliente, prezzo, costi, dettaglio, effettiva (solo se diversa dal calcolo), modo 'fattura'|'cash'}
      fatture/<id>      {data (emissione), numero, competenza 'AAAA-MM', nota, importo, incassata, incasso, accantonato}
      stagioni/<anno>   {contratto {incluse, extra, sunset, percento, inFattura, mesi {'05': 1300, …}}, fisco {coeff, inps, imposta, commercialista, imprevisti, acconto}, incassi [{data, importo, nota}]}
    Una stagione senza termini suoi usa quelli dell'ultima che li ha. */
 var STAGIONE=(function(){
   var num=function(x){return +x||0;},som=function(l){return l.reduce(function(a,b){return a+num(b);},0);},arr=function(o){return Object.entries(o||{}).map(function(x){return Object.assign({},x[1],{id:x[0]});});};
   var piu=function(k,n){return new Date(Date.parse(k+'T00:00:00Z')+n*864e5).toISOString().slice(0,10);};
-  /* la pagina si apre sulla stagione che viene: da novembre è quella dell'anno dopo */
-  function corrente(oggi){return +oggi.slice(0,4)+(oggi.slice(5,7)>='11'?1:0);}
-  function anni(A,oggi){var s={};s[corrente(oggi)]=1;s[+oggi.slice(0,4)]=1;Object.values(A.all('uscite')).concat(Object.values(A.all('provvigioni'))).forEach(function(u){if(u.data)s[+u.data.slice(0,4)]=1;});Object.values(A.all('fatture')).forEach(function(f){var k=comp(f);if(k)s[+k.slice(0,4)]=1;});Object.keys(A.all('stagioni')).forEach(function(y){s[+y]=1;});return Object.keys(s).map(Number).sort(function(a,b){return b-a;});}
+  /* la pagina si apre sull'anno in corso; da ottobre si può già preparare quello dopo */
+  function corrente(oggi){return +oggi.slice(0,4);}
+  function anni(A,oggi){var s={};s[corrente(oggi)]=1;if(oggi.slice(5,7)>='10')s[+oggi.slice(0,4)+1]=1;Object.values(A.all('uscite')).concat(Object.values(A.all('provvigioni'))).forEach(function(u){if(u.data)s[+u.data.slice(0,4)]=1;});Object.values(A.all('fatture')).forEach(function(f){var k=comp(f);if(k)s[+k.slice(0,4)]=1;});Object.keys(A.all('stagioni')).forEach(function(y){s[+y]=1;});return Object.keys(s).map(Number).sort(function(a,b){return b-a;});}
   function comp(f){return f.competenza||(f.data||'').slice(0,7);}
   function termini(A,y){ /* i termini della stagione, o quelli ereditati */
     var st=A.all('stagioni'),da=function(k){if(st[y]&&st[y][k])return {v:st[y][k],da:y};var p=Object.keys(st).map(Number).filter(function(a){return a<y&&st[a][k];}).sort(function(a,b){return b-a;})[0];return p?{v:st[p][k],da:p}:{v:null,da:null};};
@@ -22,9 +24,11 @@ var STAGIONE=(function(){
   var fine=function(u){return piu(u.data,Math.max(1,num(u.giorni))-1);};
   function uscite(A,y){return arr(A.all('uscite')).filter(function(u){return u.data&&+u.data.slice(0,4)===+y;}).sort(function(a,b){return a.data<b.data?-1:a.data>b.data?1:(a.partenza||'')<(b.partenza||'')?-1:1;});}
   var genere=function(u){return u.tipo==='libero'||u.tipo==='altro'?u.tipo:num(u.giorni)>1?'multi':num(u.giorni)===1?'daily':'sunset';};
+  function mance(u){return Array.isArray(u.mance)?u.mance:num(u.mancia)?[{id:'m0',importo:num(u.mancia),da:''}]:[];}
+  var totMance=function(u){return som(mance(u).map(function(m){return m.importo;}));};
   /* cosa è successo ogni giorno: data → uscite, con le uscite di più giorni su tutti i loro giorni */
   function perGiorno(l){var g={};l.forEach(function(u){var n=u.tipo==='uscita'?Math.max(1,num(u.giorni)):1;for(var i=0;i<n;i++){var k=piu(u.data,i);(g[k]=g[k]||[]).push(Object.assign({},u,{giorno:i+1}));}});return g;}
-  function somma(l){var u=l.filter(function(x){return x.tipo==='uscita';}),m=u.map(function(x){return num(x.mancia);}).filter(Boolean);
+  function somma(l){var u=l.filter(function(x){return x.tipo==='uscita';}),m=u.map(totMance).filter(Boolean);
     return {uscite:som(u.map(function(x){return x.giorni;})),sunset:som(u.map(function(x){return x.sunset;})),ore:som(u.map(ore)),mance:som(m),conMancia:m.length,liberi:l.filter(function(x){return x.tipo==='libero';}).length,altri:l.filter(function(x){return x.tipo==='altro';}).length,multi:u.filter(function(x){return num(x.giorni)>1;}).length,righe:u.length};}
   /* provvigione: percentuale sul netto, salvo un importo effettivo diverso */
   function provv(p,perc){var netto=num(p.prezzo)-num(p.costi),c=Math.round(netto*perc)/100,e=p.effettiva==null||p.effettiva===''?c:num(p.effettiva);return {netto:netto,calcolata:c,vale:e};}
@@ -46,6 +50,6 @@ var STAGIONE=(function(){
   function mensile(A,y){var C=conti(A,y),m={};C.lista.forEach(function(u){(m[u.data.slice(5,7)]=m[u.data.slice(5,7)]||[]).push(u);});C.righe.forEach(function(r){m[r.m]=m[r.m]||[];});
     return Object.keys(m).sort().map(function(k){var r=C.righe.find(function(x){return x.m===k;})||{},s=somma(m[k]);return {m:k,uscite:s.uscite,sunset:s.sunset,ore:s.ore,mance:s.mance,fatturato:r.vale||0,daParte:r.daParte||0,utile:r.utile||0};});}
 
-  return {provvigioni:provvigioni,corrente:corrente,anni:anni,termini:termini,uscite:uscite,perGiorno:perGiorno,somma:somma,genere:genere,ore:ore,fine:fine,conti:conti,mensile:mensile,provv:provv,comp:comp,piu:piu};
+  return {provvigioni:provvigioni,mance:mance,totMance:totMance,corrente:corrente,anni:anni,termini:termini,uscite:uscite,perGiorno:perGiorno,somma:somma,genere:genere,ore:ore,fine:fine,conti:conti,mensile:mensile,provv:provv,comp:comp,piu:piu};
 })();
 if(typeof module==='object'&&module.exports)module.exports=STAGIONE;
