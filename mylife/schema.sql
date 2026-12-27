@@ -15,3 +15,11 @@ CREATE TABLE IF NOT EXISTS tentativi (
   quanti INTEGER NOT NULL,
   dal INTEGER NOT NULL
 );
+
+-- Documenti eliminati: servono all'app per scaricare solo le novità (src/novita.js).
+CREATE TABLE IF NOT EXISTS tolti (
+  col TEXT NOT NULL,
+  id TEXT NOT NULL,
+  t INTEGER NOT NULL,
+  PRIMARY KEY (col, id)
+);

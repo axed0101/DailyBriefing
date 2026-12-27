@@ -72,24 +72,13 @@ actor ContoFumo {
     }
 
     private func chiama(_ corpo: [String: String]?) async throws -> (Int, Data) {
-        guard let gettone = Accesso.leggi() else { throw Riepilogo.Problema.accesso }
-        var r = URLRequest(url: Sito.casa.appendingPathComponent("api/fumo"), cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 8)
-        r.httpShouldHandleCookies = false
-        r.setValue("mylife=\(gettone)", forHTTPHeaderField: "Cookie")
-        if let corpo {
-            r.httpMethod = "POST"
-            r.setValue("application/json", forHTTPHeaderField: "Content-Type")
-            r.httpBody = try JSONEncoder().encode(corpo)
-        }
-        let (d, risposta) = try await URLSession.shared.data(for: r)
-        let stato = (risposta as? HTTPURLResponse)?.statusCode ?? 0
-        if stato == 401 { throw Riepilogo.Problema.accesso }
-        return (stato, d)
+        try await Sito.chiama("api/fumo", corpo: corpo.map { try JSONEncoder().encode($0) })
     }
 }
 
 /// il «+» del widget: conta una sigaretta senza aprire l'app
 struct AggiungiSigaretta: AppIntent {
+    static var isDiscoverable: Bool { false } // in Comandi Rapidi c'è quello che risponde a voce (App/Siri.swift)
     static var title: LocalizedStringResource = "Aggiungi sigaretta"
     static var description = IntentDescription("Segna in MyLife una sigaretta fumata adesso.")
     func perform() async throws -> some IntentResult {

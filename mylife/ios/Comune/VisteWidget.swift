@@ -1,3 +1,4 @@
+import AppIntents
 import SwiftUI
 import UIKit
 import WidgetKit
@@ -123,24 +124,41 @@ struct Settimana: View {
 struct Riga: View {
     var v: Riepilogo.Voce
     var corpo: CGFloat
+    var giorno: String
     var body: some View {
-        Link(destination: apri(v.apre ?? "/#/")) {
-            HStack(spacing: 7) {
-                Icona(v: v, lato: corpo + 3)
-                Text(v.n).font(.system(size: corpo, weight: .semibold)).lineLimit(1)
-                    .foregroundStyle(v.come == .daFare ? Tinta.testo : Tinta.grigio)
-                Spacer(minLength: 4)
-                if v.come == .daFare, let a = v.avanzamento {
-                    Text(a).font(.system(size: corpo - 1, weight: .medium)).monospacedDigit().foregroundStyle(Tinta.grigio).fixedSize()
+        HStack(spacing: 7) {
+            Link(destination: apri(v.apre ?? "/#/")) {
+                HStack(spacing: 7) {
+                    Icona(v: v, lato: corpo + 3)
+                    Text(v.n).font(.system(size: corpo, weight: .semibold)).lineLimit(1)
+                        .foregroundStyle(v.come == .daFare ? Tinta.testo : Tinta.grigio)
+                    Spacer(minLength: 4)
+                    if v.come == .daFare, let a = v.avanzamento {
+                        Text(a).font(.system(size: corpo - 1, weight: .medium)).monospacedDigit().foregroundStyle(Tinta.grigio).fixedSize()
+                    }
                 }
-                Image(systemName: v.come == .fatto ? "checkmark.circle.fill" : v.come == .saltato ? "forward.end.circle" : "circle")
-                    .font(.system(size: corpo + 2))
-                    .foregroundStyle(v.come == .fatto ? Tinta.verde : Tinta.grigio.opacity(v.come == .saltato ? 0.7 : 1))
+                .frame(maxHeight: .infinity)
+                .contentShape(Rectangle())
+            }
+            // le cose «fatto o no» si spuntano dal widget; le altre si aprono
+            if v.spunta == true, v.come != .saltato {
+                Button(intent: SpuntaObiettivo(id: "\(giorno).\(v.id)", fatto: v.come != .fatto)) {
+                    segno.frame(width: corpo + 24, alignment: .trailing).frame(maxHeight: .infinity).contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(v.come == .fatto ? "Togli la spunta a \(v.n)" : "Segna \(v.n) come fatto")
+            } else {
+                Link(destination: apri(v.apre ?? "/#/")) { segno }
                     .accessibilityLabel(v.come == .fatto ? "fatto" : v.come == .saltato ? "saltato" : "da fare")
             }
-            .frame(maxHeight: corpo * 2.6) // con pochi obiettivi le righe restano vicine
-            .contentShape(Rectangle())
         }
+        .frame(maxHeight: corpo * 2.6) // con pochi obiettivi le righe restano vicine
+    }
+    private var segno: some View {
+        Image(systemName: v.come == .fatto ? "checkmark.circle.fill" : v.come == .saltato ? "forward.end.circle" : v.spunta == true ? "circle" : "chevron.right")
+            .font(.system(size: v.come == .daFare && v.spunta != true ? corpo - 2 : corpo + 2, weight: v.come == .daFare && v.spunta != true ? .semibold : .regular))
+            .foregroundStyle(v.come == .fatto ? Tinta.verde : Tinta.grigio.opacity(v.come == .saltato ? 0.7 : 1))
+            .frame(width: corpo + 5)
     }
 }
 
@@ -152,7 +170,7 @@ struct Elenco: View {
     var body: some View {
         let tutte = r.inOrdine, qui = tutte.count > massimo ? Array(tutte.prefix(massimo - 1)) : tutte
         VStack(spacing: 0) {
-            ForEach(qui) { Riga(v: $0, corpo: corpo) }
+            ForEach(qui) { Riga(v: $0, corpo: corpo, giorno: r.data) }
             if qui.count < tutte.count {
                 Link(destination: apri("/#/")) {
                     Text("+ altri \(tutte.count - qui.count)").font(.system(size: corpo, weight: .semibold)).foregroundStyle(Tinta.grigio)

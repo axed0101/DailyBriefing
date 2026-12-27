@@ -76,6 +76,33 @@ final class ProvaMyLife: XCTestCase {
         XCTAssertTrue(app.staticTexts["conto 3"].exists, "tornata la rete il conto cambia")
     }
 
+    /// notifiche native: il piano del server, il timer di studio nell'isola, il tasto «Fatta» senza aprire l'app
+    @MainActor func testAvvisi() async throws {
+        let app = XCUIApplication(), casa = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        app.launchEnvironment["MYLIFE_URL"] = "\(base)/"
+        app.launchEnvironment["MYLIFE_VETRINA"] = "avvisi"
+        app.launch()
+        for nome in ["Consenti", "Allow"] {
+            let b = casa.buttons[nome]
+            if b.waitForExistence(timeout: 8) { b.tap(); break }
+        }
+        XCTAssertTrue(app.staticTexts["piano pronto"].waitForExistence(timeout: 40), app.staticTexts.firstMatch.label)
+        XCUIDevice.shared.press(.home)
+        try await Task.sleep(nanoseconds: 2_500_000_000)
+        foto("12-timer-studio")
+        let striscia = casa.otherElements.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Upper Pull'")).firstMatch
+        XCTAssertTrue(striscia.waitForExistence(timeout: 40), "la notifica non arriva")
+        striscia.press(forDuration: 1.5)
+        let fatta = casa.buttons["Fatta"]
+        let c = fatta.waitForExistence(timeout: 10)
+        foto("13-notifica-tasti")
+        XCTAssertTrue(c, "mancano i tasti")
+        fatta.tap()
+        try await Task.sleep(nanoseconds: 4_000_000_000)
+        app.activate()
+        XCTAssertTrue(app.staticTexts["allenamento segnato"].waitForExistence(timeout: 30), "il tasto Fatta non segna")
+    }
+
     /// il recupero fuori dall'app: isola, schermata di blocco, avviso alla fine
     @MainActor func testRecupero() async throws {
         let app = XCUIApplication(), casa = XCUIApplication(bundleIdentifier: "com.apple.springboard")

@@ -4,9 +4,9 @@ import UserNotifications
 
 /// Il recupero tra le serie fuori dall'app: conto alla rovescia sulla schermata di blocco e avviso alla fine.
 /// Lo comanda la pagina Allenamento del sito, che resta la fonte: qui non si decide niente.
-final class Recupero: NSObject, UNUserNotificationCenterDelegate {
+final class Recupero {
     static let unico = Recupero()
-    private static let avviso = "recupero"
+    static let avviso = "recupero"
     private var stato = Allenamento.ContentState()
     /// i cambi vanno applicati uno alla volta, nell'ordine in cui arrivano
     private var coda: Task<Void, Never>?
@@ -16,7 +16,7 @@ final class Recupero: NSObject, UNUserNotificationCenterDelegate {
         inCoda { [stato] in
             await Self.chiudi()
             Self.apri(titolo: titolo, inizio: inizio, stato)
-            await Self.permesso()
+            await Avvisi.chiediSeMai()
         }
     }
 
@@ -26,7 +26,7 @@ final class Recupero: NSObject, UNUserNotificationCenterDelegate {
         stato = .init(recupero: .init(inizio: inizio ?? stato.recupero?.inizio ?? .now, fine: fine), esercizio: esercizio, prossimo: prossimo)
         inCoda { [stato] in
             await Self.mostra(stato)
-            await Self.permesso()
+            await Avvisi.chiediSeMai()
             await Self.programma(fine, prossimo)
         }
     }
@@ -75,11 +75,6 @@ final class Recupero: NSObject, UNUserNotificationCenterDelegate {
 
     // ---- avviso alla fine
 
-    private static func permesso() async {
-        let centro = UNUserNotificationCenter.current()
-        if await centro.notificationSettings().authorizationStatus == .notDetermined { _ = try? await centro.requestAuthorization(options: [.alert, .sound]) }
-    }
-
     private static func programma(_ fine: Date, _ prossimo: String) async {
         let manca = fine.timeIntervalSinceNow
         guard manca > 0.5 else { return }
@@ -95,10 +90,5 @@ final class Recupero: NSObject, UNUserNotificationCenterDelegate {
         let centro = UNUserNotificationCenter.current()
         centro.removePendingNotificationRequests(withIdentifiers: [avviso])
         centro.removeDeliveredNotifications(withIdentifiers: [avviso])
-    }
-
-    /// con l'app aperta suona già la pagina: l'avviso del recupero non serve
-    func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent n: UNNotification) async -> UNNotificationPresentationOptions {
-        n.request.identifier == Self.avviso ? [] : [.banner, .sound]
     }
 }

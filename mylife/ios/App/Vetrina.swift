@@ -1,5 +1,6 @@
 #if DEBUG
 import SwiftUI
+import UserNotifications
 
 /// Solo per le prove: mostra i widget nelle loro misure, con i dati d'esempio o con quelli del server (MYLIFE_VETRINA=vera).
 struct Vetrina: View {
@@ -60,6 +61,31 @@ struct VetrinaRecupero: View {
             Recupero.unico.parte(da: .now, a: .now.addingTimeInterval(75), esercizio: "Rematore bilanciere · serie 2 fatta", prossimo: "Serie 3 · Rematore bilanciere")
             try? await Task.sleep(nanoseconds: 2_000_000_000)
             avviato = true
+        }
+    }
+}
+
+/// Solo per le prove: programma il piano del server, avvia il timer di studio e fa arrivare un promemoria con i suoi tasti.
+struct VetrinaAvvisi: View {
+    @State private var testo = "…"
+    @State private var fatta = false
+    var body: some View {
+        VStack { Text(testo); if fatta { Text("allenamento segnato") } }.task {
+            await Avvisi.chiediSeMai()
+            let esito = await Avvisi.unico.aggiorna()
+            let centro = UNUserNotificationCenter.current(), n = await centro.pendingNotificationRequests().filter { $0.identifier.hasPrefix("piano.") }.count
+            TimerStudio.unico.parte(nome: "Yachtmaster", pausa: false, da: .now, a: .now.addingTimeInterval(1500))
+            let oggi = Fumo.giorno(.now).data, c = UNMutableNotificationContent()
+            c.title = "Allenamento: Upper Pull"
+            c.body = "Da fare oggi."
+            c.categoryIdentifier = "obiettivo"
+            c.userInfo = ["id": "\(oggi).allenamento", "url": "/#/allenamento"]
+            try? await centro.add(UNNotificationRequest(identifier: "vetrina", content: c, trigger: UNTimeIntervalNotificationTrigger(timeInterval: 14, repeats: false)))
+            testo = esito == nil ? "piano mancato" : n > 0 ? "piano pronto" : "piano vuoto"
+            while !Task.isCancelled {
+                if let (s, d) = try? await Sito.chiama("api/docs/giorni/\(oggi)"), s == 200, String(decoding: d, as: UTF8.self).contains("\"allenamento\":true") { fatta = true }
+                try? await Task.sleep(nanoseconds: 1_500_000_000)
+            }
         }
     }
 }

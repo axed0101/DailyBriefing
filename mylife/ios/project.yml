@@ -35,8 +35,10 @@ targets:
         # il dominio "dell'app": permette al sito di tenere la copia offline (service worker)
         WKAppBoundDomains: [mylife.alessioderosas01.workers.dev]
         CFBundleURLTypes: [{ CFBundleURLName: mylife, CFBundleURLSchemes: [mylife] }]
+        UIBackgroundModes: [fetch] # rinnova il piano delle notifiche ad app chiusa (App/Avvisi.swift)
+        BGTaskSchedulerPermittedIdentifiers: [app.mylife.personale.avvisi]
         NSSupportsLiveActivities: true # il recupero sulla schermata di blocco (App/Recupero.swift)
-        NSHealthShareUsageDescription: MyLife legge le ore di sonno e il peso per compilare da solo il check-in dell'allenamento.
+        NSHealthShareUsageDescription: MyLife legge le ore di sonno e il peso per il check-in dell'allenamento e per i tuoi grafici.
         NSHealthUpdateUsageDescription: MyLife non scrive niente in Salute. # mai mostrato, ma Apple lo pretende da chi usa HealthKit
         NSFaceIDUsageDescription: Serve per aprire MyLife solo a te, se attivi il blocco.
         NSCameraUsageDescription: Serve solo se scatti una foto da aggiungere a MyLife.

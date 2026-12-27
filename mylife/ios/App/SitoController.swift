@@ -35,6 +35,7 @@ final class SitoController: UIViewController {
         #endif
         riempi(web)
         preparaAvviso()
+        Avvisi.unico.cambiato = { [weak web] in web?.evaluateJavaScript("typeof DB!=='undefined'&&DB.pull().then(()=>render(true));0") }
         apri()
     }
 
@@ -60,6 +61,8 @@ final class SitoController: UIViewController {
             await ricordaAccesso()
             try? await Task.sleep(nanoseconds: 2_000_000_000) // il tempo di salvare sul sito le ultime spunte
             WidgetCenter.shared.reloadAllTimelines()
+            await Avvisi.unico.aggiorna() // le cose appena spuntate non vanno più ricordate
+            Avvisi.prenota()
             UIApplication.shared.endBackgroundTask(compito)
         }
     }
@@ -128,16 +131,27 @@ final class SitoController: UIViewController {
     }
 }
 
-/// quello che il sito può chiedere all'app: solo il blocco con Face ID
+/// quello che il sito può chiedere all'app (nativoApp in public/index.html): blocco, notifiche, Salute, timer di studio, «Chiedi»
 private final class Messaggi: NSObject, WKScriptMessageHandlerWithReply {
     func userContentController(_ c: WKUserContentController, didReceive m: WKScriptMessage, replyHandler: @escaping (Any?, String?) -> Void) {
         let origine = m.frameInfo.securityOrigin
         guard m.frameInfo.isMainFrame, origine.host == Sito.casa.host,
-              let corpo = m.body as? [String: Any], corpo["tipo"] as? String == "blocco" else { return replyHandler(nil, "richiesta non valida") }
-        let voluto = corpo["attivo"] as? Bool
+              let corpo = m.body as? [String: Any], let tipo = corpo["tipo"] as? String else { return replyHandler(nil, "richiesta non valida") }
+        func testo(_ k: String, _ n: Int = 80) -> String { String((corpo[k] as? String ?? "").prefix(n)) }
+        func data(_ k: String) -> Date? { (corpo[k] as? NSNumber).map { Date(timeIntervalSince1970: $0.doubleValue / 1000) } }
         Task { @MainActor in
-            if let voluto { await Blocco.unico.imposta(voluto) }
-            replyHandler(["attivo": Blocco.unico.attivo, "nome": Blocco.unico.nome], nil)
+            switch tipo {
+            case "blocco":
+                if let voluto = corpo["attivo"] as? Bool { await Blocco.unico.imposta(voluto) }
+                replyHandler(["attivo": Blocco.unico.attivo, "nome": Blocco.unico.nome], nil)
+            case "avvisi": replyHandler(await Avvisi.unico.richiesta(corpo), nil)
+            case "salute": replyHandler(["giorni": await Salute.storia(giorni: min(400, max(1, (corpo["giorni"] as? NSNumber)?.intValue ?? 14)))], nil)
+            case "studio":
+                if let fine = data("fine") { TimerStudio.unico.parte(nome: testo("nome"), pausa: testo("fase") == "pausa", da: data("inizio") ?? .now, a: fine) } else { TimerStudio.unico.ferma() }
+                replyHandler(nil, nil)
+            case "chiedi": replyHandler(await Chiedi.interpreta(testo("testo", 300), obiettivi: (corpo["obiettivi"] as? [String] ?? []).map { String($0.prefix(60)) }), nil)
+            default: replyHandler(nil, "richiesta non valida")
+            }
         }
     }
 }

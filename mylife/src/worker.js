@@ -5,6 +5,8 @@
 //   PASSWORD  la password di accesso (dal secret GitHub SITE_PASSWORD)
 
 import { apiFumo } from './fumo.js';
+import { apiNovita } from './novita.js';
+import { pianoAvvisi, spunta } from './avvisi.js';
 import { promemoriaPubblico, nuovaChiave, rimanda, riepilogoWidget } from './promemoria.js';
 import { apiNotifiche, controllaNotifiche } from './notifiche.js';
 import { apiCopie, copiaNotturna } from './copie.js';
@@ -147,6 +149,9 @@ async function api(req, env, url) {
   if (parti[1] === 'riepilogo' && req.method === 'GET') return json(await riepilogoWidget(env, url)); // widget dell'app iPhone, con l'accesso
   if (parti[1] === 'fumo') return apiFumo(req, env, json); // sigarette: dall'app e dal «+» del widget
   if (parti[1] === 'copie') return apiCopie(req, env, parti[2], parti[3], json);
+  if (parti[1] === 'novita' && req.method === 'GET') return apiNovita(url, env, json);
+  if (parti[1] === 'spunta' && req.method === 'POST') return spunta(req, env, json);
+  if (parti[1] === 'notifiche' && parti[2] === 'piano' && req.method === 'GET') return json(await pianoAvvisi(env, url));
   if (parti[1] === 'notifiche') return apiNotifiche(req, env, url, parti[2]);
   if (parti[1] === 'promemoria' && req.method === 'POST') {
     if (parti[2] === 'chiave') return nuovaChiave(env);
@@ -184,7 +189,10 @@ async function api(req, env, url) {
     return json({ ok: true, updated: ora });
   }
   if (req.method === 'DELETE') {
-    await db.prepare('DELETE FROM docs WHERE col = ? AND id = ?').bind(col, id).run();
+    await db.batch([
+      db.prepare('DELETE FROM docs WHERE col = ? AND id = ?').bind(col, id),
+      db.prepare('INSERT INTO tolti (col, id, t) VALUES (?, ?, ?) ON CONFLICT(col, id) DO UPDATE SET t = excluded.t').bind(col, id, Date.now()), // per src/novita.js
+    ]);
     return json({ ok: true });
   }
   return json({ errore: 'metodo non ammesso' }, 405);
@@ -204,12 +212,6 @@ export default {
     // Comandi Rapidi: hanno la loro chiave, non il cookie
     if (['/api/promemoria/nuovi', '/api/promemoria/fatti', '/api/promemoria/completare'].includes(url.pathname)) {
       try { return await promemoriaPubblico(req, env, url); } catch (e) { return json({ errore: 'errore del server' }, 500); }
-    }
-    // widget della schermata Home: riepilogo di sola lettura, senza password (solo lo stato delle spunte di oggi)
-    if (url.pathname === '/api/widget' && req.method === 'GET') {
-      try {
-        return new Response(JSON.stringify(await riepilogoWidget(env, url)), { headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } });
-      } catch (e) { return json({ errore: 'errore del server' }, 500); }
     }
     if (url.pathname === '/logout') {
       return new Response(null, { status: 303, headers: { Location: '/login', 'Set-Cookie': `${COOKIE}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax` } });

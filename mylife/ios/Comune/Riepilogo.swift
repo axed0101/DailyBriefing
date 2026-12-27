@@ -44,6 +44,9 @@ struct Riepilogo: Codable {
         /// icona, colore, unità, orario, sessione di allenamento e pagina da aprire: li manda il sito, da ciò che hai scelto nell'app
         var ic, col, u, ora, titolo, apre: String?
 
+        /// si può segnare con un tocco dal widget (niente quantità, briefing o diario)
+        var spunta: Bool?
+
         enum Stato { case daFare, fatto, saltato }
         var come: Stato {
             if let fatti, let di { return fatti >= di ? .fatto : .daFare }
@@ -121,18 +124,11 @@ struct Riepilogo: Codable {
     enum Problema: Error { case accesso, rete }
 
     static func scarica() async throws -> Riepilogo {
-        guard let gettone = Accesso.leggi() else { throw Problema.accesso }
-        var r = URLRequest(url: Sito.casa.appendingPathComponent("api/riepilogo"), cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 15)
-        r.httpShouldHandleCookies = false
-        r.setValue("mylife=\(gettone)", forHTTPHeaderField: "Cookie")
-        let (d, risposta) = try await URLSession.shared.data(for: r)
-        switch (risposta as? HTTPURLResponse)?.statusCode {
-        case 200: break
-        case 401: throw Problema.accesso
-        default: throw Problema.rete
-        }
+        await Spunte.unico.invia()
+        let (stato, d) = try await Sito.chiama("api/riepilogo")
+        guard stato == 200 else { throw Problema.rete }
         UserDefaults.standard.set(d, forKey: "ultimo")
-        return try JSONDecoder().decode(Riepilogo.self, from: d)
+        return await Spunte.unico.applica(try JSONDecoder().decode(Riepilogo.self, from: d))
     }
 
     /// l'ultimo ricevuto, per quando manca la rete
@@ -145,8 +141,8 @@ struct Riepilogo: Codable {
         voci: [
             Voce(id: "briefing", e: "📰", n: "Briefing", fatti: 5, di: 5, ic: "newspaper", col: "#F3B52F", ora: "08:00"),
             Voce(id: "yachtmaster", e: "⛵", n: "Yachtmaster", stato: "da fare", val: 45, obj: 90, ic: "compass", col: "#5CC0E6", u: "min", ora: "10:00"),
-            Voce(id: "c_1", e: "🎥", n: "Video YouTube", stato: "fatto", ic: "video", col: "#5CD0C0", ora: "17:00"),
-            Voce(id: "allenamento", e: "🏋️", n: "Allenamento", stato: "da fare", ic: "dumbbell", col: "#FF8F6B", ora: "18:00", titolo: "Upper Pull"),
+            Voce(id: "c_1", e: "🎥", n: "Video YouTube", stato: "fatto", ic: "video", col: "#5CD0C0", ora: "17:00", spunta: true),
+            Voce(id: "allenamento", e: "🏋️", n: "Allenamento", stato: "da fare", ic: "dumbbell", col: "#FF8F6B", ora: "18:00", titolo: "Upper Pull", spunta: true),
             Voce(id: "lettura", e: "📖", n: "Lettura", stato: "da fare", val: 20, obj: 50, ic: "book-open", col: "#B7A2FF", u: "pagine", ora: "21:00"),
             Voce(id: "diario", e: "📓", n: "Diario", stato: "da fare", ic: "notebook-pen", col: "#F28DB2", ora: "21:30"),
         ],
