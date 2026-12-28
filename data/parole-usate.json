@@ -315,7 +315,12 @@
   "To binge-watch",
   "To put your feet up",
   "A couch potato",
-  "Snug"
+  "Snug",
+  "A hangover",
+  "Handy",
+  "To hit the sack",
+  "A cuppa",
+  "To ring a bell"
  ],
  "nautici": [
   "Leech",
@@ -772,7 +777,17 @@
   "Grappling hook",
   "Amidships",
   "Multihull",
-  "Fitting-out basin"
+  "Fitting-out basin",
+  "Coastal navigation",
+  "Sailing free",
+  "Topmark",
+  "One-design class",
+  "Luffing",
+  "Engineer",
+  "Shipowner",
+  "Leading marks",
+  "To haul down",
+  "Pier"
  ],
  "grammatica": [
   "Mixed conditionals",
@@ -820,7 +835,8 @@
   "Preposizione + verbo in -ing (look forward to, before, without)",
   "Verbi di percezione: see, hear, watch + -ing o infinito",
   "Just, already, yet, still",
-  "Nomi non numerabili: advice, information, luggage, news"
+  "Nomi non numerabili: advice, information, luggage, news",
+  "Aggettivi in -ed e -ing (bored / boring)"
  ],
  "modi_di_dire": [
   "To cut corners",
@@ -868,7 +884,8 @@
   "To be in someone's good books",
   "The more, the merrier",
   "To be on cloud nine",
-  "To be at a loose end"
+  "To be at a loose end",
+  "To take something with a pinch of salt"
  ],
  "barche_vela": [
   "Outremer 51",
@@ -916,7 +933,8 @@
   "Solaris 44",
   "Grand Soleil 42 LC",
   "Jeanneau Sun Odyssey 350",
-  "Bali 4.4"
+  "Bali 4.4",
+  "Outremer 48"
  ],
  "barche_motore": [
   "Riva Aquarama",
@@ -964,7 +982,8 @@
   "Pardo 38",
   "Sanlorenzo SX76",
   "Azimut Seadeck 6",
-  "Cranchi A46 Luxury Tender"
+  "Cranchi A46 Luxury Tender",
+  "Beneteau Swift Trawler 37"
  ],
  "riflessioni": [
   "Montaigne – Il nostro grande e glorioso capolavoro è vivere a proposito (vita)",
@@ -998,7 +1017,8 @@
   "Kahlil Gibran – È quando dai di te stesso che dai davvero (generosità e dono)",
   "Charles Dickens – Onorerò il Natale nel mio cuore (Natale e bontà)",
   "Epitteto – Gli uomini sono turbati non dalle cose, ma dalle opinioni sulle cose (atteggiamento e giudizi)",
-  "Jacques-Yves Cousteau – Il mare, una volta che ha lanciato il suo incantesimo (il mare e la meraviglia)"
+  "Jacques-Yves Cousteau – Il mare, una volta che ha lanciato il suo incantesimo (il mare e la meraviglia)",
+  "Nelson Mandela – Il coraggio non è l'assenza di paura, ma la vittoria su di essa (coraggio e paura)"
  ],
  "curiosita": {
   "ai": [
@@ -1026,7 +1046,8 @@
    "Filtro bayesiano anti-spam di Paul Graham («A Plan for Spam», 2002)",
    "Illiac Suite, prima musica composta da un computer (Hiller e Isaacson, 1957)",
    "AARON di Harold Cohen, il programma che dipingeva (1973-2016)",
-   "Backpropagation di Rumelhart, Hinton e Williams (Nature 1986)"
+   "Backpropagation di Rumelhart, Hinton e Williams (Nature 1986)",
+   "ImageNet di Fei-Fei Li, Mechanical Turk e AlexNet (2009-2012)"
   ],
   "nautica": [
    "Port e starboard: origine dei nomi (steerboard, larboard)",
@@ -1053,7 +1074,8 @@
    "Naufragio della Santa María di Colombo, Natale 1492 (La Navidad)",
    "Perché in inglese le navi sono «she» (Lloyd's List passa a «it» nel 2002)",
    "Sydney Hobart del 1998: la tempesta e le nuove regole di sicurezza",
-   "Grande corsa del tè del 1866 (Ariel e Taeping, 99 giorni)"
+   "Grande corsa del tè del 1866 (Ariel e Taeping, 99 giorni)",
+   "Nathaniel Bowditch e l'American Practical Navigator (1802)"
   ],
   "scienza": [
    "DNA: circa due metri in ogni cellula",
@@ -1080,7 +1102,8 @@
    "Perché le conifere restano verdi d'inverno",
    "Sonnolenza post-prandiale e il mito del triptofano",
    "Perché il ghiaccio galleggia (densità, 4 °C)",
-   "Perché il mare è salato (sali dai fiumi e dalle sorgenti idrotermali, 35 g/l)"
+   "Perché il mare è salato (sali dai fiumi e dalle sorgenti idrotermali, 35 g/l)",
+   "Bioluminescenza del mare: Noctiluca scintillans e i «mari di latte»"
   ],
   "spazio": [
    "Su Venere il giorno dura più dell'anno",
@@ -1107,11 +1130,13 @@
    "Earthrise, la foto dell'Apollo 8 (24 dicembre 1968)",
    "Stella di Betlemme e la congiunzione Giove-Saturno di Keplero (7 a.C.)",
    "Huygens atterra su Titano (separazione 25 dicembre 2004, atterraggio 14 gennaio 2005)",
-   "Sputnik, effetto Doppler e il sistema Transit, antenato del GPS (APL 1957-1964)"
+   "Sputnik, effetto Doppler e il sistema Transit, antenato del GPS (APL 1957-1964)",
+   "Sindrome di Kessler (1978) e la collisione Iridium-Kosmos (2009)"
   ],
   "astrofisica": [
    "Limite di Chandrasekhar, calcolato in nave verso l'Inghilterra (1930)",
-   "Eclissi del 1919 ed esperimento di Eddington: la luce piegata dal Sole"
+   "Eclissi del 1919 ed esperimento di Eddington: la luce piegata dal Sole",
+   "Lemaître e l'universo in espansione (1927), legge di Hubble-Lemaître"
   ]
  },
  "fisco": [
@@ -1140,7 +1165,8 @@
   "Custom Line 120 (37 m)",
   "Baglietto DOM133 (41 m)",
   "Sunseeker 100 Yacht (30 m)",
-  "Nautor Swan Alloy 44 (43,5 m, alluminio, in allestimento)"
+  "Nautor Swan Alloy 44 (43,5 m, alluminio, in allestimento)",
+  "Fitzroy Yachts Ohana / Stilvi (49,7 m, 2012, sloop in alluminio)"
  ],
  "notizie": [
   "2026-12-20 – Naufragio a Lampedusa, 19 morti",
@@ -1184,6 +1210,23 @@
   "2026-12-27 – Babbuini e il piacere di imparare",
   "2026-12-27 – Statine prima dei 40 anni",
   "2026-12-27 – ISS: passeggiata spaziale rinviata al 27",
-  "2026-12-27 – Vega-C VV31 con IRIDE il 28 dicembre"
+  "2026-12-27 – Vega-C VV31 con IRIDE il 28 dicembre",
+  "2026-12-28 – Serbia: Saičić eletto presidente con l'83,7%",
+  "2026-12-28 – Zelensky teme un attacco massiccio prima di Capodanno",
+  "2026-12-28 – Trump non firma la legge sui chip ma la lascia passare",
+  "2026-12-28 – Manovra al Senato, voto il 29",
+  "2026-12-28 – La Russa: Meloni al Quirinale in futuro",
+  "2026-12-28 – Sardegna: bilancio regionale in esercizio provvisorio, continuità aerea il 29",
+  "2026-12-28 – Cermed di Guspini in liquidazione",
+  "2026-12-28 – Olbia Calcio: Spano allenatore",
+  "2026-12-28 – SK Hynix: produzione HBM4E",
+  "2026-12-28 – Nvidia vuole fare modelli di frontiera",
+  "2026-12-28 – Asia-Pacifico: attacchi informatici con AI",
+  "2026-12-28 – Borse: ultima settimana del 2026",
+  "2026-12-28 – Sydney Hobart giorno 3: Tribeca Loyal verso il Derwent",
+  "2026-12-28 – Lift 41R da Class40 a IRC",
+  "2026-12-28 – UNESCO: tsunami nel Mediterraneo quasi certo",
+  "2026-12-28 – Test delle feci e AI per il tumore al colon",
+  "2026-12-28 – ISS: pompa sostituita nella seconda passeggiata"
  ]
 }
