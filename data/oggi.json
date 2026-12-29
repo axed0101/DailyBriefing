@@ -1,131 +1,131 @@
 {
- "data": "Lunedì 28 dicembre 2026",
+ "data": "Martedì 29 dicembre 2026",
  "riflessione": {
-  "testo": "I learned that courage was not the absence of fear, but the triumph over it.",
-  "testo_it": "Ho imparato che il coraggio non è l'assenza di paura, ma la vittoria su di essa.",
-  "autore": "Nelson Mandela, Long Walk to Freedom",
-  "commento": "Every skipper knows it: the night passage, the tricky mooring, the exam ahead. Fear is part of the job; what matters is what you do with it.",
-  "commento_it": "Ogni skipper lo sa: la traversata notturna, l'ormeggio difficile, l'esame che arriva. La paura fa parte del mestiere; conta quello che ne fai."
+  "testo": "The only way to do great work is to love what you do.",
+  "testo_it": "L'unico modo di fare un ottimo lavoro è amare quello che fai.",
+  "autore": "Steve Jobs, Stanford, 2005",
+  "commento": "Choosing the sea as a job means accepting long days and difficult guests; loving it is what turns those days into a good season.",
+  "commento_it": "Scegliere il mare come lavoro vuol dire accettare giornate lunghe e ospiti difficili; amarlo è quello che trasforma quelle giornate in una buona stagione."
  },
  "inglese": {
   "parole": [
    {
-    "en": "A lie-in",
-    "it": "Una dormita lunga",
-    "spiegazione": "Restare a letto più a lungo del solito la mattina, di solito nel weekend. Molto britannico («to have a lie-in»); in americano si dice «to sleep in». «It's Sunday, so I'm having a lie-in.»",
-    "ripasso": true
-   },
-   {
-    "en": "To binge-watch",
-    "it": "Guardare a raffica",
-    "spiegazione": "Guardare tanti episodi di una serie uno dopo l'altro. Informale e diffusissimo. «We binge-watched the whole season over Christmas.» Esiste anche il sostantivo «a binge» (un'abbuffata).",
-    "ripasso": true
-   },
-   {
-    "en": "To put your feet up",
-    "it": "Riposarsi",
-    "spiegazione": "Sedersi o sdraiarsi per riposare, anche in senso figurato: concedersi una pausa dopo tanto lavoro. «After a long season, you deserve to put your feet up.»",
-    "ripasso": true
-   },
-   {
-    "en": "A couch potato",
-    "it": "Un pantofolaio",
-    "spiegazione": "Una persona che passa molto tempo sul divano a guardare la TV, senza fare attività. Scherzoso, a volte critico. «Don't turn into a couch potato this winter.»",
-    "ripasso": true
-   },
-   {
-    "en": "Snug",
-    "it": "Al calduccio",
-    "spiegazione": "Caldo, comodo e protetto, come sotto una coperta o in una cabina riparata. «The cabin was small but snug.» Si usa anche per un vestito aderente: «a snug fit».",
-    "ripasso": true
-   },
-   {
     "en": "A hangover",
     "it": "I postumi della sbornia",
-    "spiegazione": "Il mal di testa e la stanchezza del giorno dopo aver bevuto troppo. Si dice «to have a hangover». «He woke up with a terrible hangover after the party.» In senso figurato è anche un residuo del passato: «a hangover from the old system»."
+    "spiegazione": "Il mal di testa e la stanchezza del giorno dopo aver bevuto troppo. Si dice «to have a hangover». «He woke up with a terrible hangover after the party.» In senso figurato è anche un residuo del passato: «a hangover from the old system».",
+    "ripasso": true
    },
    {
     "en": "Handy",
     "it": "Pratico",
-    "spiegazione": "Utile e comodo da usare, oppure a portata di mano. «A head torch is really handy on a night watch.» «Keep the boat hook handy.» Attenzione: non c'entra con «handicap»."
+    "spiegazione": "Utile e comodo da usare, oppure a portata di mano. «A head torch is really handy on a night watch.» «Keep the boat hook handy.» Attenzione: non c'entra con «handicap».",
+    "ripasso": true
    },
    {
     "en": "To hit the sack",
     "it": "Andare a dormire",
-    "spiegazione": "Andare a letto, di solito perché si è stanchi. Informale, molto comune. «I'm exhausted, I'm going to hit the sack.» Simile: «to hit the hay»."
+    "spiegazione": "Andare a letto, di solito perché si è stanchi. Informale, molto comune. «I'm exhausted, I'm going to hit the sack.» Simile: «to hit the hay».",
+    "ripasso": true
    },
    {
     "en": "A cuppa",
     "it": "Una tazza di tè",
-    "spiegazione": "Una tazza di tè (a volte di caffè), detto in modo affettuoso e informale. Tipicamente britannico e australiano: viene da «a cup of». «Fancy a cuppa before we start the engine checks?»"
+    "spiegazione": "Una tazza di tè (a volte di caffè), detto in modo affettuoso e informale. Tipicamente britannico e australiano: viene da «a cup of». «Fancy a cuppa before we start the engine checks?»",
+    "ripasso": true
    },
    {
     "en": "To ring a bell",
     "it": "Suonare familiare",
-    "spiegazione": "Quando un nome o una cosa ti sembra di averla già sentita, ma non ricordi bene. «His name rings a bell, but I can't remember where we met.» Spesso al negativo: «It doesn't ring a bell»."
+    "spiegazione": "Quando un nome o una cosa ti sembra di averla già sentita, ma non ricordi bene. «His name rings a bell, but I can't remember where we met.» Spesso al negativo: «It doesn't ring a bell».",
+    "ripasso": true
+   },
+   {
+    "en": "A fresh start",
+    "it": "Un nuovo inizio",
+    "spiegazione": "La possibilità di ricominciare da capo, lasciando alle spalle problemi o errori. Si sente spesso a Capodanno. «The new year feels like a fresh start.» Simile: «a clean slate»."
+   },
+   {
+    "en": "To be fed up",
+    "it": "Essere stufo",
+    "spiegazione": "Essere stanchi e irritati per qualcosa che dura da troppo tempo. Si dice «fed up with» qualcosa. «I'm fed up with this rain, I want to go sailing.» Informale e molto comune."
+   },
+   {
+    "en": "A white lie",
+    "it": "Una bugia a fin di bene",
+    "spiegazione": "Una piccola bugia detta per gentilezza, per non ferire qualcuno. «I told a white lie and said I loved the gift.» Il colore bianco indica che è innocua."
+   },
+   {
+    "en": "To pull an all-nighter",
+    "it": "Fare la nottata",
+    "spiegazione": "Restare svegli tutta la notte, di solito per studiare o lavorare. Informale. «I pulled an all-nighter to finish the navigation exercises.» Non si usa per le feste: lì si dice «to party all night»."
+   },
+   {
+    "en": "To back out",
+    "it": "Tirarsi indietro",
+    "spiegazione": "Ritirarsi da un accordo o da un impegno già preso. «The buyer backed out at the last minute.» Si dice «to back out of» qualcosa: «He backed out of the deal»."
    }
   ],
   "grammatica": {
-   "titolo": "Aggettivi in -ed e -ing (bored / boring)",
-   "testo": "<p><b>📌 A cosa serve</b><br>Molti aggettivi hanno due forme: in <b>-ed</b> descrivono come <b>ti senti</b>, in <b>-ing</b> descrivono la cosa o la persona che <b>causa</b> quella sensazione.</p><p><b>🧩 Struttura</b></p><ul><li>-ed = la sensazione di chi prova: I'm bored (mi annoio)</li><li>-ing = la causa: The film is boring (il film è noioso)</li><li>Coppie comuni: tired / tiring, interested / interesting, excited / exciting, worried / worrying, surprised / surprising, exhausted / exhausting</li><li>Una persona può essere -ing: He is boring = è una persona noiosa (fa annoiare gli altri)</li></ul><p><b>💬 Esempi</b></p><ul><li><i>The guests were <b>exhausted</b> after the long passage.</i><br>Gli ospiti erano esausti dopo la lunga traversata.</li><li><i>Beating upwind for eight hours was really <b>exhausting</b>.</i><br>Bolinare per otto ore è stato davvero sfiancante.</li><li><i>I was <b>surprised</b> by how calm the sea was.</i><br>Sono rimasto sorpreso da quanto era calmo il mare.</li></ul><p><b>⚠️ Errore tipico</b><br>Dire «I'm boring» per dire «mi annoio»: in realtà significa «sono noioso»! Trucco: <b>-ed</b> = dentro di te (come ti senti), <b>-ing</b> = fuori di te (cosa lo provoca).</p><p><b>✏️ Esercizio</b> · Scegli la forma giusta</p><ol><li>The forecast is quite (worried / worrying) for tomorrow.</li><li>I'm really (interested / interesting) in the Yachtmaster course.</li><li>Waiting for the ferry was so (bored / boring).</li></ol><details><summary>Soluzioni</summary><div class=\"deep\">1. <b>worrying</b> (è il meteo che preoccupa)<br>2. <b>interested</b> (è quello che provi tu)<br>3. <b>boring</b> (l'attesa è la causa della noia)</div></details>"
+   "titolo": "Past perfect: had + participio",
+   "testo": "<p><b>📌 A cosa serve</b><br>Il <b>past perfect</b> (had + participio) serve a dire che una cosa era <b>già successa prima</b> di un altro momento del passato. È il «trapassato prossimo» italiano.</p><p><b>🧩 Struttura</b></p><ul><li>Affermativa: had + participio → I had left (ero partito)</li><li>Negativa: hadn't + participio → She hadn't seen it (non l'aveva visto)</li><li>Domanda: Had you + participio? → Had you met him before? (l'avevi già incontrato?)</li><li>Parole tipiche: already, just, by the time, before, after, when</li></ul><p><b>💬 Esempi</b></p><ul><li><i>When we reached the marina, the storm <b>had</b> already <b>passed</b>.</i><br>Quando siamo arrivati al porto, la burrasca era già passata.</li><li><i>By the time the guests arrived, I <b>had checked</b> the engine.</i><br>Quando sono arrivati gli ospiti, avevo già controllato il motore.</li><li><i>I <b>had</b> never <b>sailed</b> a catamaran before that season.</i><br>Prima di quella stagione non avevo mai portato un catamarano.</li></ul><p><b>⚠️ Errore tipico</b><br>Usarlo dappertutto per il passato: se le azioni sono in ordine («I checked the engine and left»), basta il past simple. Il past perfect serve solo quando vuoi chiarire che una cosa è <b>più indietro</b> nel tempo di un'altra.</p><p><b>✏️ Esercizio</b> · Metti il verbo al past perfect</p><ol><li>When I arrived at the dock, the ferry ___ (already / leave).</li><li>She was nervous because she ___ (never / dock) a boat alone.</li><li>We ___ (not / check) the forecast, so the squall surprised us.</li></ol><details><summary>Soluzioni</summary><div class=\"deep\">1. <b>had already left</b><br>2. <b>had never docked</b><br>3. <b>hadn't checked</b></div></details>"
   },
   "modo_di_dire": {
-   "espressione": "To take something with a pinch of salt",
-   "significato": "Non credere del tutto a qualcosa, prenderlo con un po' di scetticismo.",
-   "esempio": "«Take the long-range forecast with a pinch of salt: things can change a lot in five days.»",
-   "nota": "Britannico; in americano si dice spesso «with a grain of salt». Viene dal latino «cum grano salis». Il contrario è «to take something at face value» (prendere qualcosa alla lettera)."
+   "espressione": "To bury the hatchet",
+   "significato": "Fare pace, mettere fine a una lite o a un vecchio rancore.",
+   "esempio": "«After years of rivalry, the two skippers finally buried the hatchet over a beer in the marina.»",
+   "nota": "Comune sia in inglese britannico sia americano. Viene da un'usanza attribuita ai nativi americani, che seppellivano l'ascia di guerra per fare la pace. Simile: «to make up» (fare pace)."
   }
  },
  "vocab_nautico": [
   {
-   "en": "Coastal navigation",
-   "it": "Navigazione costiera",
-   "spiegazione": "Navigazione in vista della costa, usando punti cospicui, fari, boe e rilevamenti per fare il punto. È una parte centrale dell'esame Yachtmaster. «Coastal navigation is all about knowing where the dangers are.»"
+   "en": "Berth",
+   "it": "Posto barca",
+   "spiegazione": "Il posto dove si ormeggia una barca in porto; a bordo vuol dire anche cuccetta. Il file dà «ormeggio, cuccetta»: entrambi giusti, il senso dipende dal contesto. «We've booked a berth in Olbia for the night.» «The forward berth is the most comfortable.»"
   },
   {
-   "en": "Sailing free",
-   "it": "Andatura portante",
-   "spiegazione": "Navigare con il vento che arriva dal traverso o da poppa, con le scotte lascate. Nel file c'è solo «Free = Lasco», ma da solo «free» non basta: si dice «sailing free» o «off the wind». «Once we cleared the headland we were sailing free.»"
+   "en": "Outboard",
+   "it": "Fuoribordo",
+   "spiegazione": "Il motore montato fuori dallo scafo, sullo specchio di poppa, tipico dei tender. Come aggettivo vuol dire anche «verso l'esterno della barca». «Check the fuel in the outboard before going ashore.»"
   },
   {
-   "en": "Topmark",
-   "it": "Miraglio",
-   "spiegazione": "Il segnale in cima a una boa o a un meda (coni, sfere, croci) che ne indica il tipo, per esempio i due coni delle boe cardinali. Nel file è scritto «Top Mark»; la forma più usata è «topmark». «At night you can't see the topmark, so check the light.»"
+   "en": "Propeller",
+   "it": "Elica",
+   "spiegazione": "L'elica che spinge la barca; nel parlato si dice spesso «prop». «A rope round the propeller is every skipper's nightmare.»"
   },
   {
-   "en": "One-design class",
-   "it": "Classe monotipo",
-   "spiegazione": "Classe di barche tutte uguali, dove vince l'equipaggio e non la barca: per esempio Laser, J/70, Star. «The J/70 is the most popular one-design class in the world.»"
+   "en": "Crank",
+   "it": "Manovella",
+   "spiegazione": "Una leva con un braccio per far girare qualcosa a mano; «crankshaft» è l'albero motore. «We had to use the crank to start the old engine.»"
   },
   {
-   "en": "Luffing",
-   "it": "Orzata",
-   "spiegazione": "Il movimento con cui la barca stringe il vento; «luffing» indica anche la vela che sbatte sul bordo d'entrata perché è troppo lascata. Nel file è tradotto «orziera», che invece è la tendenza della barca a orzare («weather helm»). «Watch the jib: it's luffing.»"
+   "en": "Racer",
+   "it": "Barca da regata",
+   "spiegazione": "Una barca pensata per le regate, leggera e con molta vela; il contrario è «cruiser». Nel file è «imbarcazione da (regata)». «She's a pure racer, so there's not much comfort below.» Esiste anche il misto «cruiser-racer»."
   },
   {
-   "en": "Engineer",
-   "it": "Macchinista",
-   "spiegazione": "Chi si occupa dei motori e degli impianti di bordo; sui grandi yacht è il «chief engineer». «Ask the engineer to check the generator before we leave.»"
+   "en": "Magnetic pole",
+   "it": "Polo magnetico",
+   "spiegazione": "Il punto verso cui punta l'ago della bussola, diverso dal polo nord geografico; la differenza è la declinazione («variation»), da correggere sulla carta. «The magnetic pole moves a few kilometres every year.»"
   },
   {
-   "en": "Shipowner",
-   "it": "Armatore",
-   "spiegazione": "Il proprietario della nave che la gestisce commercialmente. Per gli yacht privati si dice semplicemente «owner». «The shipowner wants the vessel back in service by March.»"
+   "en": "Fleet",
+   "it": "Flotta",
+   "spiegazione": "L'insieme delle barche di una società o di una regata. «The charter company has a fleet of thirty catamarans.» «The whole fleet started at one o'clock.»"
   },
   {
-   "en": "Leading marks",
-   "it": "Mede di allineamento",
-   "spiegazione": "Due segnali a terra che, quando li vedi uno sopra l'altro, ti indicano la rotta sicura per entrare in un porto o in un canale. Nel file c'è «Leading Buoy», ma di solito si parla di «leading marks» o «leading lights». «Keep the leading marks in line until you pass the breakwater.»"
+   "en": "Bottom dead centre",
+   "it": "Punto morto inferiore",
+   "spiegazione": "La posizione più bassa del pistone nel cilindro; il contrario è «top dead centre» (punto morto superiore). Nel file c'è anche solo «punto morto», ma va specificato «inferiore». «At bottom dead centre the cylinder is full of air.»"
   },
   {
-   "en": "To haul down",
-   "it": "Ammainare",
-   "spiegazione": "Abbassare una vela o una bandiera tirandola giù. Per le vele si usa spesso anche «to lower» o «to drop». «Haul down the mainsail before we enter the harbour.»"
+   "en": "Connecting rod",
+   "it": "Biella",
+   "spiegazione": "L'asta che collega il pistone all'albero motore. Nel file è scritto «Connection Rod», ma il termine corretto è «connecting rod» (o «con rod»). «A broken connecting rod usually means a new engine.»"
   },
   {
-   "en": "Pier",
-   "it": "Molo",
-   "spiegazione": "Struttura che sporge dalla riva nel mare, dove si ormeggiano le barche o si cammina. Nel file è accostato a «wharf» e tradotto «pontile»; un pontile galleggiante è invece un «pontoon». «The ferry leaves from the main pier.»"
+   "en": "Carburettor",
+   "it": "Carburatore",
+   "spiegazione": "Il componente che mescola aria e benzina nei motori a benzina, come molti fuoribordo piccoli. Nel file è scritto all'americana, «carburetor»; in britannico si scrive «carburettor». «If the outboard stalls, the carburettor may be dirty.»"
   }
  ],
  "sezioni": [
@@ -134,51 +134,55 @@
    "titolo": "🌍 Mondo",
    "notizie": [
     {
-     "titolo": "Serbia elects student-backed Radomir Saičić as president with 83.7%.",
-     "titolo_it": "La Serbia elegge presidente Radomir Saičić, sostenuto dagli studenti, con l'83,7%.",
-     "testo": "The 65-year-old chemistry professor won by a landslide, but turnout collapsed after a boycott called by Aleksandar Vučić's camp.",
-     "testo_it": "Il professore di chimica di 65 anni ha vinto a valanga, ma l'affluenza è crollata dopo il boicottaggio chiesto dal campo di Aleksandar Vučić.",
-     "approfondimento": "Saičić, a professor of organic chemistry at the University of Belgrade, won about 1.8 million votes according to the independent observers of Crta. Interior minister Ivica Dačić, leader of the Socialist Party founded by Slobodan Milošević, got 9.2%, and businessman Bogoljub Karić 4.1%. Turnout was only 31.8% at 7 p.m. The result completes the electoral victory of the student movement that grew out of the protests of recent years. Saičić said everyone who voted 'wants a better Serbia', even with different ideas on how to get there.",
-     "approfondimento_it": "Saičić, professore di chimica organica all'Università di Belgrado, ha preso circa 1,8 milioni di voti secondo gli osservatori indipendenti di Crta. Il ministro dell'Interno Ivica Dačić, leader del Partito socialista fondato da Slobodan Milošević, si è fermato al 9,2% e l'imprenditore Bogoljub Karić al 4,1%. Alle 19 l'affluenza era solo del 31,8%. Il risultato completa la vittoria elettorale del movimento studentesco nato dalle proteste degli ultimi anni. Saičić ha detto che chi ha votato «desidera una Serbia migliore», anche con idee diverse su come arrivarci.",
-     "fonti": "ANSA, Euronews",
-     "link": [
-      {
-       "nome": "ANSA",
-       "url": "https://www.ansa.it/sito/notizie/mondo/europa/2026/12/27/saicic-della-lista-studenti-eletto-presidente-della-serbia_efc03cf3-a479-485f-94a2-f02ca0d136f9.html"
-      },
-      {
-       "nome": "ANSA (affluenza)",
-       "url": "https://www.ansa.it/sito/notizie/topnews/2026/12/27/chiusi-i-seggi-per-le-presidenziali-in-serbia-affluenza-solo-al-318-alle-19_ae1769fd-c42c-41a1-af90-a4631274c877.html"
-      }
-     ]
-    },
-    {
-     "titolo": "Zelenskyy warns of a 'massive' Russian attack before New Year.",
-     "titolo_it": "Zelensky avverte: possibile attacco russo «massiccio» prima di Capodanno.",
-     "testo": "Ukrainian intelligence has 'clear information' that Russia is preparing new strikes, days before the second 48-hour ceasefire on 31 December.",
-     "testo_it": "L'intelligence ucraina ha «informazioni chiare» che la Russia prepara nuovi attacchi, pochi giorni prima della seconda tregua di 48 ore del 31 dicembre.",
-     "approfondimento": "In his Saturday evening address, Zelenskyy said a big attack could come 'a few days before New Year'. The second of three 48-hour ceasefires agreed under US mediation is due from 31 December to 2 January. After the first truce, Russia fired 11 ballistic missiles and dozens of drones at energy, water and logistics sites; in Kyiv at least one person died and 14 were injured. Foreign minister Andrii Sybiha said Moscow is using the holiday truces to plan its next attacks instead of building trust.",
-     "approfondimento_it": "Nel discorso di sabato sera Zelensky ha detto che un grande attacco potrebbe arrivare «pochi giorni prima di Capodanno». La seconda di tre tregue di 48 ore concordate con la mediazione USA è prevista dal 31 dicembre al 2 gennaio. Dopo la prima tregua la Russia ha lanciato 11 missili balistici e decine di droni contro impianti energetici, idrici e logistici; a Kiev almeno una persona è morta e 14 sono rimaste ferite. Il ministro degli Esteri Andrii Sybiha ha detto che Mosca usa le tregue delle feste per preparare i prossimi attacchi invece di costruire fiducia.",
+     "titolo": "US strikes a military site in Havana; Cuba expels US diplomats.",
+     "titolo_it": "Gli USA colpiscono un sito militare all'Avana; Cuba espelle i diplomatici americani.",
+     "testo": "Trump says US jets destroyed a military facility and naval shipyard in the port of Havana where Cuba was allegedly building attack drones.",
+     "testo_it": "Trump dice che i caccia USA hanno distrutto una struttura militare e un cantiere navale nel porto dell'Avana dove Cuba avrebbe costruito droni d'attacco.",
+     "approfondimento": "Trump announced the 'precision strike' on Truth Social early on Monday, saying it eliminated 'all offensive weapons' and warning of a 'much more powerful' attack if Cuba moves against the US. He told Fox News that US jets dropped 32 bombs, and told the Wall Street Journal he is 'not looking' to strike again. President Miguel Díaz-Canel said one person was injured, called the attack 'unjustified' and denied that Cuba has offensive weapons; the foreign minister said US diplomats will be ordered to leave. The strike follows months of sanctions and threats against the Cuban government.",
+     "approfondimento_it": "Trump ha annunciato l'«attacco di precisione» su Truth Social nella notte di lunedì, dicendo che ha eliminato «tutte le armi offensive» e minacciando un attacco «molto più potente» se Cuba farà mosse contro gli USA. A Fox News ha detto che i caccia hanno sganciato 32 bombe, e al Wall Street Journal che «non pensa» di colpire di nuovo. Il presidente Miguel Díaz-Canel ha parlato di un ferito, ha definito l'attacco «ingiustificato» e ha negato che Cuba abbia armi offensive; il ministro degli Esteri ha detto che i diplomatici USA dovranno lasciare il Paese. L'attacco arriva dopo mesi di sanzioni e minacce contro il governo cubano.",
      "fonti": "Euronews",
      "link": [
       {
        "nome": "Euronews",
-       "url": "https://www.euronews.com/2026/12/27/zelenskyy-warns-of-potential-massive-russian-attack-ahead-of-new-year"
+       "url": "https://www.euronews.com/2026/12/28/trump-says-us-launched-precision-strike-against-cuba"
+      },
+      {
+       "nome": "Euronews (perché)",
+       "url": "https://www.euronews.com/2026/12/28/why-the-united-states-attacked-cuba-after-months-of-pressure"
       }
      ]
     },
     {
-     "titolo": "Trump won't sign the chip export law, but lets it take effect.",
-     "titolo_it": "Trump non firma la legge sull'export di chip, ma la lascia entrare in vigore.",
-     "testo": "The president says the new limits on chip exports to China damage relations with Beijing and warned Republicans they make a Chinese attack on Taiwan 'inevitable'.",
-     "testo_it": "Il presidente dice che i nuovi limiti all'export di chip verso la Cina danneggiano i rapporti con Pechino e ha avvertito i repubblicani che rendono «inevitabile» un attacco cinese a Taiwan.",
-     "approfondimento": "Congress passed the law, and Trump had asked for an emergency meeting with members of the House and Senate. According to Axios, he wrote that China 'would never have considered an attack' while he is president, but now it is 'inevitable'. He also said Taiwan is considered part of China 'whether you like it or not' and pointed to his recent meeting with Xi Jinping and possible Chinese purchases of US farm goods. By not signing but not vetoing, he lets the law take effect without his signature.",
-     "approfondimento_it": "La legge è stata approvata dal Congresso, e Trump aveva chiesto un incontro d'emergenza con deputati e senatori. Secondo Axios ha scritto che la Cina «non avrebbe mai pensato a un attacco» con lui presidente, ma che ora è «inevitabile». Ha anche detto che Taiwan è considerata parte della Cina «che piaccia o no» e ha ricordato il recente incontro con Xi Jinping e i possibili acquisti cinesi di prodotti agricoli americani. Non firmando ma senza porre il veto, lascia che la legge entri in vigore senza la sua firma.",
-     "fonti": "ANSA",
+     "titolo": "EU calls for 'maximum restraint' on Cuba, without Slovakia.",
+     "titolo_it": "L'UE chiede «massima moderazione» su Cuba, senza la Slovacchia.",
+     "testo": "After difficult negotiations, 26 EU governments expressed concern over the US military action and urged all sides to avoid further escalation; Slovakia blocked a statement of all 27.",
+     "testo_it": "Dopo trattative difficili, 26 governi UE hanno espresso preoccupazione per l'azione militare USA e chiesto a tutte le parti di evitare un'escalation; la Slovacchia ha bloccato una dichiarazione a 27.",
+     "approfondimento": "The statement, issued late on Monday by foreign policy chief Kaja Kallas, says international law and the UN Charter 'must be respected under all circumstances', and also asks Havana to respect human rights and civil liberties. Protests against the strikes took place in several European cities, including Berlin and Rome. On the same day Slovak Prime Minister Robert Fico met Vladimir Putin in Moscow and criticised EU sanctions on Russia.",
+     "approfondimento_it": "La dichiarazione, diffusa lunedì sera dall'Alta rappresentante Kaja Kallas, dice che il diritto internazionale e la Carta dell'ONU «vanno rispettati in ogni circostanza», e chiede anche all'Avana di rispettare i diritti umani e le libertà civili. Proteste contro gli attacchi si sono svolte in diverse città europee, tra cui Berlino e Roma. Lo stesso giorno il premier slovacco Robert Fico ha incontrato Vladimir Putin a Mosca e ha criticato le sanzioni UE contro la Russia.",
+     "fonti": "Euronews",
      "link": [
       {
-       "nome": "ANSA",
-       "url": "https://www.ansa.it/sito/notizie/mondo/2026/12/27/trump-avverte-con-la-stretta-sui-chip-inevitabile-attacco-cinese-a-taiwan_d9597234-17bf-48bd-803c-92bdfdf314c0.html"
+       "nome": "Euronews",
+       "url": "https://www.euronews.com/2026/12/29/slovakia-blocks-eu27-statement-calling-for-restraint-in-cuba"
+      },
+      {
+       "nome": "Euronews (Fico)",
+       "url": "https://www.euronews.com/2026/12/28/slovak-pm-fico-criticises-eu-sanctions-as-he-meets-putin-in-moscow"
+      }
+     ]
+    },
+    {
+     "titolo": "Putin admits the missile that entered Finland was Russian: a 'technical malfunction'.",
+     "titolo_it": "Putin ammette che il missile entrato in Finlandia era russo: un «guasto tecnico».",
+     "testo": "In a phone call he started, Putin told Finnish President Stubb that the cruise missile shot down on 23 December entered Finnish airspace by mistake.",
+     "testo_it": "In una telefonata partita da lui, Putin ha detto al presidente finlandese Stubb che il missile da crociera abbattuto il 23 dicembre è entrato per errore nello spazio aereo finlandese.",
+     "approfondimento": "Finnish fighter jets shot down the missile over North Ostrobothnia; the Finnish Border Guard has confirmed it was a Russian Kh-101. According to Stubb's office, Putin 'acknowledged that it was a Russian missile' that entered 'due to a technical malfunction'. Stubb stressed the dangers of the incident and Russia's responsibility. It is a rare admission from Moscow, after days of tension that included a suspected Russian aircraft violation near Helsinki.",
+     "approfondimento_it": "I caccia finlandesi hanno abbattuto il missile sopra l'Ostrobotnia settentrionale; la Guardia di frontiera finlandese ha confermato che era un Kh-101 russo. Secondo l'ufficio di Stubb, Putin «ha riconosciuto che era un missile russo» entrato «a causa di un guasto tecnico». Stubb ha sottolineato i pericoli dell'episodio e la responsabilità della Russia. È un'ammissione rara da parte di Mosca, dopo giorni di tensione con anche una sospetta violazione aerea russa vicino a Helsinki.",
+     "fonti": "Euronews",
+     "link": [
+      {
+       "nome": "Euronews",
+       "url": "https://www.euronews.com/2026/12/28/putin-blames-finland-missile-incursion-on-technical-malfunction-finnish-president-says"
       }
      ]
     }
@@ -189,32 +193,51 @@
    "titolo": "🇮🇹 Italia",
    "notizie": [
     {
-     "titolo": "Budget law in the Senate: vote expected tomorrow, with no changes.",
-     "titolo_it": "Manovra al Senato: voto atteso domani, senza modifiche.",
-     "testo": "After the Chamber's approval, the budget arrives in the Senate chamber today at 3 p.m. and should get its final vote on 29 December.",
-     "testo_it": "Dopo il sì della Camera, la manovra arriva oggi alle 15 nell'aula del Senato e dovrebbe avere il voto finale il 29 dicembre.",
-     "approfondimento": "The text must be approved quickly and without changes to avoid the 'esercizio provvisorio', the temporary spending regime that starts if the budget is not passed by the end of the year. The Senate budget committee met for three hours on Sunday for the general discussion. The centre-left opposition filed 1,200 amendments, which have no chance of being discussed; the Democratic Party will ask to vote on 18 joint amendments that sum up its programme. The majority filed no new amendments, but is preparing motions on open issues such as hydroelectric concessions.",
-     "approfondimento_it": "Il testo va approvato in fretta e senza modifiche per evitare l'esercizio provvisorio, il regime temporaneo di spesa che scatta se la legge non passa entro fine anno. La commissione Bilancio del Senato si è riunita per tre ore domenica per la discussione generale. Le opposizioni di centrosinistra hanno presentato 1.200 emendamenti, che non hanno possibilità di essere discussi; il Pd chiederà di votare 18 emendamenti unitari che riassumono il suo programma. La maggioranza non ha presentato nuovi emendamenti, ma prepara ordini del giorno su nodi aperti come l'idroelettrico.",
+     "titolo": "Budget law: final vote in the Senate today after the confidence vote.",
+     "titolo_it": "Manovra: oggi il voto finale al Senato dopo la fiducia.",
+     "testo": "The government called a confidence vote in the Senate; today, after televised declarations from 11:00, senators will give the final approval to the last budget law of this legislature.",
+     "testo_it": "Il governo ha posto la fiducia al Senato; oggi, dopo le dichiarazioni di voto in diretta tv dalle 11, i senatori daranno il via libera definitivo all'ultima legge di bilancio della legislatura.",
+     "approfondimento": "The roll call starts at about 12:30, followed by the final vote on the text already approved by the Chamber. The centre-right claims its measures for the middle class and families: the 33% income tax rate extended to incomes between 50,000 and 55,000 euros for 2027, 'Quota 64' early retirement for 2027, and 2.4 billion more for the health fund. The centre-left presented 18 joint amendments on pensions, schools and health, with no chance of passing. Approval avoids the 'esercizio provvisorio'.",
+     "approfondimento_it": "La chiama per appello nominale inizia verso le 12:30, poi il voto finale sul testo già approvato dalla Camera. Il centrodestra rivendica le misure per il ceto medio e le famiglie: l'aliquota Irpef del 33% estesa ai redditi tra 50.000 e 55.000 euro per il 2027, Quota 64 per il 2027 e 2,4 miliardi in più per il fondo sanitario. Il centrosinistra ha ripresentato 18 emendamenti unitari su pensioni, scuola e sanità, senza possibilità di passare. L'approvazione evita l'esercizio provvisorio.",
      "fonti": "ANSA",
      "link": [
       {
        "nome": "ANSA",
-       "url": "https://www.ansa.it/sito/notizie/economia/2026/12/27/la-manovra-blindata-allesame-della-commissione-bilancio-al-via-i-lavori_7329ab16-c8ca-4aec-a794-82a8f2dfed7b.html"
+       "url": "https://www.ansa.it/sito/notizie/politica/2026/12/28/ripartono-i-lavori-in-commissione-al-senato-la-manovra-in-aula-alle-15_51b4b396-9a09-46cf-86ae-0467a1fd9dee.html"
+      },
+      {
+       "nome": "ANSA (le misure)",
+       "url": "https://www.ansa.it/sito/notizie/economia/2026/12/28/famiglie-imprese-lavoro-e-sanita-ecco-la-manovra_9b86ec09-cb1a-47d5-8964-2de060d5ad94.html"
       }
      ]
     },
     {
-     "titolo": "La Russa: 'One day I'd like to see Meloni as President of the Republic'.",
-     "titolo_it": "La Russa: «Un giorno vedrei bene Meloni presidente della Repubblica».",
-     "testo": "The Senate president floated the idea in an interview with Corriere della Sera, not for the next election of the head of state but possibly the one after.",
-     "testo_it": "Il presidente del Senato ha lanciato l'idea in un'intervista al Corriere della Sera, non per la prossima elezione del capo dello Stato ma forse per quella successiva.",
-     "approfondimento": "Ignazio La Russa said Meloni 'has other things to do this time', but having her as head of state one day 'would be an advantage for everyone'. The idea stirred the centre-left 'campo largo', already busy with the rules for its primaries. Italia Viva called for unity to avoid the centre-right 'taking everything, including the Quirinale'. The Democratic Party's Beatrice Lorenzin said the majority wants to change the subject from its record, noting that forecasts see the tax burden rising from 42.5% in 2022 to 43.1% in 2027.",
-     "approfondimento_it": "Ignazio La Russa ha detto che Meloni «a questo giro ha altro da fare», ma averla un giorno come capo dello Stato «sarebbe un vantaggio per tutti». L'idea ha agitato il campo largo, già alle prese con le regole delle primarie. Italia Viva ha chiesto compattezza per evitare che il centrodestra «si prenda tutto, anche il Colle». Beatrice Lorenzin del Pd ha detto che la maggioranza vuole cambiare discorso rispetto al suo bilancio, ricordando che le previsioni vedono la pressione fiscale salire dal 42,5% del 2022 al 43,1% del 2027.",
+     "titolo": "PNRR: Italy receives the tenth and last instalment.",
+     "titolo_it": "PNRR: l'Italia riceve la decima e ultima rata.",
+     "testo": "With the final payment from the EU, Italy completes Europe's largest recovery plan and receives 100% of the funds assigned.",
+     "testo_it": "Con l'ultimo pagamento dell'UE, l'Italia completa il più grande piano di ripresa d'Europa e ottiene il 100% delle risorse assegnate.",
+     "approfondimento": "Agriculture minister Francesco Lollobrigida called it 'a historic result' and thanked minister Tommaso Foti, who coordinated the plan. He said that with the revision of the plan the funds for agriculture almost tripled, from 3.6 to 8.9 billion euros. The PNRR, financed by the EU's Next Generation EU programme after the pandemic, paid for investments and reforms from railways to digitalisation, and Italy's satellite constellation IRIDE, launched this week, is one of its projects.",
+     "approfondimento_it": "Il ministro dell'Agricoltura Francesco Lollobrigida ha parlato di «un risultato storico» e ha ringraziato il ministro Tommaso Foti, che ha coordinato il piano. Ha detto che con la revisione del piano i fondi per l'agricoltura sono quasi triplicati, da 3,6 a 8,9 miliardi di euro. Il PNRR, finanziato dal programma europeo Next Generation EU dopo la pandemia, ha pagato investimenti e riforme dalle ferrovie al digitale, e la costellazione satellitare italiana IRIDE, lanciata in questi giorni, è uno dei suoi progetti.",
      "fonti": "ANSA",
      "link": [
       {
        "nome": "ANSA",
-       "url": "https://www.ansa.it/sito/notizie/politica/2026/12/27/la-russa-per-litalia-vedrei-bene-in-futuro-meloni-presidente-della-repubblica_79d31b65-79b0-4874-a3f6-83a039152a4e.html"
+       "url": "https://www.ansa.it/canale_terraegusto/notizie/istituzioni/2026/12/28/lollobrigida-con-lerogazione-dellultima-rata-del-pnrr-raggiunti-tutti-gli_0b233940-e079-4d6a-80ad-55c8b7ed7676.html"
+      }
+     ]
+    },
+    {
+     "titolo": "The Italian Air Force retires the Tornado ECR after 29 years.",
+     "titolo_it": "L'Aeronautica Militare ritira il Tornado ECR dopo 29 anni.",
+     "testo": "The last two Tornado ECRs have left the Ghedi base, near Brescia; their missions pass to the F-35.",
+     "testo_it": "Gli ultimi due Tornado ECR hanno lasciato la base di Ghedi, vicino a Brescia; le loro missioni passano agli F-35.",
+     "approfondimento": "The ECR (Electronic Combat Reconnaissance) version was designed to find and neutralise enemy air defences, a key role in NATO operations. Only this version is being retired: the IDS version, used for ground attack, stays in service for now. The handover to the F-35 marks another step in the renewal of Italy's combat aircraft.",
+     "approfondimento_it": "La versione ECR (Electronic Combat Reconnaissance) era progettata per individuare e neutralizzare le difese aeree nemiche, un ruolo chiave nelle operazioni NATO. Esce di servizio solo questa versione: la versione IDS, usata per l'attacco al suolo, resta per ora operativa. Il passaggio agli F-35 segna un altro passo nel rinnovo degli aerei da combattimento italiani.",
+     "fonti": "Euronews",
+     "link": [
+      {
+       "nome": "Euronews",
+       "url": "https://www.euronews.com/2026/12/28/italian-air-force-retires-tornado-ecr-as-the-f-35-inherits-its-missions"
       }
      ]
     }
@@ -225,47 +248,36 @@
    "titolo": "🏝️ Sardegna e Olbia",
    "notizie": [
     {
-     "titolo": "Regional budget late again: Sardinia heads for a month of 'esercizio provvisorio'.",
-     "titolo_it": "Bilancio regionale di nuovo in ritardo: la Sardegna verso un mese di esercizio provvisorio.",
-     "testo": "For the third year in a row the Regional Council will not approve the budget by 31 December; the last 2026 session, on 29 December, will deal with air links, PNRR temporary staff and retired doctors.",
-     "testo_it": "Per il terzo anno di fila il Consiglio regionale non approverà il bilancio entro il 31 dicembre; l'ultima seduta del 2026, il 29 dicembre, si occuperà di continuità aerea, precari del PNRR e medici in pensione.",
-     "approfondimento": "The bill on 'continuità aerea', the subsidised flights between Sardinia and the mainland, will arrive in the Council on 29 December after a normal procedure, because the majority could not get the support of all group leaders for the urgent one. The other two measures, the permanent hiring of PNRR temporary staff and an extension for retired doctors, will follow the fast track. The budget law will need at least one month of provisional spending in January, and with work restarting after Epiphany, final approval could slip to February.",
-     "approfondimento_it": "Il disegno di legge sulla continuità aerea, i voli agevolati tra la Sardegna e la Penisola, arriverà in Consiglio il 29 dicembre con l'iter ordinario, perché la maggioranza non ha ottenuto il via libera di tutti i capigruppo per la procedura d'urgenza. Le altre due misure, la stabilizzazione dei precari del PNRR e la proroga dei medici in pensione, seguiranno la via veloce. Per la Finanziaria servirà almeno un mese di esercizio provvisorio a gennaio e, con i lavori che riprendono dopo l'Epifania, il via libera potrebbe slittare a febbraio.",
-     "fonti": "L'Unione Sarda",
+     "titolo": "Regional Council votes today on air links and provisional budget.",
+     "titolo_it": "Oggi il Consiglio regionale vota continuità aerea ed esercizio provvisorio.",
+     "testo": "In the last session of 2026 the Council will examine the 96-million-euro bill for the Cagliari-Rome Fiumicino air link and one month of provisional spending.",
+     "testo_it": "Nell'ultima seduta del 2026 il Consiglio esaminerà il disegno di legge da 96 milioni per la continuità aerea Cagliari-Roma Fiumicino e un mese di esercizio provvisorio.",
+     "approfondimento": "The 96 million are needed to fund the new public tender for the subsidised Cagliari-Fiumicino route, one of the island's key connections. The regional budget law has slipped to January, so the Region will work with provisional spending for at least a month. The session also includes measures on PNRR temporary staff and on retired doctors.",
+     "approfondimento_it": "I 96 milioni servono a finanziare la nuova gara per la rotta agevolata Cagliari-Fiumicino, uno dei collegamenti chiave dell'isola. La Finanziaria regionale è slittata a gennaio, quindi la Regione lavorerà in esercizio provvisorio per almeno un mese. In seduta ci sono anche le misure sui precari del PNRR e sui medici in pensione.",
+     "fonti": "ANSA, L'Unione Sarda",
      "link": [
       {
+       "nome": "ANSA",
+       "url": "https://www.ansa.it/sardegna/notizie/2026/12/22/consiglio-regionale-il-29-in-aula-esercizio-provvisorio-e-continuita_14c9bba5-bedb-4d01-8267-784a9c33d258.html"
+      },
+      {
        "nome": "L'Unione Sarda",
-       "url": "https://www.unionesarda.it/news-sardegna/maggioranza-tregua-di-fine-anno-per-laula-ma-le-spine-restano-nkfm8thw"
+       "url": "https://www.unionesarda.it/politica/consiglio-regionale-continuita-in-aula-il-29-dicembre-la-finanziaria-slitta-a-gennaio-k9gs83b8"
       }
      ]
     },
     {
-     "titolo": "Guspini: a bitter Christmas for the workers of the Cermed ceramics factory.",
-     "titolo_it": "Guspini: Natale amaro per gli operai della ceramica Cermed.",
-     "testo": "Ceramica Mediterranea is in court-ordered liquidation, and more than a hundred families are waiting for back pay and severance.",
-     "testo_it": "La Ceramica Mediterranea è in liquidazione giudiziale e oltre cento famiglie aspettano stipendi arretrati e Tfr.",
-     "approfondimento": "Many workers have been at the factory for over 25 years, have mortgages and children at university, and are now at home with no certainty. Two of them told L'Unione Sarda they are paying lawyers out of their own pockets to claim unpaid wages, severance and pension rights, and feel abandoned by the institutions. The bishop of Ales-Terralba, Roberto Carboni, also spoke of the families' strong anxiety. It is one of the industrial crises in southern Sardinia that the new year will have to deal with.",
-     "approfondimento_it": "Molti operai lavorano in fabbrica da oltre 25 anni, hanno mutui e figli che studiano, e ora sono a casa senza certezze. Due di loro hanno raccontato all'Unione Sarda che pagano di tasca propria gli avvocati per ottenere stipendi arretrati, Tfr e contributi, e si sentono abbandonati dalle istituzioni. Anche il vescovo di Ales-Terralba, Roberto Carboni, ha parlato della forte ansia delle famiglie. È una delle crisi industriali del sud Sardegna con cui dovrà fare i conti il nuovo anno.",
+     "titolo": "Healthcare assistants camp outside the Regional Council in Cagliari.",
+     "titolo_it": "Gli Oss si accampano davanti al Consiglio regionale a Cagliari.",
+     "testo": "Social and healthcare workers (OSS) have started a permanent sit-in, ready to spend New Year in tents, to ask for permanent contracts.",
+     "testo_it": "Gli operatori sociosanitari (Oss) hanno avviato un presidio a oltranza, pronti a passare Capodanno in tenda, per chiedere la stabilizzazione.",
+     "approfondimento": "The protest is organised by the USB union. The workers say the regional bill on their stabilisation has been stuck since 9 September, while the 31 December deadline is approaching. They also criticise an ARES tender to stabilise 15 OSS in the Cagliari health authority, which they say penalises those who worked through agencies or on flexible contracts. 'We won't leave until politics answers,' said USB's Gianfranco Angioni.",
+     "approfondimento_it": "La protesta è organizzata dall'Usb. I lavoratori dicono che il disegno di legge regionale sulla loro stabilizzazione è fermo dal 9 settembre, mentre si avvicina la scadenza del 31 dicembre. Criticano anche un bando Ares per stabilizzare 15 Oss della Asl di Cagliari, che secondo loro penalizza chi ha lavorato in somministrazione o con contratti flessibili. «Da qui non ce ne andremo finché la politica non avrà risposto», ha detto Gianfranco Angioni dell'Usb.",
      "fonti": "L'Unione Sarda",
      "link": [
       {
        "nome": "L'Unione Sarda",
-       "url": "https://www.unionesarda.it/news-sardegna/medio-campidano/guspini-cermed-in-liquidazione-natale-amaro-per-gli-operai-lgtph2dn"
-      }
-     ]
-    },
-    {
-     "titolo": "Olbia Calcio: Giuseppe Spano is the new coach.",
-     "titolo_it": "Olbia Calcio: Giuseppe Spano è il nuovo allenatore.",
-     "testo": "The club chose a coach from the area after the resignation of Salvatore Melino.",
-     "testo_it": "La società ha scelto un allenatore del territorio dopo le dimissioni di Salvatore Melino.",
-     "approfondimento": "Spano has 17 seasons of experience in Gallura's amateur football, from Seconda Categoria to Promozione, with clubs such as Telti, Porto San Paolo, Baia Sardinia and Porto Cervo, which he took to promotion in 2019-2020. Most recently he coached Arzachena Academy Costa Smeralda. The club says it wants continuity and a stronger team spirit for the rest of the season.",
-     "approfondimento_it": "Spano ha 17 stagioni di esperienza nel calcio dilettantistico gallurese, dalla Seconda Categoria alla Promozione, con squadre come Telti, Porto San Paolo, Baia Sardinia e Porto Cervo, che ha portato alla promozione nel 2019-2020. Più di recente ha guidato l'Arzachena Academy Costa Smeralda. La società dice di volere continuità e uno spirito di gruppo più forte per il resto della stagione.",
-     "fonti": "Gallura Oggi",
-     "link": [
-      {
-       "nome": "Gallura Oggi",
-       "url": "https://www.galluraoggi.it/sport/olbia-calcio-giuseppe-spano-nuovo-allenatore-27-dicembre-2026/"
+       "url": "https://www.unionesarda.it/news-sardegna/cagliari/cagliari-riesplode-la-protesta-degli-oss-in-consiglio-regionale-pronti-a-mettere-le-tende-d99cxf6r"
       }
      ]
     }
@@ -276,17 +288,17 @@
    "titolo": "💻 Tech",
    "notizie": [
     {
-     "titolo": "SK Hynix starts early mass production of HBM4E memory, but shares fall.",
-     "titolo_it": "SK Hynix avvia la prima produzione di massa di memorie HBM4E, ma il titolo scende.",
-     "testo": "The South Korean chipmaker has finished developing eight-layer HBM4E chips, the high-speed memory used in AI accelerators; its shares still dropped more than 2% on Monday.",
-     "testo_it": "Il produttore sudcoreano ha completato lo sviluppo dei chip HBM4E a otto strati, la memoria veloce usata negli acceleratori AI; il titolo è comunque sceso di oltre il 2% lunedì.",
-     "approfondimento": "HBM (high-bandwidth memory) is stacked memory placed next to the processor, and it is one of the main bottlenecks in building AI chips. SK Hynix is a key supplier for Nvidia. Investors looked past the production milestone amid inflation worries and new US-China tensions over chip exports, and Seoul's Kospi index fell about 1.2% in the first session of the last trading week of 2026.",
-     "approfondimento_it": "L'HBM (memoria ad alta larghezza di banda) è memoria impilata vicino al processore ed è uno dei principali colli di bottiglia per costruire chip AI. SK Hynix è un fornitore chiave di Nvidia. Gli investitori hanno guardato oltre il traguardo produttivo, tra timori per l'inflazione e nuove tensioni USA-Cina sull'export di chip, e l'indice Kospi di Seul è sceso di circa l'1,2% nella prima seduta dell'ultima settimana di borsa del 2026.",
-     "fonti": "CNBC",
+     "titolo": "Singapore charges cloud firm Megaspeed over transfers of Nvidia servers.",
+     "titolo_it": "Singapore incrimina la società cloud Megaspeed per trasferimenti di server Nvidia.",
+     "testo": "It is the first country to bring criminal charges against Megaspeed, accused of moving 576 servers with advanced Nvidia chips, worth 161.8 million dollars, to another company.",
+     "testo_it": "È il primo Paese a incriminare Megaspeed, accusata di aver trasferito a un'altra società 576 server con chip Nvidia avanzati, del valore di 161,8 milioni di dollari.",
+     "approfondimento": "Megaspeed has bought billions of dollars' worth of Nvidia chips and is also named in a US criminal investigation into claims that it helped route large quantities of them to Chinese companies despite export bans. It is the seventh company charged in Singapore's investigation; the case is adjourned to 22 February 2027. It comes as the US tightens its chip export rules, which Trump said he would let take effect without signing them.",
+     "approfondimento_it": "Megaspeed ha comprato chip Nvidia per miliardi di dollari ed è citata anche in un'indagine penale USA secondo cui avrebbe aiutato a farne arrivare grandi quantità ad aziende cinesi nonostante i divieti di esportazione. È la settima società incriminata nell'inchiesta di Singapore; il processo è rinviato al 22 febbraio 2027. Arriva mentre gli USA stringono le regole sull'export di chip, che Trump ha detto di lasciare entrare in vigore senza firmarle.",
+     "fonti": "Euronews",
      "link": [
       {
-       "nome": "CNBC",
-       "url": "https://www.cnbc.com/2026/12/27/stock-market-today-live-updates.html"
+       "nome": "Euronews",
+       "url": "https://www.euronews.com/2026/12/28/singapore-brings-criminal-charges-against-megaspeed-over-alleged-illegal-transfers-of-nvid"
       }
      ]
     }
@@ -297,43 +309,28 @@
    "titolo": "🤖 AI",
    "notizie": [
     {
-     "titolo": "Jensen Huang: Nvidia will become a 'frontier AI model company'.",
-     "titolo_it": "Jensen Huang: Nvidia diventerà una «azienda di modelli AI di frontiera».",
-     "testo": "Nvidia's CEO says the company will build its own frontier models and may keep ownership of its hardware and rent it out.",
-     "testo_it": "Il CEO di Nvidia dice che l'azienda svilupperà i propri modelli di frontiera e potrebbe tenere la proprietà del suo hardware e affittarlo.",
-     "approfondimento": "Speaking on the No Priors podcast, Huang said Nvidia aims to be at the frontier not only in language but also in physical AI, robotics and biology. Renting out its hardware, especially where there are concerns about how it will be used, could make Nvidia one of the world's largest sources of recurring revenue. Both plans would put it in direct competition with some of its biggest customers, the AI labs and cloud companies that buy its chips.",
-     "approfondimento_it": "Al podcast No Priors Huang ha detto che Nvidia vuole essere all'avanguardia non solo nel linguaggio ma anche nell'AI fisica, nella robotica e nella biologia. Affittare l'hardware, soprattutto dove ci sono dubbi su come verrà usato, potrebbe rendere Nvidia una delle più grandi fonti di ricavi ricorrenti al mondo. Entrambi i piani la metterebbero in concorrenza diretta con alcuni dei suoi clienti più grandi, i laboratori di AI e le aziende cloud che comprano i suoi chip.",
-     "fonti": "Tom's Hardware",
+     "titolo": "Europe's unexpected AI winners: cybersecurity stocks up as much as 288%.",
+     "titolo_it": "I vincitori inattesi dell'AI in Europa: titoli della cybersicurezza fino a +288%.",
+     "testo": "As AI-assisted cyberattacks grew in 2026, some European cybersecurity companies became the best performers on the stock market.",
+     "testo_it": "Con la crescita degli attacchi informatici aiutati dall'AI nel 2026, alcune aziende europee di cybersicurezza sono diventate tra le migliori in Borsa.",
+     "approfondimento": "Euronews looks at three European cybersecurity stocks that rose by up to 288% this year. The reason is simple: AI makes it faster and cheaper for criminals to find weaknesses and write malicious code, so companies and governments are spending more on defence. In December alone, security firms reported a sharp jump in incidents, from Asia to the US. For investors, AI's winners are not only chipmakers and model builders, but also those who protect against its misuse.",
+     "approfondimento_it": "Euronews analizza tre titoli europei della cybersicurezza saliti fino al 288% quest'anno. Il motivo è semplice: l'AI rende più veloce ed economico per i criminali trovare punti deboli e scrivere codice dannoso, quindi aziende e governi spendono di più per difendersi. Solo a dicembre le società di sicurezza hanno segnalato un forte aumento di incidenti, dall'Asia agli Stati Uniti. Per gli investitori, i vincitori dell'AI non sono solo chi produce chip e modelli, ma anche chi protegge dal suo uso scorretto.",
+     "fonti": "Euronews",
      "link": [
       {
-       "nome": "Tom's Hardware",
-       "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-plans-to-become-a-frontier-model-company-will-rent-out-ai-hardware-and-monitor-chips-for-decades-jensen-huang-eyes-massive-recurring-revenue-while-rivaling-top-customers"
-      }
-     ]
-    },
-    {
-     "titolo": "Asia-Pacific ends 2026 on high alert for AI-assisted cyberattacks.",
-     "titolo_it": "L'Asia-Pacifico chiude il 2026 in allerta per gli attacchi informatici aiutati dall'AI.",
-     "testo": "More than 50 Chinese payment companies were reportedly hit during Christmas week, and South Korea's customs suspect an AI-linked attack on data of about 860,000 travellers.",
-     "testo_it": "Più di 50 società di pagamento cinesi sarebbero state colpite nella settimana di Natale, e le dogane sudcoreane sospettano un attacco legato all'AI sui dati di circa 860.000 viaggiatori.",
-     "approfondimento": "In Singapore, unauthorised access exposed data on about 1.1 million people, although the role of AI there is not confirmed. The cases add to a trend seen all month: security companies report a sharp rise in attacks in which AI helps criminals find weaknesses and write malicious code faster. For companies and travellers, the advice is the usual one, but more urgent: strong passwords, two-factor login and caution with unexpected messages.",
-     "approfondimento_it": "A Singapore un accesso non autorizzato ha esposto i dati di circa 1,1 milioni di persone, anche se il ruolo dell'AI non è confermato. I casi si aggiungono a una tendenza vista per tutto il mese: le società di sicurezza segnalano un forte aumento di attacchi in cui l'AI aiuta i criminali a trovare punti deboli e scrivere codice dannoso più in fretta. Per aziende e viaggiatori il consiglio è quello di sempre, ma più urgente: password robuste, accesso a due fattori e prudenza con i messaggi inattesi.",
-     "fonti": "TechCrunch",
-     "link": [
-      {
-       "nome": "TechCrunch",
-       "url": "https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert/"
+       "nome": "Euronews",
+       "url": "https://www.euronews.com/2026/12/28/europes-unexpected-ai-winners-3-cybersecurity-stocks-that-soared-by-up-to-288"
       }
      ]
     }
    ],
    "curiosita": {
-    "titolo": "ImageNet: 14 million photos labelled by crowd workers",
-    "titolo_it": "ImageNet: 14 milioni di foto etichettate da lavoratori online",
-    "testo": "In 2006 the computer scientist Fei-Fei Li had an unusual idea: progress in computer vision needed not a cleverer algorithm but much more data. Her team collected millions of photos from the internet and paid thousands of people on Amazon Mechanical Turk to label them, eventually creating ImageNet, with more than 14 million images in over 20,000 categories. From 2010 a yearly competition asked programs to recognise the objects in them. In 2012 a neural network called AlexNet cut the error rate from about 26% to 15%, a jump that convinced the industry to bet on deep learning.",
-    "testo_it": "Nel 2006 l'informatica Fei-Fei Li ebbe un'idea insolita: per far progredire la visione artificiale non serviva un algoritmo più furbo, ma molti più dati. Il suo gruppo raccolse milioni di foto da internet e pagò migliaia di persone su Amazon Mechanical Turk per etichettarle, creando ImageNet, con oltre 14 milioni di immagini in più di 20.000 categorie. Dal 2010 una gara annuale chiedeva ai programmi di riconoscere gli oggetti nelle foto. Nel 2012 una rete neurale chiamata AlexNet ridusse l'errore da circa il 26% al 15%, un salto che convinse l'industria a puntare sul deep learning.",
-    "immagine_pagina": "https://en.wikipedia.org/wiki/ImageNet",
-    "immagine_ricerca": "ImageNet dataset sample images"
+    "titolo": "reCAPTCHA: how proving you are human digitised millions of books",
+    "titolo_it": "reCAPTCHA: come dimostrare di essere umani ha digitalizzato milioni di libri",
+    "testo": "CAPTCHAs, the distorted words that websites ask you to type, were invented to tell humans from computer programs. In 2007 Luis von Ahn, at Carnegie Mellon University, realised that people were spending millions of hours a day solving them, and decided to put that effort to use. With reCAPTCHA, one of the two words came from old books and newspapers that scanning software could not read. When enough people typed the same answer, the word was considered decoded. Google bought reCAPTCHA in 2009, and it helped digitise the New York Times archive and Google Books; later the same human answers were used to train image recognition.",
+    "testo_it": "I CAPTCHA, le parole deformate che i siti chiedono di scrivere, sono nati per distinguere le persone dai programmi. Nel 2007 Luis von Ahn, alla Carnegie Mellon University, si rese conto che la gente passava milioni di ore al giorno a risolverli e decise di sfruttare quello sforzo. Con reCAPTCHA una delle due parole veniva da vecchi libri e giornali che i programmi di scansione non riuscivano a leggere. Quando abbastanza persone scrivevano la stessa risposta, la parola era considerata decifrata. Google comprò reCAPTCHA nel 2009, e servì a digitalizzare l'archivio del New York Times e Google Libri; poi le stesse risposte umane furono usate per addestrare il riconoscimento delle immagini.",
+    "immagine_pagina": "https://en.wikipedia.org/wiki/ReCAPTCHA",
+    "immagine_ricerca": "reCAPTCHA distorted words example"
    }
   },
   {
@@ -341,17 +338,21 @@
    "titolo": "📈 Finanza",
    "notizie": [
     {
-     "titolo": "Final trading week of 2026 opens weaker in Asia; US futures slightly lower.",
-     "titolo_it": "L'ultima settimana di borsa del 2026 si apre in calo in Asia; future USA leggermente negativi.",
-     "testo": "Tokyo's Nikkei fell about 0.5% and Seoul's Kospi about 1.2% on Monday morning, while US stock futures were slightly down.",
-     "testo_it": "Lunedì mattina il Nikkei di Tokyo è sceso di circa lo 0,5% e il Kospi di Seul di circa l'1,2%, mentre i future sulla borsa USA erano leggermente negativi.",
-     "approfondimento": "Inflation worries and renewed US-China tension over chip exports weighed on sentiment. It is a short, holiday week with thin volumes: the hoped-for 'Santa rally' usually runs until the first trading days of January. Data due this week include US home prices on Tuesday and the Chicago PMI on Wednesday. With so few trades, even small news can move prices more than usual.",
-     "approfondimento_it": "Hanno pesato i timori per l'inflazione e le nuove tensioni USA-Cina sull'export di chip. È una settimana breve e festiva, con pochi scambi: il «rally di Babbo Natale» sperato di solito dura fino ai primi giorni di borsa di gennaio. Tra i dati della settimana ci sono i prezzi delle case USA martedì e il PMI di Chicago mercoledì. Con così pochi scambi, anche piccole notizie possono muovere i prezzi più del solito.",
-     "fonti": "CNBC",
+     "titolo": "Wall Street slips and the dollar rises after the strike on Cuba.",
+     "titolo_it": "Wall Street in calo e dollaro in rialzo dopo l'attacco a Cuba.",
+     "testo": "At the open the S&P 500 lost 0.5%, the Dow 0.3% and the Nasdaq 0.8%, as investors moved to safer assets in thin holiday trading.",
+     "testo_it": "All'apertura l'S&P 500 ha perso lo 0,5%, il Dow lo 0,3% e il Nasdaq lo 0,8%, con gli investitori verso beni più sicuri in una seduta festiva con pochi scambi.",
+     "approfondimento": "Cruise and travel stocks fell: Carnival lost 3%, Royal Caribbean 3.4% and Norwegian Cruise Line 5.3%, and airlines also declined, while defence stocks such as Lockheed Martin rose slightly. Chipmakers extended their losses after Trump said he would not sign the chip export bill. In Italy the BTP-Bund spread was stable at about 106 basis points. Separately, Trump called the Federal Reserve 'our country's biggest and most dangerous enemy' for keeping interest rates high.",
+     "approfondimento_it": "Sono scesi i titoli delle crociere e dei viaggi: Carnival -3%, Royal Caribbean -3,4% e Norwegian Cruise Line -5,3%, in calo anche le compagnie aeree, mentre i titoli della difesa come Lockheed Martin sono saliti leggermente. I produttori di chip hanno allungato le perdite dopo che Trump ha detto che non firmerà la legge sull'export di chip. In Italia lo spread BTP-Bund è rimasto stabile a circa 106 punti. Intanto Trump ha definito la Federal Reserve «il nemico più grande e pericoloso del Paese» perché tiene alti i tassi.",
+     "fonti": "Euronews, ANSA",
      "link": [
       {
-       "nome": "CNBC",
-       "url": "https://www.cnbc.com/2026/12/27/stock-market-today-live-updates.html"
+       "nome": "Euronews",
+       "url": "https://www.euronews.com/2026/12/28/wall-street-slips-and-dollar-rises-after-us-strikes-on-cuba"
+      },
+      {
+       "nome": "Euronews (Fed)",
+       "url": "https://www.euronews.com/2026/12/28/trump-calls-federal-reserve-the-biggest-enemy-of-the-us-ahead-of-china-and-russia-as-he-de"
       }
      ]
     }
@@ -362,36 +363,36 @@
    "titolo": "⛵ Nautica",
    "notizie": [
     {
-     "titolo": "Sydney Hobart: Tribeca Loyal in sight of the finish, InfoTrack nine miles behind.",
-     "titolo_it": "Sydney Hobart: Tribeca Loyal vicina al traguardo, InfoTrack a nove miglia.",
-     "testo": "On day three the leader was about 78 miles from the finish, past Tasman Island and heading for the Derwent River, with InfoTrack nine miles back.",
-     "testo_it": "Al terzo giorno la prima era a circa 78 miglia dall'arrivo, oltre Tasman Island e diretta verso il fiume Derwent, con InfoTrack nove miglia dietro.",
-     "approfondimento": "Light winds slowed the fleet, and the last stretch across Storm Bay and up the Derwent, about 11 miles of river, is famous for deciding the race. The organisers projected a finish around early afternoon Hobart time on 28 December, but the estimate moves with the wind. Tribeca Loyal, Anthony Bell's supermaxi, won line honours last year as Master Lock Comanche. The overall winner on handicap is decided only when the smaller boats arrive.",
-     "approfondimento_it": "Il vento leggero ha rallentato la flotta, e l'ultimo tratto attraverso Storm Bay e su per il Derwent, circa 11 miglia di fiume, è famoso per decidere la regata. Gli organizzatori prevedevano l'arrivo verso il primo pomeriggio di Hobart del 28 dicembre, ma la stima cambia con il vento. Tribeca Loyal, il supermaxi di Anthony Bell, l'anno scorso ha vinto in tempo reale con il nome Master Lock Comanche. La vittoria assoluta in compensato si decide solo quando arrivano le barche più piccole.",
-     "fonti": "ABC, Pulse Tasmania",
+     "titolo": "Sydney Hobart: Tribeca Loyal wins line honours in a slow race.",
+     "titolo_it": "Sydney Hobart: Tribeca Loyal vince in tempo reale in una regata lenta.",
+     "testo": "Anthony Bell's 100-foot supermaxi crossed the line in Hobart at 18:46 on 28 December, after 2 days, 5 hours, 46 minutes and 28 seconds; InfoTrack was second, about 1 hour 27 minutes behind.",
+     "testo_it": "Il supermaxi di 100 piedi di Anthony Bell ha tagliato il traguardo a Hobart alle 18:46 del 28 dicembre, dopo 2 giorni, 5 ore, 46 minuti e 28 secondi; InfoTrack è arrivata seconda, circa 1 ora e 27 minuti dopo.",
+     "approfondimento": "Light winds made it the slowest winning time since 2021, more than 20 hours outside the race record; on the first day the boats were so slow that some forecasts had the winner arriving in the new year. It is Bell's third line honours win as skipper, after 2011 and 2016, and the sixth for the boat, formerly known as Comanche. The overall winner on handicap will be decided when the smaller yachts finish.",
+     "approfondimento_it": "Il vento leggero l'ha resa la vittoria più lenta dal 2021, più di 20 ore sopra il record; il primo giorno le barche andavano così piano che alcune previsioni davano l'arrivo del vincitore nel nuovo anno. È la terza vittoria in tempo reale per Bell come skipper, dopo il 2011 e il 2016, e la sesta per la barca, che prima si chiamava Comanche. Il vincitore assoluto in compensato si deciderà quando arriveranno le barche più piccole.",
+     "fonti": "Al Jazeera, ABC",
      "link": [
       {
-       "nome": "ABC",
-       "url": "https://abc.net.au/news/2026-12-28/sydney-hobart-day-three/107538978"
+       "nome": "Al Jazeera",
+       "url": "https://www.aljazeera.com/sports/2026/12/28/tribeca-loyal-wins-line-honours-in-the-sydney-hobart-yacht-race-in-australia"
       },
       {
-       "nome": "Pulse Tasmania",
-       "url": "https://pulsetasmania.com.au/news/tribeca-loyal-leads-2026-sydney-hobart-with-infotrack-nine-nautical-miles-back"
+       "nome": "ABC",
+       "url": "https://www.abc.net.au/news/2026-12-28/blog-sydney-hobart-yacht-race-finish-2026/107540926"
       }
      ]
     },
     {
-     "titolo": "Lift 41R: a Class40 hull turned into an IRC racer.",
-     "titolo_it": "Lift 41R: uno scafo Class40 trasformato in una barca da regata IRC.",
-     "testo": "French designers Marc Lombard have used the hull mould of the successful Lift V2 Class40 to create a 41-footer for offshore and buoy racing under IRC.",
-     "testo_it": "I progettisti francesi di Marc Lombard hanno usato lo stampo dello scafo del Lift V2, un Class40 di successo, per creare un 41 piedi per regate d'altura e tra le boe in IRC.",
-     "approfondimento": "The idea is to bring the fast-evolving hull shapes of ocean racing into handicap racing. Reusing a proven hull keeps costs down, because the mould is one of the biggest expenses in building a new boat. Construction will be done by Neo Sailing Technologies, a French yard with long experience in Class40s and Ocean Fifty trimarans. It is a sign of how offshore design is shaping the boats that amateur crews will race in the coming years.",
-     "approfondimento_it": "L'idea è portare nelle regate a compenso le carene delle barche oceaniche, che si stanno evolvendo in fretta. Riusare uno scafo collaudato contiene i costi, perché lo stampo è una delle spese più grandi per costruire una barca nuova. La costruzione sarà affidata a Neo Sailing Technologies, cantiere francese con lunga esperienza in Class40 e trimarani Ocean Fifty. È un segno di come il design oceanico stia plasmando le barche con cui regateranno gli equipaggi amatoriali nei prossimi anni.",
-     "fonti": "SoloVela",
+     "titolo": "Barcelona will raise its cruise passenger tax almost fivefold by 2030.",
+     "titolo_it": "Barcellona quintuplicherà quasi la tassa per i crocieristi entro il 2030.",
+     "testo": "The city tax for cruise passengers staying 12 hours or less will rise gradually from 5 to 24 euros, starting in April 2027.",
+     "testo_it": "La tassa comunale per i crocieristi che restano 12 ore o meno salirà gradualmente da 5 a 24 euro, a partire da aprile 2027.",
+     "approfondimento": "With the 6-euro Catalan regional tax, a short port visit could cost 30 euros per person by 2030. The city is trying to manage overtourism, and short cruise stops bring crowds to the centre but spend little. Other Mediterranean ports are watching closely; in Sardinia too, cruise traffic in Olbia and Cagliari is a growing debate about how to share the benefits and costs of tourism.",
+     "approfondimento_it": "Con la tassa regionale catalana di 6 euro, una breve sosta in porto potrebbe costare 30 euro a persona entro il 2030. La città cerca di gestire l'overtourism, e le soste brevi delle crociere portano folle in centro ma spendono poco. Altri porti del Mediterraneo osservano con attenzione; anche in Sardegna il traffico crocieristico a Olbia e Cagliari è un tema di discussione su come dividere vantaggi e costi del turismo.",
+     "fonti": "Euronews",
      "link": [
       {
-       "nome": "SoloVela",
-       "url": "https://www.solovela.net/notizie/3/lift-41r-class40-barca-regata-irc-marc-lombard/1355549/"
+       "nome": "Euronews",
+       "url": "https://www.euronews.com/2026/12/28/barcelona-to-hike-cruise-passenger-tax-by-173-come-2030-as-city-tackles-overtourism"
       }
      ]
     }
@@ -399,51 +400,51 @@
    "barche": [
     {
      "tipo": "Vela",
-     "nome": "Outremer 48",
-     "sagoma": "catamarano",
-     "testo": "A performance cruising catamaran from Outremer, the French brand famous for fast ocean-going cats, with more than 400 boats sailing the world's oceans. The 48 is built at the former Marsaudon Composites yard in Lorient and debuted at the International Multihull Show in La Grande Motte. It does not replace the popular 45 but offers more volume and comfort, and in Yachting World's test it sailed at 8.5-9 knots in only 11-13 knots of wind.",
-     "testo_it": "Catamarano da crociera veloce di Outremer, il marchio francese famoso per i catamarani oceanici rapidi, con oltre 400 barche in giro per gli oceani. Il 48 è costruito nell'ex cantiere Marsaudon Composites di Lorient ed è stato presentato all'International Multihull Show di La Grande Motte. Non sostituisce il fortunato 45 ma offre più volume e comfort, e nella prova di Yachting World ha navigato a 8,5-9 nodi con soli 11-13 nodi di vento.",
-     "prezzo": "From €1.19 million excl. VAT",
-     "prezzo_it": "Da 1,19 mln € IVA esclusa",
-     "prezzo_nota": "Base price excluding VAT from Yachting World's review (September 2026); the boat as tested was about €1.56 million.",
-     "prezzo_nota_it": "Prezzo base IVA esclusa dalla prova di Yachting World (settembre 2026); la barca provata costava circa 1,56 milioni di euro.",
-     "prezzo_url": "https://www.yachtingworld.com/reviews/videos/two-days-one-cat-beyond-the-brief-test-drive-with-the-new-outremer-48",
-     "foto_pagina": "https://www.yachtingworld.com/reviews/videos/two-days-one-cat-beyond-the-brief-test-drive-with-the-new-outremer-48"
+     "nome": "Allures Horizon 47",
+     "sagoma": "monoscafo",
+     "testo": "A new bluewater cruiser from Allures, the Normandy yard that has built aluminium centreboarders for over 20 years, combining an aluminium hull with a composite deck. The Horizon 47 is 14.25 metres long, with a lifting centreboard that takes the draught from 3.10 to 1.20 metres and a grounding plate so she can dry out on a beach. Compared with the 51.9 it aims for more elegance and a large open interior with views outside. The first five hulls were sold before launch.",
+     "testo_it": "Una nuova barca da crociera d'altura di Allures, il cantiere normanno che da oltre 20 anni costruisce barche in alluminio a deriva mobile, con scafo in alluminio e coperta in composito. L'Horizon 47 è lungo 14,25 metri, con una deriva sollevabile che porta il pescaggio da 3,10 a 1,20 metri e una piastra per potersi appoggiare in secca su una spiaggia. Rispetto al 51.9 punta su più eleganza e su un grande interno aperto con vista fuori. I primi cinque scafi sono stati venduti prima del varo.",
+     "prezzo": "€827,118 excl. VAT",
+     "prezzo_it": "827.118 € IVA esclusa",
+     "prezzo_nota": "Base price excluding VAT published by Yachting World in its 2026 roundup of aluminium explorer yachts.",
+     "prezzo_nota_it": "Prezzo base IVA esclusa pubblicato da Yachting World nella rassegna 2026 delle barche explorer in alluminio.",
+     "prezzo_url": "https://www.yachtingworld.com/yachts-and-gear/the-new-rugged-aluminium-explorer-yachts-redefining-adventure-162675",
+     "foto_pagina": "https://www.yachtingworld.com/yachts-and-gear/the-new-rugged-aluminium-explorer-yachts-redefining-adventure-162675"
     },
     {
      "tipo": "Motore",
-     "nome": "Beneteau Swift Trawler 37",
+     "nome": "Prestige F6.7",
      "sagoma": "yacht",
-     "testo": "The entry-level model of Beneteau's Swift Trawler range, a compact flybridge cruiser for families who want to go far without a big budget. Its semi-displacement hull with a single shaft-driven engine cruised happily at 15-16 knots in YachtBuyer's sea trial. A second helm and seating area on the flybridge give a quieter place to drive and a great spot at anchor. YachtBuyer named it one of its five best motor yacht tests of 2026.",
-     "testo_it": "Il modello d'ingresso della gamma Swift Trawler di Beneteau, un flybridge compatto per famiglie che vogliono andare lontano senza un grande budget. Lo scafo semidislocante con un solo motore in linea d'asse ha navigato tranquillamente a 15-16 nodi nella prova di YachtBuyer. Una seconda guida e una zona per sedersi sul flybridge offrono un posto più silenzioso da cui condurre e un bell'angolo in rada. YachtBuyer l'ha messo tra le sue cinque migliori prove di barche a motore del 2026.",
-     "prezzo": "About £430,000 on the water",
-     "prezzo_it": "Circa 430.000 £ pronta in acqua",
-     "prezzo_nota": "Realistic on-the-water price in the UK quoted by YachtBuyer (December 2026); about €500,000 at current exchange rates.",
-     "prezzo_nota_it": "Prezzo realistico pronta in acqua nel Regno Unito indicato da YachtBuyer (dicembre 2026); circa 500.000 € al cambio attuale.",
-     "prezzo_url": "https://www.yachtbuyer.com/en/news/the-best-sea-trials-of-2026",
-     "foto_pagina": "https://www.yachtbuyer.com/en/news/the-best-sea-trials-of-2026"
+     "testo": "A 20-metre flybridge yacht from the French builder Prestige, part of the Beneteau group, unveiled at the Cannes Yachting Festival 2026 as the new top of its F-Line range. It is designed around bright, open living spaces and a clear separation between guest cabins and social areas, with a better finish than earlier Prestige models. In YachtBuyer's sea trial in strong wind and swell it reached 33 knots with a soft, dry ride.",
+     "testo_it": "Un flybridge di 20 metri del cantiere francese Prestige, del gruppo Beneteau, presentato al Cannes Yachting Festival 2026 come nuova ammiraglia della gamma F-Line. È pensato intorno a spazi luminosi e aperti e a una netta separazione tra cabine ospiti e zone comuni, con finiture migliori dei Prestige precedenti. Nella prova di YachtBuyer con vento forte e onda ha raggiunto 33 nodi con una navigazione morbida e asciutta.",
+     "prezzo": "New: about £2.89 million (dealer listing)",
+     "prezzo_it": "Nuovo: circa 2,89 mln £ (annuncio di un concessionario)",
+     "prezzo_nota": "Asking price of a new F6.7 listed on YachtBuyer (December 2026), duty not paid; about €3.3 million. Prestige does not publish a list price.",
+     "prezzo_nota_it": "Prezzo richiesto per un F6.7 nuovo in vendita su YachtBuyer (dicembre 2026), dazi non pagati; circa 3,3 milioni di euro. Prestige non pubblica un listino.",
+     "prezzo_url": "https://www.yachtbuyer.com/en-us/prestige/for-sale/f6-7",
+     "foto_pagina": "https://www.yachtbuyer.com/en-us/news/prestige-f6-7-motor-yacht-to-make-world-debut-at-cannes-yachting-festival-2026"
     },
     {
      "tipo": "Superyacht",
-     "nome": "Fitzroy Yachts Ohana",
+     "nome": "Royal Huisman Meteor",
      "sagoma": "monoscafo",
-     "testo": "A 49.7-metre aluminium sailing sloop launched in 2012 by Fitzroy Yachts of New Zealand and designed by Dubois Naval Architects as a high-performance cruiser with a real regatta record. She is a full-custom yacht of about 370 GT with a fixed bulb keel; under engine she cruises at 12 knots with a range of 3,400 miles. Kept in excellent condition by her original owner and a long-serving crew, she was recently sold and renamed Stilvi.",
-     "testo_it": "Uno sloop a vela in alluminio di 49,7 metri, varato nel 2012 dal cantiere neozelandese Fitzroy Yachts e progettato da Dubois Naval Architects come crociera ad alte prestazioni con un vero palmarès in regata. È uno yacht completamente custom di circa 370 GT con chiglia a bulbo fissa; a motore naviga a 12 nodi con un'autonomia di 3.400 miglia. Tenuto in condizioni eccellenti dal primo armatore e da un equipaggio storico, è stato venduto di recente e ribattezzato Stilvi.",
-     "prezzo": "Sold · last asking price €19.7 million",
-     "prezzo_it": "Venduto · ultimo prezzo richiesto 19,7 mln €",
-     "prezzo_nota": "Last asking price before the sale, after a €2.8 million reduction, as reported by Boat International; the final sale price was not disclosed.",
-     "prezzo_nota_it": "Ultimo prezzo richiesto prima della vendita, dopo un ribasso di 2,8 milioni, secondo Boat International; il prezzo finale non è stato reso noto.",
-     "prezzo_url": "https://www.boatinternational.com/yacht-market-intelligence/brokerage-sales-news/50-fitzroy-yachts-sailing-yacht-ohana-for-sale",
-     "foto_pagina": "https://www.boatinternational.com/yacht-market-intelligence/brokerage-sales-news/50-fitzroy-yachts-sailing-yacht-ohana-for-sale"
+     "testo": "A 52-metre schooner built by the Dutch yard Royal Huisman, with a full-length keel by Dykstra Naval Architects and John G. Alden Design and a warm mahogany interior by John Munford. She was designed for both racing and cruising: on her maiden voyage she handled English Channel winds of 35-40 knots with gusts up to 65. She won the 2009 St Barths Bucket against a fleet of 34 superyachts and later raced in the Candy Store Cup in Newport.",
+     "testo_it": "Una goletta di 52 metri costruita dal cantiere olandese Royal Huisman, con una chiglia lunga di Dykstra Naval Architects e John G. Alden Design e un caldo interno in mogano di John Munford. È pensata sia per regatare sia per crociera: nel viaggio inaugurale ha affrontato nella Manica venti di 35-40 nodi con raffiche fino a 65. Ha vinto la St Barths Bucket del 2009 contro una flotta di 34 superyacht e ha poi regatato alla Candy Store Cup di Newport.",
+     "prezzo": "For sale at €11.5 million",
+     "prezzo_it": "In vendita a 11,5 mln €",
+     "prezzo_nota": "Asking price with the broker Arcon Yachts, as reported by Boat International (2026).",
+     "prezzo_nota_it": "Prezzo richiesto presso il broker Arcon Yachts, secondo Boat International (2026).",
+     "prezzo_url": "https://www.boatinternational.com/yacht-market-intelligence/brokerage-sales-news/regatta-performance-sailing-yachts-for-sale",
+     "foto_pagina": "https://www.boatinternational.com/yacht-market-intelligence/brokerage-sales-news/regatta-performance-sailing-yachts-for-sale"
     }
    ],
    "curiosita": {
-    "titolo": "Nathaniel Bowditch and the 8,000 errors in the navigation tables",
-    "titolo_it": "Nathaniel Bowditch e gli 8.000 errori nelle tavole di navigazione",
-    "testo": "Nathaniel Bowditch, from Salem in Massachusetts, left school at ten and taught himself mathematics and Latin. Sailing as a young officer on merchant ships, he checked the tables in the standard navigation manual of the time, John Hamilton Moore's, and found about 8,000 errors. In 1802 he published 'The New American Practical Navigator', with corrected tables and simple methods, and he is said to have taught lunar distances to every member of his crew, even the cook. The book, still called 'Bowditch', is published today by the US government and is kept on the bridge of every American naval ship.",
-    "testo_it": "Nathaniel Bowditch, di Salem nel Massachusetts, lasciò la scuola a dieci anni e imparò da solo matematica e latino. Da giovane ufficiale su navi mercantili controllò le tavole del manuale di navigazione più usato all'epoca, quello di John Hamilton Moore, e trovò circa 8.000 errori. Nel 1802 pubblicò «The New American Practical Navigator», con tavole corrette e metodi semplici, e si racconta che insegnò le distanze lunari a ogni membro dell'equipaggio, cuoco compreso. Il libro, chiamato ancora «il Bowditch», è pubblicato oggi dal governo USA e si trova sul ponte di ogni nave della marina americana.",
-    "immagine_pagina": "https://en.wikipedia.org/wiki/Nathaniel_Bowditch",
-    "immagine_ricerca": "Nathaniel Bowditch portrait"
+    "titolo": "Moitessier, the sailor who gave up victory to keep sailing",
+    "titolo_it": "Moitessier, il navigatore che rinunciò alla vittoria per continuare a navigare",
+    "testo": "In 1968 the Sunday Times organised the Golden Globe, the first race to sail single-handed and non-stop around the world. The Frenchman Bernard Moitessier, on his steel ketch Joshua, was in a strong position to win. But after rounding Cape Horn, instead of heading north to England, he kept going east. Using a slingshot he fired a message onto a ship's deck: he was continuing 'because I am happy at sea, and perhaps to save my soul'. He sailed one and a half times around the world and stopped in Tahiti, after about ten months at sea. His book 'The Long Way' still inspires sailors who see the sea as freedom, not competition.",
+    "testo_it": "Nel 1968 il Sunday Times organizzò il Golden Globe, la prima regata intorno al mondo in solitario e senza scalo. Il francese Bernard Moitessier, sul suo ketch d'acciaio Joshua, aveva buone possibilità di vincere. Ma dopo aver doppiato Capo Horn, invece di risalire verso l'Inghilterra, continuò verso est. Con una fionda lanciò un messaggio sul ponte di una nave: proseguiva «perché sono felice in mare, e forse per salvare la mia anima». Fece una volta e mezza il giro del mondo e si fermò a Tahiti, dopo circa dieci mesi di mare. Il suo libro «La lunga rotta» ispira ancora chi vede il mare come libertà, non come gara.",
+    "immagine_pagina": "https://en.wikipedia.org/wiki/Bernard_Moitessier",
+    "immagine_ricerca": "Bernard Moitessier Joshua ketch"
    }
   },
   {
@@ -451,42 +452,42 @@
    "titolo": "🔬 Scienza",
    "gruppi": [
     {
-     "campo": "🌊 Earth sciences",
-     "campo_it": "🌊 Scienze della Terra",
+     "campo": "🩺 Medicine",
+     "campo_it": "🩺 Medicina",
      "notizie": [
       {
-       "titolo": "UNESCO: a tsunami in the Mediterranean is almost certain in the coming decades.",
-       "titolo_it": "UNESCO: uno tsunami nel Mediterraneo è quasi certo nei prossimi decenni.",
-       "testo": "UNESCO estimates that the probability of a wave higher than one metre somewhere in the Mediterranean within 30 years is close to 100%.",
-       "testo_it": "L'UNESCO stima che la probabilità di un'onda più alta di un metro da qualche parte nel Mediterraneo entro 30 anni sia vicina al 100%.",
-       "approfondimento": "The estimate applies to the whole sea, not to a single city, but the danger is real: in some cases a tsunami could reach the French Riviera in less than ten minutes, leaving almost no time to warn people. History records several destructive waves in the Mediterranean. In June 2026 UNESCO recognised the Nice Côte d'Azur area as 'Tsunami Ready', and on 30 November Nice and Cannes held a large evacuation exercise. For anyone on a boat or a beach, the key signs are a strong earthquake or the sea suddenly pulling back: move inland and uphill, or take the boat to deep water.",
-       "approfondimento_it": "La stima vale per tutto il mare, non per una singola città, ma il pericolo è reale: in alcuni casi uno tsunami potrebbe raggiungere la Costa Azzurra in meno di dieci minuti, senza quasi tempo per avvisare. La storia registra diverse onde distruttive nel Mediterraneo. A giugno 2026 l'UNESCO ha riconosciuto l'area di Nizza Costa Azzurra come «Tsunami Ready», e il 30 novembre Nizza e Cannes hanno fatto una grande esercitazione di evacuazione. Per chi è in barca o in spiaggia i segnali chiave sono un forte terremoto o il mare che si ritira all'improvviso: spostarsi verso l'interno e in alto, oppure portare la barca in acque profonde.",
+       "titolo": "An eye-health supplement could make cancer immunotherapy stronger.",
+       "titolo_it": "Un integratore per gli occhi potrebbe rendere più forte l'immunoterapia contro il cancro.",
+       "testo": "University of Chicago researchers found that zeaxanthin, a plant pigment taken to protect eyesight, helps immune cells recognise and destroy cancer cells.",
+       "testo_it": "I ricercatori dell'Università di Chicago hanno scoperto che la zeaxantina, un pigmento vegetale usato per proteggere la vista, aiuta le cellule immunitarie a riconoscere e distruggere le cellule tumorali.",
+       "approfondimento": "Zeaxanthin is a carotenoid, found in foods such as corn, peppers and leafy greens, and is cheap and widely available. In the study, published in Cell Reports Medicine, it boosted the anti-tumour activity of T cells and could complement immunotherapy drugs. The work was done in mice and in lab cells, so clinical trials in people are still needed before anyone should take it for this purpose.",
+       "approfondimento_it": "La zeaxantina è un carotenoide che si trova in alimenti come mais, peperoni e verdure a foglia, ed è economica e facile da trovare. Nello studio, pubblicato su Cell Reports Medicine, ha aumentato l'attività antitumorale dei linfociti T e potrebbe affiancare i farmaci di immunoterapia. Il lavoro è stato fatto su topi e cellule in laboratorio, quindi servono studi clinici sulle persone prima di usarla a questo scopo.",
        "fonti": "ScienceDaily",
        "link": [
         {
          "nome": "ScienceDaily",
-         "url": "https://www.sciencedaily.com/releases/2026/12/261221073211.htm"
+         "url": "https://www.sciencedaily.com/releases/2026/12/261221080453.htm"
         }
        ]
       }
      ]
     },
     {
-     "campo": "🩺 Medicine",
-     "campo_it": "🩺 Medicina",
+     "campo": "🌌 Physics",
+     "campo_it": "🌌 Fisica",
      "notizie": [
       {
-       "titolo": "A stool test and machine learning detect 90% of colorectal cancers.",
-       "titolo_it": "Un test delle feci con il machine learning individua il 90% dei tumori del colon-retto.",
-       "testo": "Researchers at the University of Geneva built a detailed catalogue of gut bacteria and trained a tool that spots colorectal cancer almost as well as a colonoscopy.",
-       "testo_it": "I ricercatori dell'Università di Ginevra hanno creato un catalogo dettagliato dei batteri intestinali e addestrato uno strumento che riconosce il tumore del colon-retto quasi come una colonscopia.",
-       "approfondimento": "Colorectal cancer is the second cause of cancer death in the world and is often found late, also because colonoscopy is expensive and uncomfortable, which puts people off screening. By looking at subtle differences between subgroups of gut bacteria, the tool detected 90% of cases from simple stool samples. The study, published in Cell Host & Microbe, could lead to cheaper and easier screening, especially as cases are rising among young adults for reasons that are still unclear.",
-       "approfondimento_it": "Il tumore del colon-retto è la seconda causa di morte per cancro nel mondo e spesso viene scoperto tardi, anche perché la colonscopia è costosa e fastidiosa e scoraggia i controlli. Analizzando differenze sottili tra sottogruppi di batteri intestinali, lo strumento ha individuato il 90% dei casi da semplici campioni di feci. Lo studio, pubblicato su Cell Host & Microbe, potrebbe portare a screening più economici e semplici, soprattutto ora che i casi aumentano tra i giovani adulti per ragioni ancora poco chiare.",
+       "titolo": "Distorted images of distant quasars could reveal what dark matter is.",
+       "titolo_it": "Le immagini deformate di quasar lontani potrebbero rivelare cos'è la materia oscura.",
+       "testo": "Astrophysicists in Hong Kong and Beijing simulated for the first time in 3D how 'fuzzy', wave-like dark matter would bend the light of distant objects.",
+       "testo_it": "Astrofisici di Hong Kong e Pechino hanno simulato per la prima volta in 3D come una materia oscura «sfocata», fatta di onde, piegherebbe la luce di oggetti lontani.",
+       "approfondimento": "Dark matter makes up about 85% of all matter but does not emit or reflect light, so it is studied through its gravity. One idea is that it is made of ultralight particles that behave like waves. The simulations predicted the positions of the multiple images of a well-studied quasar more accurately than standard models. This does not prove the theory, but it suggests that precise observations of gravitational lensing could test it.",
+       "approfondimento_it": "La materia oscura è circa l'85% di tutta la materia ma non emette né riflette luce, quindi si studia attraverso la sua gravità. Un'ipotesi è che sia fatta di particelle ultraleggere che si comportano come onde. Le simulazioni hanno previsto le posizioni delle immagini multiple di un quasar molto studiato in modo più preciso dei modelli standard. Non dimostra la teoria, ma suggerisce che osservazioni precise delle lenti gravitazionali potrebbero metterla alla prova.",
        "fonti": "ScienceDaily",
        "link": [
         {
          "nome": "ScienceDaily",
-         "url": "https://www.sciencedaily.com/releases/2026/12/261220230524.htm"
+         "url": "https://www.sciencedaily.com/releases/2026/12/261222065127.htm"
         }
        ]
       }
@@ -494,12 +495,12 @@
     }
    ],
    "curiosita": {
-    "titolo": "Sea sparkle: why the sea glows at night",
-    "titolo_it": "Il mare che brilla: perché di notte l'acqua si illumina",
-    "testo": "On some summer nights in Sardinia the wake of the boat or the splash of an oar lights up with blue sparks. It is bioluminescence, often produced by a tiny single-celled plankton called Noctiluca scintillans, 'the night-light that sparkles'. When the water is disturbed, a chemical called luciferin reacts with oxygen thanks to an enzyme, luciferase, and gives off cold light. Scientists think the flash may scare off small predators or attract bigger ones that eat them. In some parts of the Indian Ocean, bacteria create 'milky seas' so large that they have been seen by satellites.",
-    "testo_it": "In alcune notti d'estate in Sardegna la scia della barca o il colpo di un remo si accendono di scintille blu. È la bioluminescenza, spesso prodotta da un minuscolo plancton unicellulare chiamato Noctiluca scintillans, «la lucina notturna che scintilla». Quando l'acqua viene smossa, una sostanza chiamata luciferina reagisce con l'ossigeno grazie a un enzima, la luciferasi, ed emette luce fredda. Gli scienziati pensano che il lampo possa spaventare i piccoli predatori o attirarne di più grandi che li mangiano. In alcune zone dell'Oceano Indiano i batteri creano «mari di latte» così grandi da essere stati visti dai satelliti.",
-    "immagine_pagina": "https://en.wikipedia.org/wiki/Noctiluca_scintillans",
-    "immagine_ricerca": "Noctiluca scintillans bioluminescence beach"
+    "titolo": "Brain freeze: why ice cream gives you a headache",
+    "titolo_it": "Il «congelamento del cervello»: perché il gelato fa venire mal di testa",
+    "testo": "If you eat ice cream or drink something icy too fast, you may feel a sharp pain in your forehead after a few seconds. Doctors call it 'sphenopalatine ganglioneuralgia'. The cold on the roof of the mouth makes blood vessels there contract and then quickly widen again, and nerves pass the signal to the brain, which 'feels' the pain in the forehead instead of the mouth: it is a referred pain. It usually lasts less than a minute. The best trick is to press your tongue against the roof of your mouth to warm it up, or simply to eat more slowly.",
+    "testo_it": "Se mangi un gelato o bevi qualcosa di ghiacciato troppo in fretta, dopo qualche secondo puoi sentire un dolore forte alla fronte. I medici lo chiamano «nevralgia del ganglio sfenopalatino». Il freddo sul palato fa restringere i vasi sanguigni e poi li fa dilatare di colpo, e i nervi mandano il segnale al cervello, che «sente» il dolore sulla fronte invece che in bocca: è un dolore riferito. Di solito dura meno di un minuto. Il trucco migliore è premere la lingua contro il palato per scaldarlo, o semplicemente mangiare più piano.",
+    "immagine_pagina": "https://en.wikipedia.org/wiki/Ice-cream_headache",
+    "immagine_ricerca": "ice cream headache"
    }
   },
   {
@@ -507,61 +508,68 @@
    "titolo": "🔭 Spazio",
    "notizie": [
     {
-     "titolo": "ISS: astronauts replace the failed cooling pump on their second spacewalk.",
-     "titolo_it": "ISS: gli astronauti sostituiscono la pompa guasta del raffreddamento nella seconda passeggiata spaziale.",
-     "testo": "On Sunday Anil Menon and Joshua Kutryk freed the stuck clamp that had stopped them on Christmas Eve and swapped the failed pump module, in about six hours.",
-     "testo_it": "Domenica Anil Menon e Joshua Kutryk hanno liberato il morsetto bloccato che li aveva fermati alla Vigilia e hanno sostituito il modulo della pompa guasta, in circa sei ore.",
-     "approfondimento": "Cooling loop B, which keeps temperatures under control on the station, shut down unexpectedly on 21 December. On the first spacewalk, on 24 December, a clamp locking a fluid line would not come free. This time the NASA and Canadian astronauts finished disconnecting the lines and installed a new pump. A third spacewalk, no earlier than Tuesday 29 December, will reconnect the fluid lines and check the new pump. The crew has always been safe, because loop A works normally.",
-     "approfondimento_it": "Il circuito di raffreddamento B, che tiene sotto controllo le temperature della stazione, si era fermato all'improvviso il 21 dicembre. Nella prima passeggiata, il 24 dicembre, un morsetto che bloccava una linea del liquido non si era sbloccato. Questa volta l'astronauta della NASA e quello canadese hanno finito di staccare le linee e montato una pompa nuova. Una terza passeggiata, non prima di martedì 29 dicembre, ricollegherà le linee e controllerà la pompa nuova. L'equipaggio è sempre stato al sicuro, perché il circuito A funziona normalmente.",
-     "fonti": "Space.com, Euronews, Spaceflight Now",
+     "titolo": "Vega-C launches six more Italian IRIDE radar satellites.",
+     "titolo_it": "Il Vega-C lancia altri sei satelliti radar italiani IRIDE.",
+     "testo": "The rocket lifted off from Kourou at 10:44 Italian time on 28 December, bringing the IRIDE constellation to 45 satellites in low Earth orbit.",
+     "testo_it": "Il razzo è partito da Kourou alle 10:44 italiane del 28 dicembre, portando la costellazione IRIDE a 45 satelliti in orbita bassa.",
+     "approfondimento": "It was the seventh launch for the constellation of the Italian Space Agency, developed with the European Space Agency, since January 2025. The six new satellites belong to the Nimbus SAR group, which will have 12 satellites in total and uses synthetic aperture radar to take high-resolution images day and night, even through clouds. The data will help protect the environment, assess natural risks such as floods and landslides, and manage the territory, including coasts.",
+     "approfondimento_it": "È il settimo lancio dal gennaio 2025 per la costellazione dell'Agenzia spaziale italiana, sviluppata con l'Agenzia spaziale europea. I sei nuovi satelliti fanno parte del gruppo Nimbus SAR, che avrà 12 satelliti in tutto e usa il radar ad apertura sintetica per fare immagini ad alta risoluzione di giorno e di notte, anche attraverso le nuvole. I dati aiuteranno a proteggere l'ambiente, valutare rischi naturali come alluvioni e frane e gestire il territorio, coste comprese.",
+     "fonti": "Euronews",
+     "link": [
+      {
+       "nome": "Euronews",
+       "url": "https://www.euronews.com/2026/12/28/italys-iride-constellation-adds-six-radar-satellites-launched-from-kourou"
+      }
+     ]
+    },
+    {
+     "titolo": "ISS: the third spacewalk to finish the cooling repair is planned for today.",
+     "titolo_it": "ISS: oggi è prevista la terza passeggiata spaziale per finire la riparazione del raffreddamento.",
+     "testo": "After replacing the failed pump on Sunday, Anil Menon and Joshua Kutryk are due to go out again no earlier than 29 December to reconnect the fluid lines.",
+     "testo_it": "Dopo aver sostituito domenica la pompa guasta, Anil Menon e Joshua Kutryk dovrebbero uscire di nuovo non prima del 29 dicembre per ricollegare le linee del liquido.",
+     "approfondimento": "The third outing should reconnect the ammonia lines to the new pump module and check that cooling loop B works again. Loop B shut down on 21 December; the first spacewalk on Christmas Eve was slowed by a stuck clamp, and the second on 27 December swapped the pump in about six hours. Until then the station runs on loop A, which works normally, so the crew is safe.",
+     "approfondimento_it": "La terza uscita dovrebbe ricollegare le linee di ammoniaca al nuovo modulo pompa e verificare che il circuito B torni a funzionare. Il circuito B si era fermato il 21 dicembre; la prima passeggiata alla Vigilia era stata rallentata da un morsetto bloccato, la seconda il 27 dicembre ha sostituito la pompa in circa sei ore. Fino ad allora la stazione funziona con il circuito A, che va normalmente, quindi l'equipaggio è al sicuro.",
+     "fonti": "Space.com",
      "link": [
       {
        "nome": "Space.com",
        "url": "https://www.space.com/space-exploration/international-space-station/watch-2-astronauts-take-a-year-end-spacewalk-to-repair-vital-iss-cooling-system-today"
-      },
-      {
-       "nome": "Euronews",
-       "url": "https://www.euronews.com/2026/12/27/two-astronauts-carry-out-second-spacewalk-to-repair-iss-cooling-system"
-      },
-      {
-       "nome": "Spaceflight Now",
-       "url": "https://spaceflightnow.com/2026/12/27/emergency-spacewalk-frees-stuck-clamp-that-slowed-critical-coolant-system-repair/"
       }
      ]
     }
    ],
    "cielo": [
     {
-     "testo": "Tonight is the best night of the week for the Moon, Mars and Jupiter: after about 21:00 the waning Moon rises in the east and forms a tight triangle with the two planets, easy to see with the naked eye.",
-     "testo_it": "Stanotte è la notte migliore della settimana per Luna, Marte e Giove: dopo le 21 circa la Luna calante sorge a est e forma un triangolo stretto con i due pianeti, facile da vedere a occhio nudo."
+     "testo": "Before dawn, look south-east and south: the waning gibbous Moon sits below a line of three bright points, Jupiter, the star Regulus and Mars, which rise around the middle of the night and stay up until sunrise.",
+     "testo_it": "Prima dell'alba guarda a sud-est e a sud: la Luna gibbosa calante è sotto una fila di tre punti luminosi, Giove, la stella Regolo e Marte, che sorgono verso metà notte e restano visibili fino al sorgere del Sole."
     },
     {
-     "testo": "Jupiter is the brightest point near the Moon; Mars is fainter and reddish. With binoculars you may see Jupiter's four largest moons as tiny dots in a line.",
-     "testo_it": "Giove è il punto più luminoso vicino alla Luna; Marte è più debole e rossastro. Con un binocolo si possono vedere le quattro lune principali di Giove come piccoli puntini in fila."
+     "testo": "Before sunrise, Venus shines brightly in the south-east: it is the brightest point in the morning sky after the Moon.",
+     "testo_it": "Prima dell'alba Venere brilla a sud-est: dopo la Luna è il punto più luminoso del cielo del mattino."
     },
     {
-     "testo": "This morning at 10:44 Italian time a Vega-C rocket is due to lift off from Kourou with six Italian IRIDE Earth-observation satellites.",
-     "testo_it": "Stamattina alle 10:44 ora italiana è previsto il decollo da Kourou di un razzo Vega-C con sei satelliti italiani di osservazione della Terra IRIDE."
+     "testo": "In the evening, Saturn is visible in the south-west after sunset.",
+     "testo_it": "La sera, dopo il tramonto, Saturno è visibile a sud-ovest."
     }
    ],
    "curiosita": {
-    "titolo": "Kessler syndrome: when space junk breeds more junk",
-    "titolo_it": "La sindrome di Kessler: quando i detriti spaziali generano altri detriti",
-    "testo": "In 1978 NASA scientist Donald Kessler and his colleague Burton Cour-Palais published a worrying idea. If there are enough objects in low orbit, collisions between them create clouds of fragments, which cause more collisions, in a chain reaction that could make some orbits unusable for generations. It is not science fiction: in 2009 the active satellite Iridium 33 collided with the dead Russian satellite Kosmos 2251, creating thousands of pieces of debris, and anti-satellite missile tests have added many more. Today agencies track tens of thousands of objects, and the ISS sometimes has to move to avoid them.",
-    "testo_it": "Nel 1978 lo scienziato della NASA Donald Kessler e il collega Burton Cour-Palais pubblicarono un'idea preoccupante. Se in orbita bassa ci sono abbastanza oggetti, le collisioni tra loro creano nuvole di frammenti, che causano altre collisioni, in una reazione a catena che potrebbe rendere alcune orbite inutilizzabili per generazioni. Non è fantascienza: nel 2009 il satellite attivo Iridium 33 si scontrò con il satellite russo spento Kosmos 2251, creando migliaia di frammenti, e i test di missili antisatellite ne hanno aggiunti molti altri. Oggi le agenzie seguono decine di migliaia di oggetti, e a volte la ISS deve spostarsi per evitarli.",
-    "immagine_pagina": "https://en.wikipedia.org/wiki/Kessler_syndrome",
-    "immagine_ricerca": "space debris low Earth orbit"
+    "titolo": "The Wow! signal: 72 seconds that still have no explanation",
+    "titolo_it": "Il segnale Wow!: 72 secondi ancora senza spiegazione",
+    "testo": "On 15 August 1977 the Big Ear radio telescope of Ohio State University, which was searching for signals from alien civilisations, picked up a strong, narrow radio signal coming from the direction of the constellation Sagittarius. It lasted about 72 seconds, the time it took the sky to drift across the telescope's view. A few days later the astronomer Jerry Ehman, checking the printouts by hand, circled the code '6EQUJ5' and wrote 'Wow!' beside it. The signal was never detected again despite many searches, and its origin remains unknown; recent studies suggest a rare natural burst from a cloud of hydrogen.",
+    "testo_it": "Il 15 agosto 1977 il radiotelescopio Big Ear dell'Università dell'Ohio, che cercava segnali di civiltà aliene, captò un segnale radio forte e molto stretto proveniente dalla direzione della costellazione del Sagittario. Durò circa 72 secondi, il tempo che il cielo impiegava a passare davanti al telescopio. Qualche giorno dopo l'astronomo Jerry Ehman, controllando a mano i tabulati, cerchiò il codice «6EQUJ5» e ci scrisse accanto «Wow!». Il segnale non è più stato ricevuto nonostante molte ricerche, e la sua origine resta sconosciuta; studi recenti ipotizzano un raro lampo naturale da una nube di idrogeno.",
+    "immagine_pagina": "https://en.wikipedia.org/wiki/Wow!_signal",
+    "immagine_ricerca": "Wow signal printout 6EQUJ5"
    },
    "astrofisica": {
-    "titolo": "Lemaître, the priest who discovered the expanding universe",
-    "titolo_it": "Lemaître, il sacerdote che scoprì l'universo in espansione",
-    "testo": "Most people credit Edwin Hubble, but in 1927 the Belgian priest and physicist Georges Lemaître had already published, in a little-read Belgian journal, that the universe is expanding. Using Einstein's equations and galaxy measurements, he even estimated the expansion rate two years before Hubble's famous 1929 paper. When the article was translated into English in 1931, that key passage was left out. Lemaître later proposed that everything started from a 'primeval atom', the idea that became the Big Bang. In 2018 the International Astronomical Union recommended calling the law the 'Hubble-Lemaître law'.",
-    "testo_it": "Quasi tutti pensano a Edwin Hubble, ma nel 1927 il sacerdote e fisico belga Georges Lemaître aveva già pubblicato, su una rivista belga poco letta, che l'universo si espande. Usando le equazioni di Einstein e le misure delle galassie stimò perfino la velocità di espansione, due anni prima del famoso articolo di Hubble del 1929. Quando l'articolo fu tradotto in inglese nel 1931, quel passaggio chiave venne tolto. Lemaître propose poi che tutto fosse nato da un «atomo primordiale», l'idea che diventò il Big Bang. Nel 2018 l'Unione Astronomica Internazionale ha raccomandato di chiamare la legge «legge di Hubble-Lemaître».",
-    "immagine_pagina": "https://en.wikipedia.org/wiki/Georges_Lema%C3%AEtre",
-    "immagine_ricerca": "Georges Lemaître portrait"
+    "titolo": "Pulsars: the 'little green men' signal found by Jocelyn Bell",
+    "titolo_it": "Pulsar: il segnale dei «piccoli uomini verdi» trovato da Jocelyn Bell",
+    "testo": "In 1967 Jocelyn Bell, a 24-year-old PhD student in Cambridge, noticed a strange 'scruff' in the charts of a radio telescope she had helped build: a pulse repeating every 1.34 seconds with perfect regularity. It was so regular that the team half-jokingly labelled it 'LGM-1', for 'little green men'. It turned out to be a neutron star, the collapsed core of a dead star: as heavy as the Sun but only about 20 kilometres wide, so dense that a teaspoon of it would weigh about a billion tonnes. It spins very fast and sweeps a beam of radio waves across space, like a lighthouse. The 1974 Nobel Prize went to her supervisor Antony Hewish, a famous omission.",
+    "testo_it": "Nel 1967 Jocelyn Bell, dottoranda di 24 anni a Cambridge, notò una strana irregolarità nei tracciati di un radiotelescopio che aveva contribuito a costruire: un impulso che si ripeteva ogni 1,34 secondi con regolarità perfetta. Era così regolare che il gruppo, mezzo per scherzo, lo chiamò «LGM-1», «little green men», piccoli uomini verdi. Era invece una stella di neutroni, il nucleo collassato di una stella morta: pesante come il Sole ma larga solo una ventina di chilometri, così densa che un cucchiaino peserebbe circa un miliardo di tonnellate. Ruota velocissima e spazza lo spazio con un fascio di onde radio, come un faro. Il Nobel del 1974 andò al suo relatore Antony Hewish, un'esclusione rimasta famosa.",
+    "immagine_pagina": "https://en.wikipedia.org/wiki/Jocelyn_Bell_Burnell",
+    "immagine_ricerca": "Jocelyn Bell Burnell"
    }
   }
  ],
- "incoraggiamento": "A new week, the last of the year: pick one small thing you've been putting off and get it done today. Starting is the hardest part.",
- "incoraggiamento_it": "Una settimana nuova, l'ultima dell'anno: scegli una piccola cosa che rimandi da tempo e falla oggi. Cominciare è la parte più difficile."
+ "incoraggiamento": "Three days left in the year: no need for big resolutions. Close one open file, whether it's a chapter of the Yachtmaster book or a job you've been putting off, and enjoy the fresh start.",
+ "incoraggiamento_it": "Mancano tre giorni alla fine dell'anno: niente grandi propositi. Chiudi una cosa rimasta aperta, un capitolo del libro dello Yachtmaster o un lavoro che rimandi, e goditi il nuovo inizio."
 }

@@ -320,7 +320,12 @@
   "Handy",
   "To hit the sack",
   "A cuppa",
-  "To ring a bell"
+  "To ring a bell",
+  "A fresh start",
+  "To be fed up",
+  "A white lie",
+  "To pull an all-nighter",
+  "To back out"
  ],
  "nautici": [
   "Leech",
@@ -787,7 +792,17 @@
   "Shipowner",
   "Leading marks",
   "To haul down",
-  "Pier"
+  "Pier",
+  "Berth",
+  "Outboard",
+  "Propeller",
+  "Crank",
+  "Racer",
+  "Magnetic pole",
+  "Fleet",
+  "Bottom dead centre",
+  "Connecting rod",
+  "Carburettor"
  ],
  "grammatica": [
   "Mixed conditionals",
@@ -836,7 +851,8 @@
   "Verbi di percezione: see, hear, watch + -ing o infinito",
   "Just, already, yet, still",
   "Nomi non numerabili: advice, information, luggage, news",
-  "Aggettivi in -ed e -ing (bored / boring)"
+  "Aggettivi in -ed e -ing (bored / boring)",
+  "Past perfect: had + participio"
  ],
  "modi_di_dire": [
   "To cut corners",
@@ -885,7 +901,8 @@
   "The more, the merrier",
   "To be on cloud nine",
   "To be at a loose end",
-  "To take something with a pinch of salt"
+  "To take something with a pinch of salt",
+  "To bury the hatchet"
  ],
  "barche_vela": [
   "Outremer 51",
@@ -934,7 +951,8 @@
   "Grand Soleil 42 LC",
   "Jeanneau Sun Odyssey 350",
   "Bali 4.4",
-  "Outremer 48"
+  "Outremer 48",
+  "Allures Horizon 47"
  ],
  "barche_motore": [
   "Riva Aquarama",
@@ -983,7 +1001,8 @@
   "Sanlorenzo SX76",
   "Azimut Seadeck 6",
   "Cranchi A46 Luxury Tender",
-  "Beneteau Swift Trawler 37"
+  "Beneteau Swift Trawler 37",
+  "Prestige F6.7"
  ],
  "riflessioni": [
   "Montaigne – Il nostro grande e glorioso capolavoro è vivere a proposito (vita)",
@@ -1018,7 +1037,8 @@
   "Charles Dickens – Onorerò il Natale nel mio cuore (Natale e bontà)",
   "Epitteto – Gli uomini sono turbati non dalle cose, ma dalle opinioni sulle cose (atteggiamento e giudizi)",
   "Jacques-Yves Cousteau – Il mare, una volta che ha lanciato il suo incantesimo (il mare e la meraviglia)",
-  "Nelson Mandela – Il coraggio non è l'assenza di paura, ma la vittoria su di essa (coraggio e paura)"
+  "Nelson Mandela – Il coraggio non è l'assenza di paura, ma la vittoria su di essa (coraggio e paura)",
+  "Steve Jobs – L'unico modo di fare un ottimo lavoro è amare quello che fai (lavoro e vocazione)"
  ],
  "curiosita": {
   "ai": [
@@ -1047,7 +1067,8 @@
    "Illiac Suite, prima musica composta da un computer (Hiller e Isaacson, 1957)",
    "AARON di Harold Cohen, il programma che dipingeva (1973-2016)",
    "Backpropagation di Rumelhart, Hinton e Williams (Nature 1986)",
-   "ImageNet di Fei-Fei Li, Mechanical Turk e AlexNet (2009-2012)"
+   "ImageNet di Fei-Fei Li, Mechanical Turk e AlexNet (2009-2012)",
+   "reCAPTCHA di Luis von Ahn e la digitalizzazione dei libri (2007-2009)"
   ],
   "nautica": [
    "Port e starboard: origine dei nomi (steerboard, larboard)",
@@ -1075,7 +1096,8 @@
    "Perché in inglese le navi sono «she» (Lloyd's List passa a «it» nel 2002)",
    "Sydney Hobart del 1998: la tempesta e le nuove regole di sicurezza",
    "Grande corsa del tè del 1866 (Ariel e Taeping, 99 giorni)",
-   "Nathaniel Bowditch e l'American Practical Navigator (1802)"
+   "Nathaniel Bowditch e l'American Practical Navigator (1802)",
+   "Bernard Moitessier e il Golden Globe del 1968 (La lunga rotta)"
   ],
   "scienza": [
    "DNA: circa due metri in ogni cellula",
@@ -1103,7 +1125,8 @@
    "Sonnolenza post-prandiale e il mito del triptofano",
    "Perché il ghiaccio galleggia (densità, 4 °C)",
    "Perché il mare è salato (sali dai fiumi e dalle sorgenti idrotermali, 35 g/l)",
-   "Bioluminescenza del mare: Noctiluca scintillans e i «mari di latte»"
+   "Bioluminescenza del mare: Noctiluca scintillans e i «mari di latte»",
+   "Il mal di testa da gelato (nevralgia del ganglio sfenopalatino)"
   ],
   "spazio": [
    "Su Venere il giorno dura più dell'anno",
@@ -1131,12 +1154,14 @@
    "Stella di Betlemme e la congiunzione Giove-Saturno di Keplero (7 a.C.)",
    "Huygens atterra su Titano (separazione 25 dicembre 2004, atterraggio 14 gennaio 2005)",
    "Sputnik, effetto Doppler e il sistema Transit, antenato del GPS (APL 1957-1964)",
-   "Sindrome di Kessler (1978) e la collisione Iridium-Kosmos (2009)"
+   "Sindrome di Kessler (1978) e la collisione Iridium-Kosmos (2009)",
+   "Il segnale Wow! (Big Ear, 15 agosto 1977)"
   ],
   "astrofisica": [
    "Limite di Chandrasekhar, calcolato in nave verso l'Inghilterra (1930)",
    "Eclissi del 1919 ed esperimento di Eddington: la luce piegata dal Sole",
-   "Lemaître e l'universo in espansione (1927), legge di Hubble-Lemaître"
+   "Lemaître e l'universo in espansione (1927), legge di Hubble-Lemaître",
+   "Jocelyn Bell e la scoperta delle pulsar (1967, LGM-1)"
   ]
  },
  "fisco": [
@@ -1166,7 +1191,8 @@
   "Baglietto DOM133 (41 m)",
   "Sunseeker 100 Yacht (30 m)",
   "Nautor Swan Alloy 44 (43,5 m, alluminio, in allestimento)",
-  "Fitzroy Yachts Ohana / Stilvi (49,7 m, 2012, sloop in alluminio)"
+  "Fitzroy Yachts Ohana / Stilvi (49,7 m, 2012, sloop in alluminio)",
+  "Royal Huisman Meteor (52 m, goletta)"
  ],
  "notizie": [
   "2026-12-20 – Naufragio a Lampedusa, 19 morti",
@@ -1227,6 +1253,23 @@
   "2026-12-28 – Lift 41R da Class40 a IRC",
   "2026-12-28 – UNESCO: tsunami nel Mediterraneo quasi certo",
   "2026-12-28 – Test delle feci e AI per il tumore al colon",
-  "2026-12-28 – ISS: pompa sostituita nella seconda passeggiata"
+  "2026-12-28 – ISS: pompa sostituita nella seconda passeggiata",
+  "2026-12-29 – Attacco USA a un sito militare all'Avana, Cuba espelle i diplomatici",
+  "2026-12-29 – UE (26 su 27) chiede moderazione su Cuba; Fico da Putin",
+  "2026-12-29 – Putin ammette il missile in Finlandia: guasto tecnico",
+  "2026-12-29 – Manovra: fiducia al Senato, voto finale il 29",
+  "2026-12-29 – PNRR: decima e ultima rata",
+  "2026-12-29 – Tornado ECR ritirato",
+  "2026-12-29 – Consiglio regionale: continuità aerea Cagliari-Roma ed esercizio provvisorio",
+  "2026-12-29 – Oss in tenda davanti al Consiglio regionale",
+  "2026-12-29 – Singapore incrimina Megaspeed per i server Nvidia",
+  "2026-12-29 – Titoli europei della cybersicurezza e AI",
+  "2026-12-29 – Wall Street in calo dopo l'attacco a Cuba",
+  "2026-12-29 – Sydney Hobart: Tribeca Loyal vince in tempo reale",
+  "2026-12-29 – Barcellona alza la tassa sui crocieristi",
+  "2026-12-29 – Zeaxantina e immunoterapia",
+  "2026-12-29 – Materia oscura sfocata e lenti gravitazionali",
+  "2026-12-29 – Vega-C lancia sei satelliti IRIDE",
+  "2026-12-29 – ISS: terza passeggiata spaziale"
  ]
 }
