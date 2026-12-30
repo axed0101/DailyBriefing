@@ -325,7 +325,12 @@
   "To be fed up",
   "A white lie",
   "To pull an all-nighter",
-  "To back out"
+  "To back out",
+  "A resolution",
+  "A countdown",
+  "To stay up",
+  "A toast",
+  "To look back"
  ],
  "nautici": [
   "Leech",
@@ -802,7 +807,17 @@
   "Fleet",
   "Bottom dead centre",
   "Connecting rod",
-  "Carburettor"
+  "Carburettor",
+  "Thrust bearing",
+  "Bailer",
+  "Tholepin",
+  "To caulk",
+  "Self-draining",
+  "General average",
+  "Tank testing",
+  "Transverse bulkhead",
+  "Storekeeper",
+  "Fishing craft"
  ],
  "grammatica": [
   "Mixed conditionals",
@@ -852,7 +867,8 @@
   "Just, already, yet, still",
   "Nomi non numerabili: advice, information, luggage, news",
   "Aggettivi in -ed e -ing (bored / boring)",
-  "Past perfect: had + participio"
+  "Past perfect: had + participio",
+  "Aggettivi + preposizione (good at, afraid of, interested in)"
  ],
  "modi_di_dire": [
   "To cut corners",
@@ -902,7 +918,8 @@
   "To be on cloud nine",
   "To be at a loose end",
   "To take something with a pinch of salt",
-  "To bury the hatchet"
+  "To bury the hatchet",
+  "To turn over a new leaf"
  ],
  "barche_vela": [
   "Outremer 51",
@@ -952,7 +969,8 @@
   "Jeanneau Sun Odyssey 350",
   "Bali 4.4",
   "Outremer 48",
-  "Allures Horizon 47"
+  "Allures Horizon 47",
+  "Dragonfly 36"
  ],
  "barche_motore": [
   "Riva Aquarama",
@@ -1002,7 +1020,8 @@
   "Azimut Seadeck 6",
   "Cranchi A46 Luxury Tender",
   "Beneteau Swift Trawler 37",
-  "Prestige F6.7"
+  "Prestige F6.7",
+  "Fairline Targa 58 GTO"
  ],
  "riflessioni": [
   "Montaigne – Il nostro grande e glorioso capolavoro è vivere a proposito (vita)",
@@ -1038,7 +1057,8 @@
   "Epitteto – Gli uomini sono turbati non dalle cose, ma dalle opinioni sulle cose (atteggiamento e giudizi)",
   "Jacques-Yves Cousteau – Il mare, una volta che ha lanciato il suo incantesimo (il mare e la meraviglia)",
   "Nelson Mandela – Il coraggio non è l'assenza di paura, ma la vittoria su di essa (coraggio e paura)",
-  "Steve Jobs – L'unico modo di fare un ottimo lavoro è amare quello che fai (lavoro e vocazione)"
+  "Steve Jobs – L'unico modo di fare un ottimo lavoro è amare quello che fai (lavoro e vocazione)",
+  "Ralph Waldo Emerson – Scrivi nel tuo cuore che ogni giorno è il giorno migliore dell'anno (il tempo e il presente)"
  ],
  "curiosita": {
   "ai": [
@@ -1068,7 +1088,8 @@
    "AARON di Harold Cohen, il programma che dipingeva (1973-2016)",
    "Backpropagation di Rumelhart, Hinton e Williams (Nature 1986)",
    "ImageNet di Fei-Fei Li, Mechanical Turk e AlexNet (2009-2012)",
-   "reCAPTCHA di Luis von Ahn e la digitalizzazione dei libri (2007-2009)"
+   "reCAPTCHA di Luis von Ahn e la digitalizzazione dei libri (2007-2009)",
+   "IBM Watson vince a Jeopardy! (2011)"
   ],
   "nautica": [
    "Port e starboard: origine dei nomi (steerboard, larboard)",
@@ -1097,7 +1118,8 @@
    "Sydney Hobart del 1998: la tempesta e le nuove regole di sicurezza",
    "Grande corsa del tè del 1866 (Ariel e Taeping, 99 giorni)",
    "Nathaniel Bowditch e l'American Practical Navigator (1802)",
-   "Bernard Moitessier e il Golden Globe del 1968 (La lunga rotta)"
+   "Bernard Moitessier e il Golden Globe del 1968 (La lunga rotta)",
+   "Ottante di Hadley e Godfrey (1731) e nascita del sestante"
   ],
   "scienza": [
    "DNA: circa due metri in ogni cellula",
@@ -1126,7 +1148,8 @@
    "Perché il ghiaccio galleggia (densità, 4 °C)",
    "Perché il mare è salato (sali dai fiumi e dalle sorgenti idrotermali, 35 g/l)",
    "Bioluminescenza del mare: Noctiluca scintillans e i «mari di latte»",
-   "Il mal di testa da gelato (nevralgia del ganglio sfenopalatino)"
+   "Il mal di testa da gelato (nevralgia del ganglio sfenopalatino)",
+   "Fata Morgana, il miraggio dello Stretto di Messina"
   ],
   "spazio": [
    "Su Venere il giorno dura più dell'anno",
@@ -1155,13 +1178,15 @@
    "Huygens atterra su Titano (separazione 25 dicembre 2004, atterraggio 14 gennaio 2005)",
    "Sputnik, effetto Doppler e il sistema Transit, antenato del GPS (APL 1957-1964)",
    "Sindrome di Kessler (1978) e la collisione Iridium-Kosmos (2009)",
-   "Il segnale Wow! (Big Ear, 15 agosto 1977)"
+   "Il segnale Wow! (Big Ear, 15 agosto 1977)",
+   "Mars Climate Orbiter persa per un errore di unità (1999)"
   ],
   "astrofisica": [
    "Limite di Chandrasekhar, calcolato in nave verso l'Inghilterra (1930)",
    "Eclissi del 1919 ed esperimento di Eddington: la luce piegata dal Sole",
    "Lemaître e l'universo in espansione (1927), legge di Hubble-Lemaître",
-   "Jocelyn Bell e la scoperta delle pulsar (1967, LGM-1)"
+   "Jocelyn Bell e la scoperta delle pulsar (1967, LGM-1)",
+   "Victor Hess e la scoperta dei raggi cosmici in pallone (1912)"
   ]
  },
  "fisco": [
@@ -1192,7 +1217,8 @@
   "Sunseeker 100 Yacht (30 m)",
   "Nautor Swan Alloy 44 (43,5 m, alluminio, in allestimento)",
   "Fitzroy Yachts Ohana / Stilvi (49,7 m, 2012, sloop in alluminio)",
-  "Royal Huisman Meteor (52 m, goletta)"
+  "Royal Huisman Meteor (52 m, goletta)",
+  "Perini Navi Asahi (56 m, 2009, sloop)"
  ],
  "notizie": [
   "2026-12-20 – Naufragio a Lampedusa, 19 morti",
@@ -1270,6 +1296,22 @@
   "2026-12-29 – Zeaxantina e immunoterapia",
   "2026-12-29 – Materia oscura sfocata e lenti gravitazionali",
   "2026-12-29 – Vega-C lancia sei satelliti IRIDE",
-  "2026-12-29 – ISS: terza passeggiata spaziale"
+  "2026-12-29 – ISS: terza passeggiata spaziale",
+  "2026-12-30 – Cuba: Guterres, attacco USA viola il diritto internazionale; Trump minaccia altri raid",
+  "2026-12-30 – Spagna: il Re incarica Feijóo",
+  "2026-12-30 – Finlandia compra radar anti-drone",
+  "2026-12-30 – Manovra è legge (107 sì)",
+  "2026-12-30 – Tajani: 1.500 italiani a Cuba, voli bloccati",
+  "2026-12-30 – Continuità aerea: 112 milioni approvati in Consiglio regionale",
+  "2026-12-30 – Capodanno a Olbia con Irama e Anna",
+  "2026-12-30 – Grecia: social vietati ai minori di 15 anni",
+  "2026-12-30 – Agenti AI in tilt per un link rotto (Cornell)",
+  "2026-12-30 – Hollywood e l'AI",
+  "2026-12-30 – Salari reali UE +0,6% nel 2027",
+  "2026-12-30 – Croazia: carcere per chi inquina il mare",
+  "2026-12-30 – The Ocean Race 2027 parte il 17 gennaio",
+  "2026-12-30 – Velociraptor: quattro specie",
+  "2026-12-30 – Faglia curva ripresa da una telecamera in Myanmar",
+  "2026-12-30 – ISS: pompa nuova in funzione"
  ]
 }
