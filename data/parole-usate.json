@@ -330,7 +330,12 @@
   "A countdown",
   "To stay up",
   "A toast",
-  "To look back"
+  "To look back",
+  "Bubbly",
+  "To make a wish",
+  "A party animal",
+  "A sparkler",
+  "To let your hair down"
  ],
  "nautici": [
   "Leech",
@@ -817,7 +822,17 @@
   "Tank testing",
   "Transverse bulkhead",
   "Storekeeper",
-  "Fishing craft"
+  "Fishing craft",
+  "Anchorage dues",
+  "Sheet fairlead",
+  "To unmoor",
+  "Reef earing",
+  "Freeboard mark",
+  "Substitute flag",
+  "To reef",
+  "Sail slide",
+  "Yawing",
+  "Measured mile"
  ],
  "grammatica": [
   "Mixed conditionals",
@@ -868,7 +883,8 @@
   "Nomi non numerabili: advice, information, luggage, news",
   "Aggettivi in -ed e -ing (bored / boring)",
   "Past perfect: had + participio",
-  "Aggettivi + preposizione (good at, afraid of, interested in)"
+  "Aggettivi + preposizione (good at, afraid of, interested in)",
+  "Preposizioni di movimento: into, onto, across, through"
  ],
  "modi_di_dire": [
   "To cut corners",
@@ -919,7 +935,8 @@
   "To be at a loose end",
   "To take something with a pinch of salt",
   "To bury the hatchet",
-  "To turn over a new leaf"
+  "To turn over a new leaf",
+  "Out with the old, in with the new"
  ],
  "barche_vela": [
   "Outremer 51",
@@ -970,7 +987,8 @@
   "Bali 4.4",
   "Outremer 48",
   "Allures Horizon 47",
-  "Dragonfly 36"
+  "Dragonfly 36",
+  "Excess 13"
  ],
  "barche_motore": [
   "Riva Aquarama",
@@ -1021,7 +1039,8 @@
   "Cranchi A46 Luxury Tender",
   "Beneteau Swift Trawler 37",
   "Prestige F6.7",
-  "Fairline Targa 58 GTO"
+  "Fairline Targa 58 GTO",
+  "Absolute Navetta 58"
  ],
  "riflessioni": [
   "Montaigne – Il nostro grande e glorioso capolavoro è vivere a proposito (vita)",
@@ -1058,7 +1077,8 @@
   "Jacques-Yves Cousteau – Il mare, una volta che ha lanciato il suo incantesimo (il mare e la meraviglia)",
   "Nelson Mandela – Il coraggio non è l'assenza di paura, ma la vittoria su di essa (coraggio e paura)",
   "Steve Jobs – L'unico modo di fare un ottimo lavoro è amare quello che fai (lavoro e vocazione)",
-  "Ralph Waldo Emerson – Scrivi nel tuo cuore che ogni giorno è il giorno migliore dell'anno (il tempo e il presente)"
+  "Ralph Waldo Emerson – Scrivi nel tuo cuore che ogni giorno è il giorno migliore dell'anno (il tempo e il presente)",
+  "T. S. Eliot – Le parole dell'anno scorso appartengono alla lingua dell'anno scorso (fine e inizio dell'anno)"
  ],
  "curiosita": {
   "ai": [
@@ -1089,7 +1109,8 @@
    "Backpropagation di Rumelhart, Hinton e Williams (Nature 1986)",
    "ImageNet di Fei-Fei Li, Mechanical Turk e AlexNet (2009-2012)",
    "reCAPTCHA di Luis von Ahn e la digitalizzazione dei libri (2007-2009)",
-   "IBM Watson vince a Jeopardy! (2011)"
+   "IBM Watson vince a Jeopardy! (2011)",
+   "Stanley di Stanford vince la DARPA Grand Challenge (2005)"
   ],
   "nautica": [
    "Port e starboard: origine dei nomi (steerboard, larboard)",
@@ -1119,7 +1140,8 @@
    "Grande corsa del tè del 1866 (Ariel e Taeping, 99 giorni)",
    "Nathaniel Bowditch e l'American Practical Navigator (1802)",
    "Bernard Moitessier e il Golden Globe del 1968 (La lunga rotta)",
-   "Ottante di Hadley e Godfrey (1731) e nascita del sestante"
+   "Ottante di Hadley e Godfrey (1731) e nascita del sestante",
+   "Il Faro di Alessandria e l'origine della parola «faro»"
   ],
   "scienza": [
    "DNA: circa due metri in ogni cellula",
@@ -1149,7 +1171,8 @@
    "Perché il mare è salato (sali dai fiumi e dalle sorgenti idrotermali, 35 g/l)",
    "Bioluminescenza del mare: Noctiluca scintillans e i «mari di latte»",
    "Il mal di testa da gelato (nevralgia del ganglio sfenopalatino)",
-   "Fata Morgana, il miraggio dello Stretto di Messina"
+   "Fata Morgana, il miraggio dello Stretto di Messina",
+   "Colori dei fuochi d'artificio (sali di stronzio, bario, rame)"
   ],
   "spazio": [
    "Su Venere il giorno dura più dell'anno",
@@ -1179,14 +1202,16 @@
    "Sputnik, effetto Doppler e il sistema Transit, antenato del GPS (APL 1957-1964)",
    "Sindrome di Kessler (1978) e la collisione Iridium-Kosmos (2009)",
    "Il segnale Wow! (Big Ear, 15 agosto 1977)",
-   "Mars Climate Orbiter persa per un errore di unità (1999)"
+   "Mars Climate Orbiter persa per un errore di unità (1999)",
+   "Perielio a inizio gennaio: la Terra più vicina al Sole in inverno"
   ],
   "astrofisica": [
    "Limite di Chandrasekhar, calcolato in nave verso l'Inghilterra (1930)",
    "Eclissi del 1919 ed esperimento di Eddington: la luce piegata dal Sole",
    "Lemaître e l'universo in espansione (1927), legge di Hubble-Lemaître",
    "Jocelyn Bell e la scoperta delle pulsar (1967, LGM-1)",
-   "Victor Hess e la scoperta dei raggi cosmici in pallone (1912)"
+   "Victor Hess e la scoperta dei raggi cosmici in pallone (1912)",
+   "Nane rosse: stelle che vivono migliaia di miliardi di anni"
   ]
  },
  "fisco": [
@@ -1218,7 +1243,8 @@
   "Nautor Swan Alloy 44 (43,5 m, alluminio, in allestimento)",
   "Fitzroy Yachts Ohana / Stilvi (49,7 m, 2012, sloop in alluminio)",
   "Royal Huisman Meteor (52 m, goletta)",
-  "Perini Navi Asahi (56 m, 2009, sloop)"
+  "Perini Navi Asahi (56 m, 2009, sloop)",
+  "Elco Puritan (goletta classica, 1931)"
  ],
  "notizie": [
   "2026-12-20 – Naufragio a Lampedusa, 19 morti",
@@ -1312,6 +1338,20 @@
   "2026-12-30 – The Ocean Race 2027 parte il 17 gennaio",
   "2026-12-30 – Velociraptor: quattro specie",
   "2026-12-30 – Faglia curva ripresa da una telecamera in Myanmar",
-  "2026-12-30 – ISS: pompa nuova in funzione"
+  "2026-12-30 – ISS: pompa nuova in funzione",
+  "2026-12-31 – Tregua di Capodanno tra Russia e Ucraina e scambio di prigionieri",
+  "2026-12-31 – Papa Leone XIV chiede colloqui USA-Cuba; Trump: colloqui molto buoni",
+  "2026-12-31 – Turchia rimuove gli S-400",
+  "2026-12-31 – Messaggio di fine anno di Mattarella",
+  "2026-12-31 – Stellantis vende la quota batterie a Samsung SDI",
+  "2026-12-31 – Olbia: via libera ambientale al piano contro il rischio idraulico",
+  "2026-12-31 – Capodanno: 7.500 passeggeri nei porti sardi",
+  "2026-12-31 – Cina: identità digitale per i robot",
+  "2026-12-31 – Google: rubato il codice di due modelli Gemini",
+  "2026-12-31 – AI di Oxford per il rischio di infarto",
+  "2026-12-31 – Azioni Kering giù dopo la frase sulle mucche; legge UE sulla deforestazione",
+  "2026-12-31 – Pirati somali sequestrano un dhow",
+  "2026-12-31 – Daraxonrasib e tumore al pancreas",
+  "2026-12-31 – 2026 anno dei telescopi spaziali"
  ]
 }
