@@ -340,7 +340,12 @@
   "To kick the habit",
   "To stick with",
   "A blank page",
-  "To get back on track"
+  "To get back on track",
+  "Willpower",
+  "To slip up",
+  "Baby steps",
+  "To keep at it",
+  "A streak"
  ],
  "nautici": [
   "Leech",
@@ -847,7 +852,17 @@
   "Square sail",
   "To foul a mark",
   "Corrected time",
-  "Camshaft"
+  "Camshaft",
+  "Starboard tack",
+  "Harbour entrance",
+  "Celestial navigation",
+  "Strainer",
+  "Double-bladed paddle",
+  "Deck boy",
+  "Launching",
+  "Standing part",
+  "Bucket",
+  "Exhaust valve"
  ],
  "grammatica": [
   "Mixed conditionals",
@@ -900,7 +915,8 @@
   "Past perfect: had + participio",
   "Aggettivi + preposizione (good at, afraid of, interested in)",
   "Preposizioni di movimento: into, onto, across, through",
-  "Make, let, allow: far fare, lasciare, permettere"
+  "Make, let, allow: far fare, lasciare, permettere",
+  "Each vs every"
  ],
  "modi_di_dire": [
   "To cut corners",
@@ -953,7 +969,8 @@
   "To bury the hatchet",
   "To turn over a new leaf",
   "Out with the old, in with the new",
-  "To start with a clean slate"
+  "To start with a clean slate",
+  "Rome wasn't built in a day"
  ],
  "barche_vela": [
   "Outremer 51",
@@ -1006,7 +1023,8 @@
   "Allures Horizon 47",
   "Dragonfly 36",
   "Excess 13",
-  "Nautor Swan 51"
+  "Nautor Swan 51",
+  "Grand Soleil 60"
  ],
  "barche_motore": [
   "Riva Aquarama",
@@ -1059,7 +1077,8 @@
   "Prestige F6.7",
   "Fairline Targa 58 GTO",
   "Absolute Navetta 58",
-  "Solaris Power 60 Coupé"
+  "Solaris Power 60 Coupé",
+  "Princess C48 Open"
  ],
  "riflessioni": [
   "Montaigne – Il nostro grande e glorioso capolavoro è vivere a proposito (vita)",
@@ -1098,7 +1117,8 @@
   "Steve Jobs – L'unico modo di fare un ottimo lavoro è amare quello che fai (lavoro e vocazione)",
   "Ralph Waldo Emerson – Scrivi nel tuo cuore che ogni giorno è il giorno migliore dell'anno (il tempo e il presente)",
   "T. S. Eliot – Le parole dell'anno scorso appartengono alla lingua dell'anno scorso (fine e inizio dell'anno)",
-  "(frase originale) – Un anno nuovo è come una carta nautica bianca (nuovo inizio)"
+  "(frase originale) – Un anno nuovo è come una carta nautica bianca (nuovo inizio)",
+  "Seneca – Non è perché le cose sono difficili che non osiamo (osare e difficoltà)"
  ],
  "curiosita": {
   "ai": [
@@ -1131,7 +1151,8 @@
    "reCAPTCHA di Luis von Ahn e la digitalizzazione dei libri (2007-2009)",
    "IBM Watson vince a Jeopardy! (2011)",
    "Stanley di Stanford vince la DARPA Grand Challenge (2005)",
-   "Le tre leggi della robotica di Asimov («Runaround», 1942)"
+   "Le tre leggi della robotica di Asimov («Runaround», 1942)",
+   "Paradosso di Moravec («Mind Children», 1988)"
   ],
   "nautica": [
    "Port e starboard: origine dei nomi (steerboard, larboard)",
@@ -1163,7 +1184,8 @@
    "Bernard Moitessier e il Golden Globe del 1968 (La lunga rotta)",
    "Ottante di Hadley e Godfrey (1731) e nascita del sestante",
    "Il Faro di Alessandria e l'origine della parola «faro»",
-   "La Barcolana, la regata più grande del mondo (Guinness 2018, 2.689 barche)"
+   "La Barcolana, la regata più grande del mondo (Guinness 2018, 2.689 barche)",
+   "Lente di Fresnel e faro di Cordouan (1823)"
   ],
   "scienza": [
    "DNA: circa due metri in ogni cellula",
@@ -1195,7 +1217,8 @@
    "Il mal di testa da gelato (nevralgia del ganglio sfenopalatino)",
    "Fata Morgana, il miraggio dello Stretto di Messina",
    "Colori dei fuochi d'artificio (sali di stronzio, bario, rame)",
-   "Cosa causa i postumi della sbornia (acetaldeide, congeneri)"
+   "Cosa causa i postumi della sbornia (acetaldeide, congeneri)",
+   "Petricore e geosmina (Bear e Thomas, 1964)"
   ],
   "spazio": [
    "Su Venere il giorno dura più dell'anno",
@@ -1227,7 +1250,8 @@
    "Il segnale Wow! (Big Ear, 15 agosto 1977)",
    "Mars Climate Orbiter persa per un errore di unità (1999)",
    "Perielio a inizio gennaio: la Terra più vicina al Sole in inverno",
-   "Il giorno che si allunga: freno delle maree e secondi intercalari"
+   "Il giorno che si allunga: freno delle maree e secondi intercalari",
+   "Quadrantidi, Quadrans Muralis e l'asteroide 2003 EH1"
   ],
   "astrofisica": [
    "Limite di Chandrasekhar, calcolato in nave verso l'Inghilterra (1930)",
@@ -1236,7 +1260,8 @@
    "Jocelyn Bell e la scoperta delle pulsar (1967, LGM-1)",
    "Victor Hess e la scoperta dei raggi cosmici in pallone (1912)",
    "Nane rosse: stelle che vivono migliaia di miliardi di anni",
-   "JADES-GS-z14-0 e lo sguardo indietro nel tempo con Webb (2024)"
+   "JADES-GS-z14-0 e lo sguardo indietro nel tempo con Webb (2024)",
+   "Paradosso di Olbers: perché il cielo notturno è buio (1823, Poe «Eureka» 1848)"
   ]
  },
  "fisco": [
@@ -1270,7 +1295,8 @@
   "Royal Huisman Meteor (52 m, goletta)",
   "Perini Navi Asahi (56 m, 2009, sloop)",
   "Elco Puritan (goletta classica, 1931)",
-  "Wally 130 Black Sails (40 m, 2009)"
+  "Wally 130 Black Sails (40 m, 2009)",
+  "Sanlorenzo 74Steel Silver Fox (72 m, 2026, diesel-elettrico)"
  ],
  "notizie": [
   "2026-12-20 – Naufragio a Lampedusa, 19 morti",
@@ -1392,6 +1418,24 @@
   "2027-01-01 – Sydney Hobart: BCI Origami vince la Tattersall Cup",
   "2027-01-01 – Tendenze crociere 2027",
   "2027-01-01 – Cellule tumorali più rigide e sistema immunitario",
-  "2027-01-01 – Artemis III: razzo sulla rampa, Parmitano nell'equipaggio"
+  "2027-01-01 – Artemis III: razzo sulla rampa, Parmitano nell'equipaggio",
+  "2027-01-02 – USA e Israele attaccano l'Iran, incerta la sorte di Khamenei",
+  "2027-01-02 – Kiev: 5.726 violazioni russe della tregua",
+  "2027-01-02 – Trump: la famiglia Castro lascerà Cuba; Lula contro Putin e Trump",
+  "2027-01-02 – Allerta arancione in 5 regioni per la perturbazione atlantica",
+  "2027-01-02 – Capodanno in piazza: 20mila in Duomo a Milano",
+  "2027-01-02 – Sardegna: burrasca e mareggiate fino al 3 gennaio",
+  "2027-01-02 – Olbia: Capodanno al Molo Brin con Irama e Anna Pepe",
+  "2027-01-02 – Attacchi cyber in Italia decuplicati (1.422)",
+  "2027-01-02 – Agenti AI: il 2027 banco di prova (Cosenza)",
+  "2027-01-02 – Piazza Affari 2026 +14,8%",
+  "2027-01-02 – Pedaggi +2,1% e accise sigarette",
+  "2027-01-02 – Francia: tassa barche, motori sotto 120 kW esenti",
+  "2027-01-02 – Prezzi charter 2027 nel Mediterraneo",
+  "2027-01-02 – Buoni propositi: 6 su 10 li mantengono",
+  "2027-01-02 – Vita su Marte sotto la crosta di sale",
+  "2027-01-02 – Fungo delle formiche zombie nel Borneo",
+  "2027-01-02 – Missioni spaziali 2027: Haven, Blue Moon, Artemis III",
+  "2027-01-02 – Fuochi di Capodanno visti dalla ISS"
  ]
 }

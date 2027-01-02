@@ -1,131 +1,131 @@
 {
- "data": "Venerdì 1 gennaio 2027",
+ "data": "Sabato 2 gennaio 2027",
  "riflessione": {
-  "testo": "A new year is like a blank chart: you don't need to know every leg of the passage, only the first heading.",
-  "testo_it": "Un anno nuovo è come una carta nautica bianca: non serve conoscere ogni tratto della traversata, solo la prima rotta.",
-  "autore": "",
-  "commento": "Today, choose just one first heading for 2027, whether it's the Yachtmaster, the season or a habit, and set off.",
-  "commento_it": "Oggi scegli solo la prima rotta per il 2027, che sia lo Yachtmaster, la stagione o un'abitudine, e parti."
+  "testo": "It is not because things are difficult that we do not dare; it is because we do not dare that they are difficult.",
+  "testo_it": "Non è perché le cose sono difficili che non osiamo; è perché non osiamo che sono difficili.",
+  "autore": "Seneca",
+  "commento": "Today, pick the Yachtmaster topic you have been avoiding, like tides or celestial navigation, and give it just twenty minutes.",
+  "commento_it": "Oggi scegli l'argomento dello Yachtmaster che stai rimandando, come le maree o la navigazione astronomica, e dagli solo venti minuti."
  },
  "inglese": {
   "parole": [
    {
-    "en": "Bubbly",
-    "it": "Spumante",
-    "spiegazione": "Modo informale e allegro per chiamare lo champagne o il vino frizzante. «Let's open a bottle of bubbly at midnight.» Come aggettivo vuol dire anche «frizzante» per una persona: «She has a bubbly personality».",
-    "ripasso": true
-   },
-   {
-    "en": "To make a wish",
-    "it": "Esprimere un desiderio",
-    "spiegazione": "Pensare a qualcosa che si desidera, per esempio spegnendo le candeline o a mezzanotte. «Close your eyes and make a wish!» Non si dice «to do a wish».",
-    "ripasso": true
-   },
-   {
-    "en": "A party animal",
-    "it": "Un festaiolo",
-    "spiegazione": "Una persona che ama le feste e ci va spesso, restando fino alla fine. Scherzoso. «He's a real party animal: he'll be the last to leave tonight.»",
-    "ripasso": true
-   },
-   {
-    "en": "A sparkler",
-    "it": "Una stellina scintillante",
-    "spiegazione": "Il piccolo fuoco d'artificio a bastoncino che si tiene in mano e fa scintille. «The kids wrote their names in the air with sparklers.» Il verbo «to sparkle» vuol dire brillare, scintillare.",
-    "ripasso": true
-   },
-   {
-    "en": "To let your hair down",
-    "it": "Lasciarsi andare",
-    "spiegazione": "Rilassarsi e divertirsi senza preoccuparsi troppo, di solito dopo un periodo di impegno. «After a long season, it's time to let your hair down.» Informale, molto comune.",
-    "ripasso": true
-   },
-   {
     "en": "To sleep it off",
     "it": "Smaltire dormendo",
-    "spiegazione": "Dormire per far passare gli effetti di qualcosa, di solito troppo alcol o una grande stanchezza. «He had too much bubbly, so he's sleeping it off.» Molto informale."
+    "spiegazione": "Dormire per far passare gli effetti di qualcosa, di solito troppo alcol o una grande stanchezza. «He had too much bubbly, so he's sleeping it off.» Molto informale.",
+    "ripasso": true
    },
    {
     "en": "To kick the habit",
     "it": "Perdere il vizio",
-    "spiegazione": "Smettere un'abitudine dannosa, come fumare o stare troppo al telefono. «My resolution is to finally kick the habit.» Informale e molto comune."
+    "spiegazione": "Smettere un'abitudine dannosa, come fumare o stare troppo al telefono. «My resolution is to finally kick the habit.» Informale e molto comune.",
+    "ripasso": true
    },
    {
     "en": "To stick with",
     "it": "Non mollare",
-    "spiegazione": "Continuare con qualcosa anche quando diventa difficile o noioso. «Most people give up their resolutions by February: stick with it!» Diverso da «to stick to» (attenersi a un piano o a una regola)."
+    "spiegazione": "Continuare con qualcosa anche quando diventa difficile o noioso. «Most people give up their resolutions by February: stick with it!» Diverso da «to stick to» (attenersi a un piano o a una regola).",
+    "ripasso": true
    },
    {
     "en": "A blank page",
     "it": "Una pagina bianca",
-    "spiegazione": "Un nuovo inizio senza niente di scritto, pieno di possibilità; anche il blocco di chi non sa cosa scrivere. «The new year is a blank page.»"
+    "spiegazione": "Un nuovo inizio senza niente di scritto, pieno di possibilità; anche il blocco di chi non sa cosa scrivere. «The new year is a blank page.»",
+    "ripasso": true
    },
    {
     "en": "To get back on track",
     "it": "Rimettersi in carreggiata",
-    "spiegazione": "Tornare sulla strada giusta dopo un periodo di distrazione o difficoltà. «After the holidays, it's time to get back on track with the studying.»"
+    "spiegazione": "Tornare sulla strada giusta dopo un periodo di distrazione o difficoltà. «After the holidays, it's time to get back on track with the studying.»",
+    "ripasso": true
+   },
+   {
+    "en": "Willpower",
+    "it": "Forza di volontà",
+    "spiegazione": "La capacità di controllarsi e di fare ciò che si è deciso anche quando costa fatica. «It takes a lot of willpower to study after a long day.» Si dice anche «self-discipline»."
+   },
+   {
+    "en": "To slip up",
+    "it": "Fare uno scivolone",
+    "spiegazione": "Fare un piccolo errore o cedere per un momento, per esempio saltare un giorno di allenamento. «If you slip up once, don't give up: just start again tomorrow.» Il nome è «a slip-up». Informale."
+   },
+   {
+    "en": "Baby steps",
+    "it": "Piccoli passi",
+    "spiegazione": "Progressi piccoli e graduali, il modo più sicuro per cambiare un'abitudine. «Don't try to change everything at once: take baby steps.» Si usa spesso con «to take»."
+   },
+   {
+    "en": "To keep at it",
+    "it": "Insistere",
+    "spiegazione": "Continuare a lavorare su qualcosa con costanza finché non si riesce. «Learning the rules of the road is hard, but keep at it.» Molto usato come incoraggiamento: «Keep at it!»."
+   },
+   {
+    "en": "A streak",
+    "it": "Una serie di giorni di fila",
+    "spiegazione": "Una serie di risultati o di giorni consecutivi, come nelle app che contano i giorni di studio. «I'm on a ten-day streak with my Yachtmaster revision.» Anche «a winning streak» (una serie di vittorie)."
    }
   ],
   "grammatica": {
-   "titolo": "Make, let, allow: far fare, lasciare, permettere",
-   "testo": "<p><b>📌 A cosa serve</b><br><b>Make</b>, <b>let</b> e <b>allow</b> servono a dire che qualcuno fa fare, lascia fare o permette qualcosa. Cambia molto la costruzione del verbo che segue.</p><p><b>🧩 Struttura</b></p><ul><li><b>make</b> + persona + verbo base = costringere, far fare: The skipper made us wear lifejackets</li><li><b>let</b> + persona + verbo base = lasciare fare (informale): Let me help you</li><li><b>allow</b> + persona + <b>to</b> + verbo = permettere (più formale): They don't allow guests to smoke on board</li><li>Al passivo: be made <b>to</b> do, be allowed <b>to</b> do (let non si usa al passivo)</li></ul><p><b>💬 Esempi</b></p><ul><li><i>The weather <b>made</b> us <b>stay</b> in port for two days.</i><br>Il meteo ci ha costretti a restare in porto due giorni.</li><li><i><b>Let</b> the kids <b>steer</b> for a while.</i><br>Lascia timonare un po' i bambini.</li><li><i>Guests are not <b>allowed to</b> use the tender alone.</i><br>Gli ospiti non possono usare il tender da soli.</li></ul><p><b>⚠️ Errore tipico</b><br>Mettere «to» dopo make e let: «He made me to wait», «Let me to go» sono sbagliati. Con <b>allow</b> invece il «to» serve: «allow me <b>to</b> go».</p><p><b>✏️ Esercizio</b> · Completa con make, let o allow</p><ol><li>Don't ___ the fenders drop in the water!</li><li>The marina doesn't ___ boats to anchor inside the harbour.</li><li>The strong wind ___ me change my plans.</li></ol><details><summary>Soluzioni</summary><div class=\"deep\">1. <b>let</b> (lasciar cadere)<br>2. <b>allow</b> (segue «to anchor»)<br>3. <b>made</b> (mi ha costretto)</div></details>"
+   "titolo": "Each vs every",
+   "testo": "<p><b>📌 A cosa serve</b><br><b>Each</b> ed <b>every</b> vogliono dire entrambi «ogni», ma non sono sempre intercambiabili: <b>each</b> guarda gli elementi uno per uno, <b>every</b> li vede tutti insieme, come un gruppo.</p><p><b>🧩 Struttura</b></p><ul><li><b>each / every</b> + nome singolare + verbo al singolare: Every boat has a name</li><li><b>each</b> si usa anche con due elementi (each hand, each side); <b>every</b> solo con tre o più</li><li><b>each of</b> + the/these/my + nome plurale: each of the crew (every of è sbagliato: si dice every one of)</li><li>Solo <b>every</b> con frequenze e numeri: every day, every two hours, every other week</li><li><b>each</b> può stare da solo o alla fine: They each got a lifejacket / They got a lifejacket each</li></ul><p><b>💬 Esempi</b></p><ul><li><i>We check the bilge <b>every</b> four hours.</i><br>Controlliamo la sentina ogni quattro ore.</li><li><i><b>Each</b> guest has their own cabin.</i><br>Ogni ospite ha la sua cabina (uno per uno).</li><li><i>There's a winch on <b>each</b> side of the cockpit.</i><br>C'è un winch su ciascun lato del pozzetto (i lati sono due).</li></ul><p><b>⚠️ Errore tipico</b><br>Usare il plurale dopo each ed every: «Every guests are welcome» è sbagliato, si dice «Every guest <b>is</b> welcome». E non si dice «every of the guests»: si dice «<b>each of</b> the guests» o «<b>every one of</b> the guests».</p><p><b>✏️ Esercizio</b> · Completa con each o every</p><ol><li>She held a line in ___ hand.</li><li>The ferry leaves ___ twenty minutes.</li><li>___ of the children got a small gift.</li></ol><details><summary>Soluzioni</summary><div class=\"deep\">1. <b>each</b> (le mani sono due)<br>2. <b>every</b> (frequenza con un numero)<br>3. <b>Each</b> (davanti a «of» ci vuole each)</div></details>"
   },
   "modo_di_dire": {
-   "espressione": "To start with a clean slate",
-   "significato": "Ricominciare da zero, senza il peso degli errori o dei problemi del passato.",
-   "esempio": "«On 1 January everyone gets to start with a clean slate.»",
-   "nota": "Comune in britannico e americano; si dice anche «to wipe the slate clean». La «slate» è la lavagnetta di ardesia su cui un tempo si scriveva e si cancellava. Simile: «a fresh start»."
+   "espressione": "Rome wasn't built in a day",
+   "significato": "Le cose importanti richiedono tempo e pazienza: non ci si deve scoraggiare se i risultati non arrivano subito.",
+   "esempio": "«You won't master celestial navigation in a week. Rome wasn't built in a day.»",
+   "nota": "Proverbio antichissimo, diffuso in inglese già nel Cinquecento; esiste identico in italiano («Roma non fu fatta in un giorno»). Si usa spesso per consolare chi è impaziente."
   }
  },
  "vocab_nautico": [
   {
-   "en": "Gripe",
-   "it": "Rizza",
-   "spiegazione": "La cinghia o cima che tiene fermo in coperta un tender o un oggetto pesante perché non si muova con il mare. Nel file è «Boat Gripe». «Check the gripes on the dinghy before we head out.»"
+   "en": "Starboard tack",
+   "it": "Mure a dritta",
+   "spiegazione": "Si naviga con mure a dritta quando il vento arriva dal lato destro della barca e la randa sta a sinistra. In regata, secondo le regole World Sailing, la barca mure a dritta ha la precedenza su quella mure a sinistra. «Starboard tack has right of way: hold your course!»"
   },
   {
-   "en": "Offshore racing",
-   "it": "Regata d'altura",
-   "spiegazione": "Le regate in mare aperto, lunghe anche giorni, come la Sydney Hobart o la Fastnet. Il contrario è l'«inshore racing», tra le boe vicino alla costa. «Offshore racing needs a well-prepared crew and boat.»"
+   "en": "Harbour entrance",
+   "it": "Imboccatura del porto",
+   "spiegazione": "Il passaggio tra i moli da cui si entra in porto; spesso ci sono regole di precedenza e divieto di sosta. Nel file è «entrata del porto», ma si dice di solito «imboccatura». «Keep clear of the harbour entrance: the ferry is coming out.»"
   },
   {
-   "en": "Lead line",
-   "it": "Scandaglio a mano",
-   "spiegazione": "Una cima graduata con un piombo in fondo per misurare la profondità; il piombo ha un incavo con sego per prelevare il tipo di fondale. Nel file c'è solo «Lead». «Before echo sounders, sailors used a lead line.»"
+   "en": "Celestial navigation",
+   "it": "Navigazione astronomica",
+   "spiegazione": "Trovare la posizione misurando con il sestante l'altezza di Sole, Luna, stelle e pianeti sull'orizzonte. Per lo Yachtmaster Ocean serve davvero. «Celestial navigation is still the backup when the GPS fails.»"
   },
   {
-   "en": "Port of loading",
-   "it": "Porto d'imbarco",
-   "spiegazione": "Il porto dove una merce viene caricata sulla nave; il contrario è «port of discharge». «The port of loading is written on the bill of lading.»"
+   "en": "Strainer",
+   "it": "Filtro dell'acqua di mare",
+   "spiegazione": "Il filtro che trattiene alghe e sporcizia prima che l'acqua di raffreddamento arrivi al motore; si controlla ogni giorno. Nel file è solo «filtro». «If the engine overheats, check the raw water strainer first.»"
   },
   {
-   "en": "Quarterdeck",
-   "it": "Cassero",
-   "spiegazione": "La parte rialzata della coperta a poppa, tradizionalmente riservata al comandante e agli ufficiali sulle navi a vela. «The captain paced the quarterdeck all night.»"
+   "en": "Double-bladed paddle",
+   "it": "Pagaia doppia",
+   "spiegazione": "La pagaia con una pala a ogni estremità, tipica del kayak. Nel file è «twin blade paddle», ma in inglese si dice «double-bladed paddle». «Kayaks use a double-bladed paddle, canoes a single-bladed one.»"
   },
   {
-   "en": "Handrail",
-   "it": "Tientibene",
-   "spiegazione": "Il corrimano a cui aggrapparsi in coperta o sottocoperta. Nel file è tradotto «battagliola», che però è il parapetto; il tientibene si chiama anche «grab rail». «One hand for yourself: always hold the handrail.»"
+   "en": "Deck boy",
+   "it": "Mozzo",
+   "spiegazione": "Il ragazzo più giovane dell'equipaggio, che imparava il mestiere facendo i lavori più semplici. Oggi si dice anche «cabin boy» o, sulle navi mercantili, «deck cadet» per l'allievo ufficiale. «He started as a deck boy and ended up as captain.»"
   },
   {
-   "en": "Square sail",
-   "it": "Vela quadra",
-   "spiegazione": "Vela trapezoidale inferita su un pennone perpendicolare alla chiglia, tipica dei velieri storici come l'Amerigo Vespucci. Il contrario è la vela aurica o triangolare («fore-and-aft sail»). «The Vespucci carries square sails on three masts.»"
+   "en": "Launching",
+   "it": "Varo",
+   "spiegazione": "La messa in acqua di una barca nuova o dopo il rimessaggio. Attenzione: «a launch» è anche una lancia o motoscafo di servizio. «The launching ceremony is next Saturday at the yard.»"
   },
   {
-   "en": "To foul a mark",
-   "it": "Toccare una boa",
-   "spiegazione": "In regata, toccare una boa del percorso: di solito bisogna fare un giro di penalità. «We fouled the windward mark and had to do a penalty turn.»"
+   "en": "Standing part",
+   "it": "Dormiente",
+   "spiegazione": "La parte di una cima che resta ferma e non lavora, opposta al «corrente» («working end»); si usa per spiegare i nodi. Nel file «dormiente» è tradotto «dead point», che è sbagliato: in costruzione navale il dormiente è il «shelf». «Pass the working end around the standing part.»"
   },
   {
-   "en": "Corrected time",
-   "it": "Tempo compensato",
-   "spiegazione": "Il tempo di regata corretto in base al rating della barca, che decide la classifica in compenso (IRC, ORC). Nel file è «tempo corretto», ma in italiano si dice di solito «tempo compensato». «The smallest boat won on corrected time.»"
+   "en": "Bucket",
+   "it": "Bugliolo",
+   "spiegazione": "Il secchio di bordo, spesso di tela o plastica con una cima, per prendere acqua di mare e lavare la coperta. «Throw the bucket over the side and wash down the cockpit.»"
   },
   {
-   "en": "Camshaft",
-   "it": "Albero a camme",
-   "spiegazione": "L'albero del motore che apre e chiude le valvole al momento giusto. «A worn camshaft can make a diesel engine lose power.»"
+   "en": "Exhaust valve",
+   "it": "Valvola di scarico",
+   "spiegazione": "La valvola del motore che si apre per far uscire i gas combusti dal cilindro. «A sticking exhaust valve can cause black smoke.»"
   }
  ],
  "sezioni": [
@@ -134,55 +134,51 @@
    "titolo": "🌍 Mondo",
    "notizie": [
     {
-     "titolo": "Trump weighs new strikes on Iran; oil jumps more than 5%.",
-     "titolo_it": "Trump valuta nuovi attacchi all'Iran; il petrolio sale di oltre il 5%.",
-     "testo": "According to the New York Times and Axios, Trump met his national security team at Mar-a-Lago to discuss new strikes, days after the attack on Cuba.",
-     "testo_it": "Secondo il New York Times e Axios, Trump ha riunito a Mar-a-Lago la sua squadra per la sicurezza nazionale per discutere nuovi attacchi, pochi giorni dopo il raid su Cuba.",
-     "approfondimento": "US officials are frustrated by Iranian attacks in the Strait of Hormuz and by Tehran's silence on talks to end the 10-month conflict; an official told Axios that Trump is weighing strikes 'to try and get the Iranians back to the negotiating table', but has not decided. Iran's foreign minister Abbas Araghchi said Tehran is 'locked and loaded'. The Israeli military is on high alert. On the markets, Brent rose 5.35% to 88.83 dollars a barrel, ending 2026 up about 46%, its biggest annual gain since 2021; Yemen's Houthis also said they attacked four sites in Saudi Arabia.",
-     "approfondimento_it": "I funzionari USA sono irritati dagli attacchi iraniani nello Stretto di Hormuz e dal silenzio di Teheran sui negoziati per chiudere il conflitto che dura da 10 mesi; un funzionario ha detto ad Axios che Trump valuta attacchi «per riportare gli iraniani al tavolo», ma non ha deciso. Il ministro degli Esteri iraniano Abbas Araghchi ha detto che Teheran è «pronta a rispondere». L'esercito israeliano è in allerta massima. Sui mercati il Brent è salito del 5,35% a 88,83 dollari al barile, chiudendo il 2026 con un rialzo di circa il 46%, il più grande dal 2021; gli Houthi dello Yemen hanno anche rivendicato attacchi a quattro siti in Arabia Saudita.",
-     "fonti": "Euronews",
+     "titolo": "The US and Israel launch large-scale strikes on Iran; fate of Khamenei uncertain.",
+     "titolo_it": "USA e Israele lanciano attacchi su larga scala contro l'Iran; incerta la sorte di Khamenei.",
+     "testo": "Trump announced 'a missile, air and drone attack of a scale rarely seen in the modern military era'. The bunker of Supreme Leader Mojtaba Khamenei was hit.",
+     "testo_it": "Trump ha annunciato «un attacco missilistico, aereo e con droni di una portata raramente vista nell'era militare moderna». È stato colpito il bunker della Guida Suprema Mojtaba Khamenei.",
+     "approfondimento": "According to Axios, Israel told the US it believes Khamenei was killed, but it has not confirmed it; Trump told the New York Times the chances that both he and the Revolutionary Guards chief Ahmad Vahidi were killed are '50-50 or maybe 70-30'. Iranian media say the former nuclear negotiator Saeed Jalili was killed at home. Iran's atomic agency said the Fordo nuclear site was hit again. Trump said B1 bombers were used, that the operation is twice as powerful as 'Operation Epic Fury' and will continue 'a long time', and that 'it's easier to beat Iran than to make a deal'. The Revolutionary Guards struck back with ballistic missiles and drones at Israel, Kuwait, the UAE, Qatar and Saudi Arabia. The attack comes less than 48 hours before the new Congress, with a solid Democratic majority, is sworn in; Treasury Secretary Bessent and Vice President Vance reportedly had doubts.",
+     "approfondimento_it": "Secondo Axios, Israele ha detto agli USA di ritenere che Khamenei sia stato ucciso, ma non l'ha confermato; Trump ha detto al New York Times che le probabilità che siano morti sia lui sia il capo dei Guardiani della Rivoluzione Ahmad Vahidi sono «50 e 50 o forse 70 e 30». I media iraniani dicono che l'ex negoziatore nucleare Saeed Jalili è stato ucciso in casa. L'agenzia atomica iraniana ha detto che il sito nucleare di Fordo è stato colpito di nuovo. Trump ha detto che sono stati usati i bombardieri B1, che l'operazione è potente il doppio di «Operation Epic Fury» e continuerà «a lungo», e che «è più facile battere l'Iran che fare un accordo». I Guardiani della Rivoluzione hanno risposto con missili balistici e droni contro Israele, Kuwait, Emirati, Qatar e Arabia Saudita. L'attacco arriva meno di 48 ore prima del giuramento del nuovo Congresso, a solida maggioranza democratica; il segretario al Tesoro Bessent e il vicepresidente Vance avrebbero avuto dubbi.",
+     "fonti": "ANSA",
      "link": [
       {
-       "nome": "Euronews",
-       "url": "https://www.euronews.com/2026/12/31/trump-reportedly-considering-fresh-wave-of-military-strikes-on-iran-us-media-say"
-      },
-      {
-       "nome": "Euronews (petrolio)",
-       "url": "https://www.euronews.com/2026/12/31/oil-prices-jump-more-than-5-as-crude-heads-for-biggest-annual-gain-in-five-years"
+       "nome": "ANSA",
+       "url": "https://www.ansa.it/sito/notizie/mondo/2027/01/02/trump-abbiamo-attaccato-liran.-nel-mirino-la-guida-suprema-mojtaba-khamenei._2b47a11f-84c8-426a-a446-0a3c81645f10.html"
       }
      ]
     },
     {
-     "titolo": "The New Year truce holds; another 350 prisoners swapped.",
-     "titolo_it": "La tregua di Capodanno regge; scambiati altri 350 prigionieri.",
-     "testo": "Ukraine and Russia exchanged 350 prisoners each on 31 December, completing the latest stage of the US-brokered swap, while the 48-hour ceasefire appears to hold.",
-     "testo_it": "Ucraina e Russia si sono scambiate altri 350 prigionieri ciascuna il 31 dicembre, completando l'ultima fase dello scambio mediato dagli USA, mentre la tregua di 48 ore sembra reggere.",
-     "approfondimento": "Zelenskyy posted images of the freed soldiers and thanked the United States 'for helping secure these agreements'. Prisoner swaps are one of the few areas of cooperation since Russia's full-scale invasion in 2022; 502 per side were exchanged on 16 December. Meanwhile, Russian foreign minister Sergei Lavrov repeated Moscow's demand that NATO withdraw to its 1997 borders, before Poland and Central Europe joined; Ukraine's Andrii Sybiha replied that Russia should first return to its own 1997 borders, leaving Ukraine and Georgia.",
-     "approfondimento_it": "Zelensky ha pubblicato le foto dei soldati liberati e ha ringraziato gli Stati Uniti «per aver aiutato a ottenere questi accordi». Gli scambi di prigionieri sono uno dei pochi terreni di cooperazione dall'invasione su larga scala del 2022; il 16 dicembre ne erano stati scambiati 502 per parte. Intanto il ministro degli Esteri russo Sergei Lavrov ha ripetuto la richiesta che la NATO torni ai confini del 1997, prima dell'ingresso di Polonia ed Europa centrale; l'ucraino Andrii Sybiha ha risposto che prima la Russia dovrebbe tornare ai suoi confini del 1997, lasciando Ucraina e Georgia.",
-     "fonti": "Euronews",
+     "titolo": "Ukraine: Kyiv reports 5,726 Russian violations of the truce, 6 civilians killed.",
+     "titolo_it": "Ucraina: Kiev denuncia 5.726 violazioni russe della tregua, 6 civili uccisi.",
+     "testo": "Ukraine's General Staff says Russia has violated the second phase of the ceasefire 5,726 times, including 4,681 drone attacks.",
+     "testo_it": "Lo Stato Maggiore ucraino dice che la Russia ha violato la seconda fase del cessate il fuoco 5.726 volte, tra cui 4.681 attacchi con droni.",
+     "approfondimento": "According to the statement, the violations also include 990 shelling attacks and 55 offensive actions, which killed six civilians and injured 15. 'Ukrainian defenders are respecting the ceasefire and repelling the enemy,' the General Staff added. Moscow has not commented on the figures, which cannot be verified independently.",
+     "approfondimento_it": "Secondo la nota, le violazioni comprendono anche 990 bombardamenti e 55 azioni offensive, che hanno ucciso sei civili e ferito 15 persone. «I difensori ucraini rispettano il cessate il fuoco e respingono il nemico», aggiunge lo Stato Maggiore. Mosca non ha commentato i numeri, che non si possono verificare in modo indipendente.",
+     "fonti": "ANSA",
      "link": [
       {
-       "nome": "Euronews",
-       "url": "https://www.euronews.com/2026/12/31/ukraine-and-russia-swap-350-pows-each-in-latest-exchange-as-new-year-truce-appears-to-hold"
-      },
-      {
-       "nome": "Euronews (Lavrov)",
-       "url": "https://www.euronews.com/2026/12/31/lavrov-wants-nato-back-to-1997-borders-sikorski-suggests-return-to-budapest-memorandum"
+       "nome": "ANSA",
+       "url": "https://www.ansa.it/sito/notizie/topnews/2027/01/01/kiev-6-morti-e-15-feriti-in-violazioni-della-tregua-da-parte-dei-russi_1fb0f71d-4b43-4678-a920-681a53788ffe.html"
       }
      ]
     },
     {
-     "titolo": "Trump's 15% tariff on copper starts today; prices soar.",
-     "titolo_it": "Da oggi il dazio del 15% di Trump sul rame; prezzi alle stelle.",
-     "testo": "The tariff on refined copper and copper alloys takes effect on 1 January 2027 and will rise to 30% a year later.",
-     "testo_it": "Il dazio sul rame raffinato e sulle leghe di rame entra in vigore il 1° gennaio 2027 e salirà al 30% tra un anno.",
-     "approfondimento": "The White House says copper imports are a national security threat and wants to boost US production. Copper jumped by up to 9% in London, to 13,088 dollars a tonne, and by more than 18% in New York. The Commerce Department will propose extending the tariff to more copper products in the coming weeks. Copper is essential for electric cables, motors and electronics, so the tariff could raise costs well beyond the metals industry.",
-     "approfondimento_it": "La Casa Bianca sostiene che le importazioni di rame siano una minaccia alla sicurezza nazionale e vuole aumentare la produzione USA. Il rame è salito fino al 9% a Londra, a 13.088 dollari la tonnellata, e di oltre il 18% a New York. Nelle prossime settimane il Dipartimento del Commercio proporrà di estendere il dazio ad altri prodotti in rame. Il rame è essenziale per cavi elettrici, motori ed elettronica, quindi il dazio potrebbe far salire i costi ben oltre l'industria dei metalli.",
-     "fonti": "Euronews",
+     "titolo": "Trump: 'I imagine the Castro family will leave Cuba'.",
+     "titolo_it": "Trump: «Immagino che la famiglia Castro lascerà Cuba».",
+     "testo": "Days after the US military attack on Cuba, Trump told reporters at Mar-a-Lago that he expects the Castro family to leave the island.",
+     "testo_it": "Pochi giorni dopo l'attacco militare USA a Cuba, Trump ha detto ai giornalisti a Mar-a-Lago di aspettarsi che la famiglia Castro lasci l'isola.",
+     "approfondimento": "The Castro family has been at the centre of Cuba's communist leadership for decades, and its departure is a key question for the country's future. Asked whether he could free Cuba without sending ground troops, Trump did not answer directly, but said 'all options are on the table'. Brazil's president Lula, meanwhile, accused both Putin and Trump of using 'false pretexts' for their wars.",
+     "approfondimento_it": "La famiglia Castro è da decenni al centro del potere comunista cubano, e la sua uscita di scena è una questione cruciale per il futuro del Paese. Alla domanda se potesse liberare Cuba senza mandare truppe di terra, Trump non ha risposto direttamente, ma ha detto che «tutte le opzioni sono sul tavolo». Il presidente brasiliano Lula, intanto, ha accusato sia Putin sia Trump di usare «falsi pretesti» per le loro guerre.",
+     "fonti": "ANSA",
      "link": [
       {
-       "nome": "Euronews",
-       "url": "https://www.euronews.com/2026/12/31/copper-prices-surge-worldwide-as-trump-imposes-15-import-tariff-raising-fears-of-supply-sh"
+       "nome": "ANSA",
+       "url": "https://www.ansa.it/sito/notizie/mondo/2027/01/01/trump-la-famiglia-castro-immagino-che-lascera-cuba_031ea9d1-47d9-473d-a024-d07e665dcc85.html"
+      },
+      {
+       "nome": "ANSA (Lula)",
+       "url": "https://www.ansa.it/sito/notizie/mondo/americalatina/2027/01/02/lula-attacca-putin-e-trump-falsi-pretesti-per-le-guerre_d1177b94-b5f6-45c6-8344-2d06b3b4ca55.html"
       }
      ]
     }
@@ -193,32 +189,32 @@
    "titolo": "🇮🇹 Italia",
    "notizie": [
     {
-     "titolo": "Mattarella: 'the world order risks breaking apart', and a call for humanity and for the young.",
-     "titolo_it": "Mattarella: «l'ordine internazionale rischia di andare in frantumi», e un appello all'umanità e ai giovani.",
-     "testo": "In his twelfth New Year's Eve message, 13 minutes long, the President warned of a return of 'gunboats' and colonial logic, and asked for 'humanity' to return.",
-     "testo_it": "Nel dodicesimo messaggio di fine anno, durato 13 minuti, il Presidente ha avvertito del ritorno delle «cannoniere» e di una logica coloniale, chiedendo che «torni l'umanità».",
-     "approfondimento": "Without naming countries, Mattarella said big nations are swallowing small ones and dividing continents 'with the arrogance of force'. He spoke about wars, artificial intelligence, which he said is often used to fuel hatred, people who cannot afford a holiday dinner and those who live alone. He stayed away from domestic politics in an election year. To young people he said: 'We need your dreams and your mistakes, we need fear to become courage.' Prime Minister Meloni called to thank him, and reactions were positive across parties.",
-     "approfondimento_it": "Senza nominare Paesi, Mattarella ha detto che i grandi si mangiano i piccoli e si spartiscono i continenti «con la prepotenza della forza». Ha parlato di guerre, di intelligenza artificiale, spesso usata secondo lui per alimentare l'odio, di chi non riesce a pagarsi il cenone e di chi vive da solo. Ha evitato la politica interna in un anno elettorale. Ai giovani ha detto: «Abbiamo bisogno dei vostri sogni e dei vostri errori, abbiamo bisogno che la paura diventi coraggio». La premier Meloni lo ha chiamato per ringraziarlo, e le reazioni sono state positive in tutti i partiti.",
+     "titolo": "Atlantic storm: orange alert today in parts of five regions, gales across the south.",
+     "titolo_it": "Perturbazione atlantica: oggi allerta arancione in parte di cinque regioni, burrasca al Centro-Sud.",
+     "testo": "Civil Protection has issued an orange alert for 2 January on parts of Emilia-Romagna, Tuscany, Lazio, Abruzzo and Molise, and a yellow alert in several other regions.",
+     "testo_it": "La Protezione Civile ha diramato per il 2 gennaio l'allerta arancione su parte di Emilia-Romagna, Toscana, Lazio, Abruzzo e Molise, e l'allerta gialla in diverse altre regioni.",
+     "approfondimento": "An intense Atlantic front reaches the centre and part of the south today, with widespread rain on the western side of the Apennines, especially in Tuscany, Umbria and Lazio, spreading to Campania and Basilicata in the evening. Strong to gale-force south-westerly winds extend to Marche, Umbria, Lazio, Abruzzo, Molise, Sardinia, Campania, Basilicata, Puglia and Calabria, with strong gale gusts on the coasts and storm-force gusts along the Apennines.",
+     "approfondimento_it": "Un'intensa perturbazione atlantica raggiunge oggi il Centro e parte del Sud, con piogge diffuse sul versante occidentale degli Appennini, soprattutto in Toscana, Umbria e Lazio, in estensione in serata a Campania e Basilicata. I venti da forti a burrasca da sud-ovest si estendono a Marche, Umbria, Lazio, Abruzzo, Molise, Sardegna, Campania, Basilicata, Puglia e Calabria, con raffiche di burrasca forte sulle coste e di tempesta lungo l'Appennino.",
      "fonti": "ANSA",
      "link": [
       {
        "nome": "ANSA",
-       "url": "https://www.ansa.it/sito/notizie/politica/2026/12/31/mattarella-non-dimentichiamo-chi-soffre-chi-e-solo-chi-non-puo_d851b6a1-4175-44dd-b6d4-e6a8e8ccd298.html"
+       "url": "https://www.ansa.it/sito/notizie/cronaca/2027/01/01/in-arrivo-perturbazione-su-gran-parte-del-paese-allerta-arancione-in-5-regioni_2b221595-49fd-4c92-a872-4c48a8205627.html"
       }
      ]
     },
     {
-     "titolo": "'Perijove' Covid variant now more common than seasonal flu in Italy.",
-     "titolo_it": "In Italia la variante Covid «Perijove» ora è più diffusa dell'influenza stagionale.",
-     "testo": "According to the Istituto Superiore di Sanità's RespiVirNet bulletin, the PJ.2.1 variant accounts for about 68% of December sequences, with around 930,000 cases against 891,000 for flu.",
-     "testo_it": "Secondo il bollettino RespiVirNet dell'Istituto Superiore di Sanità, la variante PJ.2.1 è circa il 68% delle sequenze di dicembre, con circa 930.000 casi contro gli 891.000 dell'influenza.",
-     "approfondimento": "The variant, first spotted in Canada, has been nicknamed 'Perijove'. The ISS says the December data are preliminary and should be read with caution, because the number of sequences is still limited. The bulletin also notes a slight decrease in acute respiratory infections in the week of 21-27 December, partly linked to school closures for the holidays. Doctors recommend the usual precautions for the most fragile people, including vaccination.",
-     "approfondimento_it": "La variante, individuata per la prima volta in Canada, è stata soprannominata «Perijove». L'ISS dice che i dati di dicembre sono preliminari e vanno letti con cautela, perché il numero di sequenze è ancora limitato. Il bollettino segnala anche un lieve calo delle infezioni respiratorie acute nella settimana dal 21 al 27 dicembre, in parte legato alla chiusura delle scuole per le feste. I medici raccomandano le solite precauzioni per le persone più fragili, vaccinazione compresa.",
-     "fonti": "Euronews",
+     "titolo": "New Year in the squares: 20,000 in Piazza Duomo in Milan after seven years.",
+     "titolo_it": "Capodanno in piazza: 20mila in piazza Duomo a Milano dopo sette anni.",
+     "testo": "From Milan to Naples, Palermo, Florence and Bari, thousands of people welcomed 2027 in the squares, with no major trouble reported.",
+     "testo_it": "Da Milano a Napoli, Palermo, Firenze e Bari, migliaia di persone hanno salutato il 2027 nelle piazze, senza disordini rilevanti.",
+     "approfondimento": "Milan held its New Year party in Piazza Duomo for the first time in seven years: about 20,000 people entered the fenced area for free with a named QR code, with strict bans on alcohol sales and fireworks to avoid a repeat of the assaults of 2022. Mayor Giuseppe Sala said there were 'limited incidents', including a stabbing whose young victim has already been discharged, and hopes the tradition will continue. Piazza del Plebiscito in Naples was also packed for the New Year concert.",
+     "approfondimento_it": "Milano ha organizzato la festa in piazza Duomo per la prima volta dopo sette anni: circa 20mila persone sono entrate gratis nell'area transennata con un QR code nominale, con divieti severi su alcolici e botti per evitare le aggressioni del 2022. Il sindaco Giuseppe Sala ha parlato di «incidenti limitati», tra cui un accoltellamento il cui giovane ferito è già stato dimesso, e spera che la tradizione continui. Gremita anche piazza del Plebiscito a Napoli per il concerto di Capodanno.",
+     "fonti": "ANSA",
      "link": [
       {
-       "nome": "Euronews",
-       "url": "https://www.euronews.com/2026/12/31/italys-perijove-covid-variant-more-frequent-than-seasonal-flu-data-show"
+       "nome": "ANSA",
+       "url": "https://www.ansa.it/sito/notizie/cronaca/2027/01/01/successo-per-i-festeggiamenti-di-capodanno-in-piazza-in-migliaia-da-milano-a-palermo_ec5e8bad-f6c7-4c04-a26c-cffd86427f79.html"
       }
      ]
     }
@@ -229,32 +225,32 @@
    "titolo": "🏝️ Sardegna e Olbia",
    "notizie": [
     {
-     "titolo": "Sardinia places its first order for the new pancreatic cancer drug.",
-     "titolo_it": "La Sardegna fa il primo ordine del nuovo farmaco contro il tumore al pancreas.",
-     "testo": "The Region has bought daraxonrasib, the innovative drug for metastatic pancreatic cancer that AIFA recently made available under Law 648/1996.",
-     "testo_it": "La Regione ha acquistato il daraxonrasib, il farmaco innovativo per il tumore al pancreas metastatico che l'AIFA ha da poco reso erogabile con la Legge 648/1996.",
-     "approfondimento": "It is the same drug that, combined with chemotherapy, greatly shrank tumours in some patients in an early trial. 'Buying this new drug is a significant step for Sardinian healthcare,' said President Alessandra Todde, who is also interim health councillor. The aim is to give Sardinian patients access to innovative treatment according to the approved indications and clinical criteria. In the first phase the drug will be collected at the hospital during the required medical visit, not at local pharmacies.",
-     "approfondimento_it": "È lo stesso farmaco che, insieme alla chemioterapia, in un primo studio ha ridotto molto i tumori in alcuni pazienti. «L'acquisto di questo nuovo farmaco è un passaggio significativo per la sanità sarda», ha detto la presidente Alessandra Todde, che è anche assessora alla Sanità ad interim. L'obiettivo è garantire ai pazienti sardi l'accesso alle terapie innovative secondo le indicazioni autorizzate e i criteri clinici. Nella prima fase il farmaco sarà ritirato in ospedale durante la visita prevista, non nelle farmacie del territorio.",
+     "titolo": "Gale-force winds and storm surges in Sardinia until Sunday morning.",
+     "titolo_it": "Venti di burrasca e mareggiate in Sardegna fino a domenica mattina.",
+     "testo": "Sardinia's Civil Protection has issued a warning for adverse weather from last night until 8:00 on Sunday 3 January.",
+     "testo_it": "La Protezione Civile della Sardegna ha emanato un avviso di condizioni meteo avverse dalla notte scorsa fino alle 8 di domenica 3 gennaio.",
+     "approfondimento": "Strong to gale-force south-westerly winds are expected, with strong gale gusts on the exposed coasts and heavy storm surges. Temperatures will also drop, with possible night frosts and some snowflakes on the Gennargentu. For anyone with a boat in the water it's a day to double the mooring lines and check the fenders.",
+     "approfondimento_it": "Sono previsti venti da forti a burrasca da sud-ovest, con raffiche di burrasca forte sulle coste esposte e forti mareggiate. Le temperature caleranno, con possibili gelate notturne e qualche fiocco di neve sul Gennargentu. Per chi ha la barca in acqua è una giornata da cime doppie e parabordi controllati.",
      "fonti": "ANSA",
      "link": [
       {
        "nome": "ANSA",
-       "url": "https://www.ansa.it/sardegna/notizie/2026/12/31/tumore-al-pancreas-primi-ordini-della-regione-del-farmaco-innovativo_049f780d-b8b2-4ceb-a976-764bdafa703a.html"
+       "url": "https://www.ansa.it/sardegna/notizie/2027/01/01/allerta-meteo-per-vento-forte-in-sardegna-e-altre-nove-regioni_5f20404b-91ae-4b7d-836d-703981509156.html"
       }
      ]
     },
     {
-     "titolo": "Pay rise for 12,700 local council workers in Sardinia.",
-     "titolo_it": "Aumento in busta paga per 12.700 dipendenti degli enti locali sardi.",
-     "testo": "An agreement between ARAN Sardegna and the unions gives local authority staff an extra 186 to 237 euros gross a month, backdated to 1 January 2026, paid for by the Region.",
-     "testo_it": "Un'intesa tra ARAN Sardegna e sindacati dà al personale degli enti locali un'indennità da 186 a 237 euro lordi al mese, dal 1° gennaio 2026, pagata dalla Regione.",
-     "approfondimento": "It is the first step of the 'comparto unico' between the Region and local authorities, which aims to close the pay gap between council staff and regional employees after twenty years of waiting. The allowance is paid for 13 months a year, and the Region has raised funding from 30 to 50 million euros a year. President Todde called it a campaign promise kept and said the goal is full equality in pay and rules with regional staff.",
-     "approfondimento_it": "È il primo passo del comparto unico tra Regione ed enti locali, che vuole ridurre la differenza di stipendio tra chi lavora nei Comuni e i dipendenti regionali dopo vent'anni di attesa. L'indennità è pagata per 13 mensilità e la Regione ha portato i fondi da 30 a 50 milioni di euro l'anno. La presidente Todde ha parlato di una promessa elettorale mantenuta e ha detto che l'obiettivo è la piena parità economica e normativa con il personale regionale.",
-     "fonti": "ANSA",
+     "titolo": "Olbia: sold-out New Year at Molo Brin with Irama and Anna Pepe.",
+     "titolo_it": "Olbia: Capodanno da tutto esaurito al Molo Brin con Irama e Anna Pepe.",
+     "testo": "Thousands of people, many from outside the city, celebrated the arrival of 2027 at Molo Brin, with two live links on Canale 5.",
+     "testo_it": "Migliaia di persone, molte arrivate da fuori città, hanno festeggiato l'arrivo del 2027 al Molo Brin, con due collegamenti in diretta su Canale 5.",
+     "approfondimento": "Irama took the stage at 22:30 and led the countdown; at midnight the fireworks lit up the gulf, then Anna Pepe brought rap and urban music, followed by the Vida Loca Show and a DJ set, hosted by RDS presenters with journalist Valentina Caruso. Hotels and B&Bs reported strong bookings, with many sold out, a boost for tourism in the middle of winter.",
+     "approfondimento_it": "Irama è salito sul palco alle 22:30 e ha accompagnato il conto alla rovescia; a mezzanotte i fuochi d'artificio hanno illuminato il golfo, poi Anna Pepe ha portato le sonorità rap e urban, seguita dal Vida Loca Show e dal dj set, con la conduzione degli speaker di RDS e della giornalista Valentina Caruso. Hotel e B&B hanno registrato un forte afflusso di prenotazioni, con molte strutture al completo: una spinta al turismo in pieno inverno.",
+     "fonti": "Gallura Oggi",
      "link": [
       {
-       "nome": "ANSA",
-       "url": "https://www.ansa.it/sardegna/notizie/2026/12/30/comparto-unico-50-milioni-per-incrementi-retributivi-di-12.700-dipendenti_e6a1f646-f29e-4675-89cd-ca45b662c9df.html"
+       "nome": "Gallura Oggi",
+       "url": "https://www.galluraoggi.it/cronaca/capodanno-tutto-esaurito-irama-anna-pepe-olbia-1-gennaio-2027/"
       }
      ]
     }
@@ -265,17 +261,17 @@
    "titolo": "💻 Tech",
    "notizie": [
     {
-     "titolo": "Dutch bank ASN stops accepting new customers because of a cybercrime threat.",
-     "titolo_it": "La banca olandese ASN sospende i nuovi clienti per una minaccia informatica.",
-     "testo": "The state-owned lender has temporarily stopped applications for new accounts and insurance policies as a precaution, with no evidence that hackers got in.",
-     "testo_it": "La banca pubblica ha sospeso temporaneamente le richieste di nuovi conti e polizze per precauzione, senza prove che gli hacker siano entrati.",
-     "approfondimento": "ASN said the measure is needed because of 'the persistent threat of cyber criminality, mainly aimed at getting illegal access to the bank's systems'. Existing customers can keep using services normally, and it is not clear how long the block will last. Dutch cybersecurity authorities had warned that hackers are increasingly targeting the systems banks use to sign up new customers. It closes a month of cyber incidents across Europe, from Spain's tax agency to France's National Assembly websites.",
-     "approfondimento_it": "ASN ha detto che la misura serve per «la minaccia persistente della criminalità informatica, che punta soprattutto ad accedere illegalmente ai sistemi della banca». I clienti attuali possono continuare a usare i servizi normalmente, e non è chiaro quanto durerà il blocco. Le autorità olandesi per la sicurezza informatica avevano avvertito che gli hacker prendono sempre più di mira i sistemi che le banche usano per registrare i nuovi clienti. Chiude un mese di incidenti informatici in tutta Europa, dall'Agenzia delle Entrate spagnola ai siti dell'Assemblea nazionale francese.",
-     "fonti": "Euronews",
+     "titolo": "Cyberattacks in Italy ten times higher: 1,422 in under three months.",
+     "titolo_it": "Attacchi informatici in Italia decuplicati: 1.422 in meno di tre mesi.",
+     "testo": "Between 1 October and 28 December, 1,422 impactful cyberattacks were detected in Italy, against 137 in the same period of 2025.",
+     "testo_it": "Tra il 1° ottobre e il 28 dicembre in Italia sono stati rilevati 1.422 attacchi informatici con impatto, contro i 137 dello stesso periodo del 2025.",
+     "approfondimento": "Around Christmas alone, from 23 to 28 December, there were 101 attacks compared with six a year earlier. At a meeting at Palazzo Chigi, undersecretary Alfredo Mantovano, the National Cybersecurity Agency and the intelligence services spoke of a 'marked worsening' and called for protection measures to be strengthened 'with the utmost urgency'. The targets worrying them most are banks and insurers, energy, telecoms and IT providers to the financial sector. More than 2,500 data breaches were reported to the Privacy Authority in November and December, more than in all of 2025. A CNR expert warned that AI is cutting the time attackers need to find and exploit software flaws.",
+     "approfondimento_it": "Solo intorno a Natale, dal 23 al 28 dicembre, gli attacchi sono stati 101 contro i sei dell'anno prima. In un vertice a Palazzo Chigi il sottosegretario Alfredo Mantovano, l'Agenzia per la cybersicurezza nazionale e l'intelligence hanno parlato di un «marcato aggravamento» e chiesto di rafforzare le protezioni «con la massima urgenza». Preoccupano soprattutto gli obiettivi: banche e assicurazioni, energia, telecomunicazioni e fornitori informatici del settore finanziario. Tra novembre e dicembre al Garante della Privacy sono stati notificati oltre 2.500 data breach, più che in tutto il 2025. Un esperto del CNR avverte che l'AI riduce il tempo che serve agli attaccanti per trovare e sfruttare le falle nei software.",
+     "fonti": "ANSA",
      "link": [
       {
-       "nome": "Euronews",
-       "url": "https://www.euronews.com/2026/12/31/dutch-bank-suspends-new-account-applications-amid-cybercrime-threat"
+       "nome": "ANSA",
+       "url": "https://www.ansa.it/sito/notizie/politica/2026/12/30/a-natale-100-attacchi-cyber.-palazzo-chigi-servono-misure-con-la-massima_b36363fd-954b-4402-b6b1-29094d35a75e.html"
       }
      ]
     }
@@ -286,28 +282,28 @@
    "titolo": "🤖 AI",
    "notizie": [
     {
-     "titolo": "Anthropic says it blocked an attempted cyberattack after the Google AI code theft.",
-     "titolo_it": "Anthropic dice di aver bloccato un tentato attacco informatico dopo il furto di codice AI a Google.",
-     "testo": "CEO Dario Amodei said the company 'avoided being compromised by this week's attacks', a day after Google disclosed that hackers copied code from two Gemini models.",
-     "testo_it": "Il CEO Dario Amodei ha detto che l'azienda «ha evitato di essere compromessa dagli attacchi di questa settimana», il giorno dopo che Google ha rivelato il furto del codice di due modelli Gemini.",
-     "approfondimento": "Amodei wrote that Anthropic will strengthen its internal security, because detecting and stopping attacks can still 'involve a lot of luck'. It is unclear whether the two incidents are linked. Sella Nevo, founding director of the RAND Center on AI, Security, and Technology, warned that similar attacks may have gone unnoticed at other labs: 'We do not always know when hacks occur.' Experts are urging AI companies to protect their models as carefully as critical infrastructure, because stolen model weights could be used without any safety limits.",
-     "approfondimento_it": "Amodei ha scritto che Anthropic rafforzerà la sicurezza interna, perché scoprire e fermare gli attacchi può ancora «dipendere molto dalla fortuna». Non è chiaro se i due episodi siano collegati. Sella Nevo, direttore fondatore del centro RAND su AI, sicurezza e tecnologia, ha avvertito che attacchi simili potrebbero essere passati inosservati in altri laboratori: «Non sempre sappiamo quando avvengono». Gli esperti chiedono alle aziende di AI di proteggere i modelli con la stessa cura delle infrastrutture critiche, perché pesi rubati potrebbero essere usati senza alcun limite di sicurezza.",
-     "fonti": "Euronews",
+     "titolo": "AI agents: 2027 is the test year, between trust and conflicts of interest.",
+     "titolo_it": "Agenti AI: il 2027 è l'anno della prova, tra fiducia e conflitto di interessi.",
+     "testo": "After chatbots, agentic AI, systems that plan and act with little human supervision, is the new tech trend; expert Vincenzo Cosenza says 2027 will show whether they become part of everyday life.",
+     "testo_it": "Dopo i chatbot, l'AI agentica, cioè sistemi che pianificano e agiscono con poca supervisione umana, è il nuovo tormentone tecnologico; secondo l'esperto Vincenzo Cosenza il 2027 dirà se entreranno nella vita di tutti i giorni.",
+     "approfondimento": "With the user's permission, agents can read email, check the calendar, draft messages, book meetings and make payments. Cosenza says they are already very useful but 'not yet reliable enough for indiscriminate delegation': people will start with low-risk tasks, and trust will depend on clear rules on what an agent can read, change and spend, and when it must ask. He calls for limited, revocable permissions, activity logs and human approval for risky actions. The biggest open issue is conflict of interest: if you ask your agent for the best insurance or hotel, how do you know it is acting only in your interest and not in the commercial interest of the company that runs it?",
+     "approfondimento_it": "Con il permesso dell'utente, gli agenti possono leggere le email, controllare il calendario, scrivere bozze, fissare riunioni e fare pagamenti. Per Cosenza sono già molto utili ma «non ancora abbastanza affidabili per una delega indiscriminata»: si comincerà da compiti poco rischiosi, e la fiducia dipenderà da regole chiare su cosa l'agente può leggere, modificare e spendere, e quando deve chiedere. Servono permessi limitati e revocabili, registri delle operazioni e approvazione umana per le azioni più rischiose. Il tema più aperto è il conflitto di interessi: se chiedo al mio agente la migliore assicurazione o il miglior albergo, come so che agisce solo nel mio interesse e non in quello commerciale dell'azienda che lo gestisce?",
+     "fonti": "ANSA",
      "link": [
       {
-       "nome": "Euronews",
-       "url": "https://www.euronews.com/2026/12/31/anthropic-blocks-attempted-cyberattack-following-google-ai-code-theft"
+       "nome": "ANSA",
+       "url": "https://www.ansa.it/canale_tecnologia/notizie/future_tech/2027/01/01/agenti-ia-il-2027-banco-di-prova-tra-temi-aperti-il-conflitto-di-interessi_7c7ed165-d35d-4a5d-a896-e2ce75efdd85.html"
       }
      ]
     }
    ],
    "curiosita": {
-    "titolo": "Asimov's Three Laws of Robotics",
-    "titolo_it": "Le tre leggi della robotica di Asimov",
-    "testo": "In 1942, in the short story 'Runaround', the science fiction writer Isaac Asimov set out three laws for robots: a robot may not harm a human or, through inaction, allow a human to come to harm; it must obey humans unless that conflicts with the first law; and it must protect itself unless that conflicts with the first two. Asimov himself wrote dozens of stories showing how these simple rules could go wrong in unexpected situations. Later he added a 'zeroth law' about protecting humanity as a whole. Today AI researchers often cite the laws, mostly to explain why writing safe rules for machines is much harder than it looks.",
-    "testo_it": "Nel 1942, nel racconto «Circolo vizioso» («Runaround»), lo scrittore di fantascienza Isaac Asimov fissò tre leggi per i robot: un robot non può fare del male a un essere umano né, restando inerte, permettere che gli venga fatto del male; deve obbedire agli umani, a meno che ciò contrasti con la prima legge; deve proteggere se stesso, a meno che ciò contrasti con le prime due. Lo stesso Asimov scrisse decine di racconti per mostrare come queste regole semplici potessero andare storte in situazioni impreviste. Più tardi aggiunse una «legge zero» sulla protezione dell'umanità intera. Oggi i ricercatori di AI citano spesso le leggi, soprattutto per spiegare perché scrivere regole sicure per le macchine è molto più difficile di quanto sembri.",
-    "immagine_pagina": "https://en.wikipedia.org/wiki/Three_Laws_of_Robotics",
-    "immagine_ricerca": "Isaac Asimov I Robot"
+    "titolo": "Moravec's paradox: the hard things are easy",
+    "titolo_it": "Il paradosso di Moravec: le cose difficili sono facili",
+    "testo": "In the 1980s researchers noticed something strange: computers could beat experts at chess and solve logic problems, but could not do what a one-year-old does without thinking, like recognising a face, picking up a cup or walking on uneven ground. The roboticist Hans Moravec described it in his 1988 book 'Mind Children': high-level reasoning needs relatively little computation, while perception and movement need enormous amounts. His explanation is evolution: our senses and movements have been refined over hundreds of millions of years, while abstract thinking is a recent addition, so it only seems hard to us. The psychologist Steven Pinker summed it up: 'the hard problems are easy and the easy problems are hard'. It's why today's AI writes essays more easily than a robot folds laundry.",
+    "testo_it": "Negli anni Ottanta i ricercatori notarono una cosa strana: i computer battevano gli esperti a scacchi e risolvevano problemi di logica, ma non sapevano fare ciò che un bambino di un anno fa senza pensarci, come riconoscere un volto, prendere una tazza o camminare su un terreno irregolare. Il robotico Hans Moravec lo descrisse nel libro «Mind Children» del 1988: il ragionamento astratto richiede relativamente pochi calcoli, mentre percezione e movimento ne richiedono moltissimi. La sua spiegazione è l'evoluzione: sensi e movimenti sono stati perfezionati in centinaia di milioni di anni, mentre il pensiero astratto è un'aggiunta recente, e per questo a noi sembra difficile. Lo psicologo Steven Pinker l'ha riassunto così: «i problemi difficili sono facili e quelli facili sono difficili». È il motivo per cui l'AI di oggi scrive un tema più facilmente di quanto un robot pieghi il bucato.",
+    "immagine_pagina": "https://en.wikipedia.org/wiki/Moravec%27s_paradox",
+    "immagine_ricerca": "Moravec's paradox robot"
    }
   },
   {
@@ -315,21 +311,32 @@
    "titolo": "📈 Finanza",
    "notizie": [
     {
-     "titolo": "What awaits markets in 2027: AI, interest rates and France's presidential race.",
-     "titolo_it": "Cosa aspetta i mercati nel 2027: AI, tassi d'interesse e presidenziali francesi.",
-     "testo": "After a year of war, energy shocks and ECB rate hikes, analysts see the AI boom, the path of interest rates and political risk as the big themes for the new year.",
-     "testo_it": "Dopo un anno di guerra, shock energetici e rialzi dei tassi della BCE, gli analisti vedono il boom dell'AI, l'andamento dei tassi e il rischio politico come i grandi temi del nuovo anno.",
-     "approfondimento": "European stocks surprised in 2026: despite three ECB hikes, the Iran war's energy crisis and eurozone inflation back at 4%, the STOXX 600 closed at 663 points, up almost 12% and near its record, while the S&P 500 gained about 7%; 21 of 24 European markets beat Wall Street. Four of five bank forecasts reviewed by Euronews see new records by the end of 2027, with Citi at 730 points and UniCredit at 740, though growth should stay sluggish. The main risks are France, where Marine Le Pen, David Lisnard and Jean-Luc Mélenchon are among the candidates to succeed Macron in the spring, energy prices and stretched AI valuations. In the US, a new Democratic-led Congress and debt-ceiling clashes could add gridlock.",
-     "approfondimento_it": "Le Borse europee hanno sorpreso nel 2026: nonostante tre rialzi della BCE, la crisi energetica della guerra in Iran e l'inflazione dell'eurozona tornata al 4%, lo STOXX 600 ha chiuso a 663 punti, quasi +12% e vicino al record, mentre l'S&P 500 ha guadagnato circa il 7%; 21 Borse europee su 24 hanno battuto Wall Street. Quattro previsioni su cinque delle banche esaminate da Euronews vedono nuovi record entro fine 2027, con Citi a 730 punti e UniCredit a 740, anche se la crescita resterà debole. I rischi principali sono la Francia, dove Marine Le Pen, David Lisnard e Jean-Luc Mélenchon sono tra i candidati alla successione di Macron in primavera, i prezzi dell'energia e le valutazioni gonfiate dell'AI. Negli USA un nuovo Congresso a guida democratica e gli scontri sul tetto del debito potrebbero aggiungere stallo.",
-     "fonti": "Euronews",
+     "titolo": "Piazza Affari closes 2026 up 14.8%, but the market keeps shrinking.",
+     "titolo_it": "Piazza Affari chiude il 2026 a +14,8%, ma il listino continua a restringersi.",
+     "testo": "According to Borsa Italiana's annual summary, the FTSE MIB gained 14.8% in 2026 and the total value of listed companies reached 1,181 billion euros, 51.7% of GDP.",
+     "testo_it": "Secondo la sintesi annuale di Borsa Italiana, il FTSE MIB ha guadagnato il 14,8% nel 2026 e la capitalizzazione delle società quotate ha raggiunto 1.181 miliardi di euro, il 51,7% del PIL.",
+     "approfondimento": "The index hit a record 53,717 points on 7 August, after its low of the year at 42,841 on 20 March, at the start of the war with Iran. Trading rose 10.7%, to more than 3.8 billion euros a day, and the most traded stock was UniCredit. But new listings remain weak: only 14, raising just over 215 million euros, against 34 takeover bids worth about 16.1 billion that took companies off the market. At the end of the year 395 companies were listed in Milan.",
+     "approfondimento_it": "L'indice ha toccato il record di 53.717 punti il 7 agosto, dopo il minimo dell'anno a 42.841 punti il 20 marzo, all'inizio della guerra con l'Iran. Gli scambi sono cresciuti del 10,7%, a oltre 3,8 miliardi di euro al giorno, e il titolo più scambiato è stato UniCredit. Ma le nuove quotazioni restano poche: solo 14, per poco più di 215 milioni di euro, contro 34 OPA per circa 16,1 miliardi che hanno tolto società dal listino. A fine anno le società quotate a Milano erano 395.",
+     "fonti": "Teleborsa",
      "link": [
       {
-       "nome": "Euronews",
-       "url": "https://www.euronews.com/2026/12/31/ai-rate-hikes-and-frances-presidential-race-the-big-themes-shaping-markets-in-2027"
-      },
+       "nome": "Teleborsa",
+       "url": "https://www.teleborsa.it/News/2026/12/30/borsa-italiana-2026-da-14-8percent-sul-ftse-mib-opa-per-16-miliardi-ipo-per-215-milioni-117.html"
+      }
+     ]
+    },
+    {
+     "titolo": "Motorway tolls up 2.1% from 1 January, and cigarettes cost more too.",
+     "titolo_it": "Pedaggi autostradali +2,1% dal 1° gennaio, e aumentano anche le sigarette.",
+     "testo": "The Ministry of Infrastructure set this year's toll increase at 2.1%, above last year's 1.5%, calling it 'contained' and in line with planned inflation.",
+     "testo_it": "Il ministero delle Infrastrutture ha fissato l'aumento dei pedaggi di quest'anno al 2,1%, più dell'1,5% dello scorso anno, definendolo «contenuto» e in linea con l'inflazione programmata.",
+     "approfondimento": "Some concessions rise much more: the Pedemontana Lombarda by 6.62%, the Milan outer ring road (TEEM) by 12.96% and the Tirrenica (SAT) by 7.1%, because the Tarquinia-Civitavecchia stretch is now fully tolled. Some motorways have no increase, such as Autostrade Alto Adriatico and the Veneto concessions. Consumer groups protest after a year of high fuel prices caused by the war in the Middle East. The fixed excise duty on cigarettes also rose from 32 to 35.50 euros per thousand, about 7 cents more per pack, with another rise of about 6 cents in July.",
+     "approfondimento_it": "Alcune concessioni aumentano molto di più: la Pedemontana lombarda del 6,62%, la Tangenziale esterna di Milano del 12,96% e la Tirrenica (SAT) del 7,1%, perché il tratto Tarquinia-Civitavecchia ora è pagato per intero. Alcune autostrade non hanno aumenti, come Autostrade Alto Adriatico e le Concessioni autostradali venete. Le associazioni dei consumatori protestano dopo un anno di carburanti cari per la guerra in Medio Oriente. È salita anche l'accisa fissa sulle sigarette, da 32 a 35,50 euro ogni mille, circa 7 centesimi in più a pacchetto, con un altro aumento di circa 6 centesimi a luglio.",
+     "fonti": "ANSA",
+     "link": [
       {
-       "nome": "Euronews (Borse)",
-       "url": "https://www.euronews.com/2026/12/31/your-money-in-2027-what-top-banks-expect-for-europes-stock-markets"
+       "nome": "ANSA",
+       "url": "https://www.ansa.it/sito/notizie/economia/aziende/2027/01/01/scatta-laumento-dei-pedaggi-autostradali-da-oggi-21-_f7f7b832-7224-4113-a576-a0719ea62d9e.html"
       }
      ]
     }
@@ -340,36 +347,32 @@
    "titolo": "⛵ Nautica",
    "notizie": [
     {
-     "titolo": "Sydney Hobart: New Caledonia's BCI Origami wins the Tattersall Cup.",
-     "titolo_it": "Sydney Hobart: BCI Origami della Nuova Caledonia vince la Tattersall Cup.",
-     "testo": "The Sun Fast 3300 skippered by David Tréguier won overall on IRC corrected time, beating defending champion Min River by 10 minutes and 32 seconds.",
-     "testo_it": "Il Sun Fast 3300 guidato da David Tréguier ha vinto la classifica assoluta in tempo compensato IRC, battendo il campione uscente Min River di 10 minuti e 32 secondi.",
-     "approfondimento": "It was a remarkable comeback: after an unfavourable wind shift early in the race the small boat was 74th overall, before a late charge up the Derwent River won the cup. It is the first overall win by a French-flagged boat in the 81 editions of the 628-mile race, and the first for New Caledonia. Sean Langman's GP42 Back 2 Black was third. Line honours went to Tribeca Loyal. A reminder that on handicap, small, well-sailed boats can beat the supermaxis.",
-     "approfondimento_it": "È stata una rimonta notevole: dopo un salto di vento sfavorevole all'inizio la piccola barca era 74ª assoluta, prima di una cavalcata finale su per il fiume Derwent che le ha dato la coppa. È la prima vittoria assoluta di una barca con bandiera francese nelle 81 edizioni della regata di 628 miglia, e la prima per la Nuova Caledonia. Terzo il GP42 Back 2 Black di Sean Langman. In tempo reale aveva vinto Tribeca Loyal. Un promemoria: in compensato, barche piccole portate bene possono battere i supermaxi.",
-     "fonti": "Afloat, Sail-World",
+     "titolo": "France cuts its boat tax: engines under 120 kW no longer pay.",
+     "titolo_it": "La Francia alleggerisce la tassa sulle barche: i motori sotto i 120 kW non pagano più.",
+     "testo": "From 1 January France's annual tax on pleasure boats (TAEMUP) is calculated on the engine's real power in kilowatts, and the engine part is zero below 120 kW, about 163 horsepower.",
+     "testo_it": "Dal 1° gennaio l'imposta annuale francese sulle barche da diporto (TAEMUP) si calcola sulla potenza reale del motore in kilowatt, e la parte legata al motore è zero sotto i 120 kW, circa 163 cavalli.",
+     "approfondimento": "Most auxiliary engines on mid-size sailing yachts stay well below the threshold: even a catamaran with two 50 hp engines has about 74 kW in total. The part based on hull length remains, and rises slightly: 250 euros a year for 10-11 metres (was 240), 285 for 11-12 metres (was 274) and 470 for 12-15 metres (was 458); 900 euros for 15-24 metres. The tax applies to French-flagged boats and to residents of France; an Italian resident with an Italian-flagged boat does not pay it just for cruising in French waters.",
+     "approfondimento_it": "La maggior parte dei motori ausiliari dei cabinati a vela di media taglia resta ben sotto la soglia: anche un catamarano con due motori da 50 cavalli ha in tutto circa 74 kW. Resta la parte legata alla lunghezza dello scafo, che sale di poco: 250 euro l'anno tra 10 e 11 metri (prima 240), 285 tra 11 e 12 metri (prima 274) e 470 tra 12 e 15 metri (prima 458); 900 euro tra 15 e 24 metri. L'imposta riguarda le barche di bandiera francese e i residenti in Francia; chi risiede in Italia con una barca di bandiera italiana non la paga solo perché naviga sulle coste francesi.",
+     "fonti": "SoloVela",
      "link": [
       {
-       "nome": "Afloat",
-       "url": "https://afloat.ie/sail/events/sydney-to-hobart/item/74276-bci-origami-wins-2026-sydney-hobart-yacht-race"
-      },
-      {
-       "nome": "Sail-World",
-       "url": "https://www.sail-world.com/news/302556/BCI-Origami-is-the-overall-winner"
+       "nome": "SoloVela",
+       "url": "https://www.solovela.net/notizie/3/tassa-barche-diporto-francia-2027/1355586/"
       }
      ]
     },
     {
-     "titolo": "Cruise trends for 2027: younger passengers and Europe's biggest river ship.",
-     "titolo_it": "Le tendenze delle crociere per il 2027: passeggeri più giovani e la più grande nave fluviale d'Europa.",
-     "testo": "River cruises keep growing, and AmaWaterways will launch AmaRudi, Europe's largest river cruise ship, on the Danube in spring 2027.",
-     "testo_it": "Le crociere fluviali continuano a crescere, e AmaWaterways varerà AmaRudi, la più grande nave da crociera fluviale d'Europa, sul Danubio nella primavera 2027.",
-     "approfondimento": "About 1.5 million passengers travelled on European river cruises in 2025, up 8% on the previous year, according to data released by TUI. AmaRudi will have 98 cabins and suites for 196 guests. The industry also reports a much younger public and growing demand for wellness, adventure and even trips on cargo ships. For Sardinia, where cruise traffic is a growing debate, the trends show a market that keeps expanding.",
-     "approfondimento_it": "Nel 2025 circa 1,5 milioni di passeggeri hanno fatto crociere fluviali in Europa, l'8% in più dell'anno precedente, secondo i dati diffusi da TUI. AmaRudi avrà 98 cabine e suite per 196 ospiti. Il settore segnala anche un pubblico molto più giovane e una domanda crescente di benessere, avventura e perfino viaggi su navi cargo. Per la Sardegna, dove il traffico crocieristico è un tema sempre più discusso, le tendenze mostrano un mercato che continua a crescere.",
-     "fonti": "Euronews",
+     "titolo": "Charter 2027: in August Italy is the most expensive country for a catamaran.",
+     "titolo_it": "Charter 2027: ad agosto l'Italia è il Paese più caro per un catamarano.",
+     "testo": "SoloVela compared prices for summer 2027 on JustBoat and Sailnboat: on average a week on a catamaran in Italy in August costs 9,406 euros, more than in Greece (9,030), Spain (8,520) and Croatia (8,251).",
+     "testo_it": "SoloVela ha confrontato i prezzi dell'estate 2027 su JustBoat e Sailnboat: ad agosto una settimana in catamarano in Italia costa in media 9.406 euro, più che in Grecia (9.030), Spagna (8.520) e Croazia (8.251).",
+     "approfondimento": "Over the whole season, Montenegro is the cheapest for catamarans at 5,274 euros a week, but with a very small fleet; Italy averages 7,227, just below Greece. For monohulls Croatia is still the cheapest. Comparing boats of similar size, Italy does better: a 42-45 ft catamaran has a median of 8,300 euros, 500 less than in Greece. For the same Lagoon 42 in the week of 7-14 August, prices ranged from 7,066 euros in Kaštela to 8,607 in Olbia and 9,082 at Cala dei Sardi.",
+     "approfondimento_it": "Su tutta la stagione il Montenegro è il più economico per i catamarani con 5.274 euro a settimana, ma con una flotta molto piccola; l'Italia ha una media di 7.227, appena sotto la Grecia. Per i monoscafi la Croazia resta la più conveniente. Confrontando barche di taglia simile l'Italia va meglio: un catamarano di 42-45 piedi ha una mediana di 8.300 euro, 500 in meno che in Grecia. Per lo stesso Lagoon 42 nella settimana dal 7 al 14 agosto, i prezzi andavano dai 7.066 euro di Kaštela agli 8.607 di Olbia e ai 9.082 di Cala dei Sardi.",
+     "fonti": "SoloVela",
      "link": [
       {
-       "nome": "Euronews",
-       "url": "https://www.euronews.com/2026/12/31/cruise-travel-trends-for-2027-wellness-adventure-golf-and-cargo-vessels"
+       "nome": "SoloVela",
+       "url": "https://www.solovela.net/articoli/3/noleggio-barche-2027-prezzi-mediterraneo-monoscafi-catamarani/1355584/"
       }
      ]
     }
@@ -377,51 +380,51 @@
    "barche": [
     {
      "tipo": "Vela",
-     "nome": "Nautor Swan 51",
+     "nome": "Grand Soleil 60",
      "sagoma": "monoscafo",
-     "testo": "A 16.9-metre performance cruiser from Nautor Swan, the Finnish yard now part of the Sanlorenzo group, designed by Germán Frers. It aims at a new generation of owners who want to sail fast but also cruise comfortably, with a bright interior and tall, light aft cabins. In Yachting World's test in light winds it matched the wind speed up to 6-7 knots; the test boat had a carbon mast, a boom furler and a Code 0.",
-     "testo_it": "Una crociera veloce di 16,9 metri di Nautor Swan, il cantiere finlandese oggi parte del gruppo Sanlorenzo, disegnata da Germán Frers. Punta a una nuova generazione di armatori che vogliono andare veloci ma anche navigare comodi, con interni luminosi e cabine di poppa alte e chiare. Nella prova di Yachting World con vento leggero ha tenuto la velocità del vento fino a 6-7 nodi; la barca provata aveva albero in carbonio, boma avvolgiranda e Code 0.",
-     "prezzo": "About €2.04 million as tested",
-     "prezzo_it": "Circa 2,04 mln € come provata",
-     "prezzo_nota": "Price of the boat tested by Yachting World (2026), with many options; the base price is lower (about £1.27 million excluding VAT).",
-     "prezzo_nota_it": "Prezzo della barca provata da Yachting World (2026), con molti optional; il prezzo base è più basso (circa 1,27 milioni di sterline IVA esclusa).",
-     "prezzo_url": "https://www.yachtingworld.com/reviews/boat-tests/swan-51-review-a-new-generation-of-performance-cruising",
-     "foto_pagina": "https://www.yachtingworld.com/reviews/boat-tests/swan-51-review-a-new-generation-of-performance-cruising"
+     "testo": "The new flagship of Cantiere del Pardo, a 19.7-metre fast bluewater cruiser designed by Matteo Polli with Nauta Design, who styled it to feel like a contemporary home. With a 5.80-metre beam carried aft, it has a huge, bright interior, a dedicated guest cockpit and an electric swim platform that reveals a tender garage. In Yachting World's light-air test off Ravenna, despite 27 tonnes, it sailed at 5 knots in 7.5 knots of wind and neared 7 knots once the breeze filled, with the Code 0 adding 1-2 knots.",
+     "testo_it": "La nuova ammiraglia di Cantiere del Pardo, una crociera veloce d'altura di 19,7 metri disegnata da Matteo Polli con Nauta Design, che l'ha pensata come una casa contemporanea. Con 5,80 metri di baglio portati fino a poppa ha interni enormi e luminosi, un pozzetto dedicato agli ospiti e una piattaforma bagno elettrica che nasconde il garage del tender. Nella prova di Yachting World con poco vento al largo di Ravenna, nonostante le 27 tonnellate, ha navigato a 5 nodi con 7,5 nodi di vento e ha sfiorato i 7 nodi quando la brezza è entrata, con il Code 0 che aggiungeva 1-2 nodi.",
+     "prezzo": "About €2.2 million as tested",
+     "prezzo_it": "Circa 2,2 mln € come provata",
+     "prezzo_nota": "Price of the boat tested by Yachting World (November 2026), with options such as in-boom furling and Code 0.",
+     "prezzo_nota_it": "Prezzo della barca provata da Yachting World (novembre 2026), con optional come il boma avvolgiranda e il Code 0.",
+     "prezzo_url": "https://www.yachtingworld.com/reviews/boat-tests/grand-soleil-60-review-italian-style-meets-true-bluewater-capability",
+     "foto_pagina": "https://www.yachtingworld.com/reviews/boat-tests/grand-soleil-60-review-italian-style-meets-true-bluewater-capability"
     },
     {
      "tipo": "Motore",
-     "nome": "Solaris Power 60 Coupé",
-     "sagoma": "yacht",
-     "testo": "An 18-metre coupé from Solaris Power, the motorboat brand of the Italian yard Solaris in Aquileia, with a sculpted, elegant hull and an enclosed wheelhouse. With Volvo Penta IPS1350 drives it reached 36 knots in YachtBuyer's test, with a range of 350 miles at 30 knots and a dry, quiet ride that the reviewer compared to 'a Rolls-Royce of the sea'. YachtBuyer named it among its five best motor yacht tests of 2026.",
-     "testo_it": "Un coupé di 18 metri di Solaris Power, il marchio a motore del cantiere italiano Solaris di Aquileia, con uno scafo scolpito ed elegante e una timoneria chiusa. Con i Volvo Penta IPS1350 ha raggiunto 36 nodi nella prova di YachtBuyer, con un'autonomia di 350 miglia a 30 nodi e una navigazione asciutta e silenziosa che il recensore ha paragonato a «una Rolls-Royce del mare». YachtBuyer l'ha messo tra le sue cinque migliori prove a motore del 2026.",
-     "prezzo": "From about €2.1 million excl. VAT",
-     "prezzo_it": "Da circa 2,1 mln € IVA esclusa",
-     "prezzo_nota": "Base price excluding VAT with the smallest engines from YachtBuyer's review (€2,107,000); the optioned test boat was €2,535,000.",
-     "prezzo_nota_it": "Prezzo base IVA esclusa con i motori più piccoli dalla prova di YachtBuyer (2.107.000 €); la barca provata con optional costava 2.535.000 €.",
-     "prezzo_url": "https://www.yachtbuyer.com/en-us/reviews/solaris-power-60-coupe-2025",
-     "foto_pagina": "https://www.yachtbuyer.com/en-us/reviews/solaris-power-60-coupe-2025"
+     "nome": "Princess C48 Open",
+     "sagoma": "motoscafo",
+     "testo": "A 15-metre walkaround day boat, the first of Princess's new C Class, built in Plymouth with a stepped hull by Michael Peters and designed with input from American dealers. The test boat had three 600 hp Mercury Verado V12 outboards, and Princess says it has already reached 50 knots; there are also triple V10 outboards or twin Volvo Penta diesels for about 35 knots. The huge cockpit has fold-down side balconies, a full outdoor galley and a sunpad over a glass transom.",
+     "testo_it": "Una day boat walkaround di 15 metri, la prima della nuova C Class di Princess, costruita a Plymouth con uno scafo a redan di Michael Peters e pensata con i concessionari americani. La barca provata aveva tre fuoribordo Mercury Verado V12 da 600 cavalli, e Princess dice di aver già raggiunto i 50 nodi; ci sono anche tre fuoribordo V10 o due diesel Volvo Penta per circa 35 nodi. L'enorme pozzetto ha balconi laterali abbattibili, una cucina esterna completa e un prendisole sopra lo specchio di poppa in vetro.",
+     "prezzo": "About $2.3 million as tested",
+     "prezzo_it": "Circa 2,3 mln $ come provata",
+     "prezzo_nota": "Price of the US-specification boat seen by YachtBuyer at Fort Lauderdale (2026), with triple V12 outboards, electric balconies and many extras; European prices vary with taxes.",
+     "prezzo_nota_it": "Prezzo della versione americana vista da YachtBuyer a Fort Lauderdale (2026), con tre fuoribordo V12, balconi elettrici e molti extra; in Europa il prezzo cambia con le tasse.",
+     "prezzo_url": "https://www.yachtbuyer.com/en-gb/reviews/princess-c48-open-ob-2026",
+     "foto_pagina": "https://www.yachtbuyer.com/en-gb/reviews/princess-c48-open-ob-2026"
     },
     {
      "tipo": "Superyacht",
-     "nome": "Wally 130 Black Sails",
-     "sagoma": "monoscafo",
-     "testo": "A 40-metre Wally 130 sailing yacht delivered in 2009, famous for her all-black look and neon red skull. She had refits in 2010, with new teak decks and a redesigned deck structure, and in 2013, and her owner has upgraded her every winter, most recently in 2024. A Hall Spars high-modulus carbon rig with carbon standing rigging makes her suited both to short-handed cruising and to regattas.",
-     "testo_it": "Uno yacht a vela Wally 130 di 40 metri consegnato nel 2009, famoso per il suo aspetto tutto nero e il teschio rosso fluo. Ha avuto refit nel 2010, con nuovi ponti in teak e una coperta ridisegnata, e nel 2013, e il suo armatore l'ha migliorato ogni inverno, l'ultima volta nel 2024. Un albero Hall Spars in carbonio ad alto modulo con sartiame in carbonio la rende adatta sia alla crociera con pochi uomini sia alle regate.",
-     "prezzo": "For sale at €8.9 million",
-     "prezzo_it": "In vendita a 8,9 mln €",
-     "prezzo_nota": "Asking price with Bernard Gallay Yacht Brokerage, as reported by Boat International (2026).",
-     "prezzo_nota_it": "Prezzo richiesto presso Bernard Gallay Yacht Brokerage, secondo Boat International (2026).",
-     "prezzo_url": "https://www.boatinternational.com/yacht-market-intelligence/brokerage-sales-news/regatta-performance-sailing-yachts-for-sale",
-     "foto_pagina": "https://www.boatinternational.com/yacht-market-intelligence/brokerage-sales-news/regatta-performance-sailing-yachts-for-sale"
+     "nome": "Sanlorenzo 74Steel Silver Fox",
+     "sagoma": "yacht",
+     "testo": "At 72 metres, Silver Fox was the largest yacht Sanlorenzo had delivered when she arrived in 2026, kept just under 2,000 gross tonnes. She has no big diesel engines on shafts: six Volvo Penta generators feed two 1,000 kW electric pods, and a 1.5 MWh battery bank lets her cruise for about two hours on electric power alone. Her two-level beach club sits beneath a glass-bottomed pool, and she carries three large tenders on board instead of a chase boat.",
+     "testo_it": "Con i suoi 72 metri, Silver Fox era lo yacht più grande mai consegnato da Sanlorenzo quando è arrivata nel 2026, tenuta appena sotto le 2.000 tonnellate di stazza. Non ha grandi motori diesel sulle linee d'asse: sei generatori Volvo Penta alimentano due pod elettrici da 1.000 kW, e un banco di batterie da 1,5 MWh le permette di navigare circa due ore solo in elettrico. Il beach club su due livelli sta sotto una piscina con il fondo di vetro, e porta a bordo tre grandi tender invece di una barca d'appoggio.",
+     "prezzo": "New 74Steel advertised at €124.8 million",
+     "prezzo_it": "Un nuovo 74Steel in vendita a 124,8 mln €",
+     "prezzo_nota": "Silver Fox is not for sale and her cost is undisclosed; YachtBuyer reports a new 74Steel advertised at €124.8 million for delivery in 2030. Silver Fox charters from €900,000 a week in the Mediterranean.",
+     "prezzo_nota_it": "Silver Fox non è in vendita e il suo costo non è noto; YachtBuyer segnala un nuovo 74Steel in vendita a 124,8 milioni di euro con consegna nel 2030. Silver Fox si noleggia da 900.000 euro a settimana nel Mediterraneo.",
+     "prezzo_url": "https://www.yachtbuyer.com/en-gb/reviews/sanlorenzo-74steel-2026",
+     "foto_pagina": "https://www.yachtbuyer.com/en-gb/reviews/sanlorenzo-74steel-2026"
     }
    ],
    "curiosita": {
-    "titolo": "The Barcolana, the regatta with the most boats in the world",
-    "titolo_it": "La Barcolana, la regata con più barche al mondo",
-    "testo": "Every October, in the Gulf of Trieste, thousands of boats of every size start together on a single line: maxi yachts next to small family boats. The Barcolana was born in 1969 with 51 boats as an end-of-season race of the Società Velica di Barcola e Grignano. It grew so much that in 2018, at its 50th edition, it entered the Guinness World Records as the largest sailing race in the world, with 2,689 boats on the start line. Part of its charm is that anyone can take part, from Olympic champions to amateurs, and the whole city turns out on the waterfront to watch.",
-    "testo_it": "Ogni ottobre, nel golfo di Trieste, migliaia di barche di ogni misura partono insieme da un'unica linea: maxi yacht accanto a piccole barche di famiglia. La Barcolana nacque nel 1969 con 51 barche come regata di fine stagione della Società Velica di Barcola e Grignano. È cresciuta così tanto che nel 2018, alla 50ª edizione, è entrata nel Guinness dei primati come la regata velica più grande del mondo, con 2.689 barche al via. Parte del suo fascino è che chiunque può partecipare, dai campioni olimpici ai dilettanti, e tutta la città scende sulle rive a guardare.",
-    "immagine_pagina": "https://en.wikipedia.org/wiki/Barcolana_regatta",
-    "immagine_ricerca": "Barcolana regatta Trieste start"
+    "titolo": "The Fresnel lens, the invention that made lighthouses visible for miles",
+    "titolo_it": "La lente di Fresnel, l'invenzione che ha reso i fari visibili a miglia di distanza",
+    "testo": "Until the early 1800s lighthouses used oil lamps with metal mirrors, which wasted much of the light. The French physicist Augustin Fresnel, who also studied the wave nature of light, designed a lens made of concentric rings of glass prisms: it works like a huge magnifying glass but is much thinner and lighter, and it gathers the light into a powerful horizontal beam. It was first installed in 1823 at the Cordouan lighthouse, at the mouth of the Gironde, and in a few decades spread to lighthouses all over the world. Fresnel died in 1827, aged just 39. The same principle is used today in car headlights, overhead projectors and flat magnifiers.",
+    "testo_it": "Fino all'inizio dell'Ottocento i fari usavano lampade a olio con specchi di metallo, che sprecavano gran parte della luce. Il fisico francese Augustin Fresnel, che studiava anche la natura ondulatoria della luce, progettò una lente fatta di anelli concentrici di prismi di vetro: funziona come un'enorme lente d'ingrandimento ma è molto più sottile e leggera, e concentra la luce in un fascio orizzontale potentissimo. Fu installata per la prima volta nel 1823 al faro di Cordouan, alla foce della Gironda, e in pochi decenni si diffuse nei fari di tutto il mondo. Fresnel morì nel 1827, a soli 39 anni. Lo stesso principio si usa oggi nei fari delle auto, nelle lavagne luminose e nelle lenti d'ingrandimento piatte.",
+    "immagine_pagina": "https://en.wikipedia.org/wiki/Fresnel_lens",
+    "immagine_ricerca": "Fresnel lens lighthouse"
    }
   },
   {
@@ -429,21 +432,57 @@
    "titolo": "🔬 Scienza",
    "gruppi": [
     {
-     "campo": "🩺 Medicine",
-     "campo_it": "🩺 Medicina",
+     "campo": "🧠 Psychology",
+     "campo_it": "🧠 Psicologia",
      "notizie": [
       {
-       "titolo": "Making cancer cells stiffer helps the immune system stop them spreading.",
-       "titolo_it": "Rendere più rigide le cellule tumorali aiuta il sistema immunitario a fermarne la diffusione.",
-       "testo": "University of Illinois Chicago researchers found that activating a potassium channel makes cancer cells stiffer and easier for immune cells to destroy.",
-       "testo_it": "I ricercatori dell'Università dell'Illinois a Chicago hanno scoperto che attivare un canale del potassio rende le cellule tumorali più rigide e più facili da distruggere per le cellule immunitarie.",
-       "approfondimento": "In animal models of metastatic breast cancer, the intervention curbed tumour growth in the lungs and restored the ability of immune cells to attack the cancer. The study, published in Developmental Cell, shows a weak point linked not only to genetic mutations but to the physical properties of cancer cells: softer, more flexible cells escape immune attacks more easily. The results are in animals, so they need to be confirmed in people.",
-       "approfondimento_it": "In modelli animali di tumore al seno metastatico l'intervento ha frenato la crescita dei tumori nei polmoni e ha ridato alle cellule immunitarie la capacità di attaccare il cancro. Lo studio, pubblicato su Developmental Cell, mostra un punto debole legato non solo alle mutazioni genetiche ma alle proprietà fisiche delle cellule tumorali: quelle più morbide e flessibili sfuggono più facilmente agli attacchi immunitari. I risultati sono sugli animali, quindi vanno confermati nelle persone.",
-       "fonti": "Euronews",
+       "titolo": "New Year's resolutions work better than you think: six in ten keep them for a year.",
+       "titolo_it": "I buoni propositi funzionano più di quanto si pensi: sei su dieci li mantengono per un anno.",
+       "testo": "A Stockholm University study followed people's resolutions month by month for a whole year: 59.4% of those who answered at the end said they had largely kept them.",
+       "testo_it": "Uno studio dell'Università di Stoccolma ha seguito i buoni propositi delle persone mese per mese per un anno intero: il 59,4% di chi ha risposto alla fine ha detto di averli mantenuti in gran parte.",
+       "approfondimento": "Of 554 participants, 453 answered the final survey. At the end of January 81% were following their resolution, in April 67%. Surprisingly, classic advice such as finding a support person, setting intermediate goals or making the goal measurable did not give a clear overall advantage, although the group using SMART goals reached about 70%. The most common resolutions were exercise (32%), weight loss (13%) and healthier eating (11%). 'Just because things get harder around April doesn't mean you should give up. Think of your goal as a lighthouse to steer towards: sometimes you have to tack back and forth,' says professor Per Carlbring. The study is published in PLOS One; in 2027 the team will test an AI coach.",
+       "approfondimento_it": "Dei 554 partecipanti, 453 hanno risposto al questionario finale. A fine gennaio l'81% seguiva il proprio proposito, ad aprile il 67%. Sorprendentemente, i consigli classici come trovare qualcuno che ti sostenga, fissare obiettivi intermedi o rendere l'obiettivo misurabile non hanno dato un vantaggio chiaro, anche se il gruppo con obiettivi SMART è arrivato a circa il 70%. I propositi più comuni erano fare sport (32%), perdere peso (13%) e mangiare più sano (11%). «Se verso aprile diventa più difficile non vuol dire che devi mollare. Pensa al tuo obiettivo come a un faro verso cui dirigerti: a volte devi bordeggiare», dice il professor Per Carlbring. Lo studio è pubblicato su PLOS One; nel 2027 il gruppo proverà un coach basato sull'AI.",
+       "fonti": "ScienceDaily",
        "link": [
         {
-         "nome": "Euronews",
-         "url": "https://www.euronews.com/2026/12/31/study-stiffening-cancer-cells-via-potassium-channels-helps-immune-system-curb-tumour-sprea"
+         "nome": "ScienceDaily",
+         "url": "https://www.sciencedaily.com/releases/2026/12/261230080910.htm"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "campo": "🦠 Biology",
+     "campo_it": "🦠 Biologia",
+     "notizie": [
+      {
+       "titolo": "Life on Mars could hide just millimetres under a salt crust.",
+       "titolo_it": "La vita su Marte potrebbe nascondersi a pochi millimetri sotto una crosta di sale.",
+       "testo": "Two researchers, Dirk Schulze-Makuch and Kai Finster, describe in PNAS Nexus five ways microbes could survive on Mars, and a hypothetical microbe living 1-2 millimetres below a salt crust.",
+       "testo_it": "Due ricercatori, Dirk Schulze-Makuch e Kai Finster, descrivono su PNAS Nexus cinque modi in cui i microbi potrebbero sopravvivere su Marte, e un ipotetico microbo che vive 1-2 millimetri sotto una crosta di sale.",
+       "approfondimento": "The Martian surface swings from −150 to +25 °C, with almost no liquid water and intense radiation. Microbes could shelter underground or in lava tubes, stay dormant for long periods, use salts that absorb water vapour from the air, and resist highly concentrated perchlorate solutions. The salt crust would protect them while letting some light through; at the Phoenix landing site such a microbe could be active for fewer than 100 hours per Martian year. The authors suggest looking in salt deposits, lava tubes and deep underground.",
+       "approfondimento_it": "La superficie di Marte passa da −150 a +25 °C, quasi senza acqua liquida e con radiazioni intense. I microbi potrebbero ripararsi sottoterra o nei tubi di lava, restare dormienti a lungo, usare sali che assorbono il vapore acqueo dall'aria e resistere a soluzioni di perclorati molto concentrate. La crosta di sale li proteggerebbe lasciando passare un po' di luce; nel sito di atterraggio di Phoenix un microbo del genere potrebbe essere attivo meno di 100 ore in un anno marziano. Gli autori suggeriscono di cercare nei depositi di sale, nei tubi di lava e in profondità.",
+       "fonti": "ScienceDaily",
+       "link": [
+        {
+         "nome": "ScienceDaily",
+         "url": "https://www.sciencedaily.com/releases/2026/12/261230080907.htm"
+        }
+       ]
+      },
+      {
+       "titolo": "The 'zombie ant' fungus keeps its victims clinging to leaves for ten months.",
+       "titolo_it": "Il fungo delle «formiche zombie» tiene le sue vittime aggrappate alle foglie per dieci mesi.",
+       "testo": "In Borneo's rainforest, ants killed by the Ophiocordyceps fungus, which inspired 'The Last of Us', stayed attached to plants for at least ten months.",
+       "testo_it": "Nella foresta del Borneo le formiche uccise dal fungo Ophiocordyceps, che ha ispirato «The Last of Us», sono rimaste attaccate alle piante per almeno dieci mesi.",
+       "approfondimento": "The fungus takes control of the ant, makes it climb a plant and bite firmly before dying; then a stalk grows from its head and releases spores onto new victims. In seven surveys over ten months, researchers found that ants made up more than 60% of the infected animals, and many bodies were still in the same place months later, surprising in such a hot, humid climate. 'Kneel down and look under living leaves about 25 centimetres above the forest floor: you may well find them,' says the lead author. The study is published in PeerJ.",
+       "approfondimento_it": "Il fungo prende il controllo della formica, la fa salire su una pianta e mordere con forza prima di morire; poi dalla testa spunta uno stelo che libera le spore su nuove vittime. In sette controlli in dieci mesi, i ricercatori hanno visto che le formiche erano oltre il 60% degli animali infettati, e molti corpi erano ancora al loro posto mesi dopo, cosa sorprendente in un clima così caldo e umido. «Inginocchiatevi e guardate sotto le foglie vive a circa 25 centimetri dal suolo: probabilmente li troverete», dice l'autrice principale. Lo studio è pubblicato su PeerJ.",
+       "fonti": "ScienceDaily",
+       "link": [
+        {
+         "nome": "ScienceDaily",
+         "url": "https://www.sciencedaily.com/releases/2026/12/261229020627.htm"
         }
        ]
       }
@@ -451,12 +490,12 @@
     }
    ],
    "curiosita": {
-    "titolo": "What really causes a hangover",
-    "titolo_it": "Che cosa causa davvero i postumi della sbornia",
-    "testo": "The classic explanation is dehydration, because alcohol makes you urinate more, but studies show it is only part of the story. When the liver breaks down alcohol it produces acetaldehyde, a toxic substance that causes nausea and headache before being turned into harmless acetate. Alcohol also triggers inflammation, disturbs deep sleep and can lower blood sugar. Dark drinks such as whisky, red wine and brandy contain more 'congeners', by-products of fermentation like methanol, which are linked to worse hangovers. No cure has been proven to work: water, food and sleep help, and the only sure prevention is drinking less.",
-    "testo_it": "La spiegazione classica è la disidratazione, perché l'alcol fa urinare di più, ma gli studi mostrano che è solo una parte della storia. Quando il fegato scompone l'alcol produce acetaldeide, una sostanza tossica che causa nausea e mal di testa prima di essere trasformata in acetato innocuo. L'alcol provoca anche infiammazione, disturba il sonno profondo e può abbassare gli zuccheri nel sangue. Le bevande scure come whisky, vino rosso e brandy contengono più «congeneri», sottoprodotti della fermentazione come il metanolo, legati a postumi peggiori. Nessun rimedio si è dimostrato efficace: acqua, cibo e sonno aiutano, e l'unica prevenzione sicura è bere meno.",
-    "immagine_pagina": "https://en.wikipedia.org/wiki/Hangover",
-    "immagine_ricerca": "hangover"
+    "titolo": "Petrichor: the smell of rain",
+    "titolo_it": "Petricore: l'odore della pioggia",
+    "testo": "That pleasant earthy smell after rain on dry ground has a name: petrichor, coined in 1964 by two Australian scientists, Isabel Joy Bear and Richard Thomas, in the journal Nature. It comes from oils released by plants during dry periods and, above all, from geosmin, a molecule produced by soil bacteria called Streptomyces. Our noses are extraordinarily sensitive to geosmin: we can smell it at a few parts per trillion, more sensitive than a shark is to blood. In 2015 MIT researchers filmed raindrops hitting porous soil and showed that they release tiny bubbles of aerosol, which carry the scent into the air, a bit like the fizz from a glass of champagne.",
+    "testo_it": "Quel piacevole odore di terra dopo la pioggia su un suolo secco ha un nome: petricore, coniato nel 1964 da due scienziati australiani, Isabel Joy Bear e Richard Thomas, sulla rivista Nature. Viene da oli rilasciati dalle piante nei periodi secchi e soprattutto dalla geosmina, una molecola prodotta da batteri del suolo chiamati Streptomyces. Il nostro naso è sensibilissimo alla geosmina: la sentiamo a poche parti per mille miliardi, più di quanto uno squalo senta il sangue. Nel 2015 alcuni ricercatori del MIT hanno filmato le gocce che cadono su un terreno poroso e hanno mostrato che liberano minuscole bolle di aerosol, che portano l'odore nell'aria, un po' come le bollicine di un bicchiere di champagne.",
+    "immagine_pagina": "https://en.wikipedia.org/wiki/Petrichor",
+    "immagine_ricerca": "petrichor rain soil"
    }
   },
   {
@@ -464,57 +503,68 @@
    "titolo": "🔭 Spazio",
    "notizie": [
     {
-     "titolo": "Artemis III rocket at the pad for a fuelling test on 6 January; Luca Parmitano in the crew.",
-     "titolo_it": "Il razzo di Artemis III sulla rampa per una prova di rifornimento il 6 gennaio; nell'equipaggio c'è Luca Parmitano.",
-     "testo": "NASA rolled out the 'short stack' of the SLS rocket to Pad 39B, where it will be checked for hydrogen leaks during a tanking test.",
-     "testo_it": "La NASA ha portato sulla rampa 39B lo «short stack» del razzo SLS, dove sarà controllato per perdite di idrogeno durante una prova di rifornimento.",
-     "approfondimento": "The core stage and solid rocket boosters, without the upper stage, left the Vehicle Assembly Building on 28 December and travelled 6.4 kilometres on the Apollo-era crawler. Artemis III, planned for 2027, will not land on the Moon: four astronauts will test docking Orion with SpaceX's Starship and/or Blue Origin's Blue Moon landers in Earth orbit, to prepare landings in 2028. The crew includes ESA's Italian astronaut Luca Parmitano as pilot, with NASA's Randy Bresnik, Frank Rubio and Andre Douglas. Meanwhile, the launch of the MetOp-SG-B1 weather satellite on Ariane 6 has slipped to early January.",
-     "approfondimento_it": "Il primo stadio e i razzi a propellente solido, senza lo stadio superiore, hanno lasciato il Vehicle Assembly Building il 28 dicembre e hanno percorso 6,4 chilometri sul trasportatore cingolato dell'epoca Apollo. Artemis III, prevista nel 2027, non atterrerà sulla Luna: quattro astronauti proveranno in orbita terrestre l'aggancio di Orion con i lander Starship di SpaceX e/o Blue Moon di Blue Origin, per preparare gli sbarchi del 2028. Nell'equipaggio c'è l'astronauta italiano dell'ESA Luca Parmitano come pilota, con Randy Bresnik, Frank Rubio e Andre Douglas della NASA. Intanto il lancio del satellite meteo MetOp-SG-B1 su Ariane 6 è slittato a inizio gennaio.",
+     "titolo": "Space in 2027: a private space station, a Moon lander test and Artemis III.",
+     "titolo_it": "Lo spazio del 2027: una stazione privata, il test di un lander lunare e Artemis III.",
+     "testo": "Among the most awaited missions of 2027 are Haven, the first space station launched and run by a private company, and Artemis III with Italian astronaut Luca Parmitano.",
+     "testo_it": "Tra le missioni più attese del 2027 ci sono Haven, la prima stazione spaziale lanciata e gestita da un'azienda privata, e Artemis III con l'astronauta italiano Luca Parmitano.",
+     "approfondimento": "Haven, by the Californian company Vast, is the size of a bus and can host up to four astronauts for two-week missions; it is due to launch on a Falcon 9 in the first quarter. Blue Origin's Blue Moon lander should make a test flight in the first half of the year, while Artemis III is expected in the second half. In early 2027 the Nancy Grace Roman telescope, launched on 30 August 2026, should send its first images; in April ESA's Plato will launch on Ariane 6 to look for Earth-like planets among more than 200,000 stars, and in mid-2027 ESA's Hera will reach the asteroid Didymos.",
+     "approfondimento_it": "Haven, dell'azienda californiana Vast, ha le dimensioni di un autobus e può ospitare fino a quattro astronauti per missioni di due settimane; il lancio è previsto su un Falcon 9 nel primo trimestre. Il lander Blue Moon di Blue Origin dovrebbe fare un volo di prova nella prima metà dell'anno, mentre Artemis III è attesa nella seconda metà. All'inizio del 2027 il telescopio Nancy Grace Roman, lanciato il 30 agosto 2026, dovrebbe inviare le prime immagini; ad aprile partirà su Ariane 6 Plato dell'ESA, che cercherà pianeti simili alla Terra tra oltre 200.000 stelle, e a metà 2027 Hera dell'ESA arriverà all'asteroide Didymos.",
+     "fonti": "ANSA",
+     "link": [
+      {
+       "nome": "ANSA",
+       "url": "https://www.ansa.it/sito/notizie/cronaca/2027/01/01/la-luna-e-una-stazione-orbitale-privata-nello-spazio-del-2027_7df14dc8-71c4-4857-94a0-17b1d8b704b1.html"
+      }
+     ]
+    },
+    {
+     "titolo": "New Year's fireworks over Europe, seen from the Space Station.",
+     "titolo_it": "I fuochi di Capodanno sull'Europa visti dalla Stazione Spaziale.",
+     "testo": "NASA astronaut Anil Menon shared a photo of Europe at night, with city lights and the sparkle of New Year's fireworks, taken as the ISS passed over Madrid and northern Italy.",
+     "testo_it": "L'astronauta NASA Anil Menon ha condiviso una foto dell'Europa di notte, con le luci delle città e il luccichio dei fuochi di Capodanno, scattata mentre la ISS passava sopra Madrid e il Nord Italia.",
+     "approfondimento": "'The fireworks were visible like a sparkler across Earth as our European colleagues celebrated,' he wrote. For years it was thought fireworks were too low and dim to be seen from orbit. Because the station circles the Earth every 90 minutes, the crew can see the New Year arrive several times in one evening; on board, the official time is GMT.",
+     "approfondimento_it": "«I fuochi si vedevano come una stellina scintillante sulla Terra mentre i nostri colleghi europei festeggiavano», ha scritto. Per anni si è pensato che i fuochi d'artificio fossero troppo bassi e deboli per essere visti dall'orbita. Siccome la stazione fa il giro della Terra ogni 90 minuti, l'equipaggio può vedere arrivare il nuovo anno più volte in una sera; a bordo l'ora ufficiale è quella di Greenwich.",
      "fonti": "Space.com",
      "link": [
       {
        "nome": "Space.com",
-       "url": "https://www.space.com/space-exploration/artemis/nasa-is-rolling-out-short-stack-artemis-iii-sls-rocket-to-launch-pad-today-watch-it-live"
-      },
-      {
-       "nome": "Space.com (equipaggio)",
-       "url": "https://www.space.com/space-exploration/artemis/nasa-reveals-artemis-3-astronaut-crew"
+       "url": "https://www.space.com/space-exploration/international-space-station/new-years-fireworks-from-space-space-photo-of-the-day-for-jan-1-2027"
       }
      ]
     }
    ],
    "cielo": [
     {
-     "testo": "The Quadrantid meteor shower, the first of the year, peaks on the night of 3-4 January, around 4:30 Italian time: up to 80-100 meteors an hour under dark skies, with only a thin crescent Moon. Look north-east after midnight.",
-     "testo_it": "Lo sciame delle Quadrantidi, il primo dell'anno, ha il picco nella notte tra il 3 e il 4 gennaio, verso le 4:30 italiane: fino a 80-100 meteore l'ora con cielo buio, e solo una sottile falce di Luna. Guarda a nord-est dopo mezzanotte."
+     "testo": "Tomorrow night, 3-4 January, the Quadrantids peak around 4:30 Italian time: up to 80-100 meteors an hour under dark skies. The peak is short, a few hours, so the best time is between 3:00 and dawn, looking north-east. Tonight the wind and clouds may spoil the view in Sardinia.",
+     "testo_it": "Domani notte, tra il 3 e il 4 gennaio, le Quadrantidi hanno il picco verso le 4:30 italiane: fino a 80-100 meteore l'ora con cielo buio. Il picco è breve, poche ore, quindi il momento migliore è tra le 3 e l'alba, guardando a nord-est. Stanotte vento e nuvole potrebbero rovinare la vista in Sardegna."
     },
     {
-     "testo": "Tonight the waning Moon rises after 1:00; before dawn Jupiter and Mars are high in the south-west and Venus shines in the south-east.",
-     "testo_it": "Stanotte la Luna calante sorge dopo l'1; prima dell'alba Giove e Marte sono alti a sud-ovest e Venere brilla a sud-est."
+     "testo": "The waning crescent Moon rises around 2:00 and gets thinner every night, so it won't disturb the meteors much.",
+     "testo_it": "La falce di Luna calante sorge verso le 2 e si assottiglia ogni notte, quindi disturberà poco le meteore."
     },
     {
-     "testo": "On 3 January the Earth reaches perihelion, its closest point to the Sun in the whole year.",
-     "testo_it": "Il 3 gennaio la Terra arriva al perielio, il punto più vicino al Sole di tutto l'anno."
+     "testo": "New Moon on 7 January: next week's evenings will be the darkest of the month, ideal for looking at the winter Milky Way.",
+     "testo_it": "Luna nuova il 7 gennaio: le sere della prossima settimana saranno le più buie del mese, ideali per guardare la Via Lattea invernale."
     }
    ],
    "curiosita": {
-    "titolo": "The days are getting longer, very slowly",
-    "titolo_it": "Le giornate si allungano, molto lentamente",
-    "testo": "The Moon's tides act like a brake on the Earth's rotation, so the day gets longer by about 1.7 milliseconds every century. It sounds tiny, but over geological time it adds up: fossil corals and tidal layers in rocks show that 600 million years ago a day lasted about 22 hours, and the year had more than 400 days. The energy taken from the Earth's spin pushes the Moon slowly away, about 3.8 centimetres a year. Because the Earth's rotation is also irregular, timekeepers have added 'leap seconds' to clocks 27 times since 1972; they plan to stop doing it by 2035.",
-    "testo_it": "Le maree della Luna agiscono come un freno sulla rotazione della Terra, quindi il giorno si allunga di circa 1,7 millesimi di secondo ogni secolo. Sembra pochissimo, ma in tempi geologici si accumula: coralli fossili e strati di marea nelle rocce mostrano che 600 milioni di anni fa il giorno durava circa 22 ore, e l'anno aveva più di 400 giorni. L'energia tolta alla rotazione terrestre spinge la Luna lentamente lontano, circa 3,8 centimetri l'anno. Siccome la rotazione della Terra è anche irregolare, dal 1972 i custodi del tempo hanno aggiunto 27 volte un «secondo intercalare» agli orologi; prevedono di smettere entro il 2035.",
-    "immagine_pagina": "https://en.wikipedia.org/wiki/Leap_second",
-    "immagine_ricerca": "leap second clock"
+    "titolo": "The Quadrantids and the constellation that no longer exists",
+    "titolo_it": "Le Quadrantidi e la costellazione che non esiste più",
+    "testo": "Most meteor showers are named after the constellation they seem to come from: the Perseids from Perseus, the Geminids from Gemini. The Quadrantids are named after Quadrans Muralis, the 'mural quadrant', a constellation created in 1795 by the French astronomer Jérôme Lalande between Boötes and Draco. In 1922 the International Astronomical Union fixed the official list of 88 constellations and left it out, but the shower kept the name. Its source is also unusual: not a classic comet but probably the asteroid 2003 EH1, discovered in 2003 and possibly the remains of a comet seen by Chinese and Korean astronomers in 1490.",
+    "testo_it": "La maggior parte degli sciami di meteore prende il nome dalla costellazione da cui sembra provenire: le Perseidi da Perseo, le Geminidi dai Gemelli. Le Quadrantidi devono il nome a Quadrans Muralis, il «quadrante murale», una costellazione creata nel 1795 dall'astronomo francese Jérôme Lalande tra Boote e il Dragone. Nel 1922 l'Unione Astronomica Internazionale fissò l'elenco ufficiale delle 88 costellazioni e la lasciò fuori, ma lo sciame ha conservato il nome. Anche l'origine è insolita: non una cometa classica ma probabilmente l'asteroide 2003 EH1, scoperto nel 2003 e forse resto di una cometa vista da astronomi cinesi e coreani nel 1490.",
+    "immagine_pagina": "https://en.wikipedia.org/wiki/Quadrantids",
+    "immagine_ricerca": "Quadrantids meteor shower"
    },
    "astrofisica": {
-    "titolo": "Looking back in time: the most distant galaxies",
-    "titolo_it": "Guardare indietro nel tempo: le galassie più lontane",
-    "testo": "Light travels fast but not instantly, so when we look at something far away we see it as it was when the light left it: the Sun as it was 8 minutes ago, the nearest stars as they were years ago. The James Webb Space Telescope uses this to look at the young universe. In 2024 it confirmed a galaxy called JADES-GS-z14-0, whose light left it when the universe was only about 290 million years old, about 2% of its current age. Surprisingly, it was already bright and large, with oxygen in it, which means stars formed and died faster than astronomers expected.",
-    "testo_it": "La luce è veloce ma non istantanea, quindi quando guardiamo qualcosa di lontano lo vediamo com'era quando la luce è partita: il Sole com'era 8 minuti fa, le stelle più vicine com'erano anni fa. Il telescopio spaziale James Webb sfrutta questo per osservare l'universo giovane. Nel 2024 ha confermato una galassia chiamata JADES-GS-z14-0, la cui luce è partita quando l'universo aveva solo circa 290 milioni di anni, circa il 2% della sua età attuale. Sorprendentemente era già luminosa e grande, e conteneva ossigeno: vuol dire che le stelle si sono formate e sono morte più in fretta di quanto pensassero gli astronomi.",
-    "immagine_pagina": "https://en.wikipedia.org/wiki/JADES-GS-z14-0",
-    "immagine_ricerca": "JADES-GS-z14-0 galaxy Webb"
+    "titolo": "Olbers' paradox: why is the night sky dark?",
+    "titolo_it": "Il paradosso di Olbers: perché il cielo di notte è buio?",
+    "testo": "It sounds like a child's question, but it puzzled astronomers for centuries. If the universe were infinite, eternal and full of stars spread evenly, every line of sight would sooner or later end on the surface of a star, and the whole night sky should shine as brightly as the Sun. The German astronomer Heinrich Olbers discussed it in 1823, though Kepler had already raised it. The answer came from modern cosmology: the universe is about 13.8 billion years old, so light from stars beyond a certain distance has not had time to reach us, and stars themselves do not live forever. The expansion of the universe also stretches the light of distant galaxies towards invisible wavelengths. Curiously, Edgar Allan Poe guessed the main idea in his 1848 essay 'Eureka'.",
+    "testo_it": "Sembra una domanda da bambini, ma ha tormentato gli astronomi per secoli. Se l'universo fosse infinito, eterno e pieno di stelle distribuite in modo uniforme, ogni linea di vista finirebbe prima o poi sulla superficie di una stella, e tutto il cielo notturno dovrebbe brillare come il Sole. L'astronomo tedesco Heinrich Olbers ne parlò nel 1823, anche se già Keplero aveva sollevato il problema. La risposta è arrivata dalla cosmologia moderna: l'universo ha circa 13,8 miliardi di anni, quindi la luce delle stelle oltre una certa distanza non ha avuto il tempo di raggiungerci, e le stelle stesse non vivono per sempre. L'espansione dell'universo, inoltre, allunga la luce delle galassie lontane verso lunghezze d'onda invisibili. Curiosamente, Edgar Allan Poe intuì l'idea principale nel suo saggio «Eureka» del 1848.",
+    "immagine_pagina": "https://en.wikipedia.org/wiki/Olbers%27s_paradox",
+    "immagine_ricerca": "Olbers paradox dark night sky"
    }
   }
  ],
- "incoraggiamento": "Happy New Year, Alessio! Take it easy today, sleep it off if you need to, and tomorrow start with one small step. A clean slate only needs the first line.",
- "incoraggiamento_it": "Buon anno, Alessio! Oggi prenditela comoda, recupera il sonno se serve, e domani comincia con un piccolo passo. Una pagina bianca ha bisogno solo della prima riga."
+ "incoraggiamento": "Stormy Saturday, Alessio: a perfect day to stay in, take baby steps with your studying and read a few pages. If you slip up, just keep at it. Rome wasn't built in a day.",
+ "incoraggiamento_it": "Sabato di burrasca, Alessio: la giornata perfetta per restare dentro, fare piccoli passi nello studio e leggere qualche pagina. Se sbagli, insisti. Roma non fu fatta in un giorno."
 }
